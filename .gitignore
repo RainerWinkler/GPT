@@ -1,0 +1,20 @@
+# Python environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints
+*.pth
+*.pt
+*.safetensors
+checkpoints/
+
+# Generated training results
+generierter_text_*.txt
+training_info_*.txt
+logs/
