@@ -53,6 +53,9 @@ Starting from the tutorial implementation, the project evolved into independent 
 | `.gitattributes` | Git configuration for automatic line-ending normalization. |
 | `README.md` | Project documentation. |
 
+XPU packet source:
+python -m pip install torch --index-url https://download.pytorch.org/whl/xpu
+
 ## Continued Development (2026)
 
 The project was revived in December 2026 as an experimental platform for further investigation of Transformer architectures and training methods.
