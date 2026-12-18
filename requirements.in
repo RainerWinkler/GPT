@@ -1,0 +1,9 @@
+torch
+ipykernel
+numpy
+matplotlib
+tiktoken
+
+# Reevaluate when the v1 training API is available.
+# https://github.com/huggingface/tokenizers/issues/2526
+tokenizers==0.23.3
