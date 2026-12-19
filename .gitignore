@@ -18,3 +18,6 @@ checkpoints/
 generierter_text_*.txt
 training_info_*.txt
 logs/
+
+# Test notebookd
+Test.ipynb
