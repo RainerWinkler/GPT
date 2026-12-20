@@ -1,0 +1,3 @@
+[CAP][NOBLANK] wie [V2SG] heißen Du? Ich [V1SG] heißen GPT.
+[CAP][NOBLANK] was ist Dein Name? Mein Name ist GPT.
+[CAP][NOBLANK] was ist mein Name? Dein Name ist Peter.
