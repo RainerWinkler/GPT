@@ -83,3 +83,5 @@ tzdata==2026.6
 umf==1.2.0
 urllib3==2.8.1
 wcwidth==0.9.6
+mistralai==3.14.0
+python-dotenv==1.2.4
