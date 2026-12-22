@@ -21,3 +21,6 @@ logs/
 
 # Test notebookd
 Test.ipynb
+
+# Knowledge notebook
+Knowledge.ipynb
