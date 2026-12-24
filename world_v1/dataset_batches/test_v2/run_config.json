@@ -1,0 +1,9 @@
+{
+  "model": "mistral-large-4-0",
+  "reasoning_effort": "medium",
+  "dialogues_per_request": 3,
+  "request_count": 9,
+  "test_mode": true,
+  "request_sha256": "92d17f8a8292518c2109aeaf154c539c09454250ea2dc02299cf742dcf7a8817",
+  "manifest_sha256": "bc5fdbaa02e2c47ea64bc4d38d4e339f799073f22ebcf459c9f859895a6cbafa"
+}

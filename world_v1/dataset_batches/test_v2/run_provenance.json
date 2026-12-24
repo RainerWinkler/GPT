@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-24T22:35:54+00:00",
+  "capture_phase": "before_submission",
+  "world_snapshot": {
+    "source_filename": "world_v1.json",
+    "filename": "world_v1.json",
+    "sha256": "e1f45d297003c7aec44d88948fa0f72a72ee2d9d13f967546fb86e09ec7696dd",
+    "bytes": 177
+  },
+  "notebook_snapshot": {
+    "source_filename": "Generate-Dataset-01-Batch.ipynb",
+    "filename": "notebook_source.ipynb",
+    "sha256": "0a823aa0224fe8b4ff6c21b521f9e3c1aa94bcd819cba5ada1d1ea190ca9ca5e",
+    "bytes": 60840,
+    "source": "saved_notebook_file"
+  },
+  "git": {
+    "commit": "8dedab7d895ddb24523ede07b39f44b1f73c6355",
+    "tracked_worktree_dirty": true,
+    "notebook_tracked": false
+  },
+  "software": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "mistralai": "3.14.0",
+      "python-dotenv": "1.2.4",
+      "ipykernel": "7.4.0",
+      "IPython": "9.19.1"
+    }
+  },
+  "split": {
+    "seed": 42,
+    "world_counts": {
+      "train": 64,
+      "validation": 8,
+      "test": 9
+    },
+    "requested_world_counts": {
+      "train": 1,
+      "validation": 1,
+      "test": 1
+    },
+    "context_variants": [
+      0,
+      3,
+      15
+    ]
+  },
+  "run_config": {
+    "model": "mistral-large-4-0",
+    "reasoning_effort": "medium",
+    "dialogues_per_request": 3,
+    "request_count": 9,
+    "test_mode": true,
+    "request_sha256": "92d17f8a8292518c2109aeaf154c539c09454250ea2dc02299cf742dcf7a8817",
+    "manifest_sha256": "bc5fdbaa02e2c47ea64bc4d38d4e339f799073f22ebcf459c9f859895a6cbafa"
+  }
+}
