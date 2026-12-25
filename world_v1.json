@@ -1,6 +1,0 @@
-{
-    "objects": ["Ball", "Würfel", "Buch"],
-    "colors": ["rot", "blau", "grün"],
-    "relations": ["auf", "unter", "neben"],
-    "places": ["Tisch", "Stuhl", "Bank"]
-}
