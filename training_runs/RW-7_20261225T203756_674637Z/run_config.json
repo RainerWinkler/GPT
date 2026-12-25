@@ -1,0 +1,51 @@
+{
+  "dataset_path": "C:\\DataEigen\\GPT\\world_v1\\dataset_batches\\full_hybrid_v2_high\\dataset.jsonl",
+  "dataset_sha256": "6556c250c1c7ea6f81b00e4fde88ba82c13e82bec491cb1559ac73cf4bfdc601",
+  "tokenizer_sha256": "d49e4e06868ee031e084197a1942102340b83f9caa8622c12dc296795e3df1c0",
+  "split_seed": 42,
+  "seed": 42,
+  "split_sizes": {
+    "train": 3072,
+    "validation": 384,
+    "test": 432
+  },
+  "require_full_dataset": true,
+  "novel_validation_rows": 244,
+  "novel_test_rows": 242,
+  "context_generator": "Generate-Dataset-02-Hybrid, make_context, style=dialogue_index-1",
+  "wpd_rule": "ALL",
+  "special_tokens": [
+    "[PAD]",
+    "[END]",
+    "[CONTEXT]",
+    "[QUESTION]",
+    "[ANSWER]",
+    "[UNK]",
+    "[CAP]",
+    "[V1SG]",
+    "[V2SG]",
+    "[NOBLANK]",
+    "[ESC]"
+  ],
+  "model": {
+    "vocab_size": 718,
+    "n_embd": 384,
+    "block_size": 256,
+    "n_layer": 6,
+    "n_head": 6,
+    "dropout": 0.2
+  },
+  "training": {
+    "batch_size": 32,
+    "epochs": 10,
+    "learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "ignore_index": -100
+  },
+  "software": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.16.0+xpu",
+    "device": "xpu"
+  },
+  "parameters": 11291086
+}

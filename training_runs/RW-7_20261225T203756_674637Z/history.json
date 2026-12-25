@@ -1,0 +1,102 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.3876610412828665,
+    "val_loss": 0.805635108190687,
+    "val_novel_loss": 0.8375345725548479,
+    "input_tokens": 87613,
+    "answer_target_tokens": 27350,
+    "seconds": 10.697341300000062,
+    "steps": 96
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.5536522773240559,
+    "val_loss": 0.5456331368624555,
+    "val_novel_loss": 0.5379005153922491,
+    "input_tokens": 175226,
+    "answer_target_tokens": 54700,
+    "seconds": 18.89569900000015,
+    "steps": 192
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.3838052627487854,
+    "val_loss": 0.4607831315474667,
+    "val_novel_loss": 0.44903415719102613,
+    "input_tokens": 262839,
+    "answer_target_tokens": 82050,
+    "seconds": 27.290651600000047,
+    "steps": 288
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.3018692860298771,
+    "val_loss": 0.4326800355998531,
+    "val_novel_loss": 0.4135949314668704,
+    "input_tokens": 350452,
+    "answer_target_tokens": 109400,
+    "seconds": 35.48070780000012,
+    "steps": 384
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.24863814813808505,
+    "val_loss": 0.40600987378334485,
+    "val_novel_loss": 0.3851388491603412,
+    "input_tokens": 438065,
+    "answer_target_tokens": 136750,
+    "seconds": 43.75256550000017,
+    "steps": 480
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.2194514418708014,
+    "val_loss": 0.3994230259966769,
+    "val_novel_loss": 0.3796968672002066,
+    "input_tokens": 525678,
+    "answer_target_tokens": 164100,
+    "seconds": 51.91941940000015,
+    "steps": 576
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.19372566973787123,
+    "val_loss": 0.43180351168187875,
+    "val_novel_loss": 0.41337038735317333,
+    "input_tokens": 613291,
+    "answer_target_tokens": 191450,
+    "seconds": 60.15408670000011,
+    "steps": 672
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.17547196000378573,
+    "val_loss": 0.41239361193086044,
+    "val_novel_loss": 0.3951361330612408,
+    "input_tokens": 700904,
+    "answer_target_tokens": 218800,
+    "seconds": 68.41899890000013,
+    "steps": 768
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.1593510444320643,
+    "val_loss": 0.403483305862184,
+    "val_novel_loss": 0.38217287486537155,
+    "input_tokens": 788517,
+    "answer_target_tokens": 246150,
+    "seconds": 76.36914109999998,
+    "steps": 864
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.14801582358082863,
+    "val_loss": 0.42546383142640454,
+    "val_novel_loss": 0.3919420117522787,
+    "input_tokens": 876130,
+    "answer_target_tokens": 273500,
+    "seconds": 84.8701860000001,
+    "steps": 960
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "best_epoch": 6,
+  "test_rows": 432,
+  "test_loss": 0.373500940674935,
+  "test_novel_rows": 242,
+  "test_novel_loss": 0.40315143721118685,
+  "generation_sample_size": 32,
+  "exact_match_on_sample": 0.75,
+  "end_reached_on_sample": 1.0
+}

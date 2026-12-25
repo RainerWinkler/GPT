@@ -43,3 +43,7 @@ Knowledge.ipynb
 # Operating system files
 Thumbs.db
 .DS_Store
+
+# Trained model checkpoints
+training_runs/**/*.pt
+training_runs/**/*.pt.tmp
