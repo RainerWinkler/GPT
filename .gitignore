@@ -3,7 +3,9 @@
 
 # Python cache
 __pycache__/
-*.pyc
+*.pyc*
+.py[cod]
+.pytest_cache/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -11,6 +13,7 @@ __pycache__/
 # Model checkpoints
 *.pth
 *.pt
+*.ckpt
 *.safetensors
 checkpoints/
 
@@ -27,3 +30,16 @@ Knowledge.ipynb
 
 # .env file for secrets
 .env
+.env.*
+!.env.example
+
+# Generated datasets and batch artifacts
+/dataset_batches/
+
+# Temporary files and logs
+*.tmp
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store
