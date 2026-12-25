@@ -18,7 +18,7 @@ Neither the minimum required model size nor the feasibility of training a useful
 
 The experiment documented in [Test-GPT-RW-7.ipynb](../Test-GPT-RW-7.ipynb) established a working local pipeline for task-conditioned language-model training. The [RW-7 report](../reports/2026-12-25-world-v1-gpt-training-rw-7.md) contains the detailed results.
 
-World v1 consists of 81 combinations of four attributes, represented using 16 context masks and three dialogues per mask. The 3,888 examples were split at the world-combination level into 3,072 training, 384 validation, and 432 test examples. Contexts were generated deterministically, and questions and answers were generated with the assistance of a frontier model.
+World v1 consists of 81 combinations of four attributes, represented using 16 context masks and three dialogues per mask. The 3,888 examples were split at the world-combination level into 3,072 training, 384 validation, and 432 test examples. Contexts were generated deterministically, and questions and answers were generated with the assistance of a larger model.
 
 The GPT was trained from random initialization on context–question–answer sequences. The training objective was applied only to answer and end-of-answer tokens, not to the supplied context or question. The complete run of ten epochs took 84.9 seconds on a ThinkPad T16. The best validation loss was 0.3994 at epoch 6. Training loss continued to decrease to 0.1480 at epoch 10, while validation loss ceased to improve consistently.
 
@@ -48,7 +48,7 @@ The first specialist could focus on:
 
 - TypeScript and the JavaScript runtime concepts required for its intended tasks.
 - Precisely specified software changes and the ability to identify ambiguities.
-- Technical German for communication with the user, alongside English identifiers, documentation, and diagnostics.
+- Technical language for communication with the user, alongside English identifiers, documentation, and diagnostics.
 - Analysis of source code, interfaces, dependencies, and compiler and test output.
 - Decomposition of tasks, tool selection, verification, and correction of failed attempts.
 - Treating unfamiliar components as black boxes when their observable interfaces and contracts are sufficient.
