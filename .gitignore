@@ -34,7 +34,7 @@ Knowledge.ipynb
 !.env.example
 
 # Generated datasets and batch artifacts
-/dataset_batches/
+*/dataset_batches/
 
 # Temporary files and logs
 *.tmp
