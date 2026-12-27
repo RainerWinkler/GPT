@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # GPT Research Experiments
 
 Experimental implementation and training of GPT-style autoregressive Transformer models using Python and PyTorch.
@@ -79,6 +78,3 @@ The original 2023 implementation is preserved in the Git history under the tag `
 ## Acknowledgements
 
 The initial Transformer implementation was inspired by [Andrej Karpathy's educational GPT implementation](https://github.com/karpathy/ng-video-lecture).
-=======
-# GPT
->>>>>>> c96e075c49e2a968f6eccc7f4c56718e83337ac0
