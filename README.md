@@ -64,7 +64,7 @@ Run the project from the repository root with `.venv/bin/python`. Select a PyTor
 | `gpt.py` | `torch`, `tiktoken` | `E001.txt` and the `r50k_base` encoding. The first tokenizer initialization needs access to its public encoding file or a copy already in the Tiktoken cache. The load and resume modes also use a matching model checkpoint. |
 | `Tiktoken.ipynb` | `tiktoken`, and `ipykernel` when running interactively in Jupyter. | The encodings used by the notebook must be accessible to Tiktoken. |
 
-RW-7 and RW-8 train a ByteLevel BPE tokenizer through `tokenizers.trainers.BpeTrainer` and `Tokenizer.train_from_iterator`. The `tokenizers` 1.0.1 package installed on KEKS lacks both APIs. The pinned 0.23.3 release was verified with both notebooks on a small synthetic dataset. The repository's `tokenizer.json` files store tokenizer data. Loading and using them still requires a compatible runtime, and model weights must be paired with the tokenizer that defined their token IDs.
+RW-7 and RW-8 train a ByteLevel BPE tokenizer through `tokenizers.trainers.BpeTrainer` and `Tokenizer.train_from_iterator`. Release 1.0.1 lacks both APIs. The pinned release, 0.23.3, was verified directly in the KEKS `.venv` with both notebooks on a small synthetic dataset. The repository's `tokenizer.json` files store tokenizer data. Loading and using them still requires a compatible runtime, and model weights must be paired with the tokenizer that defined their token IDs.
 
 With PyTorch already installed, use the commands for the relevant workflow.
 
