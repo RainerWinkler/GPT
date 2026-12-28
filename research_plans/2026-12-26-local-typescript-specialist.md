@@ -210,6 +210,12 @@ The project should begin with a small but practical capability rather than a com
 - Generate cases in which an identifier, an error message, or an irrelevant convention cannot serve as a shortcut for the required action.
 - Save a reproducible sample of generated data and audit its quality before starting large generation runs.
 
+#### RW-9 pilot
+
+Start with one family of single-file repairs for an inclusive range filter. For each reference implementation, generate two faulty versions that each omit one boundary value. Use the same specification and visible test cases for the reference and both faulty versions. The TypeScript compiler must accept all three versions. The reference must pass all tests, and each faulty version must fail the test for its intended boundary.
+
+Export verified examples with the specification, faulty source, and observed test failure as the prompt and the corrected source as the target. Record the seed and mutation in metadata. Keep independently authored task families and hidden tests for the later benchmark outside the generated training set. This pilot establishes a data-generation and verification workflow. Model training and evaluation on unseen tasks follow in separate experiments.
+
 ### Phase C — Measure learning and generalization
 
 - Start with a manageable context size and model sizes compatible with the current T16 hardware, rather than immediately committing to 50 million parameters and 8,192 tokens.
