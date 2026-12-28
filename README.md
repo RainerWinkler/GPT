@@ -2,6 +2,12 @@
 
 Experimental implementation and training of GPT-style autoregressive Transformer models using Python and PyTorch.
 
+## Current research direction
+
+The [TypeScript specialist research plan](research_plans/2026-12-26-local-typescript-specialist.md) explores training a small local model to implement and repair TypeScript code from precise specifications. The first milestone is an independently authored benchmark of small functions and modules, evaluated with the TypeScript compiler and hidden tests.
+
+RW-7 and RW-8 provide the PyTorch training workflow and context-length experiments for this work. The research plan treats model size and context length as experimental variables.
+
 ## Background
 
 This project originated in December 2023, inspired by Andrej Karpathy's tutorial *Let's build GPT: from scratch, in code, spelled out*.
