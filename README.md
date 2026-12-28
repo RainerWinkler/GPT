@@ -53,8 +53,34 @@ Starting from the tutorial implementation, the project evolved into independent 
 | `.gitattributes` | Git configuration for automatic line-ending normalization. |
 | `README.md` | Project documentation. |
 
-XPU packet source:
-python -m pip install torch --index-url https://download.pytorch.org/whl/xpu
+## Dependencies
+
+Run the project from the repository root with `.venv/bin/python`. Select a PyTorch build for the device exposed to that environment. The KEKS CPU build is sufficient for the model tests and CPU benchmark. `requirements.in` lists the direct dependencies, and `requirements.txt` records the XPU environment, including an XPU-specific PyTorch build.
+
+| Entry point | Python packages | Data and files |
+| --- | --- | --- |
+| `test_rw7_model.py`, `benchmark_rw7_context.py` | `torch` | Both create synthetic token IDs. |
+| `Test-GPT-RW-7.ipynb`, `Test-GPT-RW-8.ipynb` | `torch`, `tokenizers==0.23.3`, NumPy and Matplotlib for plotting, and `ipykernel` when running interactively in Jupyter. | The default dataset is `world_v1/dataset_batches/full_hybrid_v2_high/dataset.jsonl`. Training creates a new tokenizer and checkpoint. Reusing an existing run requires its matching tokenizer and checkpoint. The archived RW-7 run's `best_model.pt` is excluded by `.gitignore`. |
+| `gpt.py` | `torch`, `tiktoken` | `E001.txt` and the `r50k_base` encoding. The first tokenizer initialization needs access to its public encoding file or a copy already in the Tiktoken cache. The load and resume modes also use a matching model checkpoint. |
+| `Tiktoken.ipynb` | `tiktoken`, and `ipykernel` when running interactively in Jupyter. | The encodings used by the notebook must be accessible to Tiktoken. |
+
+RW-7 and RW-8 train a ByteLevel BPE tokenizer through `tokenizers.trainers.BpeTrainer` and `Tokenizer.train_from_iterator`. The `tokenizers` 1.0.1 package installed on KEKS lacks both APIs. The pinned 0.23.3 release was verified with both notebooks on a small synthetic dataset. The repository's `tokenizer.json` files store tokenizer data. Loading and using them still requires a compatible runtime, and model weights must be paired with the tokenizer that defined their token IDs.
+
+With PyTorch already installed, use the commands for the relevant workflow.
+
+```bash
+# RW-7 and RW-8 notebooks
+.venv/bin/python -m pip install 'tokenizers==0.23.3' numpy matplotlib ipykernel
+
+# Legacy gpt.py and the Tiktoken notebook
+.venv/bin/python -m pip install tiktoken
+
+# Core model checks
+.venv/bin/python -m unittest discover -v
+.venv/bin/python benchmark_rw7_context.py --device cpu --lengths 256 512 1024 --generate 4
+```
+
+The Intel XPU package index is `https://download.pytorch.org/whl/xpu`.
 
 ## Continued Development (2026)
 
