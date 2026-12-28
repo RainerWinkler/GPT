@@ -8,6 +8,8 @@ The [TypeScript specialist research plan](research_plans/2026-12-26-local-typesc
 
 RW-7 and RW-8 provide the PyTorch training workflow and context-length experiments for this work. The research plan treats model size and context length as experimental variables.
 
+[RW-9](Test-GPT-RW-9.ipynb) is the first TypeScript training-data pilot. It generates single-file range-filter repairs and verifies them with the TypeScript compiler and executable checks before exporting the examples.
+
 ## Background
 
 This project originated in December 2023, inspired by Andrej Karpathy's tutorial *Let's build GPT: from scratch, in code, spelled out*.
@@ -87,6 +89,18 @@ With PyTorch already installed, use the commands for the relevant workflow.
 ```
 
 The Intel XPU package index is `https://download.pytorch.org/whl/xpu`.
+
+### RW-9 TypeScript repair data
+
+Install the pinned compiler with Node.js and npm available. From the repository root, open `Test-GPT-RW-9.ipynb` or run the same generator from the command line.
+
+```bash
+npm ci --prefix typescript_repair --ignore-scripts
+.venv/bin/python -m typescript_repair.generate_dataset \
+  --output typescript_repair/dataset_batches/rw9-demo --seed 42 --variants 4
+```
+
+The output directory must be new. It receives `train.jsonl` and `manifest.json` after type and behavior checks pass. The JSONL uses `prompt` for the specification, faulty source, and observed failure, and `completion` for the corrected file. The manifest records the seed, versions, counts, and dataset checksum. RW-9 covers one generated task family. The independently authored benchmark and a model training run are later milestones.
 
 ## Continued Development (2026)
 
