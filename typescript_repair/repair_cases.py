@@ -46,17 +46,17 @@ def apply_action(source, match, action):
     return source[:match.end(group)] + "=" + source[match.end(group):]
 
 
-def acceptance_tests(lower, upper):
+def acceptance_tests(lower, upper, *, include_lower=True, include_upper=True):
     inputs = {
         "boundaries_and_neighbors": [upper + 1, lower, upper, lower - 1],
         "order_and_duplicates": [upper, lower, upper, lower - 1, lower],
         "interior_and_outside": [lower + (upper - lower) // 2, upper + 1, lower - 1],
         "empty_input": [],
     }
-    return [
-        {"name": name, "input": values, "expected": [v for v in values if lower <= v <= upper]}
-        for name, values in inputs.items()
-    ]
+    first = lower if include_lower else lower + 1
+    last = upper if include_upper else upper - 1
+    return [{"name": name, "input": values, "expected": [v for v in values if first <= v <= last]}
+            for name, values in inputs.items()]
 
 
 def build_splits(work, seed, train_ranges, validation_ranges, test_ranges):

@@ -3,6 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
+from typescript_repair.language_model import apply_policy
+from typescript_repair.language_pipeline import repair_tests, repair_text
 from typescript_repair.pipeline import repair_file
 from typescript_repair.repair_cases import apply_action, parse_source
 
@@ -45,4 +47,26 @@ class TypeScriptRepairTest(unittest.TestCase):
             self.assertEqual(result["status"], "abstained")
             candidate, _ = verify.call_args.args[1]["candidate"]
             self.assertEqual(candidate, self.source.replace("> -9", ">= -9"))
+            self.assertFalse(output.exists())
+
+    def test_instruction_policy_can_change_both_comparators(self):
+        match, lower, upper = parse_source(self.source)
+        closed = apply_policy(self.source, match, "closed")
+        self.assertEqual(closed, self.source.replace("> -9", ">= -9").replace("< 13", "<= 13"))
+        tests = repair_tests(lower, upper, "right-closed")
+        self.assertEqual(tests[0]["expected"], [upper])
+
+    def test_expected_policy_is_independent_of_model_input(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as directory:
+            path = Path(directory)
+            source = path / "input.ts"
+            output = path / "output.ts"
+            source.write_bytes(self.source.encode())
+            model = Mock()
+            model.encode.return_value = [1, 2, 3]
+            model.predict.return_value = "open"
+            with patch("typescript_repair.language_pipeline.load_language", return_value=model):
+                result = repair_text(path, source, "Beide Grenzen einschließen.", "Notes", "closed", output)
+            model.encode.assert_called_once_with(self.source, "Beide Grenzen einschließen.", "Notes")
+            self.assertEqual(result["status"], "abstained")
             self.assertFalse(output.exists())

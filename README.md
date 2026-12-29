@@ -140,6 +140,26 @@ Run the separately authored transfer cases against an existing checkpoint. The b
 
 The seed-42 checkpoint repaired seven of seven new bugs in the supported function shape and preserved the correct control. It abstained on four equivalent syntactic forms outside that shape and on a case with both comparators exclusive. Two probes with an external contract produced output that failed the independent tests. The repair command takes its bounds from the source and assumes both are inclusive, so it cannot infer a different intended number or exclusivity from the source alone.
 
+### RW-9 text-guided repair with 8,192 tokens
+
+The language experiment extends an existing RW-9 checkpoint to 8,192 positions and continues training on German and English boundary instructions. The two boundary decisions have separate output positions. The controller places the instruction and its two recognized inclusion or exclusion terms after the optional background text. The full-context cases pass all 8,192 tokens through attention. These cases measure the boundary task when the instruction is near the end of the context.
+
+```bash
+.venv/bin/python -m typescript_repair.language_pipeline train \
+  --base typescript_repair/dataset_batches/rw9-model --epochs 36 \
+  --output typescript_repair/dataset_batches/rw9-language-model
+
+.venv/bin/python -m typescript_repair.language_pipeline repair \
+  --run typescript_repair/dataset_batches/rw9-language-model \
+  --source input.ts --output repaired.ts \
+  --instruction 'Beim Filtern die Untergrenze einschließen. Die Obergrenze bitte ausschließen.' \
+  --expect left-closed
+```
+
+Use the lower boundary first in the instruction. German terms include `einschließen` and `ausschließen`. English terms include `include` and `exclude`. The model decides whether each endpoint is included. `--expect` is the independent expectation used to reject a wrong prediction and run behavior checks. `closed` includes both endpoints, `open` excludes both, and `left-closed` or `right-closed` includes only the named endpoint. An optional `--context` points to a UTF-8 background file. The background, source, instruction, and control tokens all count toward the limit. The repair command reports the actual input token count.
+
+The controller applies the comparator edits to the same `selectInRange` function shape, retaining its numeric bounds. The TypeScript compiler and Node.js validate the candidate, and the controller publishes a separate file after successful checks. The seed-42 CPU run verified all eight short cases and all eight cases at exactly 8,192 input tokens. It evaluated the same four policies for German and English instructions with separately authored sentence templates.
+
 ## Continued Development (2026)
 
 The project was revived in December 2026 as an experimental platform for further investigation of Transformer architectures and training methods.

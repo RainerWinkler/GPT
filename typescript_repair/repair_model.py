@@ -103,7 +103,7 @@ def train(train_rows, validation_rows, output, *, seed, epochs, batch_size):
     return history
 
 
-def load(run):
+def read_checkpoint(run):
     run = Path(run)
     checkpoint = torch.load(run / "model.pt", map_location="cpu", weights_only=True)
     tokenizer_path = run / "tokenizer.json"
@@ -111,7 +111,11 @@ def load(run):
         raise ValueError("Unsupported repair checkpoint format.")
     if hashlib.sha256(tokenizer_path.read_bytes()).hexdigest() != checkpoint["tokenizer_sha256"]:
         raise ValueError("Tokenizer does not match the repair checkpoint.")
-    tokenizer = Tokenizer.from_file(str(tokenizer_path))
+    return checkpoint, Tokenizer.from_file(str(tokenizer_path))
+
+
+def load(run):
+    checkpoint, tokenizer = read_checkpoint(run)
     model = GPTLanguageModel(**checkpoint["model_config"])
     model.load_state_dict(checkpoint["state_dict"])
     return RepairModel(model.eval(), tokenizer), checkpoint["epoch"]
