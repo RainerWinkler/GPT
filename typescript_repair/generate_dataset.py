@@ -45,6 +45,27 @@ def run_command(args, directory):
     return result.stdout.strip()
 
 
+def verify_programs(work, programs):
+    """Type-check and run repository fixtures against a batch of supported programs."""
+    node = shutil.which("node")
+    if node is None or not TSC.is_file():
+        raise RuntimeError("Node.js and the local compiler are required. Run npm ci --prefix typescript_repair.")
+    fixtures = []
+    for name, (source, tests) in programs.items():
+        (work / f"{name}.ts").write_bytes(source.encode("utf-8"))
+        fixtures.append({"name": name, "tests": tests})
+    config = {
+        "compilerOptions": {"strict": True, "noEmitOnError": True, "target": "ES2020",
+                            "module": "CommonJS", "outDir": "compiled", "types": []},
+        "include": ["*.ts"],
+    }
+    (work / "package.json").write_text('{"type":"commonjs"}', encoding="utf-8")
+    (work / "tsconfig.json").write_text(json.dumps(config), encoding="utf-8")
+    (work / "checks.json").write_text(json.dumps(fixtures), encoding="utf-8")
+    run_command([node, str(TSC), "--project", "tsconfig.json"], work)
+    return json.loads(run_command([node, str(PROJECT / "verify.cjs")], work))
+
+
 def generate_dataset(output, *, seed=42, variants=4):
     """Publish a verified JSONL dataset and manifest in a new directory."""
     if variants < 1:
@@ -62,26 +83,16 @@ def generate_dataset(output, *, seed=42, variants=4):
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".rw9-", dir=output.parent) as temp:
         work = Path(temp)
-        fixtures = []
+        programs = {}
         written = {}
         for variant, (lower, upper) in enumerate(ranges):
             tests = range_tests(lower, upper)
             for mutation in (None, *MUTATIONS):
                 name = f"range_{variant}_{mutation or 'reference'}"
                 source = source_code(lower, upper, mutation)
-                (work / f"{name}.ts").write_text(source, encoding="utf-8")
                 written[variant, mutation] = (name, source)
-                fixtures.append({"name": name, "tests": tests})
-
-        config = {
-            "compilerOptions": {"strict": True, "noEmitOnError": True, "target": "ES2020",
-                                "module": "CommonJS", "outDir": "compiled", "types": []},
-            "include": ["*.ts"],
-        }
-        (work / "tsconfig.json").write_text(json.dumps(config), encoding="utf-8")
-        (work / "checks.json").write_text(json.dumps(fixtures), encoding="utf-8")
-        run_command([node, str(TSC), "--project", "tsconfig.json"], work)
-        checked = json.loads(run_command([node, str(PROJECT / "verify.cjs")], work))
+                programs[name] = (source, tests)
+        checked = verify_programs(work, programs)
 
         rows = []
         for variant, (lower, upper) in enumerate(ranges):
@@ -120,7 +131,7 @@ def generate_dataset(output, *, seed=42, variants=4):
             "variants": variants,
             "examples_by_mutation": dict.fromkeys(MUTATIONS, variants),
             "examples": len(rows),
-            "typed_programs": len(fixtures),
+            "typed_programs": len(programs),
             "behavioral_checks": len(checks),
             "observed_failures": sum(not test["passed"] for test in checks),
             "train_sha256": hashlib.sha256(data).hexdigest(),

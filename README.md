@@ -8,7 +8,7 @@ The [TypeScript specialist research plan](research_plans/2026-12-26-local-typesc
 
 RW-7 and RW-8 provide the PyTorch training workflow and context-length experiments for this work. The research plan treats model size and context length as experimental variables.
 
-[RW-9](Test-GPT-RW-9.ipynb) is the first TypeScript training-data pilot. It generates single-file range-filter repairs and verifies them with the TypeScript compiler and executable checks before exporting the examples.
+[RW-9](Test-GPT-RW-9.ipynb) generates verified TypeScript range-filter repairs. Its training pipeline trains a small PyTorch model to select a repair action and checks each proposed edit with the TypeScript compiler and executable tests.
 
 ## Background
 
@@ -100,7 +100,33 @@ npm ci --prefix typescript_repair --ignore-scripts
   --output typescript_repair/dataset_batches/rw9-demo --seed 42 --variants 4
 ```
 
-The output directory must be new. It receives `train.jsonl` and `manifest.json` after type and behavior checks pass. The JSONL uses `prompt` for the specification, faulty source, and observed failure, and `completion` for the corrected file. The manifest records the seed, versions, counts, and dataset checksum. RW-9 covers one generated task family. The independently authored benchmark and a model training run are later milestones.
+The output directory must be new. It receives `train.jsonl` and `manifest.json` after type and behavior checks pass. The JSONL uses `prompt` for the specification, faulty source, and observed failure, and `completion` for the corrected file. The manifest records the seed, versions, counts, and dataset checksum.
+
+### RW-9 training and verified repair
+
+Install the compiler as above and use the repository's PyTorch and `tokenizers==0.23.3` environment. The full pipeline runs on CPU and saves its weights, tokenizer, training history, splits, and evaluation in a new run directory. The training task predicts one edit action from the source. Training, validation, and test ranges are disjoint. Checkpoint selection uses validation accuracy. Evaluation reports verified repairs and correct no-op decisions on held-out ranges and hand-authored cases, alongside a comparator-rule baseline.
+
+```bash
+.venv/bin/python -m typescript_repair.pipeline run \
+  --output typescript_repair/dataset_batches/rw9-model
+.venv/bin/python -m typescript_repair.pipeline evaluate \
+  --run typescript_repair/dataset_batches/rw9-model
+.venv/bin/python -m typescript_repair.pipeline repair \
+  --run typescript_repair/dataset_batches/rw9-model \
+  --source input.ts --output repaired.ts
+```
+
+The repair command assumes an inclusive range contract. It handles a single exported `selectInRange(values: number[]): number[]` function whose body filters the values with two integer-literal comparisons. It can change either exclusive comparator to inclusive or keep a correct file as it is. The model selects exactly one action. The tool accepts only sources matching that function shape and writes a new file only after the candidate passes type checking and the behavior checks. An abstention exits with status 2. Run artifacts are local and ignored by Git.
+
+For example, `input.ts` can contain an exclusive lower comparator.
+
+```typescript
+export function selectInRange(values: number[]): number[] {
+    return values.filter(value => value > 20 && value <= 26);
+}
+```
+
+With seed 42, the model repaired 24 of 24 held-out generated bugs and four of four hand-authored bugs. It kept the 14 correct files unchanged. The comparator-rule baseline passed all 42 cases as well. This experiment evaluates a single function family and two one-character repair classes.
 
 ## Continued Development (2026)
 

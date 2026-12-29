@@ -1,0 +1,38 @@
+[
+  {
+    "id": "negative_lower",
+    "action": "include_lower",
+    "source": "export function selectInRange ( values: number[] ): number[] {\n  return values.filter(value =>\n    value > -304 && value <= -290\n  );\n}\n",
+    "tests": [{"name": "mixed_values", "input": [-289, -304, -292, -305, -304, -290], "expected": [-304, -292, -304, -290]}]
+  },
+  {
+    "id": "large_lower",
+    "action": "include_lower",
+    "source": "export function selectInRange(values:number[]):number[]{return values.filter(value=>value>2027&&value<=2032);}",
+    "tests": [{"name": "duplicate_edge", "input": [2027, 2033, 2027, 2032, 2026], "expected": [2027, 2027, 2032]}]
+  },
+  {
+    "id": "negative_upper",
+    "action": "include_upper",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value >= -601 &&\n      value < -589);\n}\n",
+    "tests": [{"name": "negative_edge", "input": [-601, -589, -602, -590, -589, -588], "expected": [-601, -589, -590, -589]}]
+  },
+  {
+    "id": "large_upper",
+    "action": "include_upper",
+    "source": "export function selectInRange(values:number[]):number[] {\nreturn values.filter(value=>value>=902&&value<948);\n}",
+    "tests": [{"name": "unsorted_edge", "input": [948, 902, 902, 901, 949, 947], "expected": [948, 902, 902, 947]}]
+  },
+  {
+    "id": "already_inclusive",
+    "action": "unchanged",
+    "source": "export function selectInRange(values: number[]): number[] {\n  return values.filter(value => value >= -500 && value <= 375);\n}\n",
+    "tests": [{"name": "mixed_signs", "input": [375, -500, 376, 0, -501, 375], "expected": [375, -500, 0, 375]}]
+  },
+  {
+    "id": "singleton_inclusive",
+    "action": "unchanged",
+    "source": "export function selectInRange(values:number[]):number[]{return values.filter(value=>value>=420&&value<=420)}",
+    "tests": [{"name": "singleton", "input": [421, 420, 419, 420], "expected": [420, 420]}]
+  }
+]
