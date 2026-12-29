@@ -128,6 +128,18 @@ export function selectInRange(values: number[]): number[] {
 
 With seed 42, the model repaired 24 of 24 held-out generated bugs and four of four hand-authored bugs. It kept the 14 correct files unchanged. The comparator-rule baseline passed all 42 cases as well. This experiment evaluates a single function family and two one-character repair classes.
 
+### RW-9 transfer benchmark
+
+Run the separately authored transfer cases against an existing checkpoint. The benchmark calls the same repair command implementation and applies independent behavioral tests to the original and the published candidate. It rejects source inputs duplicated in the training, validation, or prior evaluation cases.
+
+```bash
+.venv/bin/python -m typescript_repair.transfer_benchmark \
+  --run typescript_repair/dataset_batches/rw9-model \
+  --output typescript_repair/dataset_batches/rw9-model/transfer_benchmark.json
+```
+
+The seed-42 checkpoint repaired seven of seven new bugs in the supported function shape and preserved the correct control. It abstained on four equivalent syntactic forms outside that shape and on a case with both comparators exclusive. Two probes with an external contract produced output that failed the independent tests. The repair command takes its bounds from the source and assumes both are inclusive, so it cannot infer a different intended number or exclusivity from the source alone.
+
 ## Continued Development (2026)
 
 The project was revived in December 2026 as an experimental platform for further investigation of Transformer architectures and training methods.

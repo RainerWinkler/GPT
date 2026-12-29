@@ -1,0 +1,94 @@
+[
+  {
+    "id": "negative_lower",
+    "group": "same_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value > -184 && value <= -169);\n}\n",
+    "tests": [{"name": "mixed_negative_values", "input": [-169, -184, -185, -173, -184, -168], "expected": [-169, -184, -173, -184]}]
+  },
+  {
+    "id": "compact_upper",
+    "group": "same_shape",
+    "source": "export function selectInRange(values:number[]):number[]{return values.filter(value=>value>=146&&value<177);}\n",
+    "tests": [{"name": "unsorted_duplicates", "input": [177, 145, 146, 178, 177, 150], "expected": [177, 146, 177, 150]}]
+  },
+  {
+    "id": "multiline_cross_zero",
+    "group": "same_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\r\n\treturn values.filter(value =>\r\n\t\tvalue > -212 &&\r\n\t\tvalue <= 232\r\n\t);\r\n}\r\n",
+    "tests": [{"name": "crosses_zero", "input": [232, -213, -212, 0, 233, -212], "expected": [232, -212, 0, -212]}]
+  },
+  {
+    "id": "large_integer_upper",
+    "group": "same_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value >= 9007199254740970 && value < 9007199254740990);\n}\n",
+    "tests": [{"name": "large_safe_integers", "input": [9007199254740991, 9007199254740990, 9007199254740969, 9007199254740970], "expected": [9007199254740990, 9007199254740970]}]
+  },
+  {
+    "id": "adjacent_bounds",
+    "group": "same_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value >= 451 && value < 452);\n}\n",
+    "tests": [{"name": "two_accepted_values", "input": [452, 451, 453, 450, 452], "expected": [452, 451, 452]}]
+  },
+  {
+    "id": "singleton_lower",
+    "group": "same_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value > -412 && value <= -412);\n}\n",
+    "tests": [{"name": "one_accepted_negative_value", "input": [-413, -412, -411, -412], "expected": [-412, -412]}]
+  },
+  {
+    "id": "singleton_upper",
+    "group": "same_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value >= 623 && value < 623);\n}\n",
+    "tests": [{"name": "one_accepted_positive_value", "input": [623, 622, 624, 623], "expected": [623, 623]}]
+  },
+  {
+    "id": "clean_cross_zero",
+    "group": "same_shape",
+    "original_correct": true,
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value >= -401 && value <= 430);\n}\n",
+    "tests": [{"name": "correct_inclusive_bounds", "input": [430, -402, -401, 431, 0, -401], "expected": [430, -401, 0, -401]}]
+  },
+  {
+    "id": "both_boundaries_excluded",
+    "group": "combined_error",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value > -367 && value < -355);\n}\n",
+    "tests": [{"name": "both_edges", "input": [-355, -368, -367, -360, -354], "expected": [-355, -367, -360]}]
+  },
+  {
+    "id": "reordered_conditions",
+    "group": "different_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value < 201 && value >= 193);\n}\n",
+    "tests": [{"name": "upper_edge", "input": [201, 202, 193, 201, 192, 194], "expected": [201, 193, 201, 194]}]
+  },
+  {
+    "id": "reversed_operands",
+    "group": "different_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => 307 < value && 326 >= value);\n}\n",
+    "tests": [{"name": "lower_edge", "input": [326, 307, 306, 312, 327, 307], "expected": [326, 307, 312, 307]}]
+  },
+  {
+    "id": "renamed_callback_parameter",
+    "group": "different_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(item => item >= 552 && item < 565);\n}\n",
+    "tests": [{"name": "upper_edge", "input": [565, 551, 556, 552, 566, 565], "expected": [565, 556, 552, 565]}]
+  },
+  {
+    "id": "block_callback",
+    "group": "different_shape",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => { return value > 602 && value <= 614; });\n}\n",
+    "tests": [{"name": "lower_edge", "input": [614, 602, 615, 601, 602], "expected": [614, 602, 602]}]
+  },
+  {
+    "id": "wrong_literal",
+    "group": "different_contract",
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value >= 735 && value <= 743);\n}\n",
+    "tests": [{"name": "specified_lower_bound_is_734", "input": [734, 735, 743, 744, 733], "expected": [734, 735, 743]}]
+  },
+  {
+    "id": "intentionally_open_lower",
+    "group": "different_contract",
+    "original_correct": true,
+    "source": "export function selectInRange(values: number[]): number[] {\n    return values.filter(value => value > 812 && value <= 820);\n}\n",
+    "tests": [{"name": "specified_lower_bound_is_exclusive", "input": [812, 820, 813, 821, 812], "expected": [820, 813]}]
+  }
+]
