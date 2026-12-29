@@ -45,7 +45,7 @@ def run_command(args, directory):
     return result.stdout.strip()
 
 
-def verify_programs(work, programs):
+def verify_programs(work, programs, *, export_name="selectInRange"):
     """Type-check and run repository fixtures against a batch of supported programs."""
     node = shutil.which("node")
     if node is None or not TSC.is_file():
@@ -63,7 +63,7 @@ def verify_programs(work, programs):
     (work / "tsconfig.json").write_text(json.dumps(config), encoding="utf-8")
     (work / "checks.json").write_text(json.dumps(fixtures), encoding="utf-8")
     run_command([node, str(TSC), "--project", "tsconfig.json"], work)
-    return json.loads(run_command([node, str(PROJECT / "verify.cjs")], work))
+    return json.loads(run_command([node, str(PROJECT / "verify.cjs"), export_name], work))
 
 
 def generate_dataset(output, *, seed=42, variants=4):

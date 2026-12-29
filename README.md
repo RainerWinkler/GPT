@@ -160,6 +160,34 @@ Use the lower boundary first in the instruction. German terms include `einschlie
 
 The controller applies the comparator edits to the same `selectInRange` function shape, retaining its numeric bounds. The TypeScript compiler and Node.js validate the candidate, and the controller publishes a separate file after successful checks. The seed-42 CPU run verified all eight short cases and all eight cases at exactly 8,192 input tokens. It evaluated the same four policies for German and English instructions with separately authored sentence templates.
 
+### RW-9 repairs for TypeScript grouping functions
+
+The second task family groups string key/value rows. A single repair can change group order, duplicate handling, or behavior on empty input. The controller recognizes two defined `groupRows` source shapes and normalizes their observable implementation choices. The model sees the normalized TypeScript, a German or English instruction, and the results of a visible test. It scores the three desired policies and ranks the four permitted actions, including keeping the file unchanged. The controller changes one code fragment and publishes a new file only after type checks and behavior checks against the independently supplied policy.
+
+The training generator runs reference implementations and single-edit mutations with the TypeScript compiler and Node.js. The 16 hand-authored benchmark cases use the second source shape, which is held out of training. The model sees only the visible test. Independent hidden tests score complete repairs, and four correct controls require no edit. One baseline uses only the visible test output. The other also matches instruction keywords and falls back to the visible test when those rules give no single edit.
+
+```bash
+.venv/bin/python -m typescript_repair.grouping_pipeline train \
+  --output typescript_repair/dataset_batches/rw9-group-model \
+  --variants 32 --validation-variants 8 --epochs 36
+
+.venv/bin/python -m typescript_repair.grouping_pipeline demo \
+  --run typescript_repair/dataset_batches/rw9-group-model \
+  --case sort-catalog --output repaired.ts
+
+.venv/bin/python -m typescript_repair.grouping_pipeline repair \
+  --run typescript_repair/dataset_batches/rw9-group-model \
+  --source grouping.ts --output repaired-own.ts \
+  --instruction 'Sort groups by key, keep duplicates, and return no groups for empty input.' \
+  --expect sorted,keep,none
+```
+
+The policy format is `first` or `sorted`, followed by `keep` or `unique`, followed by `none` or `placeholder`. Use `--visible-test` to supply a JSON object with `input` rows and an `expected` list of groups. The standalone command runs a single-row smoke case when no test is supplied. `demo` uses the benchmark's visible test and displays the actual proposed action. Inspect `benchmark.json`, `history.json`, and `statistics.json` in the local run directory.
+
+The `evaluate` subcommand runs the hand-authored benchmark against a saved checkpoint and writes detailed results to a new `--output` JSON file. The `inventory` subcommand counts training inputs from `--run` and optionally `--range-run` and `--language-run`. Page estimates use 250 prose words per page. TypeScript lines count source input lines, with a second count that collapses identical files. These counts cover the training examples and exclude validation, hidden tests, repeated epoch presentations, and repeated background text in the long-context range experiment.
+
+In the seed-42 CPU run, the selected checkpoint repaired 8 of 12 faulty cases and kept 3 of 4 correct controls unchanged. It repaired 5 of the 6 cases whose visible test passed before the repair. The visible-test rule repaired 6 of 12 and kept all 4 controls. The instruction-keyword rule repaired all 12 and kept all 4 controls. The benchmark covers this grouping contract and its two supported source shapes.
+
 ## Continued Development (2026)
 
 The project was revived in December 2026 as an experimental platform for further investigation of Transformer architectures and training methods.

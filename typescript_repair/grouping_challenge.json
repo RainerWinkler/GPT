@@ -1,0 +1,114 @@
+[
+  {
+    "id": "sort-invoices",
+    "original": ["first", "keep", "none"], "contract": ["sorted", "keep", "none"],
+    "instruction": "Sort the invoice groups alphabetically by key, keep duplicate values, and return no groups for empty input.",
+    "visible": {"name": "visible", "input": [["z", "p"], ["a", "q"]], "expected": [["a", ["q"]], ["z", ["p"]]]},
+    "hidden": [{"name": "hidden_order", "input": [["tax", "2"], ["fee", "7"], ["tax", "2"]], "expected": [["fee", ["7"]], ["tax", ["2", "2"]]]}]
+  },
+  {
+    "id": "queue-first",
+    "original": ["sorted", "unique", "placeholder"], "contract": ["first", "unique", "placeholder"],
+    "instruction": "Die Gruppen folgen der Reihenfolge des ersten Auftretens. Duplikate je Gruppe entfernen. Ohne Zeilen die Gruppe unassigned liefern.",
+    "visible": {"name": "visible", "input": [["z", "p"]], "expected": [["z", ["p"]]]},
+    "hidden": [{"name": "hidden_order", "input": [["m", "x"], ["a", "x"], ["m", "x"], ["b", "q"], ["m", "y"]], "expected": [["m", ["x", "y"]], ["a", ["x"]], ["b", ["q"]]]}]
+  },
+  {
+    "id": "sort-catalog",
+    "original": ["first", "unique", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "Bei leerer Eingabe erwarte ich genau eine Gruppe unassigned. Die Gruppen alphabetisch sortieren und je Gruppe nur einzigartige Werte behalten.",
+    "visible": {"name": "visible", "input": [], "expected": [["unassigned", []]]},
+    "hidden": [{"name": "hidden_order", "input": [["winter", "coat"], ["autumn", "cap"], ["winter", "coat"], ["summer", "cap"]], "expected": [["autumn", ["cap"]], ["summer", ["cap"]], ["winter", ["coat"]]]}]
+  },
+  {
+    "id": "arrival-order",
+    "original": ["sorted", "keep", "none"], "contract": ["first", "keep", "none"],
+    "instruction": "Retain repeated values. Return an empty result without rows. List each group in order of its first appearance.",
+    "visible": {"name": "visible", "input": [["north", "u"], ["east", "v"]], "expected": [["north", ["u"]], ["east", ["v"]]]},
+    "hidden": [{"name": "hidden_order", "input": [["west", "u"], ["south", "u"], ["west", "u"], ["east", "v"]], "expected": [["west", ["u", "u"]], ["south", ["u"]], ["east", ["v"]]]}]
+  },
+  {
+    "id": "unique-order-items",
+    "original": ["first", "keep", "none"], "contract": ["first", "unique", "none"],
+    "instruction": "Use first appearance order and no groups for empty input. Each group should contain only unique values.",
+    "visible": {"name": "visible", "input": [["b", "r"], ["b", "r"]], "expected": [["b", ["r"]]]},
+    "hidden": [{"name": "hidden_duplicates", "input": [["b", "r"], ["a", "r"], ["b", "q"], ["b", "r"]], "expected": [["b", ["r", "q"]], ["a", ["r"]]]}]
+  },
+  {
+    "id": "repeated-events",
+    "original": ["sorted", "unique", "none"], "contract": ["sorted", "keep", "none"],
+    "instruction": "Doppelte Werte beibehalten, die Gruppen alphabetisch sortieren und ohne Zeilen ein leeres Ergebnis liefern.",
+    "visible": {"name": "visible", "input": [["a", "x"], ["a", "y"]], "expected": [["a", ["x", "y"]]]},
+    "hidden": [{"name": "hidden_duplicates", "input": [["z", "p"], ["a", "p"], ["a", "q"], ["a", "p"]], "expected": [["a", ["p", "q", "p"]], ["z", ["p"]]]}]
+  },
+  {
+    "id": "unique-skus",
+    "original": ["sorted", "keep", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "Use an unassigned group when there are no rows. Sort by key and remove repeated values within each group.",
+    "visible": {"name": "visible", "input": [], "expected": [["unassigned", []]]},
+    "hidden": [{"name": "hidden_duplicates", "input": [["gear", "t"], ["bolt", "t"], ["gear", "t"], ["gear", "q"]], "expected": [["bolt", ["t"]], ["gear", ["t", "q"]]]}]
+  },
+  {
+    "id": "retain-occurrences",
+    "original": ["first", "unique", "placeholder"], "contract": ["first", "keep", "placeholder"],
+    "instruction": "Die erste Eingabereihenfolge der Gruppen erhalten, wiederholte Werte beibehalten, sonst die Gruppe unassigned für leere Eingabe verwenden.",
+    "visible": {"name": "visible", "input": [["n", "k"], ["n", "k"]], "expected": [["n", ["k", "k"]]]},
+    "hidden": [{"name": "hidden_duplicates", "input": [["n", "k"], ["m", "k"], ["n", "r"], ["n", "k"]], "expected": [["n", ["k", "r", "k"]], ["m", ["k"]]]}]
+  },
+  {
+    "id": "empty-dashboard",
+    "original": ["first", "keep", "none"], "contract": ["first", "keep", "placeholder"],
+    "instruction": "An unassigned group is required when the input is empty. Follow first appearance order and retain duplicate values.",
+    "visible": {"name": "visible", "input": [], "expected": [["unassigned", []]]},
+    "hidden": [{"name": "hidden_empty", "input": [], "expected": [["unassigned", []]]}, {"name": "hidden_non_empty", "input": [["b", "k"], ["a", "k"], ["b", "k"]], "expected": [["b", ["k", "k"]], ["a", ["k"]]]}]
+  },
+  {
+    "id": "empty-export",
+    "original": ["sorted", "unique", "placeholder"], "contract": ["sorted", "unique", "none"],
+    "instruction": "Keine Gruppen zurückgeben, wenn es keine Zeilen gibt. Die Schlüssel sortieren und Duplikate je Gruppe entfernen.",
+    "visible": {"name": "visible", "input": [["a", "b"]], "expected": [["a", ["b"]]]},
+    "hidden": [{"name": "hidden_empty", "input": [], "expected": []}, {"name": "hidden_non_empty", "input": [["d", "k"], ["c", "k"], ["d", "k"]], "expected": [["c", ["k"]], ["d", ["k"]]]}]
+  },
+  {
+    "id": "empty-preview",
+    "original": ["sorted", "keep", "none"], "contract": ["sorted", "keep", "placeholder"],
+    "instruction": "Keep repeated values and use ascending keys. For an empty result emit the unassigned group.",
+    "visible": {"name": "visible", "input": [["a", "x"], ["a", "x"]], "expected": [["a", ["x", "x"]]]},
+    "hidden": [{"name": "hidden_empty", "input": [], "expected": [["unassigned", []]]}, {"name": "hidden_non_empty", "input": [["c", "k"], ["b", "k"], ["c", "k"]], "expected": [["b", ["k"]], ["c", ["k", "k"]]]}]
+  },
+  {
+    "id": "empty-audit",
+    "original": ["first", "unique", "placeholder"], "contract": ["first", "unique", "none"],
+    "instruction": "Ohne Zeilen bleibt das Ergebnis leer. Die Gruppen bleiben in der Reihenfolge des ersten Auftretens und doppelte Werte werden entfernt.",
+    "visible": {"name": "visible", "input": [], "expected": []},
+    "hidden": [{"name": "hidden_empty", "input": [], "expected": []}, {"name": "hidden_non_empty", "input": [["j", "l"], ["i", "l"], ["j", "l"]], "expected": [["j", ["l"]], ["i", ["l"]]]}]
+  },
+  {
+    "id": "clean-ledger",
+    "original": ["first", "keep", "none"], "contract": ["first", "keep", "none"],
+    "instruction": "Preserve first appearance order and duplicate values. The empty result contains no groups.",
+    "visible": {"name": "visible", "input": [["b", "x"]], "expected": [["b", ["x"]]]},
+    "hidden": [{"name": "hidden_control", "input": [["b", "x"], ["a", "x"], ["b", "x"]], "expected": [["b", ["x", "x"]], ["a", ["x"]]]}]
+  },
+  {
+    "id": "clean-report",
+    "original": ["sorted", "unique", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "Die Schlüssel sollen sortiert erscheinen. Doppelte Werte entfernen, bei null Zeilen die Gruppe unassigned liefern.",
+    "visible": {"name": "visible", "input": [["z", "q"], ["a", "x"], ["z", "q"]], "expected": [["a", ["x"]], ["z", ["q"]]]},
+    "hidden": [{"name": "hidden_control", "input": [], "expected": [["unassigned", []]]}]
+  },
+  {
+    "id": "clean-detail-view",
+    "original": ["first", "unique", "none"], "contract": ["first", "unique", "none"],
+    "instruction": "Show unique values for each key, keep first appearance order, and return an empty result when the input is empty.",
+    "visible": {"name": "visible", "input": [], "expected": []},
+    "hidden": [{"name": "hidden_control", "input": [["f", "g"], ["b", "g"], ["f", "g"]], "expected": [["f", ["g"]], ["b", ["g"]]]}]
+  },
+  {
+    "id": "clean-status-view",
+    "original": ["sorted", "keep", "placeholder"], "contract": ["sorted", "keep", "placeholder"],
+    "instruction": "Gruppen alphabetisch anordnen. Doppelte Werte beibehalten. Eine leere Eingabe ergibt die Gruppe unassigned.",
+    "visible": {"name": "visible", "input": [["a", "a"]], "expected": [["a", ["a"]]]},
+    "hidden": [{"name": "hidden_control", "input": [["z", "s"], ["a", "s"], ["z", "s"]], "expected": [["a", ["s"]], ["z", ["s", "s"]]]}]
+  }
+]
