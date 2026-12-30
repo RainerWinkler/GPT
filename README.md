@@ -190,7 +190,9 @@ In the seed-42 CPU run, the selected checkpoint repaired 8 of 12 faulty cases an
 
 #### CPU transfer experiment with a time budget
 
-The diverse recipe generates 8,000 training cases across three TypeScript implementations, with German and English paraphrases and some superseded requirements. Validation uses different wording and a fourth implementation. The transfer suite contains 16 independently authored cases in a fifth implementation. The diverse model receives the actual source and the controller's description of its current behavior. It sees the visible test output, while the benchmark checks the proposed edit with separate tests.
+With 250 variants, the diverse recipe generates 8,000 synthetic training cases across three TypeScript implementations, with German and English paraphrases and some superseded requirements. Validation uses different wording and a fourth implementation. The transfer suite contains 16 independently authored cases in a fifth implementation. The diverse model receives the actual source and the controller's description of its current behavior. It sees the visible test output, while the benchmark checks the proposed edit with separate tests.
+
+New diverse runs also include three training cases based on a failed repair with two identical `team/read` rows. Each uses the original German instruction and visible test with one of the three training implementations. The `scan` implementation remains reserved for transfer evaluation.
 
 ```bash
 .venv/bin/python -m typescript_repair.grouping_pipeline train --diverse \

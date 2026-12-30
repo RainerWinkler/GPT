@@ -383,6 +383,22 @@ def generate_cases(work, *, variants, validation_variants, seed, diverse=False, 
                     cases.append(case)
         splits[split] = cases
 
+    if diverse:
+        policy = {"order": "sorted", "duplicates": "unique", "empty": "placeholder"}
+        original = {**policy, "duplicates": "keep"}
+        instruction = (
+            "Sortiere die Gruppen alphabetisch nach Schlüssel. Wenn derselbe Wert innerhalb einer Gruppe "
+            "erneut vorkommt, überspringe ihn. Bei leerer Eingabe soll eine leere Gruppe namens unassigned zurückkommen."
+        )
+        rows = rows_from([("team", "read"), ("team", "read")])
+        for style in train_styles:
+            case_id = f"train_team_read_{style}"
+            source = source_for(style, original)
+            test = {"name": case_id, "input": rows, "expected": groups_from([("team", ["read"])])}
+            programs[f"source_{case_id}"] = (source, [test])
+            splits["train"].append({"id": case_id, "source": source, "instruction": instruction,
+                                    "policy": policy, "action": "duplicates"})
+
     for style in dict.fromkeys(train_styles + val_styles):
         for index, policy in enumerate(all_policies()):
             reference = source_for(style, policy)
