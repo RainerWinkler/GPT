@@ -63,6 +63,22 @@ class GroupingRepairTest(unittest.TestCase):
             for test in [case["visible"], *case["hidden"]]:
                 self.assertEqual(oracle(test["input"], case["policy"]), test["expected"])
 
+    def test_contrast_groups_hold_code_and_visible_test_fixed(self):
+        cases = challenge_cases(suite="contrast")
+        self.assertEqual(len({case["id"] for case in cases}), 16)
+        groups = {case["contrast_id"] for case in cases}
+        self.assertEqual(len(groups), 4)
+        for key in groups:
+            variants = [case for case in cases if case["contrast_id"] == key]
+            self.assertCountEqual([case["action"] for case in variants], ACTIONS)
+            self.assertEqual(len({case["source"] for case in variants}), 1)
+            self.assertNotIn(parse_source(variants[0]["source"])[0], EXTENDED_TRAIN_STYLES + EXTENDED_VALIDATION_STYLES)
+            self.assertEqual(len({case["instruction"] for case in variants}), 4)
+            for case in variants:
+                self.assertEqual(case["visible"], variants[0]["visible"])
+                for test in [case["visible"], *case["hidden"]]:
+                    self.assertEqual(oracle(test["input"], case["policy"]), test["expected"])
+
     def test_selected_policy_projection_matches_full_vocabulary_projection(self):
         model = GPTLanguageModel(vocab_size=20, block_size=8, n_embd=12, n_head=3, n_layer=1, dropout=0).eval()
         source = torch.arange(16).reshape(2, 8)

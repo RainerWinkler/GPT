@@ -212,6 +212,19 @@ The December 30 CPU run stopped on the validation plateau after 18 epochs and 28
 
 The new checkpoint solved two repairs missed by the keyword rule. The keyword rule solved four repairs missed by the checkpoint. To reproduce one of the model's verified fixes, run `demo --case single-grant` against the December 30 checkpoint. Its visible test passes before the repair, and the independent hidden test checks the duplicate permission.
 
+#### Continue training on paired instructions
+
+The paired recipe groups examples that share the same source and visible test input. The instruction changes the intended repair. Some examples include superseded requirements before or after the operative requirement. The model learns the three behavior choices and additionally trains on the ranking of permitted edits. The run starts from the previous weights and tokenizer with a fresh optimizer. It measures the base checkpoint on the validation set before the first update and keeps it eligible for selection.
+
+```bash
+.venv/bin/python -m typescript_repair.grouping_pipeline train --diverse --paired \
+  --base-run typescript_repair/dataset_batches/rw9-grouping-20261230-budget \
+  --output typescript_repair/dataset_batches/rw9-grouping-20261230-continuation \
+  --variants 250 --validation-variants 16 --epochs 128 --budget-minutes 60
+```
+
+The contrast benchmark contains four groups of four independently authored cases on a source shape excluded from training and validation. Each group holds the source and visible test fixed while the instruction requests each supported action once. The result records individual repairs and entire groups solved. The earlier transfer suite is rerun for comparison. This command spends the wall-time budget on training and validation, with the benchmark evaluated afterward.
+
 ## Continued Development (2026)
 
 The project was revived in December 2026 as an experimental platform for further investigation of Transformer architectures and training methods.

@@ -1,7 +1,9 @@
 """A small PyTorch model that selects a bounded TypeScript grouping edit."""
 
+from collections import Counter
 import hashlib
 import json
+import math
 from pathlib import Path
 from time import perf_counter
 
@@ -54,9 +56,10 @@ def action_scores(scores, candidates):
 
 
 class GroupingModel:
-    def __init__(self, model, tokenizer, *, raw_source=False):
+    def __init__(self, model, tokenizer, config, *, raw_source=False):
         self.model = model
         self.tokenizer = tokenizer
+        self.config = config
         self.raw_source = raw_source
         self.marker_ids = [tokenizer.token_to_id(token) for token in TOKENS]
         self.label_ids = [tokenizer.token_to_id(token) for token in ("[POLICY_0]", "[POLICY_1]")]
@@ -88,9 +91,12 @@ class GroupingModel:
         return ACTIONS[decisions.argmax().item()], len(ids)
 
 
-def train(train_cases, validation_cases, run, *, seed, epochs, batch_size, raw_source=False,
-          budget_seconds=None, patience=None, min_epochs=1):
-    torch.manual_seed(seed)
+def initialize(train_cases, raw_source, base_run):
+    if base_run is not None:
+        grouped, _ = load(base_run)
+        if grouped.raw_source != raw_source:
+            raise ValueError("The base checkpoint's input format must match the requested training mode.")
+        return grouped
     tokenizer = Tokenizer(BPE(unk_token="[UNK]"))
     tokenizer.pre_tokenizer = ByteLevel(add_prefix_space=False)
     trainer = BpeTrainer(vocab_size=640, initial_alphabet=ByteLevel.alphabet(),
@@ -99,19 +105,70 @@ def train(train_cases, validation_cases, run, *, seed, epochs, batch_size, raw_s
                                   trainer=trainer, length=len(train_cases))
     config = dict(vocab_size=tokenizer.get_vocab_size(), block_size=640 if raw_source else 512, n_embd=64, n_head=4,
                   n_layer=2, dropout=0.0)
-    model = GPTLanguageModel(**config)
-    grouped = GroupingModel(model, tokenizer, raw_source=raw_source)
+    return GroupingModel(GPTLanguageModel(**config), tokenizer, config, raw_source=raw_source)
+
+
+def validation_metrics(grouped, validation, batch_size):
+    grouped.model.eval()
+    correct = 0
+    losses = 0.0
+    pair_sizes = Counter(pair for _, _, _, _, pair in validation if pair is not None)
+    correct_in_pair = Counter()
+    with torch.inference_mode():
+        for start in range(0, len(validation), batch_size):
+            ids, labels, actions, candidates, pairs = zip(*validation[start:start + batch_size])
+            scores = grouped.scores(ids)
+            matches = action_scores(scores, torch.tensor(candidates)).argmax(dim=-1) == torch.tensor(actions)
+            correct += matches.sum().item()
+            correct_in_pair.update(pair for pair, match in zip(pairs, matches.tolist()) if match and pair is not None)
+            losses += F.cross_entropy(scores.reshape(-1, 2), torch.tensor(labels).flatten(), reduction="sum").item()
+    complete = sum(correct_in_pair[pair] == size for pair, size in pair_sizes.items())
+    return {"validation_correct": correct, "validation_cases": len(validation), "validation_complete_pairs": complete,
+            "validation_pairs": len(pair_sizes), "validation_loss": losses / (len(validation) * len(OPTIONS))}
+
+
+def save_grouping(grouped, run, epoch, tokenizer_sha256):
+    path = run / "model.pt.tmp"
+    torch.save({"format_version": FORMAT_VERSION, "model_config": grouped.config, "state_dict": grouped.model.state_dict(),
+                "raw_source": grouped.raw_source, "epoch": epoch, "tokenizer_sha256": tokenizer_sha256}, path)
+    path.replace(run / "model.pt")
+
+
+def write_history(run, history):
+    progress = run / "history.json.tmp"
+    progress.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
+    progress.replace(run / "history.json")
+
+
+def train(train_cases, validation_cases, run, *, seed, epochs, batch_size, raw_source=False,
+          budget_seconds=None, patience=None, min_epochs=1, base_run=None, paired=False):
+    torch.manual_seed(seed)
+    grouped = initialize(train_cases, raw_source, base_run)
+    model = grouped.model
     tokenizer_path = run / "tokenizer.json"
-    tokenizer.save(str(tokenizer_path))
+    if base_run is None:
+        grouped.tokenizer.save(str(tokenizer_path))
+    else:
+        tokenizer_path.write_bytes((Path(base_run) / "tokenizer.json").read_bytes())
     tokenizer_sha256 = hashlib.sha256(tokenizer_path.read_bytes()).hexdigest()
-    training = [(grouped.encode(case), policy_indices(case["policy"])) for case in train_cases]
+    training = [(grouped.encode(case), policy_indices(case["policy"]), ACTIONS.index(case["action"]),
+                 action_policies(case["source"])) for case in train_cases]
     validation = [(grouped.encode(case), policy_indices(case["policy"]), ACTIONS.index(case["action"]),
-                   action_policies(case["source"])) for case in validation_cases]
+                   action_policies(case["source"]), case.get("pair_id")) for case in validation_cases]
     shuffle = torch.Generator().manual_seed(seed)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-3)
-    best = (-1, float("-inf"))
+    lr = 2e-3 if base_run is None else 7e-4
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
+    best = (-1, -1, float("-inf"))
     last_accuracy_gain = 0
     history = []
+    if base_run is not None:
+        metric = validation_metrics(grouped, validation, batch_size)
+        best = (metric["validation_correct"], metric["validation_complete_pairs"], -metric["validation_loss"])
+        history.append({"epoch": 0, "train_examples": 0, "train_loss": None, **metric,
+                        "epoch_seconds": 0.0, "elapsed_seconds": 0.0, "stop_reason": None})
+        save_grouping(grouped, run, 0, tokenizer_sha256)
+        write_history(run, history)
+        print(f"Base checkpoint | validation {best[0]}/{len(validation)} | complete pairs {best[1]}", flush=True)
     started = perf_counter()
     for epoch in range(1, epochs + 1):
         epoch_started = perf_counter()
@@ -120,9 +177,16 @@ def train(train_cases, validation_cases, run, *, seed, epochs, batch_size, raw_s
         processed = 0
         order = torch.randperm(len(training), generator=shuffle).tolist()
         for start in range(0, len(order), batch_size):
-            ids, labels = zip(*(training[index] for index in order[start:start + batch_size]))
+            ids, labels, actions, candidates = zip(*(training[index] for index in order[start:start + batch_size]))
+            if base_run is not None and budget_seconds is not None:
+                fraction = min(1.0, (perf_counter() - started) / budget_seconds)
+                optimizer.param_groups[0]["lr"] = lr * (0.15 + 0.85 * (1 + math.cos(math.pi * fraction)) / 2)
             optimizer.zero_grad(set_to_none=True)
-            loss = F.cross_entropy(grouped.scores(ids).reshape(-1, 2), torch.tensor(labels).flatten())
+            scores = grouped.scores(ids)
+            loss = F.cross_entropy(scores.reshape(-1, 2), torch.tensor(labels).flatten())
+            if paired:
+                choices = action_scores(scores, torch.tensor(candidates))
+                loss = loss + 0.5 * F.cross_entropy(choices, torch.tensor(actions))
             if not torch.isfinite(loss).item():
                 raise RuntimeError(f"Non-finite training loss at epoch {epoch}.")
             loss.backward()
@@ -132,25 +196,15 @@ def train(train_cases, validation_cases, run, *, seed, epochs, batch_size, raw_s
             if budget_seconds is not None and perf_counter() - started >= budget_seconds:
                 break
 
-        model.eval()
-        correct = 0
-        validation_loss = 0.0
-        with torch.inference_mode():
-            for start in range(0, len(validation), batch_size):
-                ids, labels, actions, candidates = zip(*validation[start:start + batch_size])
-                scores = grouped.scores(ids)
-                correct += (action_scores(scores, torch.tensor(candidates)).argmax(dim=-1) == torch.tensor(actions)).sum().item()
-                validation_loss += F.cross_entropy(scores.reshape(-1, 2), torch.tensor(labels).flatten(), reduction="sum").item()
-        validation_loss /= len(validation) * len(OPTIONS)
+        metric = validation_metrics(grouped, validation, batch_size)
+        correct = metric["validation_correct"]
         elapsed = perf_counter() - started
         if correct > best[0]:
             last_accuracy_gain = epoch
-        if (correct, -validation_loss) > best:
-            best = (correct, -validation_loss)
-            path = run / "model.pt.tmp"
-            torch.save({"format_version": FORMAT_VERSION, "model_config": config, "state_dict": model.state_dict(),
-                        "raw_source": raw_source, "epoch": epoch, "tokenizer_sha256": tokenizer_sha256}, path)
-            path.replace(run / "model.pt")
+        candidate = (correct, metric["validation_complete_pairs"], -metric["validation_loss"])
+        if candidate > best:
+            best = candidate
+            save_grouping(grouped, run, epoch, tokenizer_sha256)
         stop = None
         if budget_seconds is not None and elapsed >= budget_seconds:
             stop = "time_budget"
@@ -158,12 +212,9 @@ def train(train_cases, validation_cases, run, *, seed, epochs, batch_size, raw_s
             stop = "validation_plateau"
         elif epoch == epochs:
             stop = "epoch_limit"
-        history.append({"epoch": epoch, "train_loss": train_loss / processed, "train_examples": processed,
-                        "validation_correct": correct, "validation_cases": len(validation), "validation_loss": validation_loss,
+        history.append({"epoch": epoch, "train_loss": train_loss / processed, "train_examples": processed, **metric,
                         "epoch_seconds": perf_counter() - epoch_started, "elapsed_seconds": elapsed, "stop_reason": stop})
-        progress = run / "history.json.tmp"
-        progress.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
-        progress.replace(run / "history.json")
+        write_history(run, history)
         print(f"Grouping epoch {epoch:2d} | loss {train_loss / processed:.4f} | validation {correct}/{len(validation)}"
               f" | {elapsed:.0f} s elapsed",
               flush=True)
@@ -187,4 +238,5 @@ def load(run):
     tokenizer = Tokenizer.from_file(str(tokenizer_path))
     model = GPTLanguageModel(**checkpoint["model_config"])
     model.load_state_dict(checkpoint["state_dict"])
-    return GroupingModel(model.eval(), tokenizer, raw_source=checkpoint.get("raw_source", False)), checkpoint["epoch"]
+    return GroupingModel(model.eval(), tokenizer, checkpoint["model_config"],
+                         raw_source=checkpoint.get("raw_source", False)), checkpoint["epoch"]

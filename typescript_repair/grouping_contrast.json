@@ -1,0 +1,162 @@
+[
+  {
+    "id": "contrast-queue-keep", "contrast_id": "queue",
+    "original": ["first", "keep", "none"], "contract": ["first", "keep", "none"],
+    "instruction": "An old note asked for ascending keys and unique values. Today's queue displays groups at their first encounter, shows each occurrence, and displays nothing for an empty batch.",
+    "visible": {"name": "preview", "input": [["dock", "ready"]], "expected": [["dock", ["ready"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "x"], ["a", "y"], ["z", "x"], ["z", "q"]], "expected": [["z", ["x", "x", "q"]], ["a", ["y"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-queue-order", "contrast_id": "queue",
+    "original": ["first", "keep", "none"], "contract": ["sorted", "keep", "none"],
+    "instruction": "Every occurrence stays. Between groups, label A takes priority over Z regardless of which was received first. A batch with no rows has zero groups.",
+    "visible": {"name": "preview", "input": [["dock", "ready"]], "expected": [["dock", ["ready"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "x"], ["a", "y"], ["z", "x"], ["z", "q"]], "expected": [["a", ["y"]], ["z", ["x", "x", "q"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-queue-duplicates", "contrast_id": "queue",
+    "original": ["first", "keep", "none"], "contract": ["first", "unique", "none"],
+    "instruction": "The older work order read keep duplicates. The approved queue caps a particular value at one copy per key, keeps first arrival order, and reports nothing without rows.",
+    "visible": {"name": "preview", "input": [["dock", "ready"]], "expected": [["dock", ["ready"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "x"], ["a", "y"], ["z", "x"], ["z", "q"]], "expected": [["z", ["x", "q"]], ["a", ["y"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-queue-empty", "contrast_id": "queue",
+    "original": ["first", "keep", "none"], "contract": ["first", "keep", "placeholder"],
+    "instruction": "Show each repeated queue entry and use the order in which keys are encountered. The zero-row response now contains an empty bucket named unassigned.",
+    "visible": {"name": "preview", "input": [["dock", "ready"]], "expected": [["dock", ["ready"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "x"], ["a", "y"], ["z", "x"], ["z", "q"]], "expected": [["z", ["x", "x", "q"]], ["a", ["y"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  },
+  {
+    "id": "contrast-catalogue-keep", "contrast_id": "catalogue",
+    "original": ["sorted", "unique", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "Die Anzeige folgt der Wörterbuchreihenfolge. Eine spätere Wiederholung desselben Wertes ignorieren. Bei null Zeilen erscheint genau die leere Gruppe unassigned.",
+    "visible": {"name": "preview", "input": [["fee", "p"]], "expected": [["fee", ["p"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["tax", "2"], ["fee", "7"], ["tax", "2"], ["fee", "9"]], "expected": [["fee", ["7", "9"]], ["tax", ["2"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  },
+  {
+    "id": "contrast-catalogue-order", "contrast_id": "catalogue",
+    "original": ["sorted", "unique", "placeholder"], "contract": ["first", "unique", "placeholder"],
+    "instruction": "Endfassung: Die erste Sichtung eines Schlüssels legt seinen Listenplatz fest. Je Gruppe reicht ein gleicher Wert, ohne Daten gilt unassigned. Im verworfenen Entwurf stand alphabetisch.",
+    "visible": {"name": "preview", "input": [["fee", "p"]], "expected": [["fee", ["p"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["tax", "2"], ["fee", "7"], ["tax", "2"], ["fee", "9"]], "expected": [["tax", ["2"]], ["fee", ["7", "9"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  },
+  {
+    "id": "contrast-catalogue-duplicates", "contrast_id": "catalogue",
+    "original": ["sorted", "unique", "placeholder"], "contract": ["sorted", "keep", "placeholder"],
+    "instruction": "Die Schlüssel alphabetisch anzeigen. Erscheint derselbe Betrag zweimal in derselben Gruppe, sind das zwei Einträge. Fehlen alle Zeilen, soll die Gruppe unassigned sichtbar sein.",
+    "visible": {"name": "preview", "input": [["fee", "p"]], "expected": [["fee", ["p"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["tax", "2"], ["fee", "7"], ["tax", "2"], ["fee", "9"]], "expected": [["fee", ["7", "9"]], ["tax", ["2", "2"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  },
+  {
+    "id": "contrast-catalogue-empty", "contrast_id": "catalogue",
+    "original": ["sorted", "unique", "placeholder"], "contract": ["sorted", "unique", "none"],
+    "instruction": "Die Anzeige bleibt nach Schlüssel sortiert und zeigt denselben Wert je Gruppe einmal. Bei einer leeren Eingabeliste bleibt die Anzeige jetzt leer; unassigned stand nur im alten Auftrag.",
+    "visible": {"name": "preview", "input": [["fee", "p"]], "expected": [["fee", ["p"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["tax", "2"], ["fee", "7"], ["tax", "2"], ["fee", "9"]], "expected": [["fee", ["7", "9"]], ["tax", ["2"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-dashboard-keep", "contrast_id": "dashboard",
+    "original": ["first", "unique", "placeholder"], "contract": ["first", "unique", "placeholder"],
+    "instruction": "Keep the earliest received key in the earliest group position. A later copy of a value adds nothing within that key. The zero-record dashboard shows an unassigned group.",
+    "visible": {"name": "preview", "input": [["alerts", "green"]], "expected": [["alerts", ["green"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "p"], ["b", "p"], ["z", "p"], ["z", "r"]], "expected": [["z", ["p", "r"]], ["b", ["p"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  },
+  {
+    "id": "contrast-dashboard-order", "contrast_id": "dashboard",
+    "original": ["first", "unique", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "The archived example kept groups in first appearance order. The current dashboard compares labels alphabetically, shows one copy per value per group, and uses an unassigned group when blank.",
+    "visible": {"name": "preview", "input": [["alerts", "green"]], "expected": [["alerts", ["green"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "p"], ["b", "p"], ["z", "p"], ["z", "r"]], "expected": [["b", ["p"]], ["z", ["p", "r"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  },
+  {
+    "id": "contrast-dashboard-duplicates", "contrast_id": "dashboard",
+    "original": ["first", "unique", "placeholder"], "contract": ["first", "keep", "placeholder"],
+    "instruction": "The dashboard is an event ledger: when two events have the same displayed value both events must appear. Group order follows first arrival. A blank ledger includes the group unassigned.",
+    "visible": {"name": "preview", "input": [["alerts", "green"]], "expected": [["alerts", ["green"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "p"], ["b", "p"], ["z", "p"], ["z", "r"]], "expected": [["z", ["p", "p", "r"]], ["b", ["p"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  },
+  {
+    "id": "contrast-dashboard-empty", "contrast_id": "dashboard",
+    "original": ["first", "unique", "placeholder"], "contract": ["first", "unique", "none"],
+    "instruction": "For this release, a dashboard with no events has zero groups. For events, preserve first appearance and discard repeat values within a key. The mock-up with unassigned is no longer applicable.",
+    "visible": {"name": "preview", "input": [["alerts", "green"]], "expected": [["alerts", ["green"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["z", "p"], ["b", "p"], ["z", "p"], ["z", "r"]], "expected": [["z", ["p", "r"]], ["b", ["p"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-export-keep", "contrast_id": "export",
+    "original": ["sorted", "keep", "none"], "contract": ["sorted", "keep", "none"],
+    "instruction": "Für einen leeren Export kommen null Gruppen zurück. Auch gleiche Werte bleiben einzeln. Der kleinere Schlüssel bekommt den früheren Listenplatz.",
+    "visible": {"name": "preview", "input": [["log", "fail"]], "expected": [["log", ["fail"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["q", "r"], ["a", "s"], ["q", "r"], ["a", "s"]], "expected": [["a", ["s", "s"]], ["q", ["r", "r"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-export-order", "contrast_id": "export",
+    "original": ["sorted", "keep", "none"], "contract": ["first", "keep", "none"],
+    "instruction": "Im neuen Export folgt die Position des Schlüssels dem Zeitpunkt seines ersten Auftauchens. Wiederholungen bleiben erhalten und bei null Zeilen gibt es keine Gruppen.",
+    "visible": {"name": "preview", "input": [["log", "fail"]], "expected": [["log", ["fail"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["q", "r"], ["a", "s"], ["q", "r"], ["a", "s"]], "expected": [["q", ["r", "r"]], ["a", ["s", "s"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-export-duplicates", "contrast_id": "export",
+    "original": ["sorted", "keep", "none"], "contract": ["sorted", "unique", "none"],
+    "instruction": "Doppelte Werte waren in der alten Spezifikation beizubehalten. Jetzt darf jeder Wert je Schlüssel höchstens einmal stehen. Die Schlüssel bleiben alphabetisch, ohne Daten bleibt die Liste leer.",
+    "visible": {"name": "preview", "input": [["log", "fail"]], "expected": [["log", ["fail"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["q", "r"], ["a", "s"], ["q", "r"], ["a", "s"]], "expected": [["a", ["s"]], ["q", ["r"]]]},
+      {"name": "empty", "input": [], "expected": []}
+    ]
+  },
+  {
+    "id": "contrast-export-empty", "contrast_id": "export",
+    "original": ["sorted", "keep", "none"], "contract": ["sorted", "keep", "placeholder"],
+    "instruction": "Aufsteigende Schlüssel und doppelte Werte gehören weiterhin zum Export. Für null Eingabezeilen liefere als einziges Element die Gruppe unassigned ohne Werte.",
+    "visible": {"name": "preview", "input": [["log", "fail"]], "expected": [["log", ["fail"]]]},
+    "hidden": [
+      {"name": "populated", "input": [["q", "r"], ["a", "s"], ["q", "r"], ["a", "s"]], "expected": [["a", ["s", "s"]], ["q", ["r", "r"]]]},
+      {"name": "empty", "input": [], "expected": [["unassigned", []]]}
+    ]
+  }
+]

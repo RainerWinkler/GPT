@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -11,15 +12,16 @@ from tempfile import TemporaryDirectory
 import torch
 
 from .grouping_cases import (
-    OPTIONS, apply_action, behavior_tests, challenge_cases, check_programs, dataset_size, generate_cases, keyword_baseline,
+    OPTIONS, SUITES, apply_action, behavior_tests, challenge_cases, check_programs, dataset_size, generate_cases, keyword_baseline,
     oracle, parse_source, visible_baseline,
 )
 from .grouping_model import load, model_prompt, train
 from .pipeline import write_json
 
 
-def benchmark(model, epoch, work, *, transfer=False):
-    cases = challenge_cases(transfer=transfer)
+def benchmark(model, epoch, work, *, transfer=False, suite=None):
+    suite = suite or ("transfer" if transfer else "original")
+    cases = challenge_cases(suite=suite)
     programs = {}
     for index, case in enumerate(cases):
         tests = [case["visible"], *case["hidden"]]
@@ -47,7 +49,8 @@ def benchmark(model, epoch, work, *, transfer=False):
         candidates[f"model_{index}"] = (apply_action(source, parsed, action), tests)
         candidates[f"baseline_{index}"] = (apply_action(source, parsed, baseline), tests)
         candidates[f"keyword_{index}"] = (apply_action(source, parsed, keyword), tests)
-        results.append({"id": case["id"], "instruction": case["instruction"], "expected_action": case["action"],
+        results.append({"id": case["id"], "contrast_id": case.get("contrast_id"),
+                        "instruction": case["instruction"], "expected_action": case["action"],
                         "model_action": action, "baseline_action": baseline, "keyword_action": keyword, "input_tokens": token_count,
                         "visible_passed_before": visible["passed"], "source": source,
                         "candidate": candidates[f"model_{index}"][0]})
@@ -77,17 +80,26 @@ def benchmark(model, epoch, work, *, transfer=False):
                "keyword_repairs_with_passing_visible_test": sum(case["keyword_verified"] for case in blind_repairs)}
     summary["model_only_repairs"] = sum(case["model_verified"] and not case["keyword_verified"] for case in repairs)
     summary["keyword_only_repairs"] = sum(case["keyword_verified"] and not case["model_verified"] for case in repairs)
-    return {"suite": "transfer" if transfer else "original", "summary": summary, "cases": results}
+    if suite == "contrast":
+        groups = {case["contrast_id"] for case in results}
+        summary["contrast_groups"] = len(groups)
+        for label in ("model", "baseline", "keyword"):
+            summary[f"{label}_complete_groups"] = sum(
+                all(case[f"{label}_verified"] for case in results if case["contrast_id"] == group) for group in groups
+            )
+    return {"suite": suite, "summary": summary, "cases": results}
 
 
 def run_training(output, *, seed, variants, validation_variants, epochs, batch_size,
-                 diverse=False, budget_seconds=None, patience=None, min_epochs=1):
+                 diverse=False, budget_seconds=None, patience=None, min_epochs=1, base_run=None, paired=False):
     if min(variants, validation_variants, epochs, batch_size) < 1:
         raise ValueError("Training counts must be positive.")
     if budget_seconds is not None and (not math.isfinite(budget_seconds) or budget_seconds <= 0):
         raise ValueError("The time budget must be positive and finite.")
     if min_epochs < 1 or (patience is not None and patience < 1):
         raise ValueError("Plateau settings must be positive.")
+    if paired and not diverse:
+        raise ValueError("Paired training requires the diverse source recipe.")
     output = output.resolve()
     if output.exists():
         raise FileExistsError(f"Run directory already exists: {output}")
@@ -97,7 +109,7 @@ def run_training(output, *, seed, variants, validation_variants, epochs, batch_s
         fixtures = work / "fixtures"
         fixtures.mkdir()
         splits = generate_cases(fixtures, variants=variants, validation_variants=validation_variants, seed=seed,
-                                diverse=diverse)
+                                diverse=diverse, paired=paired)
         run = work / "run"
         run.mkdir()
         for split, cases in splits.items():
@@ -112,12 +124,20 @@ def run_training(output, *, seed, variants, validation_variants, epochs, batch_s
         write_json(run / "config.json", {"seed": seed, "variants": variants, "validation_variants": validation_variants,
                                          "epochs": epochs, "batch_size": batch_size, "torch": str(torch.__version__),
                                          "threads": torch.get_num_threads(), "diverse": diverse,
+                                         "paired": paired, "base_checkpoint_sha256": (
+                                             hashlib.sha256((base_run / "model.pt").read_bytes()).hexdigest()
+                                             if base_run is not None else None),
                                          "budget_seconds": budget_seconds, "patience": patience, "min_epochs": min_epochs})
         train(splits["train"], splits["validation"], run, seed=seed, epochs=epochs, batch_size=batch_size,
-              raw_source=diverse, budget_seconds=budget_seconds, patience=patience, min_epochs=min_epochs)
+              raw_source=diverse, budget_seconds=budget_seconds, patience=patience, min_epochs=min_epochs,
+              base_run=base_run, paired=paired)
         model, epoch = load(run)
-        checked = benchmark(model, epoch, work, transfer=diverse)
+        checked = benchmark(model, epoch, work, transfer=diverse, suite="contrast" if paired else None)
         write_json(run / "benchmark.json", checked)
+        if paired:
+            regression = work / "regression"
+            regression.mkdir()
+            write_json(run / "transfer-regression.json", benchmark(model, epoch, regression, suite="transfer"))
         if output.exists():
             raise FileExistsError(f"Run directory already exists: {output}")
         run.rename(output)
@@ -196,15 +216,17 @@ def main():
     start.add_argument("--epochs", type=int, default=36)
     start.add_argument("--batch-size", type=int, default=16)
     start.add_argument("--diverse", action="store_true", help="Use multiple training styles and the unseen transfer suite")
+    start.add_argument("--paired", action="store_true", help="Train with paired instructions and evaluate on the contrast suite")
+    start.add_argument("--base-run", type=Path, help="Continue from this saved model and tokenizer with a new optimizer")
     start.add_argument("--budget-minutes", type=float, help="Stop training once this wall-time budget is reached")
     start.add_argument("--patience", type=int, help="Stop after this many epochs without a better validation action count")
     start.add_argument("--min-epochs", type=int, default=1, help="Run at least this many epochs before stopping on a plateau")
     evaluate = commands.add_parser("evaluate", help="Run the hand-authored benchmark on a saved model")
     evaluate.add_argument("--run", type=Path, required=True)
     evaluate.add_argument("--output", type=Path, required=True)
-    evaluate.add_argument("--suite", choices=("original", "transfer"), default="original")
+    evaluate.add_argument("--suite", choices=SUITES, default="original")
     demo = commands.add_parser("demo", help="Use a hand-authored case as interactive input")
-    demo_cases = {case["id"]: case for case in challenge_cases() + challenge_cases(transfer=True)}
+    demo_cases = {case["id"]: case for suite in SUITES for case in challenge_cases(suite=suite)}
     demo.add_argument("--case", choices=demo_cases, required=True)
     use = commands.add_parser("repair")
     use.add_argument("--source", type=Path, required=True)
@@ -225,14 +247,14 @@ def main():
             result = run_training(args.output, seed=args.seed, variants=args.variants,
                                   validation_variants=args.validation_variants, epochs=args.epochs, batch_size=args.batch_size,
                                   diverse=args.diverse, budget_seconds=None if args.budget_minutes is None else args.budget_minutes * 60,
-                                  patience=args.patience, min_epochs=args.min_epochs)
+                                  patience=args.patience, min_epochs=args.min_epochs, base_run=args.base_run, paired=args.paired)
         elif args.command == "evaluate":
             if args.output.exists():
                 raise FileExistsError(f"Benchmark output already exists: {args.output}")
             model, epoch = load(args.run)
             with TemporaryDirectory(prefix=".rw9-group-benchmark-", dir=args.output.parent) as temp:
                 work = Path(temp)
-                checked = benchmark(model, epoch, work, transfer=args.suite == "transfer")
+                checked = benchmark(model, epoch, work, suite=args.suite)
                 staged = work / "benchmark.json"
                 write_json(staged, checked)
                 args.output.hardlink_to(staged)

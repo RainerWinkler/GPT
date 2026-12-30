@@ -80,6 +80,17 @@ SCAN = Template(PREFIX + """    if (rows.length === 0) return $empty;
     return $order;
 }
 """)
+FOR_EACH = Template(PREFIX + """    if (rows.length === 0) return $empty;
+    const groups = new Map<string, Group>();
+    rows.forEach(({ key, value }) => {
+        const group = groups.get(key) ?? { key, values: [] };
+        $duplicates
+        groups.set(key, group);
+    });
+    const result = Array.from(groups.values());
+    return $order;
+}
+""")
 ALPHABETICAL = ".sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)"
 EMPTY_RETURNS = ("[]", '[{ key: "unassigned", values: [] }]')
 STYLES = {
@@ -110,10 +121,21 @@ STYLES = {
         "duplicates": ("group.values.push(value);", "if (!group.values.includes(value)) group.values.push(value);"),
         "order": ("result", "result" + ALPHABETICAL),
     }),
+    "for_each": (FOR_EACH, {
+        "empty": EMPTY_RETURNS,
+        "duplicates": ("group.values.push(value);", "if (!group.values.includes(value)) group.values.push(value);"),
+        "order": ("result", "result" + ALPHABETICAL),
+    }),
 }
 EXTENDED_TRAIN_STYLES = ("buckets", "reduce", "indexed")
 EXTENDED_VALIDATION_STYLES = ("entries",)
 TRANSFER_STYLE = "scan"
+CONTRAST_STYLE = "for_each"
+SUITES = {
+    "original": ("grouping_challenge.json", "entries"),
+    "transfer": ("grouping_transfer.json", TRANSFER_STYLE),
+    "contrast": ("grouping_contrast.json", CONTRAST_STYLE),
+}
 TOKEN = re.compile(r'"[^"\n]*"|\$[a-z]+|[A-Za-z0-9_]+|===|=>|\?\?|\.\.\.|[^\s]')
 
 
@@ -288,7 +310,23 @@ def instructions(rng, templates, desired):
     return " ".join(sentences)
 
 
-def generate_cases(work, *, variants, validation_variants, seed, diverse=False):
+def paired_instruction(rng, context_rng, templates, desired, language, index, split):
+    current = instructions(rng, templates, desired)
+    if index % 4 == 3:
+        return current
+    previous = {name: context_rng.choice(values) for name, values in OPTIONS.items()}
+    obsolete = instructions(context_rng, templates, previous)
+    if split == "train":
+        current_heading, obsolete_heading = (("Approved for this release.", "Old wording, superseded."),
+                                              ("Für diese Version freigegeben.", "Alte Formulierung, überholt."))[language]
+    else:
+        current_heading, obsolete_heading = (("This is the operative contract.", "Archive quotation for comparison."),
+                                              ("Diese Fassung ist verbindlich.", "Archivzitat zum Vergleich."))[language]
+    sections = (f"{current_heading} {current}", f"{obsolete_heading} {obsolete}")
+    return " ".join(sections if index % 4 == 0 else reversed(sections))
+
+
+def generate_cases(work, *, variants, validation_variants, seed, diverse=False, paired=False):
     rng = random.Random(seed)
     programs = {}
     splits = {}
@@ -306,18 +344,29 @@ def generate_cases(work, *, variants, validation_variants, seed, diverse=False):
                     language = index % 2
                     half = len(templates) // 2
                     language_templates = templates[language * half:(language + 1) * half]
-                    instruction = instructions(rng, language_templates, desired)
-                    if diverse and (index // 4) % 4 == 1:
+                    style = styles[(index // 4) % len(styles)]
+                    source = source_for(style, desired)
+                    source = apply_action(source, parse_source(source), action)
+                    source_action = parse_source(source)[2]
+                    source_name = f"source_{style}_" + "_".join(source_action.values())
+                    pair_id = f"{split}_{source_name}_{index}"
+                    context_rng = random.Random(f"{seed}_{pair_id}") if paired else rng
+                    if paired:
+                        instruction = paired_instruction(rng, context_rng, language_templates, desired, language, index, split)
+                    else:
+                        instruction = instructions(rng, language_templates, desired)
+                    if diverse and not paired and (index // 4) % 4 == 1:
                         previous = {name: rng.choice(values) for name, values in OPTIONS.items()}
                         intro, decision = (("Earlier discussion, now superseded.", "Apply this requirement."),
                                            ("Frühere Diskussion, inzwischen überholt.", "Diese Anforderung gilt jetzt."))[language]
                         instruction = f"{intro} {instructions(rng, language_templates, previous)} {decision} {instruction}"
-                    style = styles[(index // 4) % len(styles)]
-                    source = source_for(style, desired)
-                    source = apply_action(source, parse_source(source), action)
-                    key = f"{split[0]}{rng.randrange(100_000):05d}"
-                    a, b = str(rng.randrange(100)), str(rng.randrange(100, 200))
-                    if (index // 2) % 2 or action == "keep":
+                    key = f"{split[0]}{context_rng.randrange(100_000):05d}"
+                    a, b = str(context_rng.randrange(100)), str(context_rng.randrange(100, 200))
+                    if paired and (index // 2) % 4 == 0:
+                        inputs = []
+                    elif paired and (index // 2) % 4 == 1:
+                        inputs = [("z" + key, a), ("a" + key, b), ("z" + key, a)]
+                    elif paired or (index // 2) % 2 or action == "keep":
                         inputs = [(key, a), (key, b)]
                     elif action == "order":
                         inputs = [("z" + key, a), ("a" + key, b), ("z" + key, b)]
@@ -326,12 +375,12 @@ def generate_cases(work, *, variants, validation_variants, seed, diverse=False):
                     else:
                         inputs = []
                     rows = rows_from(inputs)
-                    source_action = parse_source(source)[2]
-                    source_name = f"source_{style}_" + "_".join(source_action.values())
                     _, collected = programs.setdefault(source_name, (source, []))
                     collected.append({"name": case_id, "input": rows, "expected": oracle(rows, desired)})
-                    cases.append({"id": case_id, "source": source, "instruction": instruction, "policy": desired,
-                                  "action": action})
+                    case = {"id": case_id, "source": source, "instruction": instruction, "policy": desired, "action": action}
+                    if paired:
+                        case["pair_id"] = pair_id
+                    cases.append(case)
         splits[split] = cases
 
     for style in dict.fromkeys(train_styles + val_styles):
@@ -355,9 +404,9 @@ def generate_cases(work, *, variants, validation_variants, seed, diverse=False):
     return splits
 
 
-def challenge_cases(*, transfer=False):
-    filename = "grouping_transfer.json" if transfer else "grouping_challenge.json"
-    style = TRANSFER_STYLE if transfer else "entries"
+def challenge_cases(*, transfer=False, suite=None):
+    suite = suite or ("transfer" if transfer else "original")
+    filename, style = SUITES[suite]
     raw = json.loads(Path(__file__).with_name(filename).read_text(encoding="utf-8"))
     for case in raw:
         policy = dict(zip(OPTIONS, case.pop("contract")))
