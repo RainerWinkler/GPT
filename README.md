@@ -201,6 +201,17 @@ The diverse recipe generates 8,000 training cases across three TypeScript implem
 
 The first epoch measures the actual throughput. The budget covers training and validation. The loop can finish earlier on a validation plateau. It records progress each epoch and keeps the best validation checkpoint. The transfer cases enter the pipeline after checkpoint selection. Use `evaluate --suite transfer` to compare earlier checkpoints on the same fixtures, and read `history.json` for the actual training time and reason the run ended.
 
+The December 30 CPU run stopped on the validation plateau after 18 epochs and 28 minutes 52 seconds of total runtime. Epoch 3 reached the best validation result of 286/512 correct actions. The final epoch reached 277/512 despite a lower training loss. The 8,000 distinct inputs contain 280,283 words of instructions and short diagnostic messages, and 111,872 nonblank TypeScript input lines across 24 distinct sources.
+
+| Method on the new transfer suite | Verified repairs | Correct controls kept |
+| --- | ---: | ---: |
+| Previous checkpoint | 5/12 | 1/4 |
+| Time-budgeted checkpoint | 5/12 | 3/4 |
+| Visible-test rule | 6/12 | 4/4 |
+| Instruction-keyword rule | 7/12 | 3/4 |
+
+The new checkpoint solved two repairs missed by the keyword rule. The keyword rule solved four repairs missed by the checkpoint. To reproduce one of the model's verified fixes, run `demo --case single-grant` against the December 30 checkpoint. Its visible test passes before the repair, and the independent hidden test checks the duplicate permission.
+
 ## Continued Development (2026)
 
 The project was revived in December 2026 as an experimental platform for further investigation of Transformer architectures and training methods.
