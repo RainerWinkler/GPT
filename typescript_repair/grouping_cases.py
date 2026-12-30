@@ -42,19 +42,78 @@ ENTRIES = Template(PREFIX + """    const groups = new Map<string, string[]>();
     return $order;
 }
 """)
+REDUCE = Template(PREFIX + """    if (rows.length === 0) return $empty;
+    const groups = rows.reduce((memo, row) => {
+        const values = memo.get(row.key) ?? [];
+        $duplicates
+        memo.set(row.key, values);
+        return memo;
+    }, new Map<string, string[]>());
+    const keys = Array.from(groups.keys());
+    return $order;
+}
+""")
+INDEXED = Template(PREFIX + """    if (rows.length === 0) return $empty;
+    const groups: Group[] = [];
+    const indexes = new Map<string, number>();
+    for (const row of rows) {
+        if (!indexes.has(row.key)) {
+            indexes.set(row.key, groups.length);
+            groups.push({ key: row.key, values: [] });
+        }
+        const values = groups[indexes.get(row.key)!].values;
+        $duplicates
+    }
+    return $order;
+}
+""")
+SCAN = Template(PREFIX + """    if (rows.length === 0) return $empty;
+    const result: Group[] = [];
+    for (const { key, value } of rows) {
+        let group = result.find(entry => entry.key === key);
+        if (!group) {
+            group = { key, values: [] };
+            result.push(group);
+        }
+        $duplicates
+    }
+    return $order;
+}
+""")
+ALPHABETICAL = ".sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)"
+EMPTY_RETURNS = ("[]", '[{ key: "unassigned", values: [] }]')
 STYLES = {
     "buckets": (BUCKETS, {
-        "empty": ("[]", '[{ key: "unassigned", values: [] }]'),
+        "empty": EMPTY_RETURNS,
         "duplicates": ("bucket.push(value);", "if (!bucket.includes(value)) bucket.push(value);"),
         "order": ("keys.map(key => ({ key, values: buckets.get(key)! }))",
                   "keys.sort().map(key => ({ key, values: buckets.get(key)! }))"),
     }),
     "entries": (ENTRIES, {
-        "empty": ("[]", '[{ key: "unassigned", values: [] }]'),
+        "empty": EMPTY_RETURNS,
         "duplicates": ("items.push(row.value);", "if (!items.includes(row.value)) items.push(row.value);"),
-        "order": ("result", "result.sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)"),
+        "order": ("result", "result" + ALPHABETICAL),
+    }),
+    "reduce": (REDUCE, {
+        "empty": EMPTY_RETURNS,
+        "duplicates": ("values.push(row.value);", "if (!values.includes(row.value)) values.push(row.value);"),
+        "order": ("keys.map(key => ({ key, values: groups.get(key)! }))",
+                  "keys.sort().map(key => ({ key, values: groups.get(key)! }))"),
+    }),
+    "indexed": (INDEXED, {
+        "empty": EMPTY_RETURNS,
+        "duplicates": ("values.push(row.value);", "if (!values.includes(row.value)) values.push(row.value);"),
+        "order": ("groups", "groups" + ALPHABETICAL),
+    }),
+    "scan": (SCAN, {
+        "empty": EMPTY_RETURNS,
+        "duplicates": ("group.values.push(value);", "if (!group.values.includes(value)) group.values.push(value);"),
+        "order": ("result", "result" + ALPHABETICAL),
     }),
 }
+EXTENDED_TRAIN_STYLES = ("buckets", "reduce", "indexed")
+EXTENDED_VALIDATION_STYLES = ("entries",)
+TRANSFER_STYLE = "scan"
 TOKEN = re.compile(r'"[^"\n]*"|\$[a-z]+|[A-Za-z0-9_]+|===|=>|\?\?|\.\.\.|[^\s]')
 
 
@@ -168,6 +227,48 @@ VALIDATION_WORDING = (
      ("Doppelte Werte beibehalten.", "Doppelte Werte innerhalb jeder Gruppe entfernen."),
      ("Ohne Eingabe soll das Ergebnis leer bleiben.", "Ohne Eingabe soll die Gruppe unassigned erscheinen.")),
 )
+EXTENDED_ENGLISH = (
+    (("Do not alphabetize the result; keep the first encounter of each key.", "Do not retain input ordering for keys; alphabetize the groups."),
+     ("Do not discard repeated items.", "Ensure a group never lists the same value twice."),
+     ("An input of length zero produces zero groups.", "An input of length zero produces a single unassigned group.")),
+    (("Whichever key arrives earliest must be listed earliest.", "Groups should follow the dictionary ordering of their keys."),
+     ("Each occurrence must survive, even when two values match.", "Within a key, the first occurrence of a value is sufficient."),
+     ("With no records there should be nothing to render.", "Even with no records there must be a bucket labeled unassigned.")),
+    (("Reordering keys after collection would violate the contract.", "The result must be independent of the order in which keys arrived."),
+     ("Repeated values are legitimate entries and stay visible.", "A second occurrence of the same value should be skipped."),
+     ("Omit the unassigned bucket if there is no data.", "Keep an unassigned bucket if there is no data.")),
+    (("If Z arrives before A, Z's group comes first.", "If Z arrives before A, A's group still comes first."),
+     ("Within a group, two equal entries still count as two.", "Within a group, two equal entries collapse into one."),
+     ("A zero-row request has an empty list of groups.", "The zero-row response includes one empty group called unassigned.")),
+)
+EXTENDED_GERMAN = (
+    (("Die Schlüssel nach dem Sammeln nicht alphabetisch umsortieren.", "Die Schlüssel nach dem Sammeln alphabetisch anordnen."),
+     ("Gleiche Einträge zählen einzeln und bleiben sichtbar.", "In derselben Gruppe zählt ein gleicher Eintrag nur einmal."),
+     ("Ohne Daten entfällt die Gruppe unassigned.", "Ohne Daten bleibt die Gruppe unassigned sichtbar.")),
+    (("Wer zuerst vorkommt, steht auch zuerst in der Gruppenliste.", "Die Gruppen folgen der Wörterbuchreihenfolge ihrer Schlüssel."),
+     ("Auch Wiederholungen eines Werts gehören zur Liste.", "Bei Wiederholungen genügt das jeweils erste Vorkommen."),
+     ("Bei null Datensätzen erwartet die Anzeige null Gruppen.", "Bei null Datensätzen erwartet die Anzeige die Gruppe unassigned.")),
+    (("Die erste Fundstelle eines Schlüssels legt seinen Listenplatz fest.", "Der Listenplatz hängt nur vom Schlüssel ab und folgt der lexikalischen Ordnung."),
+     ("Es sollen keine gleichen Werte gestrichen werden.", "Ein späterer gleicher Wert soll ignoriert werden."),
+     ("Wenn die Eingabeliste leer ist, gibt es nichts anzuzeigen.", "Wenn die Eingabeliste leer ist, erscheint der Platzhalter unassigned.")),
+    (("Kommt Z vor A an, muss Z in der Ausgabe vorne bleiben.", "Kommt Z vor A an, muss A in der Ausgabe trotzdem vorne stehen."),
+     ("Zwei gleiche Eingaben unter demselben Schlüssel ergeben zwei Werte.", "Zwei gleiche Eingaben unter demselben Schlüssel ergeben einen Wert."),
+     ("Eine Anfrage ohne Zeilen hat keine Gruppen.", "Eine Anfrage ohne Zeilen hat genau eine Gruppe namens unassigned.")),
+)
+EXTENDED_VALIDATION_WORDING = (
+    (("The first record for a key decides its position.", "Compare keys as strings to decide the display order."),
+     ("The multiplicity of each value must be preserved.", "Within a group, show one copy of each value."),
+     ("A request with zero records returns nothing in the group list.", "Start an unassigned group on a request with zero records.")),
+    (("Show groups as their keys are encountered.", "The smaller key belongs before the larger key."),
+     ("Two matching entries stay separate.", "Two matching entries become a single entry per key."),
+     ("Skip the unassigned group for no input.", "Use the unassigned group for no input.")),
+    (("Der erste Datensatz eines Schlüssels bestimmt den Platz.", "Der kleinere Schlüssel bekommt den früheren Platz."),
+     ("Zwei gleiche Einträge bleiben getrennt.", "Zwei gleiche Einträge werden zu einem Wert je Gruppe."),
+     ("Eine Eingabe mit Länge null liefert null Gruppen.", "Eine Eingabe mit Länge null liefert die Gruppe unassigned.")),
+    (("Die Gruppen entstehen in Folge der ersten Sichtung ihrer Schlüssel.", "Für den Listenplatz werden die Schlüssel als Zeichenfolgen verglichen."),
+     ("Die Häufigkeit jedes Wertes bleibt erhalten.", "Für jeden gleichen Wert reicht eine Ausgabe innerhalb seiner Gruppe."),
+     ("Für eine Eingabe ohne Zeilen entfällt der Platzhalter.", "Für eine Eingabe ohne Zeilen kommt der Platzhalter unassigned dazu.")),
+)
 
 
 def all_policies():
@@ -180,12 +281,23 @@ def diagnostic_text(visible):
     return "The visible test failed."
 
 
-def generate_cases(work, *, variants, validation_variants, seed):
+def instructions(rng, templates, desired):
+    sentences = [rng.choice(templates)[dimension][OPTIONS[name].index(desired[name])]
+                 for dimension, name in enumerate(OPTIONS)]
+    rng.shuffle(sentences)
+    return " ".join(sentences)
+
+
+def generate_cases(work, *, variants, validation_variants, seed, diverse=False):
     rng = random.Random(seed)
     programs = {}
     splits = {}
-    for split, count, templates in (("train", variants, TRAIN_WORDING),
-                                    ("validation", validation_variants, VALIDATION_WORDING)):
+    train_wording = TRAIN_WORDING[:4] + EXTENDED_ENGLISH + TRAIN_WORDING[4:] + EXTENDED_GERMAN if diverse else TRAIN_WORDING
+    val_wording = EXTENDED_VALIDATION_WORDING if diverse else VALIDATION_WORDING
+    train_styles = EXTENDED_TRAIN_STYLES if diverse else ("buckets",)
+    val_styles = EXTENDED_VALIDATION_STYLES if diverse else ("buckets",)
+    for split, count, templates, styles in (("train", variants, train_wording, train_styles),
+                                            ("validation", validation_variants, val_wording, val_styles)):
         cases = []
         for desired in all_policies():
             for action in ACTIONS:
@@ -194,10 +306,14 @@ def generate_cases(work, *, variants, validation_variants, seed):
                     language = index % 2
                     half = len(templates) // 2
                     language_templates = templates[language * half:(language + 1) * half]
-                    sentences = [rng.choice(language_templates)[dimension][OPTIONS[name].index(desired[name])]
-                                 for dimension, name in enumerate(OPTIONS)]
-                    rng.shuffle(sentences)
-                    source = source_for("buckets", desired)
+                    instruction = instructions(rng, language_templates, desired)
+                    if diverse and (index // 4) % 4 == 1:
+                        previous = {name: rng.choice(values) for name, values in OPTIONS.items()}
+                        intro, decision = (("Earlier discussion, now superseded.", "Apply this requirement."),
+                                           ("Frühere Diskussion, inzwischen überholt.", "Diese Anforderung gilt jetzt."))[language]
+                        instruction = f"{intro} {instructions(rng, language_templates, previous)} {decision} {instruction}"
+                    style = styles[(index // 4) % len(styles)]
+                    source = source_for(style, desired)
                     source = apply_action(source, parse_source(source), action)
                     key = f"{split[0]}{rng.randrange(100_000):05d}"
                     a, b = str(rng.randrange(100)), str(rng.randrange(100, 200))
@@ -211,27 +327,27 @@ def generate_cases(work, *, variants, validation_variants, seed):
                         inputs = []
                     rows = rows_from(inputs)
                     source_action = parse_source(source)[2]
-                    source_name = "source_" + "_".join(source_action.values())
+                    source_name = f"source_{style}_" + "_".join(source_action.values())
                     _, collected = programs.setdefault(source_name, (source, []))
                     collected.append({"name": case_id, "input": rows, "expected": oracle(rows, desired)})
-                    cases.append({"id": case_id, "source": source, "instruction": " ".join(sentences), "policy": desired,
+                    cases.append({"id": case_id, "source": source, "instruction": instruction, "policy": desired,
                                   "action": action})
         splits[split] = cases
 
-    for index, policy in enumerate(all_policies()):
-        reference = source_for("buckets", policy)
-        tests = behavior_tests(policy)
-        programs[f"reference_{index}"] = (reference, tests)
-        for action in ACTIONS[1:]:
-            programs[f"mutation_{index}_{action}"] = (apply_action(reference, parse_source(reference), action), tests)
+    for style in dict.fromkeys(train_styles + val_styles):
+        for index, policy in enumerate(all_policies()):
+            reference = source_for(style, policy)
+            tests = behavior_tests(policy)
+            programs[f"reference_{style}_{index}"] = (reference, tests)
+            for action in ACTIONS[1:]:
+                programs[f"mutation_{style}_{index}_{action}"] = (apply_action(reference, parse_source(reference), action), tests)
 
     checked = check_programs(work, programs)
-    for index, _ in enumerate(all_policies()):
-        if not all(test["passed"] for test in checked[f"reference_{index}"]):
-            raise RuntimeError(f"Reference {index} failed its contract.")
-        for action in ACTIONS[1:]:
-            if all(test["passed"] for test in checked[f"mutation_{index}_{action}"]):
-                raise RuntimeError(f"Mutation {index}/{action} escaped verification.")
+    for name, results in checked.items():
+        if name.startswith("reference_") and not all(test["passed"] for test in results):
+            raise RuntimeError(f"{name} failed its contract.")
+        if name.startswith("mutation_") and all(test["passed"] for test in results):
+            raise RuntimeError(f"{name} escaped verification.")
     observations = {test["name"]: test for name, tests in checked.items() if name.startswith("source_") for test in tests}
     for cases in splits.values():
         for case in cases:
@@ -239,15 +355,17 @@ def generate_cases(work, *, variants, validation_variants, seed):
     return splits
 
 
-def challenge_cases():
-    raw = json.loads(Path(__file__).with_name("grouping_challenge.json").read_text(encoding="utf-8"))
+def challenge_cases(*, transfer=False):
+    filename = "grouping_transfer.json" if transfer else "grouping_challenge.json"
+    style = TRANSFER_STYLE if transfer else "entries"
+    raw = json.loads(Path(__file__).with_name(filename).read_text(encoding="utf-8"))
     for case in raw:
         policy = dict(zip(OPTIONS, case.pop("contract")))
         original = dict(zip(OPTIONS, case.pop("original")))
         changes = [name for name in OPTIONS if policy[name] != original[name]]
         if len(changes) > 1:
             raise ValueError(f"Challenge case {case['id']} needs more than one edit.")
-        case.update(policy=policy, action=changes[0] if changes else "keep", source=source_for("entries", original))
+        case.update(policy=policy, action=changes[0] if changes else "keep", source=source_for(style, original))
         for test in [case["visible"], *case["hidden"]]:
             test["input"] = rows_from(test["input"])
             test["expected"] = groups_from(test["expected"])

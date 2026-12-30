@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dictionary-shelf", "original": ["first", "keep", "none"], "contract": ["sorted", "keep", "none"],
+    "instruction": "First appearance order was only for the old stock page. The current shelf labels follow dictionary order, every copy appears, and an empty request yields no groups.",
+    "visible": {"name": "visible", "input": [["map", "copy"]], "expected": [["map", ["copy"]]]},
+    "hidden": [{"name": "shelf_order", "input": [["zines", "x"], ["atlas", "y"], ["zines", "x"]], "expected": [["atlas", ["y"]], ["zines", ["x", "x"]]]}]
+  },
+  {
+    "id": "dock-arrival", "original": ["sorted", "unique", "placeholder"], "contract": ["first", "unique", "placeholder"],
+    "instruction": "Die Anzeige soll bei null Zeilen unassigned liefern und je Schlüssel nur einen Eintrag pro Wert zeigen. Kommt Tor Z zuerst an, steht es vor Tor A.",
+    "visible": {"name": "visible", "input": [], "expected": [["unassigned", []]]},
+    "hidden": [{"name": "arrival", "input": [["z", "R"], ["a", "R"], ["z", "R"], ["z", "S"]], "expected": [["z", ["R", "S"]], ["a", ["R"]]]}]
+  },
+  {
+    "id": "directory-labels", "original": ["first", "unique", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "Für die Verzeichnisansicht gilt die Wörterbuchreihenfolge der Schlüssel. Je Gruppe genügt ein Eintrag pro Wert, und ohne Daten wird unassigned angezeigt.",
+    "visible": {"name": "visible", "input": [["za", "p"], ["am", "q"]], "expected": [["am", ["q"]], ["za", ["p"]]]},
+    "hidden": [{"name": "directory", "input": [["za", "p"], ["am", "q"], ["za", "p"], ["by", "q"]], "expected": [["am", ["q"]], ["by", ["q"]], ["za", ["p"]]]}]
+  },
+  {
+    "id": "receiving-desk", "original": ["sorted", "keep", "none"], "contract": ["first", "keep", "none"],
+    "instruction": "Do not alphabetize the receiving desk groups. The first sighting of each key fixes its position. Preserve duplicate values and return an empty result without records.",
+    "visible": {"name": "visible", "input": [["red", "1"], ["blue", "2"]], "expected": [["red", ["1"]], ["blue", ["2"]]]},
+    "hidden": [{"name": "receiving", "input": [["red", "1"], ["blue", "2"], ["red", "1"], ["amber", "2"]], "expected": [["red", ["1", "1"]], ["blue", ["2"]], ["amber", ["2"]]]}]
+  },
+  {
+    "id": "catalogue-tags", "original": ["first", "keep", "none"], "contract": ["first", "unique", "none"],
+    "instruction": "The obsolete description said keep duplicates. The catalogue now shows each tag at most once per group. Keep first appearance order and use no groups for zero records.",
+    "visible": {"name": "visible", "input": [["v", "red"], ["v", "blue"]], "expected": [["v", ["red", "blue"]]]},
+    "hidden": [{"name": "tags", "input": [["v", "red"], ["a", "red"], ["v", "blue"], ["v", "red"]], "expected": [["v", ["red", "blue"]], ["a", ["red"]]]}]
+  },
+  {
+    "id": "attendance-log", "original": ["sorted", "unique", "none"], "contract": ["sorted", "keep", "none"],
+    "instruction": "Zwei gleiche Anmeldungen im selben Kurs sind zwei Einträge. Die Gruppen alphabetisch sortieren. Ohne Anmeldungen ist die Gruppenliste leer.",
+    "visible": {"name": "visible", "input": [["yoga", "L"], ["yoga", "L"]], "expected": [["yoga", ["L", "L"]]]},
+    "hidden": [{"name": "attendance", "input": [["yoga", "L"], ["art", "L"], ["yoga", "M"], ["yoga", "L"]], "expected": [["art", ["L"]], ["yoga", ["L", "M", "L"]]]}]
+  },
+  {
+    "id": "single-grant", "original": ["sorted", "keep", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "If the same permission occurs again under a group, skip the later occurrence. Sort the group keys, and use an unassigned group when there are no rows.",
+    "visible": {"name": "visible", "input": [], "expected": [["unassigned", []]]},
+    "hidden": [{"name": "permission", "input": [["user", "r"], ["team", "r"], ["user", "r"], ["user", "w"]], "expected": [["team", ["r"]], ["user", ["r", "w"]]]}]
+  },
+  {
+    "id": "repeated-parcels", "original": ["first", "unique", "placeholder"], "contract": ["first", "keep", "placeholder"],
+    "instruction": "Jedes Eintreffen erscheint als separater Wert, auch wenn die Nummer gleich ist. Gruppen in Eingabereihenfolge. Bei leerer Liste die Gruppe unassigned anzeigen.",
+    "visible": {"name": "visible", "input": [["Z", "p"], ["Z", "p"]], "expected": [["Z", ["p", "p"]]]},
+    "hidden": [{"name": "parcels", "input": [["Z", "p"], ["A", "p"], ["Z", "q"], ["Z", "p"]], "expected": [["Z", ["p", "q", "p"]], ["A", ["p"]]]}]
+  },
+  {
+    "id": "zero-slot-queue", "original": ["first", "keep", "none"], "contract": ["first", "keep", "placeholder"],
+    "instruction": "Die Ansicht braucht bei null Zeilen einen leeren Slot namens unassigned. Die normale Reihenfolge entspricht dem ersten Auftreten und doppelte Werte bleiben erhalten.",
+    "visible": {"name": "visible", "input": [["b", "x"]], "expected": [["b", ["x"]]]},
+    "hidden": [{"name": "zero_slot", "input": [], "expected": [["unassigned", []]]}, {"name": "populated", "input": [["b", "x"], ["a", "x"], ["b", "x"]], "expected": [["b", ["x", "x"]], ["a", ["x"]]]}]
+  },
+  {
+    "id": "drop-empty-sentinel", "original": ["sorted", "unique", "placeholder"], "contract": ["sorted", "unique", "none"],
+    "instruction": "Remove the old unassigned placeholder for empty input: the result contains zero groups in that case. The populated list is sorted with only unique values per group.",
+    "visible": {"name": "visible", "input": [["a", "q"], ["a", "q"]], "expected": [["a", ["q"]]]},
+    "hidden": [{"name": "zero_groups", "input": [], "expected": []}, {"name": "populated", "input": [["b", "p"], ["a", "q"], ["b", "p"]], "expected": [["a", ["q"]], ["b", ["p"]]]}]
+  },
+  {
+    "id": "blank-widget", "original": ["sorted", "keep", "none"], "contract": ["sorted", "keep", "placeholder"],
+    "instruction": "The blank widget needs a single group labeled unassigned with zero values. Compare keys in ascending order and retain repeated values when rows exist.",
+    "visible": {"name": "visible", "input": [], "expected": [["unassigned", []]]},
+    "hidden": [{"name": "widget_empty", "input": [], "expected": [["unassigned", []]]}, {"name": "widget_loaded", "input": [["b", "1"], ["a", "2"], ["b", "1"]], "expected": [["a", ["2"]], ["b", ["1", "1"]]]}]
+  },
+  {
+    "id": "clear-audit-list", "original": ["first", "unique", "placeholder"], "contract": ["first", "unique", "none"],
+    "instruction": "Die Gruppe unassigned war ein Platzhalter im alten Entwurf. Die aktuelle Liste zeigt ohne Zeilen keine Gruppen, behält die Eingabereihenfolge und führt jeden Wert pro Gruppe nur einmal.",
+    "visible": {"name": "visible", "input": [], "expected": []},
+    "hidden": [{"name": "audit_empty", "input": [], "expected": []}, {"name": "audit_filled", "input": [["z", "t"], ["a", "t"], ["z", "t"]], "expected": [["z", ["t"]], ["a", ["t"]]]}]
+  },
+  {
+    "id": "clean-ledger-transfer", "original": ["first", "keep", "none"], "contract": ["first", "keep", "none"],
+    "instruction": "Zuerst gelesene Schlüssel kommen zuerst. Mehrfach vorkommende Werte bleiben mehrfach erhalten. Bei null Zeilen hat die Liste null Gruppen.",
+    "visible": {"name": "visible", "input": [["b", "q"]], "expected": [["b", ["q"]]]},
+    "hidden": [{"name": "arrival_and_multiplicity", "input": [["b", "q"], ["a", "q"], ["b", "q"]], "expected": [["b", ["q", "q"]], ["a", ["q"]]]}]
+  },
+  {
+    "id": "clean-display-transfer", "original": ["sorted", "unique", "placeholder"], "contract": ["sorted", "unique", "placeholder"],
+    "instruction": "Render A before Z even when it arrives later. Within each key keep just one entry per value. The blank display shows an unassigned group.",
+    "visible": {"name": "visible", "input": [], "expected": [["unassigned", []]]},
+    "hidden": [{"name": "display_order", "input": [["Z", "7"], ["A", "7"], ["Z", "7"]], "expected": [["A", ["7"]], ["Z", ["7"]]]}]
+  },
+  {
+    "id": "clean-groups-transfer", "original": ["first", "unique", "none"], "contract": ["first", "unique", "none"],
+    "instruction": "Removing a repeat affects only its own group. Do not alphabetize the groups; keep their arrival order. Return no groups if nothing arrived.",
+    "visible": {"name": "visible", "input": [], "expected": []},
+    "hidden": [{"name": "own_group", "input": [["z", "q"], ["a", "q"], ["z", "q"], ["z", "p"]], "expected": [["z", ["q", "p"]], ["a", ["q"]]]}]
+  },
+  {
+    "id": "clean-status-transfer", "original": ["sorted", "keep", "placeholder"], "contract": ["sorted", "keep", "placeholder"],
+    "instruction": "Die Schlüssel stehen in Wörterbuchreihenfolge. Auch gleiche Werte sind einzelne Vorkommen. Fehlen die Zeilen, bleibt die leere Gruppe unassigned sichtbar.",
+    "visible": {"name": "visible", "input": [["a", "a"]], "expected": [["a", ["a"]]]},
+    "hidden": [{"name": "status_populated", "input": [["q", "1"], ["a", "2"], ["q", "1"]], "expected": [["a", ["2"]], ["q", ["1", "1"]]]}, {"name": "status_empty", "input": [], "expected": [["unassigned", []]]}]
+  }
+]

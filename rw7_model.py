@@ -82,14 +82,17 @@ class GPTLanguageModel(nn.Module):
         self.ln_f = nn.LayerNorm(n_embd)
         self.lm_head = nn.Linear(n_embd, vocab_size)
 
-    def forward(self, idx, targets=None):
+    def hidden_states(self, idx):
         _, length = idx.shape
         if not 1 <= length <= self.block_size:
             raise ValueError(f"Invalid context length: {length}. Expected 1 to {self.block_size} tokens.")
 
         positions = torch.arange(length, device=idx.device)
         x = self.token_embedding_table(idx) + self.position_embedding_table(positions)
-        logits = self.lm_head(self.ln_f(self.blocks(x)))
+        return self.ln_f(self.blocks(x))
+
+    def forward(self, idx, targets=None):
+        logits = self.lm_head(self.hidden_states(idx))
 
         loss = None
         if targets is not None:

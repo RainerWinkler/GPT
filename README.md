@@ -188,6 +188,19 @@ The `evaluate` subcommand runs the hand-authored benchmark against a saved check
 
 In the seed-42 CPU run, the selected checkpoint repaired 8 of 12 faulty cases and kept 3 of 4 correct controls unchanged. It repaired 5 of the 6 cases whose visible test passed before the repair. The visible-test rule repaired 6 of 12 and kept all 4 controls. The instruction-keyword rule repaired all 12 and kept all 4 controls. The benchmark covers this grouping contract and its two supported source shapes.
 
+#### CPU transfer experiment with a time budget
+
+The diverse recipe generates 8,000 training cases across three TypeScript implementations, with German and English paraphrases and some superseded requirements. Validation uses different wording and a fourth implementation. The transfer suite contains 16 independently authored cases in a fifth implementation. The diverse model receives the actual source and the controller's description of its current behavior. It sees the visible test output, while the benchmark checks the proposed edit with separate tests.
+
+```bash
+.venv/bin/python -m typescript_repair.grouping_pipeline train --diverse \
+  --output typescript_repair/dataset_batches/rw9-grouping-20261230-budget \
+  --variants 250 --validation-variants 16 --epochs 128 \
+  --budget-minutes 58 --patience 14 --min-epochs 18
+```
+
+The first epoch measures the actual throughput. The budget covers training and validation. The loop can finish earlier on a validation plateau. It records progress each epoch and keeps the best validation checkpoint. The transfer cases enter the pipeline after checkpoint selection. Use `evaluate --suite transfer` to compare earlier checkpoints on the same fixtures, and read `history.json` for the actual training time and reason the run ended.
+
 ## Continued Development (2026)
 
 The project was revived in December 2026 as an experimental platform for further investigation of Transformer architectures and training methods.
