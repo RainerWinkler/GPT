@@ -10,6 +10,8 @@ RW-7 and RW-8 provide the PyTorch training workflow and context-length experimen
 
 [RW-9](Test-GPT-RW-9.ipynb) generates verified TypeScript range-filter repairs. Its training pipeline trains a small PyTorch model to select a repair action and checks each proposed edit with the TypeScript compiler and executable tests.
 
+[RW-10](Test-GPT-RW-10.ipynb) explores generating training examples from a simulated childhood experience. A shared world state drives German dialogue, visual observations, sound and touch descriptions, and optional rendered frames. The [RW-10 research plan](research_plans/2026-12-30-rw-10-erfahrungswelt.md) describes the pilot and collects ideas for later experiments.
+
 ## Background
 
 This project originated in December 2023, inspired by Andrej Karpathy's tutorial *Let's build GPT: from scratch, in code, spelled out*.
