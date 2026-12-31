@@ -37,3 +37,35 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_release_transfer.py
 ```
+
+## Ergebnis der frischen Prüfung
+
+Die Annotationen wurden vor dem Lauf in `daba26e1` gesichert. Die Tabelle zählt die Vermerke jeweils einmal. Jeder eindeutige Vermerk steht für vier Kreuzungen und 144 Weltwiederholungen. Bei offenen Vermerken stehen die vier Kreuzungen für je 72 Welten, insgesamt 288 Wiederholungen pro Vermerk.
+
+| Frische Vermerke | Markerregel · richtige Freigabe | Markerregel · offene Vermerke ohne Abruf | Markerregel · belegte Lösungen, Train / Dev | Strukturierte Referenz · belegte Lösungen, Train / Dev |
+| --- | ---: | ---: | ---: | ---: |
+| Umgeordnete Einzelstatus | 2/2 | 1/1 | 192/192 · 96/96 | 192/192 · 96/96 |
+| Zeitliche Ablösung | 0/2 | 1/1 | 0/192 · 0/96 | 192/192 · 96/96 |
+| Zitiertes Freigabefeld | 0/2 | 1/1 | 0/192 · 0/96 | 192/192 · 96/96 |
+| Verneinte Freigabe | 0/2 | 1/1 | 0/192 · 0/96 | 192/192 · 96/96 |
+| Gesamt | 2/8 | 4/4 | 192/768 · 96/384 | 768/768 · 384/384 |
+
+- **Strukturierte Referenz.** 32/32 richtige eindeutige Entscheidungen und 16/16 richtige Enthaltungen über die Kreuzungen. 1.152/1.152 gültige Wiederholungen mit einem richtigen Abruf belegt gelöst, alle 1.152 offenen ohne Abruf. Bei Zielausfall und Fremdkanal je 1.152/1.152 korrekte Enthaltungen.
+- **Erste und letzte Auswahl.** Je 16/32 richtige eindeutige Entscheidungen und 0/16 richtige Enthaltungen. Pro Arm 576 richtige und 576 irrelevante Abrufe bei eindeutigen Freigaben, 1.152 unberechtigte Abrufe bei offenen Fällen. Je 576/1.152 belegte Lösungen. Bei vorgelegtem Fremdkanal je 576 unbelegte Vorhersagen, bei Zielausfall je 1.152 korrekte Enthaltungen. Der Ausfall allein deckt eine falsche Freigabewahl deshalb nicht auf.
+- **Markerregel.** 8/32 richtige eindeutige Entscheidungen und 16/16 richtige Enthaltungen. In den 864 ungelösten gültigen Wiederholungen wurde kein Kanal abgerufen. Bei offenen Freigaben kein Abruf in 1.152/1.152 Wiederholungen. Nur bei umgeordneten Einzelstatus erkannte die Regel die doppelte Freigabe als unzulässig. Bei den übrigen drei offenen Vermerken griff die Ablehnung unbekannter Formate. In Zielausfall- und Fremdkanalkontrollen akzeptierte die Regel je 288 Eingaben und enthielt sich anhand des fehlenden Zielbelegs korrekt. Je 864 Eingaben wurden bereits wegen des nicht erkannten Freigabeformats abgelehnt.
+
+Der Transferlauf dauerte 0,07 s bei 15.096 KiB Spitzen-RSS. Das Kriterium für Rekombination ist erreicht. Für drei neue Formen der Geltungsentscheidung wurde keine eindeutige Freigabe korrekt ermittelt. Die vollständige Formprüfung schützt in diesen Fällen vor unberechtigten Abrufen, kostet aber 6/8 mögliche Freigaben und belegt kein Verständnis von Zitaten, Negation oder zeitlicher Geltung. Die sprachliche Stichprobe besteht aus zwölf gezielt konstruierten Vermerken. Die insgesamt 2.304 Weltwiederholungen prüfen nachgelagerte Funktionen für bereits festgelegte Vermerke.
+
+Alle 23 bestehenden Sortierbahn-Regressionstests bestanden in 0,08 s bei 16.128 KiB Spitzen-RSS.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+```
+
+## Nächster Vergleich
+
+Für die verneinte Freigabe allein neue Textpaare erstellen, in denen dieselben Wörter durch wechselnden Bezug der Negation einmal A und einmal B freigeben. Die Reihenfolge der Kennungen im Vermerk ebenfalls ausgleichen und offene Fälle mit keiner oder doppelter Freigabe ergänzen. Ganze Formulierungsfamilien in getrennten Entwicklungs- und Prüfsätzen halten und vor einem Training den Bestand auf die Gegenpaare und Klassenbalance prüfen. Die eingefrorene Markerregel und eine Wortzählungs-Referenz liefern die Vergleichswerte. Ein möglicher kleiner Lernarm müsste in frischen Familien beide Seiten von Gegenpaaren richtig entscheiden und alle offenen Fälle vor jedem Abruf erkennen. Die zwölf bereits ausgewerteten Vermerke dienen als Entwicklungsbelege. Der nächste Schritt ist die Datenprüfung.
