@@ -16,10 +16,51 @@ Das [Verbfenster](2026-12-31-rw-10-sortierbahn-verbfenster.md#ergebnis-auf-keks)
 
 ## Reproduktion
 
-Vom Repository-Stamm aus.
+Vom Repository-Stamm aus mit CPython 3.12.3 und dem [Versuchsskript](../rw10_sorter_release_lookup_embedding_audit.py).
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_release_lookup_embedding_audit.py
+```
+
+## Ergebnis auf KEKS
+
+Der KEKS-Checkpoint `4177c86` sicherte Fallbau, Regeln und Kriterien vor der Ausführung. Die Fallprüfung bestätigte 160 unterschiedliche Vermerke, 80 reine Signal-Gegenpaare und je acht Vorkommen jeder Sollkennung pro Form und Signalreihenfolge. Die SHA-256-Prüfsumme der geordneten Texte lautet `7f2c9803bbb2e80bb4163ca319b8f22253c6d306b73dc663ba3157d96148fbb2`. Ein Aufruf dauerte mit einem Thread 0,09 s bei 20.224 KiB Spitzen-RSS.
+
+| Arm | Passend / 160 | Fremd | Ausgelassen | Vollständige Gegenpaare / 80 | Belegte Auswahl / 1.280 | Verpasste Auswahl | Belegte Auswahl bei Gegenstatus / 320 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz | 160 | 0 | 0 | 80 | 1.280 | 0 | 320 |
+| Verbfenster | 32 | 32 | 96 | 16 | 256 | 1.024 | 64 |
+| Verbfenster ohne markierten Einschub | 96 | 32 | 32 | 48 | 768 | 512 | 192 |
+
+| Form | Verbfenster · Freigabesignal zuerst | Verbfenster · Wartungssignal zuerst | Ohne markierten Einschub · Freigabesignal zuerst | Ohne markierten Einschub · Wartungssignal zuerst |
+| --- | ---: | ---: | ---: | ---: |
+| Gleichrangige Hauptsätze | 16/0/0 | 16/0/0 | 16/0/0 | 16/0/0 |
+| Klammer | 0/0/16 | 0/0/16 | 16/0/0 | 16/0/0 |
+| Gedankenstriche | 0/0/16 | 0/0/16 | 16/0/0 | 16/0/0 |
+| Kommaeinschub | 0/16/0 | 0/0/16 | 0/16/0 | 0/0/16 |
+| Relativsatz | 0/16/0 | 0/0/16 | 0/16/0 | 0/0/16 |
+
+Die Zellen geben passende, fremde und ausgelassene Anfragen je 16 Vermerke an. Der Öffnungsschnitt trat in 64/64 Komma- und Relativvermerken auf. Bei `Die neue Förderstrecke bleibt nach dem Signal Rampenlicht, die alte Messstation soll nach dem Signal Schleusenlicht geprüft werden, für Einlauf freigegeben.` verrutscht das Signal von Rampenlicht zu Schleusenlicht, da der Schnitt an `die alte Messstation soll` nur das Wartungssignal im selben Ausschnitt wie `freigegeben` lässt. Wandert der Einschub vor die Freigabezeit, landen beide Signale mit `freigegeben` im gleichen Ausschnitt und die Anfrage bleibt aus. Bei identischen Wörtern in Klammern oder Gedankenstrichen liefert das Ausblenden des Hinweises alle 64 Sollsignale.
+
+Alle Arme trafen je 640/640 Enthaltungen für unbekannten Status und fehlenden Eintrag. Der nachgelagerte Signalabgleich mit den vorgegebenen Freigabebedingungen verhinderte unbelegte Auswahlen trotz der 32 Fremdanfragen je Textarm. Die 16 Protokollwelten pro Text prüfen diesen Folgeeffekt. Die sprachliche Evidenz stammt aus zwei Textfamilien, und die Schnittstellen nach der Anfrage verwenden strukturierte Zeit- und Freigabeinformationen. Die Ergebnisse begrenzen daher das Verbfenster und den Klammerfilter als Regeln für die Signalwahl. Ein Vorteil eines Lernverfahrens bleibt offen.
+
+Als nächster unabhängiger Transfer ist auf derselben Sortierbahn ein kleines Audit mit widersprüchlichen lokalen Handbuchvermerken sinnvoll. Dort kann die Signalbindung strukturiert vorgegeben werden. Ein Vergleich von erster Fundstelle, Gültigkeitsregel und Referenz kann prüfen, ob eine Quelle im jeweiligen Gültigkeitsbereich zur Protokollanfrage und zur belegten Auswahl führt. Damit lässt sich die Nutzung von Laufzeitwissen unter widersprüchlichen Quellen untersuchen. Für einen späteren Lernvergleich zur Signalbindung bleiben neue Textfamilien und eine stärkere Regel für Kommaeinschübe offen.
+
+## Regressionsprüfung
+
+Das eingefrorene Verbfensteraudit reproduzierte auf 18.432 Protokollwelten alle Anfrage- und Entscheidungszahlen und die Vermerk-Prüfsumme `4ad374473b2437e220e8509f44caf9470be46fa0504d374e89287d892977ab96` (0,35 s, 22.016 KiB Spitzen-RSS). Alle 23 Sortierbahn-Tests (0,07 s, 16.256 KiB) und 14 Wordform-Vorschautests (0,05 s, 15.744 KiB) bestanden.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_release_lookup_finite_audit.py
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
 ```

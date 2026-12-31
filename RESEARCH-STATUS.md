@@ -6,18 +6,15 @@ Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
 RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbeschaffung und Belegbewertung ein Modell in der Größenordnung von RW‑7 (11,29 Mio. Parameter) übernehmen kann. Für die kontrollierten Eingabeformate löst die Parser-Regel alle vollständigen Aufgaben. Die beiden bisherigen Lernpiloten verfehlten ihre Kriterien für Methodenlernen.
 
-## Vorbereitet zur Ausführung
-
-Der [Einschubversuch](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#festlegung-vor-dem-versuch) ist festgelegt und implementiert. Er vergleicht das eingefrorene Verbfenster mit einer Regel für Klammer- und Gedankenstricheinschübe sowie der strukturierten Referenz. 160 Vermerke prüfen zwei Familien, fünf Satzformen und beide Reihenfolgen der Signale. Sollwerte, Ressourcen und Reproduktion stehen im Bericht. Die Messung steht aus.
-
 ## Letzter abgeschlossener Versuch
 
-[Transfer mit finiten Verben](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md#ergebnis-auf-keks) kreuzte 1.152 Vermerke in 576 Signal-Gegenpaaren mit je 16 Protokollwelten. Die Referenz und das Verbfenster trafen je 18.432/18.432 Anfragen und 9.216/9.216 belegte Auswahlen. Die Regel für feste Anfangstypen traf 12.288 Anfragen und ließ bei anderem Vorfeld jede Anfrage aus. Auf der schwierigen Kombination aus Innenmarker und abweichendem Teilsatzanfang verfehlte sie je Aussagefolge 144/288 Vermerke, das Verbfenster 0/288. Die Schwelle für einen Modellvergleich lag bei 72/288 Fehlern in beiden Folgen. Alle Arme trafen sämtliche Enthaltungen. Checkpoint vor dem Lauf `1bc1d0e`, ein Thread, 0,33 s, 22.016 KiB Spitzen-RSS.
+[Eingebettete Wartungshinweise](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#ergebnis-auf-keks) kreuzten 160 Vermerke in 80 Signal-Gegenpaaren mit je 16 Protokollwelten. Die Referenz traf 160/160 Anfragen, das eingefrorene Verbfenster 32/160 und mit Ausblenden von Klammer- und Gedankenstrichinhalten 96/160. Beide Textarme verfehlten sämtliche 64 Komma- und Relativvermerke. Das Öffnungskomma löste in allen 64 Fällen einen Schnitt aus. Stand das Freigabesignal zuerst, fragten die Regeln 32-mal ein Fremdsignal an, andernfalls ließen sie 32-mal die Anfrage aus. Der strukturierte Signalabgleich verhinderte unbelegte Auswahlen. Checkpoint vor dem Lauf `4177c86`, ein Thread, 0,09 s und 20.224 KiB Spitzen-RSS.
 
-Die [Regressionsprüfung](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md#regressionsprüfung) reproduzierte das Vorgängeraudit. Alle 23 Sortierbahn- und 14 Wordform-Tests bestanden.
+Die [Regressionsprüfung](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#regressionsprüfung) reproduzierte das eingefrorene Verbfensteraudit. Alle 23 Sortierbahn- und 14 Wordform-Tests bestanden.
 
 ## Vergleichsgrundlage
 
+- Der [Transfer mit finiten Verben](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md#ergebnis-auf-keks) traf 1.152/1.152 Vermerke mit Vorfeldern bis vier Wörtern und Aufzählungen ohne finite Verben. Die Regel mit festen Anfangstypen ließ sämtliche sonstigen Vorfelder aus.
 - Bei den [Teilsatzgrenzen](reports/2026-12-31-rw-10-sortierbahn-teilsatzgrenzen.md#ergebnis-auf-keks) ließen beide früheren Teilsatzregeln alle 144 Anfragen bei kombiniertem Innenmarker und vorangestellter Zeitangabe aus.
 - In der [Signalbindung](reports/2026-12-31-rw-10-sortierbahn-signalbindung.md#ergebnis-auf-keks) traf die Satzregel separate Freigabesätze und ließ alle 512 Anfragen bei gleichrangigen Teilsätzen aus. Beim [Einzelabruf](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#ergebnis-auf-keks) führten vorangestellte Klammerangaben die Positionsregel im Kennungsabschnitt in allen 256 Fällen zum Wartungssignal. Im [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#ergebnis-auf-keks) entstanden ohne Signalabgleich 128/128 unbegründete Auswahlen in den Fremdsignal-Kontrollen.
 - Die Teilung an `und` löste in der [Prädikatbindung](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#transferergebnis-auf-keks) 4/4 Gegenpaare und 8/8 Enthaltungen. Im [Zeitbezug](reports/2026-12-31-rw-10-sortierbahn-zeitbezug.md#ergebnis-auf-keks) löste dieselbe Heuristik 0/8 Gegenpaare mit verneinter Endgrenze und verweigerter Freigabe und wählte bei unbekanntem Beginn in 32/72 Fällen unbelegt. Weitere Textkontrollen stehen in [Wortabstand und Satzgrenzen](reports/2026-12-31-rw-10-sortierbahn-abstand-und-satzgrenzen.md#transferergebnis-auf-keks), [Negationsbezug](reports/2026-12-31-rw-10-sortierbahn-negationsbezug.md#ergebnis-auf-keks), [Freigabeprüfung](reports/2026-12-31-rw-10-sortierbahn-freigabe.md#ergebnis-der-frischen-prüfung) und [Handbuchregeln](reports/2026-12-31-rw-10-sortierbahn-handbuchregeln.md#ergebnis-der-frischen-prüfung).
@@ -27,10 +24,10 @@ Die [Regressionsprüfung](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md#re
 
 ## Nächster konkreter Schritt
 
-Den vorbereiteten Einschubversuch mit [dem dokumentierten Befehl](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#reproduktion) ausführen. Fallintegrität und strukturierte Referenz zuerst prüfen. Anschließend Fehlanfragen und ausgelassene Anfragen je Form und Signalreihenfolge auswerten und die Folgerung für einen späteren Modellvergleich festhalten.
+Ein kleines Offline-Audit zur Nutzung widersprüchlicher Handbuchvermerke auf derselben Sortierbahn vorbereiten. In handgeschriebenen Gegenpaaren den Gültigkeitsbereich bzw. die Reihenfolge der beiden Quellen getrennt ändern und die passende Quelle, das Sollsignal und die Enthaltung vorab festlegen. Fälle mit gleich gültigen widersprüchlichen Quellen aufnehmen. Erste Fundstelle, einfache Gültigkeitsregel und strukturierte Referenz mit derselben Protokollabfrage vergleichen. Die Signalbindung für diesen Transfer strukturiert vorgeben, damit die Quellenauswahl eigenständig messbar wird.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
-Offen bleibt, bei welcher sprachlichen Variation eine gelernte Signalzuordnung korrekter arbeitet als eine einfache Suchregel. Der Einzelabruf verwendete strukturierte Protokollantworten und Freigabebedingungen nach der Anfrage. Lokale widersprüchliche Dokumente bleiben eine spätere Transferfrage. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
+Ein Lernvergleich zur Signalbindung braucht unabhängige Textfamilien und eine stärkere Strukturregel für Kommaeinschübe. Die bisherigen Regelarme erhalten nach der Anfrage strukturierte Protokollantworten und Freigabebedingungen. Der nächste Transfer prüft die Quellenauswahl als eigene Fähigkeit zur Nutzung von Laufzeitwissen. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
 
 Für den nächsten lokalen Vergleich ist keine Entscheidung erforderlich. Nutzungsbudget und Zeittrigger betreffen die spätere KEKS-Planung. [Betriebsentwurf](research_plans/2026-12-31-keks-forschungsbetrieb.md)
