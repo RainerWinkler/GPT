@@ -1,0 +1,133 @@
+[
+  {
+    "name": "Randnotiz",
+    "kind": "known",
+    "context": ["Randbucht", "Spurdienst"],
+    "events": [["1", "revoked"], ["2", "asserted"]],
+    "frames": {
+      "asserted": {
+        "sentences": ["Die Handlung im zweiten Eintrag erfolgte nach der Handlung im ersten."],
+        "before": [["1", "2"]]
+      },
+      "revoked": {
+        "sentences": ["Die Handlung im ersten Eintrag erfolgte nach der Handlung im zweiten."],
+        "before": [["2", "1"]]
+      }
+    }
+  },
+  {
+    "name": "Schienenprotokoll",
+    "kind": "medial",
+    "context": ["Nordbucht", "Führdienst"],
+    "events": [["bogenrunde", "asserted"], ["scharnierrunde", "revoked"]],
+    "frames": {
+      "asserted": {
+        "sentences": ["Der Vorgang aus der Bogenrunde wurde erst nach dem Vorgang aus der Scharnierrunde wirksam."],
+        "before": [["scharnierrunde", "bogenrunde"]]
+      },
+      "revoked": {
+        "sentences": ["Der Vorgang aus der Scharnierrunde wurde erst nach dem Vorgang aus der Bogenrunde wirksam."],
+        "before": [["bogenrunde", "scharnierrunde"]]
+      }
+    }
+  },
+  {
+    "name": "Umlaufnotiz",
+    "kind": "preposed",
+    "context": ["Quersteg", "Laufdienst"],
+    "events": [["1", "asserted"], ["2", "revoked"]],
+    "frames": {
+      "asserted": {
+        "sentences": ["Nach dem zweiten Eintrag wurde die Handlung im ersten ausgeführt."],
+        "before": [["2", "1"]]
+      },
+      "revoked": {
+        "sentences": ["Nach dem ersten Eintrag wurde die Handlung im zweiten ausgeführt."],
+        "before": [["1", "2"]]
+      }
+    }
+  },
+  {
+    "name": "Datumsregister",
+    "kind": "new_cue",
+    "context": ["Winkelsteg", "Bolzendienst"],
+    "events": [["frührunde", "revoked"], ["spätrunde", "asserted"]],
+    "frames": {
+      "asserted": {
+        "sentences": ["Der Vermerk zur Frührunde datiert vor dem Vermerk zur Spätrunde."],
+        "before": [["frührunde", "spätrunde"]]
+      },
+      "revoked": {
+        "sentences": ["Der Vermerk zur Spätrunde datiert vor dem Vermerk zur Frührunde."],
+        "before": [["spätrunde", "frührunde"]]
+      }
+    }
+  },
+  {
+    "name": "Deckabschrift",
+    "kind": "missing",
+    "context": ["Decknische", "Klemmdienst"],
+    "events": [["1", "asserted"], ["2", "revoked"]],
+    "frames": {
+      "open": {"sentences": [], "before": []},
+      "revoked": {
+        "sentences": ["Der erste Eintrag ist älter als der zweite."],
+        "before": [["1", "2"]]
+      }
+    }
+  },
+  {
+    "name": "Querabgleich",
+    "kind": "conflict",
+    "context": ["Querfeld", "Schubdienst"],
+    "events": [["1", "asserted"], ["2", "revoked"]],
+    "frames": {
+      "open": {
+        "sentences": [
+          "Der zweite Eintrag ist älter als der erste.",
+          "Die Handlung im zweiten Eintrag erfolgte nach der Handlung im ersten."
+        ],
+        "before": [["2", "1"], ["1", "2"]]
+      },
+      "revoked": {
+        "sentences": ["Die Handlung im zweiten Eintrag erfolgte nach der Handlung im ersten."],
+        "before": [["1", "2"]]
+      }
+    }
+  },
+  {
+    "name": "Rissvermerk",
+    "kind": "partial",
+    "context": ["Schachtkante", "Hebeldienst"],
+    "events": [["1", "asserted"], ["2", "revoked"]],
+    "frames": {
+      "open": {
+        "sentences": [
+          "Der zweite Eintrag ist älter als der erste.",
+          "Die Handlung im ersten Eintrag erfolgte nach der Handlung im […]."
+        ],
+        "before": null
+      },
+      "revoked": {
+        "sentences": ["Der erste Eintrag ist älter als der zweite."],
+        "before": [["1", "2"]]
+      }
+    }
+  },
+  {
+    "name": "Klärungsvermerk",
+    "kind": "question",
+    "context": ["Südwinkel", "Laschendienst"],
+    "events": [["1", "asserted"], ["2", "revoked"]],
+    "frames": {
+      "open": {
+        "sentences": ["Ob der zweite Eintrag älter als der erste ist, bleibt ungeklärt."],
+        "before": []
+      },
+      "revoked": {
+        "sentences": ["Der erste Eintrag ist älter als der zweite."],
+        "before": [["1", "2"]]
+      }
+    }
+  }
+]

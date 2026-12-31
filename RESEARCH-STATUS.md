@@ -12,7 +12,7 @@ Die Ordnungsregel löste mit Handannotation 128/128 Festlegungs- und 64/64 Kontr
 
 ## Nächster konkreter Schritt
 
-Die beiden neuen Paraphrasen als Entwicklungsfälle für eine breitere Satzregel nutzen. Einen kleinen Vergleich mit einem reihenfolgesensitiven Extraktor für Zeitrelationen vorbereiten. Dafür neue Minimalpaare mit vertauschten Referenzen und Kontrollen mit fehlenden, widersprüchlichen und nur teilweise lesbaren Relationen nach Formulierungsfamilie getrennt festlegen. Ereignisse vorgeben, Ordnungsregel, Titelprüfung und Abruf konstant halten. Erfolg anhand zusätzlicher vollständiger Paare und belegter Endauswahlen bei null zusätzlichen unbelegten Auswahlen prüfen.
+Versuch zur Extraktion relativer Zeitbezüge vorbereitet. Die [Festlegung mit Reproduktionsbefehl](reports/2027-01-01-rw-10-sortierbahn-relationsextraktion.md) definiert den Vergleich von vier Satzmustern, einer Signalwortregel und einem Nachbarschaftsverfahren mit vorgegebenen Ereignissen. [Korpus](reports/2027-01-01-rw-10-sortierbahn-relationsextraktion.json) und [Auswerter](rw10_sorter_relation_extraction_audit.py) liegen vor. Acht neue Transferfamilien werden von den vier Entwicklungsfamilien getrennt. Als Nächstes die strukturierte Referenz prüfen und den CPU-Lauf mit 30 Sekunden Zeitgrenze ausführen.
 
 ## Vergleichsgrundlage und offene Fragen
 

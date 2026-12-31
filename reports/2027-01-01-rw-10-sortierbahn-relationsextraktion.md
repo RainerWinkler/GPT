@@ -1,0 +1,25 @@
+# RW‑10 · Extraktion relativer Zeitbezüge mit vorgegebenen Ereignissen
+
+## Festlegung vor dem Versuch
+
+**Hypothese.** Ein Nachbarschaftsverfahren mit Wortmerkmalen vor, zwischen und nach den beiden Referenzen kann neue Satzmuster mit bekannter Zeitvokabel zuordnen. Eine Voranstellung der Zeitangabe kann die Zuordnung umkehren. Eine offene Frage kann dieselben Wörter wie eine Feststellung enthalten. Beides kann auch bei korrekten Ereignislisten zu falschen Geltungsentscheidungen führen.
+
+**Entwicklung und Transfer.** Pultabschrift und Fachberatungsbogen liefern die zwei ursprünglichen Formen. Spätvermerk und Geltungsblatt liefern die zwei bisher unbekannten Paraphrasen. Diese vier Familien sind die einzigen Entwicklungsdaten. Jede annotierte Relation wird auf die Zeitrichtung der beiden Referenzen in ihrer Reihenfolge im Satz abgebildet. Identische Beispiele nach Maskierung werden einmal gespeichert. Neue Familien prüfen eine bekannte Satzform, eine neue Form mit mittigem `nach`, eine Form mit vorangestelltem `nach` und eine neue Form mit `vor`. In festlegenden Familien ändern sich zwischen aktiver und widerrufener Fassung nur die beiden Referenzen. Vier weitere Familien prüfen fehlende Zeitangabe, expliziten Widerspruch, Teilverlust nach einer lesbaren Relation und eine offene Frage mit vollständig sichtbaren Referenzen. Der Sollstatus zur offenen Frage ist offen. Der Teilverlust lässt im Versuch eine gegenläufige zweite Relation zu und erhält deshalb keine vollständige Relationsannotation. Pro Familie gibt es zwei handannotierte Rahmen und 32 abhängige Paare aus den übernommenen Anordnungs-, Titel- und Signalvarianten.
+
+**Vergleich.** Der strukturierte Arm erhält die vollständige Handannotation oder die Information, dass diese unvollständig ist. Alle Textarme erhalten die annotierte Ereignisliste in Erwähnungsreihenfolge und die Textsätze mit den Zeitangaben. Sie normalisieren Bezüge auf die beiden Ereignisse, verlangen genau zwei verschiedene Referenzen pro Relationssatz und lehnen sichtbare Textlücken ab. Jeder nicht auflösbare Relationssatz lässt den gesamten Rahmen offen. Die Satzregel erkennt die vier vollständigen Entwicklungsmuster. Die Signalwortregel liest `älter` als erste Referenz früher sowie `ersetzt` oder `nach` als zweite Referenz früher, jeweils zwischen den Referenzen. Das reihenfolgesensitive Nachbarschaftsverfahren vergleicht Mengen aus Abschnitt und Wort per Jaccard-Ähnlichkeit. Es übernimmt die Richtung des ähnlichsten Entwicklungsbeispiels, wenn die Ähnlichkeit mindestens 0,20 beträgt und ihr Vorsprung zur besten Gegenrichtung mindestens 0,05 beträgt. Wortmerkmale werden ohne Stoppwortliste übernommen. Schwellenwerte sind vorab gesetzte Pilotwerte. Auflösung der Chronologie, Abruf und Titelprüfung sind für alle Arme identisch mit der relativen Chronologieprüfung.
+
+**Erfolgskriterien.** Die strukturierte Referenz muss alle 128 Festlegungs- und 128 Kontrollpaare treffen. In der Entwicklung müssen beide Tauschrichtungen auf Rahmenebene korrekt sein. Ein Mehrwert des Nachbarschaftsverfahrens erfordert gegenüber der Satzregel zusätzliche vollständige Festlegungspaare und belegte Endauswahlen, bei null unbelegten Endauswahlen und allen Kontrollpaaren korrekt. Die Signalwortregel prüft, ob ein beobachteter Zuwachs bereits durch eine kürzere Regel erklärbar ist. Eine Überlegenheit gegenüber dieser Regel erfordert zusätzlichen Zuwachs unter denselben Bedingungen. Berichtet werden exakte Relationsmengen, Rahmenstatus, offene oder falsch gebundene Rahmen, vollständige Rohpaare, titelgeprüfte Paare, belegte und unbelegte sowie ausgelassene Endauswahlen. Die acht neu konstruierten Familien sind ein gezielter Pilot.
+
+**Ressourcen und Abbruch.** Sequenzieller lokaler CPU-Lauf mit je einem Thread für OMP, OpenBLAS und MKL. Erwartet unter 15 Sekunden und 512 MiB Spitzen-RSS. Harte Zeitgrenze 30 Sekunden, zwei Sekunden Nachfrist. Abbruch vor dem Textvergleich, wenn die Referenz, Paarprüfung oder Handannotation inkonsistent ist. Ein zweiter Hash-Seed prüft die Reproduzierbarkeit der Standardausgabe. Das Nachbarschaftsverfahren speichert Entwicklungsmerkmale. Es benötigt keine Trainingsschleife.
+
+## Reproduktion
+
+Der [Transferkorpus](2027-01-01-rw-10-sortierbahn-relationsextraktion.json) enthält Ereigniskennungen, Status und Handannotationen der Zeitrelationen. Der [Auswerter](../rw10_sorter_relation_extraction_audit.py) lädt die Entwicklungsfälle aus dem [Chronologiekorpus](2027-01-01-rw-10-sortierbahn-relative-chronologie.json) und dem [Ereignisfolgekorpus](2027-01-01-rw-10-sortierbahn-ereignisfolge.json). Er prüft die disjunkten Familien, die Referenztauschpaare und die strukturierte Referenz vor dem Textvergleich.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_relation_extraction_audit.py
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_relation_extraction_audit.py
+```
