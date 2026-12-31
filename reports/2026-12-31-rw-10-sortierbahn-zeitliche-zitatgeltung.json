@@ -1,0 +1,67 @@
+{
+  "families": [
+    {
+      "name": "Bandakte",
+      "source": "F2",
+      "revision": 9,
+      "clause": "ba-12",
+      "context": ["Querband", "Wechselbetrieb"],
+      "titles": ["Auslaufplan", "Kantenbogen"],
+      "declarations": [
+        "Der Auslaufplan bestimmt im Wechselbetrieb am Querband die Ablagefächer.",
+        "Der Kantenbogen beschreibt im Wechselbetrieb am Querband die Kontrolle der Kanten."
+      ],
+      "exception": "Im Wechselbetrieb am Querband steht einer der beiden Arbeitsschritte unter Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Bandaufsicht",
+      "frames": {
+        "asserted": "Für die laufende Schicht übernimmt die Bandaufsicht den Wortlaut als verbindliche Anweisung.",
+        "reported": "Die Bandaufsicht vermerkt den Wortlaut allein als frühere Frage. Im Vorentwurf blieb offen, ob der Vorschlag gelten sollte.",
+        "open": "Ob die Bandaufsicht diese Fassung übernimmt, ist weiterhin offen.",
+        "revoked": "Die Bandaufsicht übernimmt den Wortlaut als verbindliche Anweisung. Die Bandaufsicht hat diese Festlegung inzwischen aufgehoben."
+      }
+    },
+    {
+      "name": "Verlademappe",
+      "source": "K7",
+      "revision": 11,
+      "clause": "vm-52",
+      "context": ["Westtor", "Tagesbetrieb"],
+      "titles": ["Rinnenkarte", "Siegelregister"],
+      "declarations": [
+        "Die Rinnenkarte weist Pakete im Tagesbetrieb am Westtor einem Auslauf zu.",
+        "Das Siegelregister dient im Tagesbetrieb am Westtor zur Kontrolle der Siegel."
+      ],
+      "exception": "Von beiden Anweisungen am Westtor ist im Tagesbetrieb genau eine ausgenommen.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Verladeprüfung",
+      "frames": {
+        "asserted": "Den Wortlaut übernimmt nach der Abnahme die Verladeprüfung als Vorgabe für den heutigen Lauf.",
+        "reported": "Ob die Verladeprüfung den Wortlaut übernimmt, blieb im Vorentwurf ungeklärt. Die Verladeprüfung vermerkt den Wortlaut hier als frühere Frage.",
+        "open": "Für die laufende Abnahme bleibt ungeklärt, ob die Verladeprüfung den Wortlaut übernimmt oder vermerkt.",
+        "revoked": "Den Satz übernimmt die Verladeprüfung zunächst als verbindliche Auflage. Vor Beginn des heutigen Laufs wurde die Auflage durch die Verladeprüfung widerrufen."
+      }
+    },
+    {
+      "name": "Umlaufchronik",
+      "source": "F2",
+      "revision": 13,
+      "clause": "uc-35",
+      "context": ["Knotensteg", "Reservebetrieb"],
+      "titles": ["Weichentafel", "Schnallenakte"],
+      "declarations": [
+        "Im Reservebetrieb am Knotensteg benennt die Weichentafel die Ziele der Pakete.",
+        "Die Schnallenakte legt im Reservebetrieb am Knotensteg die Verschlusskontrolle fest."
+      ],
+      "exception": "Am Knotensteg greift im Reservebetrieb für genau einen Arbeitsschritt die Ausnahme.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Knotenaufsicht",
+      "frames": {
+        "asserted": "Die Knotenaufsicht übernimmt den Wortlaut für die aktuelle Freigabe.",
+        "reported": "Damals war offen, ob der Wortlaut in Kraft treten sollte. Die Knotenaufsicht vermerkt den Wortlaut als Frage aus dieser Besprechung.",
+        "open": "Die Knotenaufsicht hat für die laufende Schicht noch zwischen Freigabe und Rückstellung zu entscheiden.",
+        "revoked": "Die Knotenaufsicht übernimmt den Wortlaut als Anweisung. Nach dem jüngsten Beschluss ist diese Festlegung vom Tisch."
+      }
+    }
+  ]
+}
