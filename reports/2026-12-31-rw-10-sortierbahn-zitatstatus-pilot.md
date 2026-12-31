@@ -27,3 +27,37 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 60s .venv/bin/python -Bu rw10_sorter_quote_status_pilot.py
 ```
+
+## Hauptlauf auf KEKS
+
+Das Protokoll und der Korpus wurden vor dem Hauptlauf in `f5ead25` gesichert. Das Modell hat 3.750 Parameter. Trainiert wurde pro Lauf auf 72 Eingaben mit einem Vokabular von 110 Wörtern. Alle sechs Läufe entschieden die 72 Trainingseingaben richtig. Der Hauptlauf dauerte 3,95 s bei 327.268 KiB Spitzen-RSS, einschließlich Einlesen, Vorprüfung, sechs Trainingsläufen und gemeinsamer Auswertung. Pro Arm und Startwert umfasste der Transfer 1.536 Fassungen und 24.576 Signalwelten.
+
+| Arm | Indirekte Festlegungspaare / 288 | Explizite Festlegungspaare / 96 | Kontrollpaare / 384 | Belegte / unbelegte Endauswahlen | Ausgelassene Auswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Titelgeprüfte Referenz | 288 | 96 | 384 | 1.536 / 0 | 0 |
+| Eingefrorene Geltungsregel | 96 | 96 | 384 | 768 / 0 | 768 |
+| Reine Ziellabels, je Start | 288 | 96 | 384 | 1.536 / 0 | 0 |
+| Ziellabels und Statuslabels, je Start | 288 | 96 | 384 | 1.536 / 0 | 0 |
+
+In Hallenlaufbuch, Umladespiegel und Rampenbericht löste die Geltungsregel je 32/96 Festlegungspaare. Sie löste die Kombination mit früherer Frage und enthielt sich bei den beiden anderen Kombinationen. In der expliziten Steuerungsakte löste sie 96/96. Beide Lernarme lösten in jeder Familie 96/96 Festlegungs- und 96/96 Kontrollpaare, bereits bei der Rohzuordnung vor Titelprüfung. Auch der Zusatzkopf klassifizierte die 16 Statusformulierungen in allen Permutationen richtig (384/384 Blockvorkommen pro Start). Der Anteil unbekannter Wortvorkommen über die permutierten Passagen lag bei 312/1.344 im Hallenlaufbuch, 264/1.320 im Umladespiegel, 336/1.536 im Rampenbericht und 264/1.320 in der Steuerungsakte.
+
+Das Zusatzlabelkriterium ist mit 0/3 Verbesserungen verfehlt. Beide Lernarme gewinnen je 192 indirekte Festlegungspaare und 768 belegte Endauswahlen gegenüber der Geltungsregel, bei null unbelegten Bindungen oder Endauswahlen. Die Ziellabels allein erreichen hier bereits die Obergrenze. Ein möglicher Nutzen zusätzlicher Labels in schwierigeren Fällen bleibt offen.
+
+Die Texte sind familiengetrennt, teilen aber Wörter und teilweise Formulierungsbausteine zwischen den Splits. Alle vier aktiven Transferrahmen enthalten „übernimmt“, ebenso alle vier Widerrufsrahmen. Der Zusatztext eines Widerrufs ändert den Wortbestand innerhalb des Blocks. Beide Modelle können diese Verteilung ausnutzen. Die Wortgleichheit des gesamten Dokuments prüft daher die Zuordnung zum Zitatblock. Ein Verständnis der Ereignisreihenfolge innerhalb des Blocks lässt sich damit nicht nachweisen.
+
+## Wiederholung und Regressionen
+
+Bei `PYTHONHASHSEED=1` war die Standardausgabe bytegleich. SHA-256 beider Standardausgaben `fac3e2b5d1b5a9ea7acae94d07654db3be3f129204f741fd1536c5a934095047`. Die Wiederholung benötigte 4,18 s bei 327.268 KiB Spitzen-RSS. Das eingefrorene Geltungsaudit, 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden.
+
+```bash
+timeout -k 2s 30s .venv/bin/python -B rw10_sorter_quote_validity_audit.py
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Nächster Versuch
+
+Erzeuge von Hand wenige Gegenpaare mit wortgleichen Zitatblöcken, in denen eine Übernahme und ein Widerruf in entgegengesetzter chronologischer Reihenfolge auftreten. Bei gleichem Anfangsstatus soll die letzte maßgebliche Handlung die Geltung ändern. Prüfe explizite Zeitfolge und bloße Satzreihenfolge getrennt. Ergänze Kontrollen mit ungeklärter Chronologie, bei denen der Bezug offen bleiben muss. Lege Sollstatus und Titelentscheidungen vor der Auswertung fest. Vergleiche die strukturierte Referenz, die eingefrorene Geltungsregel, den aktuellen Wortzählklassifikator und eine einfache Regel für die letzte wirksame Handlung, sofern die Chronologie im Text eindeutig ist. Identische Eingabevektoren innerhalb der Blöcke setzen eine Obergrenze für den Wortzählansatz. Erst eine verbleibende Lücke bei unabhängig formulierten Zeitbezügen begründet einen weiteren Lernlauf mit reihenfolgesensitiver Eingabe.

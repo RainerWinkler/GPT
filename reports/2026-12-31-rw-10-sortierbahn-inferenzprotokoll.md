@@ -18,6 +18,8 @@ rg --files --hidden --no-ignore -g '!.git/**' -g '!.venv/**' \
 
 Die fünf Modelle haben trainierte Ausgaben für ihre jeweiligen Reparaturaufgaben. Eine Zuordnung dieser Labels zu Sortierbahn-Aktionen wäre eine neue, unbelegte Schnittstelle. Der geplante Vergleich mit einem lokal verfügbaren, eingefrorenen Modell und geeignetem Ausgabeformat ist damit vorerst blockiert. Die Bestandsprüfung erfolgte über Dateinamen, Laufkonfiguration und Trainingscode.
 
+**Nachtrag nach dem Zitatstatuspilot.** Der zuvor fehlende RW‑7-Checkpoint `training_runs/RW-7_20261225T203756_674637Z/best_model.pt` ist jetzt vorhanden (54.668.843 Byte). `torch.load(path, map_location="cpu", weights_only=True)` mit der Projektumgebung lud die Felder `config`, `epoch`, `model_state_dict` und `val_loss`. Das Modellwörterbuch enthält 210 Tensoren einschließlich Puffern. Die frühere Bestandslücke ist behoben. Für einen eingefrorenen Modellarm stehen weiterhin der Aufbau aus der gespeicherten Konfiguration, die Prüfung der Eingabelänge mit dem archivierten Tokenizer und ein festes Ausgabeformat für die Sortierbahn aus. [Zitatstatuspilot](2026-12-31-rw-10-sortierbahn-zitatstatus-pilot.md)
+
 ## Festlegung vor dem Versuch
 
 **Hypothese.** Der Vergleich mit vorgelegter zielrelevanter Beobachtung zeigt einen Verlust durch falsche Probenwahl getrennt vom Fehler bei der abschließenden Entscheidung. Eine einfache Parser-Regel soll mit beiden kontrollierten Textformen die strukturierte Referenz erreichen. Sie soll eine gleichbedeutende Formulierung außerhalb ihrer Grammatik als Eingabefehler melden. Das misst die Ausdrucksgrenze des Parsers.
