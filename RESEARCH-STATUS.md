@@ -26,7 +26,7 @@ Die [Regression](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#regressions
 
 ## Nächster konkreter Schritt
 
-Für einen frischen Satz von Gegenpaaren Wartungs- und Freigabebedingungen mit denselben Zeitwörtern im selben Kennungsabschnitt verwenden. Die Rollen zwischen zwei Signalnamen vertauschen und die Position der Angaben unabhängig variieren. Strukturierte Zuordnung und eine Suche vergleichen, die Klammern ausblendet und den Signalnamen an den Freigabesatz bindet. Anfrage und Auswahl weiter separat messen. Ein beobachteter Fehler kann eine konkrete Hypothese für einen späteren Modellvergleich liefern.
+Der [Versuch zur Signalbindung](reports/2026-12-31-rw-10-sortierbahn-signalbindung.md#festlegung-vor-dem-versuch) ist definiert und steht zur Ausführung bereit. In 48 Gegenpaaren mit vertauschten Signalnamen nutzen Wartung und Freigabe dieselben Zeitwörter. Die strukturierte Referenz und drei Rohtextregeln wählen je höchstens eine Anfrage. Die Satzregel soll getrennte Aussagen besser zuordnen und bei zwei zeitlichen Signalen im selben Satz die Anfrage auslassen. Nächster Schritt ist der dokumentierte Ein-Thread-Lauf mit 30 Sekunden Zeitgrenze, danach die Auswertung getrennt nach Anfragen und Entscheidungen.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
