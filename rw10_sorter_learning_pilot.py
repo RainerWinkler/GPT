@@ -12,9 +12,15 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from rw10_sorter_learning_audit import OMISSIONS, STYLES, Tokenizer, examples, lexemes
+from rw10_sorter_learning_audit import OMISSIONS, STYLES, Tokenizer, audit_views, examples, lexemes
 from rw10_sorter_method_cases import EXITS, choose_probe, conclude, worlds
-from rw10_sorter_method_text import conclusion_prompt, parser_conclusion, parser_probe, probe_prompt
+from rw10_sorter_method_text import (
+    conclusion_prompt,
+    observed_sensor_match,
+    parser_conclusion,
+    parser_probe,
+    probe_prompt,
+)
 from rw10_sorter_protocol import READ_EXITS, score_conclusion
 from rw7_model import Block
 
@@ -25,6 +31,8 @@ CONTEXT = 128
 WIDTH = 384
 PARAMETERS = 10_811_909
 CHECKPOINT = Path(__file__).with_name("checkpoints") / "rw10-method-pilot-1729.pt"
+COMPARISON_CHECKPOINT = CHECKPOINT.with_name("rw10-method-comparison-1729.pt")
+COMPARISON_TOKENS = {True: 0, False: 1}
 OPEN = "OFFEN ZIELBELEG_FEHLT"
 LABELS = {"probe": ("PROBE L", "PROBE R"), "conclusion": ("ZIEL links", "ZIEL rechts", OPEN)}
 
@@ -42,8 +50,9 @@ class Pilot(nn.Module):
         self.heads = nn.ModuleDict({phase: nn.Linear(WIDTH, len(labels))
                                     for phase, labels in LABELS.items()})
 
-    def encode(self, prompt):
-        encoded = (*self.tokenizer.encode(prompt), self.readout)
+    def encode(self, prompt, *, comparison=None):
+        extra = () if comparison is None else (COMPARISON_TOKENS[comparison],)
+        encoded = (*self.tokenizer.encode(prompt), *extra, self.readout)
         if len(encoded) > CONTEXT:
             raise ValueError(f"Input with readout exceeds {CONTEXT} positions")
         return torch.tensor(encoded, dtype=torch.long)
@@ -164,9 +173,60 @@ def evaluate(rows, answers):
                  relevant=scores["relevant"], irrelevant=scores["irrelevant"])
 
 
+def comparison_inputs(model, rows):
+    observed = {}
+    inverted = {}
+    for prompt in {row.prompt for row in rows}:
+        comparison = observed_sensor_match(prompt)
+        observed[prompt] = model.encode(prompt, comparison=comparison)
+        inverted[prompt] = model.encode(prompt, comparison=None if comparison is None else not comparison)
+    return observed, inverted
+
+
+def audit_comparison(model, rows, train_rows, observed, inverted):
+    audit_views(rows, lambda prompt: tuple(observed[prompt].tolist()))
+    audit_views(rows, lambda prompt: tuple(inverted[prompt].tolist()))
+    for context, style in product({world.context for world in worlds()}, STYLES):
+        for handbook in (True, False):
+            prompt = probe_prompt(context, style, handbook=handbook)
+            assert observed_sensor_match(prompt) == (context.first == context.second)
+
+    for row in rows:
+        raw = model.encode(row.prompt).tolist()
+        assert set(raw).isdisjoint(COMPARISON_TOKENS.values())
+        correct = observed[row.prompt].tolist()
+        flipped = inverted[row.prompt].tolist()
+        if row.arm == "no_sensors":
+            assert correct == flipped == raw
+        else:
+            assert correct[:-2] + correct[-1:] == flipped[:-2] + flipped[-1:] == raw
+            assert {correct[-2], flipped[-2]} == set(COMPARISON_TOKENS.values())
+    for phase in LABELS:
+        assert {observed[row.prompt][-2].item() for row in train_rows if row.phase == phase} == set(
+            COMPARISON_TOKENS.values()
+        )
+
+
+def compare_predictions(rows, observed, inverted):
+    for split, style in product(("train", "dev"), STYLES):
+        counts = {}
+        for row in rows:
+            if (row.split, row.style) != (split, style) or row.arm in OMISSIONS:
+                continue
+            key = (row.phase, row.prompt)
+            before, after = observed[key], inverted[key]
+            scores = counts.setdefault(row.arm, Counter())
+            scores["n"] += 1
+            scores["changed"] += before != after
+            scores["lost_correct"] += before == row.answer and after != row.answer
+            scores["gained_correct"] += before != row.answer and after == row.answer
+        emit(split=split, style=style, paired_inversion=counts)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("check", "train", "evaluate"))
+    parser.add_argument("--comparison", action="store_true", help="Add a computed sensor comparison")
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
@@ -177,34 +237,49 @@ def main():
     assert (len(train_rows), len(complete) - len(train_rows)) == (144, 72)
     tokenizer = Tokenizer(lexemes, (row.prompt for row in train_rows))
     model = Pilot(tokenizer)
-    encoded = {prompt: model.encode(prompt) for prompt in {row.prompt for row in rows}}
+    if args.comparison:
+        encoded, inverted = comparison_inputs(model, rows)
+        audit_comparison(model, rows, train_rows, encoded, inverted)
+        emit(comparison_audit="passed", token_ids={"equal": COMPARISON_TOKENS[True],
+                                                  "different": COMPARISON_TOKENS[False]},
+             control_signal="inverted_at_same_position")
+    else:
+        encoded = {prompt: model.encode(prompt) for prompt in {row.prompt for row in rows}}
     assert len(tokenizer.units) == 55 and sum(p.numel() for p in model.parameters()) == PARAMETERS
     emit(mode=args.mode, seed=SEED, planned_steps=STEPS, parameters=PARAMETERS, torch=torch.__version__,
          threads=torch.get_num_threads(), longest_input=max(map(len, encoded.values())))
 
     if args.mode == "check":
-        predicted = predict(model, rows, encoded)
-        assert all(predicted[row.phase, row.prompt] in LABELS[row.phase] for row in rows)
         for row in complete:
             reference = parser_probe if row.phase == "probe" else parser_conclusion
             assert reference(row.prompt) == row.answer
-        evaluate(rows, predicted)
-        return
+    checkpoint = COMPARISON_CHECKPOINT if args.comparison else CHECKPOINT
     if args.mode == "train":
-        if CHECKPOINT.exists():
-            raise FileExistsError(CHECKPOINT)
+        if checkpoint.exists():
+            raise FileExistsError(checkpoint)
         train(model, train_rows, encoded)
-        CHECKPOINT.parent.mkdir(exist_ok=True)
-        temporary = CHECKPOINT.with_suffix(".pt.tmp")
-        torch.save({"weights": model.state_dict(), "units": tokenizer.units}, temporary)
-        temporary.replace(CHECKPOINT)
-        emit(checkpoint=str(CHECKPOINT.relative_to(Path(__file__).parent)))
-    else:
-        saved = torch.load(CHECKPOINT, map_location="cpu", weights_only=True)
+        checkpoint.parent.mkdir(exist_ok=True)
+        temporary = checkpoint.with_suffix(".pt.tmp")
+        torch.save({"weights": model.state_dict(), "units": tokenizer.units,
+                    "comparison": args.comparison}, temporary)
+        temporary.replace(checkpoint)
+        emit(checkpoint=str(checkpoint.relative_to(Path(__file__).parent)))
+    elif args.mode == "evaluate":
+        saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
         if saved["units"] != tokenizer.units:
             raise ValueError("Checkpoint lexeme vocabulary differs from the training data")
+        if saved.get("comparison", False) != args.comparison:
+            raise ValueError("Checkpoint input mode differs from the requested comparison mode")
         model.load_state_dict(saved["weights"], strict=True)
-    evaluate(rows, predict(model, rows, encoded))
+    predicted = predict(model, rows, encoded)
+    if args.comparison:
+        emit(comparison="observed")
+    evaluate(rows, predicted)
+    if args.comparison:
+        flipped = predict(model, rows, inverted)
+        emit(comparison="inverted")
+        evaluate(rows, flipped)
+        compare_predictions(rows, predicted, flipped)
 
 
 if __name__ == "__main__":

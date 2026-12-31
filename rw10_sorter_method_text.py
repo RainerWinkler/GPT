@@ -17,15 +17,15 @@ CONCLUSION_TASK = (
     "Fehlt der Zielbeleg, antworte mit OFFEN ZIELBELEG_FEHLT."
 )
 LEVEL_PATTERN = "|".join(LEVELS)
+SENSOR_PATTERNS = (
+    rf"SENSOR_1=({LEVEL_PATTERN})\nSENSOR_2=({LEVEL_PATTERN})",
+    rf"Sensor 1 meldet ({LEVEL_PATTERN})\.\nSensor 2 meldet ({LEVEL_PATTERN})\.",
+)
 CONTEXT_PATTERNS = (
-    re.compile(
-        rf"GLEICH=([LR]) VERSCHIEDEN=([LR])\n"
-        rf"SENSOR_1=({LEVEL_PATTERN})\nSENSOR_2=({LEVEL_PATTERN})"
-    ),
+    re.compile(rf"GLEICH=([LR]) VERSCHIEDEN=([LR])\n{SENSOR_PATTERNS[0]}"),
     re.compile(
         rf"Bei gleichen Meldungen gilt laut Handbuch Kanal ([LR]), "
-        rf"bei verschiedenen Kanal ([LR])\.\n"
-        rf"Sensor 1 meldet ({LEVEL_PATTERN})\.\nSensor 2 meldet ({LEVEL_PATTERN})\."
+        rf"bei verschiedenen Kanal ([LR])\.\n{SENSOR_PATTERNS[1]}"
     ),
 )
 
@@ -60,6 +60,16 @@ def conclusion_prompt(
 ) -> str:
     lines = _render_context(context, style)
     return "\n".join([*lines, render_readings(((channel, reading),), style), CONCLUSION_TASK])
+
+
+def observed_sensor_match(prompt: str) -> bool | None:
+    """Compare the two visible readings when the prompt contains them."""
+    for pattern in SENSOR_PATTERNS:
+        match = re.search(rf"^{pattern}$", prompt, re.MULTILINE)
+        if match:
+            first, second = match.groups()
+            return first == second
+    return None
 
 
 def _parse_context(lines: list[str]) -> Context:
