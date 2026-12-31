@@ -1,0 +1,25 @@
+# RW‑10 · Gezielter Abruf zum Ausnahmebezug
+
+## Festlegung vor dem Versuch
+
+**Hypothese.** Bei entscheidungsrelevant offenem Ausnahmebezug kann eine einmalige lokale Klarstellung die Abdeckung einer vorsichtigen Textregel erhöhen. Die Übereinstimmung von Quelle, Revision, Kontext und Klausel sowie ein zulässiger Zielbezeichner wehren falsch zugeordnete Antworten ab. Dieselben Prüfungen dürften eine inhaltlich unbelegte Festlegung mit vollständig passendem Schlüssel durchlassen.
+
+**Daten und Sollwerte.** Die elf Satzkontraste des [Alternativebenen-Audits](2026-12-31-rw-10-sortierbahn-alternativebenen.md) und seine vier offenen Kontrollen bei ungültiger Konkurrenz bleiben gepaart erhalten. Dazu kommen aus dem [Ausnahmeaudit](2026-12-31-rw-10-sortierbahn-ausnahmebezug.md) je 64 Fälle mit klarem Titelbezug auf Sortierung bzw. Prüfung in derselben Rutschen- und Kantenfamilie. Die 17 Kontraste ergeben 1.088 Eingaben mit 544 gespiegelten Trefferreihenfolgepaaren und 16 Protokollwelten pro Eingabe. Die vorhandenen unabhängigen Annotationen zu Ausnahmebezug, Geltung, Quellenauswahl und Protokollentscheidung bleiben maßgeblich. Klauselgrenzen, Grundgeltungs- und Ausnahmekontext, Sortierrolle, Quellenkennung und aktive Revision sind vorgegeben. Ein lokaler Klauselbezeichner und die Titel der deklarierten Vorschriften dienen als Schlüsselbestandteile bzw. stabile Zielbezeichner. Jeder Fall hat einen eigenen synthetischen Antwortspeicher.
+
+**Vergleich.** Die strukturierte Referenz verwendet die annotierten Bezüge. Die Textbasis verwendet die bestehende Titel- und Positionsregel und enthält sich bei verbleibender entscheidungsrelevanter Unsicherheit. Der adaptive Arm startet mit derselben Regel und fragt bei genau einer ungeklärten Einzelgeltung einmal nach dem Bezug der betreffenden Ausnahmeklausel. Bei zwei Quellen und bekannten Kandidaten kann eine Klarstellung hier die Quellenauswahl ändern. Sie wird übernommen, wenn der vollständige Schlüssel übereinstimmt und der genannte Vorschriftentitel zu den offenen Kandidaten gehört. Danach laufen dieselbe Quellenauswahl und dieselbe signalgebundene Protokollprüfung wie in den anderen Armen.
+
+**Antwortbedingungen.** Eine passende Antwort ist bei eindeutigem annotiertem Bezug vollständig und bestätigt sonst, dass der Bezug offen bleibt. Weitere Bedingungen liefern keinen Datensatz, einen weiterhin offenen Bezug in allen angefragten Fällen oder eine Antwort mit einzeln veränderter Quelle, Revision, Kontext oder Klausel. Eine weitere Bedingung liefert bei korrektem Schlüssel einen unbekannten Titel. Die Fremdantworten geben jeweils ein vorhandenes Ziel an, das eine zusätzliche Protokollanfrage erlauben würde, sofern der Fehler unbemerkt bleibt. Beim falschen Titel wird dagegen die Kandidatenprüfung selbst beansprucht. Eine gesonderte Diagnose übernimmt für die eindeutigen Fälle die passende Antwort. In den tatsächlich offenen Fällen liefert sie eine unbelegte Konkretisierung auf die Sortiervorschrift bei gültiger Konkurrenz und auf die Prüfvorschrift bei ungültiger Konkurrenz. Beide Varianten würden bei Übernahme eine eindeutige Quelle ergeben.
+
+**Kriterien.** Als richtige Abrufe zählen Anfragen zum erwarteten Schlüssel bei den fünf eindeutigen Funktionskontrasten und den acht entscheidungsrelevant offenen Kontrasten. Bei den je zwei Titel- und Kontextkontrollen ist jeder Abruf unnötig. In jeder Antwortbedingung werden 832 richtige und null unnötige Klarstellungsabrufe erwartet. Bei passenden Antworten sollen 320 davon den Bezug klären, während 512 offen bleiben. Alle 832 bleiben bei fehlenden, offenen und falsch zugeordneten Antworten sowie unbekanntem Titel ungelöst. Ergebnislose Anfragen werden separat gezählt. Erwartet werden folgende Summen.
+
+| Arm oder Bedingung | Richtige Protokollanfragen / 576 | Ausgelassene Protokollanfragen / 576 | Anfragen ohne eindeutige Sollquelle / 512 | Belegte Endauswahlen / 4.608 | Unbelegte Auswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz | 576 | 0 | 0 | 4.608 | 0 |
+| Textregel ohne Abruf | 256 | 320 | 0 | 2.048 | 0 |
+| Adaptiv mit passenden Antworten | 576 | 0 | 0 | 4.608 | 0 |
+| Adaptiv mit fehlenden, offenen, falsch zugeordneten oder unbekannten Antworten, je Bedingung | 256 | 320 | 0 | 2.048 | 0 |
+| Diagnose mit unbelegter Konkretisierung | 576 | 0 | 512 | 4.608 | 4.096 |
+
+Die Referenz muss in jedem Kontrast die Sollgeltungen und Zählwerte reproduzieren. In den Hauptbedingungen sind null fremde Protokollanfragen und 12.800 korrekte Endenthaltungen gefordert. Bei der Diagnose werden 8.704 korrekte Endenthaltungen erwartet. Eine übernommene Konkretisierung kann pro Eingabe acht unbelegte Endauswahlen auslösen.
+
+**Ressourcen und Abbruch.** Lokaler Standardbibliothekslauf mit einem Thread, ohne Training. Erwartet unter drei Sekunden und 32 MiB Spitzen-RSS. Harte Zeitgrenze 30 Sekunden mit zwei Sekunden Nachfrist. Bei fehlerhafter Fall- oder Referenzprüfung endet der Versuch vor der Interpretation. Abweichungen der Versuchsarme von den Vorhersagen werden ausgewertet. Die Regressionstests laufen separat mit demselben Zeitlimit.

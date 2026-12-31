@@ -26,7 +26,7 @@ Das Audit zu Alternativebenen prüfte elf Satzkontraste mit 704 Eingaben und vie
 
 ## Nächster konkreter Schritt
 
-Prüfe, ob ein einmaliger lokaler Abruf einer Klarstellung zum Ausnahmebezug sichere zusätzliche Auswahlen ermöglicht. Verwende vorgegebene Klauseln und Geltungsdaten sowie vollständige, fehlende, kontextfremde und weiterhin offene Antworten. Vergleiche mit Enthaltung ohne Abruf und mit einer strukturierten Referenz. Miss richtige und unnötige Anfragen sowie belegte und unbelegte Endauswahlen. Der frühere [Geltungsabruf](reports/2026-12-31-rw-10-sortierbahn-geltungsabruf.md) liefert einen Vergleich für die Validierung der Antworten.
+Die [vorab festgelegte Prüfung zum Klarstellungsabruf](reports/2026-12-31-rw-10-sortierbahn-klarstellungsabruf.md) vergleicht eine strukturierte Referenz, eine vorsichtige Textregel und einen einmaligen, gezielten Abruf des Ausnahmebezugs. Geplant sind 1.088 Eingaben mit je 16 Protokollwelten. Als Fehlerkontrollen dienen fehlende, weiterhin offene, falsch zugeordnete und inhaltlich unbelegte Antworten. Nächster Schritt ist die Implementierung und Ausführung mit einem Thread und einer Zeitgrenze von 30 Sekunden. Es liegen noch keine Messergebnisse vor.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
