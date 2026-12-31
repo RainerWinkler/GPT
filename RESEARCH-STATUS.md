@@ -6,6 +6,10 @@ Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
 RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbeschaffung und Belegbewertung ein Modell in der Größenordnung von RW‑7 (11,29 Mio. Parameter) übernehmen kann. Für die kontrollierten Eingabeformate löst die Parser-Regel alle vollständigen Aufgaben. Die beiden bisherigen Lernpiloten verfehlten ihre Kriterien für Methodenlernen.
 
+## Laufender Versuch
+
+Der [Freitexttransfer zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-geltungsfreitext.md) prüft explizite Beschränkungen, Ausnahmen und fehlende Angaben. Die Auswertung vergleicht annotierte Geltung mit drei Textarmen, die unbekannte Sätze oder Quellen unterschiedlich behandeln. Geplant sind getrennte Entwicklungs- und Testfamilien mit festen Signalbindungen, höchstens 30 Sekunden je Aufruf und ohne Training. Regeln und Kriterien werden vor dem Test im KEKS-Checkpoint festgehalten. Ergebnisse stehen aus.
+
 ## Letzter abgeschlossener Versuch
 
 Das [Audit zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-quellengeltung.md#ergebnis-auf-keks) kreuzte die Geltung zweier widersprüchlicher Handbuchvermerke mit Trefferreihenfolge, Signalbelegung und Kennungsrichtung. Auf 64 Eingaben mit je 16 Protokollwelten erreichten Geltungsregel und annotierte Referenz 256/256 belegte Auswahlen und 768/768 Enthaltungen. Die erste Fundstelle erreichte 128 belegte und 32 zufällig richtige Auswahlen über eine ungültige Quelle. Bei 32 Eingaben ohne eindeutige Quelle stellte sie eine Anfrage. Die Signalbindung und die Geltungsfelder waren strukturiert vorgegeben. Checkpoint vor dem Lauf `1633573`, ein Thread, 0,07 s und 19.968 KiB Spitzen-RSS. Alle 23 Sortierbahn- und 14 Wordform-Tests bestanden. [Testbefehle und Messwerte](reports/2026-12-31-rw-10-sortierbahn-quellengeltung.md#regressionsprüfung)
