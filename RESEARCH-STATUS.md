@@ -8,12 +8,13 @@ RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbescha
 
 ## Letzter abgeschlossener Versuch
 
-Der [Einzelabruf aus dem Signalprotokoll](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#ergebnis-auf-keks) kreuzte 64 neue Vermerke mit je 16 Protokollwelten. Die strukturierte Zuordnung traf 1.024/1.024 Anfragen und 512/512 belegte Auswahlen, die erste Erwähnung im Text 512/1.024 und 256/512, die erste Erwähnung im Kennungsabschnitt 768/1.024 und 384/512. Vorangestellte Klammerangaben lenkten auch die Abschnittsregel in allen 256 Fällen auf das falsche Signal. Alle Arme trafen 512/512 Enthaltungen. Der Signalabgleich verhinderte falsche Kennungen. Regeln und Kriterien stehen in `bec29c6`. Ein Thread, 0,07 s, 20.352 KiB Spitzen-RSS, kein Training.
+[Signalbindung bei gleichen Zeitwörtern](reports/2026-12-31-rw-10-sortierbahn-signalbindung.md#ergebnis-auf-keks) kreuzte 96 Vermerke in 48 Gegenpaaren mit je 16 Protokollwelten. Die strukturierte Referenz traf 1.536/1.536 Anfragen und 768/768 belegte Auswahlen. Die erste Erwähnung traf 768/1.536 und 384/768. Erste Zeitangabe ohne Klammern und Bindung an den Freigabesatz trafen je 1.024/1.536 und 512/768. Die Satzregel gewann 256 passende Anfragen bei separater vorangestellter Wartung und verlor 256 bei nachgestellter Wartung im selben Satz. Sie ließ 512 Anfragen aus und machte null Fremdanfragen. Alle Arme trafen 768/768 Enthaltungen. Checkpoint vor dem Lauf `369e472`. Ein Thread, 0,08 s, 19.840 KiB Spitzen-RSS, kein Training.
 
-Die [Regression](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#regressionsprüfung) bestätigte den früheren Signalvergleich sowie 23 Sortierbahn- und 14 Wordform-Tests.
+Die [Regression](reports/2026-12-31-rw-10-sortierbahn-signalbindung.md#regressionsprüfung) reproduzierte den Einzelabruf und bestätigte 23 Sortierbahn- sowie 14 Wordform-Tests.
 
 ## Vergleichsgrundlage
 
+- Der [Einzelabruf](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#ergebnis-auf-keks) fand 1.024/1.024 passende Anfragen bei strukturierter Zuordnung, 512/1.024 bei erster Erwähnung im Text und 768/1.024 bei erster Erwähnung im Kennungsabschnitt. Vorangestellte Klammern lenkten auch die Abschnittsregel in allen 256 Fällen auf das Wartungssignal.
 - Im [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#ergebnis-auf-keks) löste die strukturierte Regel bei vorgegebenen Beobachtungen 128/128 Auswahlen und 256/256 Enthaltungen. Ohne Signalabgleich löste sie alle belegten Auswahlen und wählte in 128/128 Fremdsignal-Kontrollen unbegründet. Drei Textregeln ohne Beobachtung zeigten keinen belegten Wechsel.
 - In der [Zeitbezug-Prüfung](reports/2026-12-31-rw-10-sortierbahn-zeitbezug.md#ergebnis-auf-keks) traf die strukturierte Referenz bei 200 Vermerken 64/64 Auswahlen und 136/136 Enthaltungen. Die Teilung an `und` löste 8/8 Gegenpaare mit sofortiger und verweigerter Freigabe und 0/8 mit verneinter Endgrenze und verweigerter Freigabe. Bei unbekanntem Beginn traf sie 32/72 unbelegte Auswahlen.
 - Die [Prüfung der Prädikatbindung](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#transferergebnis-auf-keks) umfasste 16 Entscheidungen aus 14 Vermerken mit gegenläufigen Freigabe- und Registerwerten. Die Teilung an `und` löste 4/4 Gegenpaare und traf 8/8 Enthaltungen. Die Nachbarschaftsregel löste 2/2 direkte Gegenpaare und 0/2 mit drei Zwischenwörtern.
@@ -26,7 +27,7 @@ Die [Regression](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#regressions
 
 ## Nächster konkreter Schritt
 
-Der [Versuch zur Signalbindung](reports/2026-12-31-rw-10-sortierbahn-signalbindung.md#festlegung-vor-dem-versuch) ist definiert und steht zur Ausführung bereit. In 48 Gegenpaaren mit vertauschten Signalnamen nutzen Wartung und Freigabe dieselben Zeitwörter. Die strukturierte Referenz und drei Rohtextregeln wählen je höchstens eine Anfrage. Die Satzregel soll getrennte Aussagen besser zuordnen und bei zwei zeitlichen Signalen im selben Satz die Anfrage auslassen. Nächster Schritt ist der dokumentierte Ein-Thread-Lauf mit 30 Sekunden Zeitgrenze, danach die Auswertung getrennt nach Anfragen und Entscheidungen.
+Einen frischen Satz koordinierter Vermerke für den Vergleich einer Teilsatzregel mit der Satzregel vorbereiten. Die Reihenfolge von Wartung und Freigabe sowie echte Teilsatzgrenzen und Vorkommen von `und` oder Kommas innerhalb derselben Aussage unabhängig variieren. Die strukturierte Referenz beibehalten, passende und fremde Anfragen vor den Endentscheidungen auswerten. Vorab festlegen, welche Transferfehler einen Modellvergleich begründen würden.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
