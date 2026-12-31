@@ -20,7 +20,7 @@ Der [gezielte Geltungsabruf](reports/2026-12-31-rw-10-sortierbahn-geltungsabruf.
 
 ## Nächster konkreter Schritt
 
-Prüfe die Grenze des bisherigen Schlüsselvergleichs bei zwei Revisionen derselben Quelle. Ergänze im [Versuch zum Geltungsabruf](rw10_sorter_source_scope_lookup_audit.py) für beide Ausnahme-Layouts eine aktuelle und eine veraltete, inhaltlich gegensätzliche Geltungsantwort mit identischer Quellkennung und identischem Auftragskontext. Die Trefferliste gibt die verwendete Quellenrevision unabhängig von der Antwort vor. Vergleiche mit höchstens einem Geltungsabruf pro Eingabe die bisherige Prüfung, eine Prüfung mit zusätzlicher Übereinstimmung der Revision und die strukturierte Referenz. Sichere die Sollentscheidungen vor der Ausführung und behalte fehlende Angaben und Konflikte als Kontrollen. Erfolg bedeutet belegte Auswahlen bei aktueller Revision und null unbelegte Auswahlen bei veralteter Revision. Die Fälle ohne Versionsangabe bleiben ein eigener Enthaltungskontrollfall. Ein Thread, lokale Testdaten und ein enger Zeitrahmen genügen.
+Der [Revisionsversuch](reports/2026-12-31-rw-10-sortierbahn-geltungsrevision.md#festlegung-vor-dem-versuch) ist vorab spezifiziert. Implementiere und prüfe die dort festgelegten sechs Layouts mit aktuellen, veralteten, unversionierten und fehlenden Geltungsantworten. Verwende den [bisherigen Geltungsabruf](rw10_sorter_source_scope_lookup_audit.py) für Schlüsselprüfung und Auswertung weiter. Die Sollwerte sind dokumentiert, der Lauf steht aus. Ein Thread und 30 Sekunden Zeitgrenze genügen.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
