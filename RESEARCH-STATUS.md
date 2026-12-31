@@ -22,7 +22,7 @@ Die [eingefrorene Handbuchregel](reports/2026-12-31-rw-10-sortierbahn-handbuchre
 
 ## Nächster konkreter Schritt
 
-Zwei widersprüchliche Zuordnungen mit gleichem Vokabular vorgeben, nur ihren Freigabevermerk variieren und die Reihenfolge kreuzen. Erste Zuordnung, zweite Zuordnung und offene Freigabe unabhängig annotieren. Feste erste und letzte Auswahl, eine eingefrorene Freigabemarker-Regel und eine strukturierte Referenz an frischen Formulierungsfamilien vergleichen. So lässt sich der mögliche Nutzen eines Lernarms für Geltungsentscheidungen getrennt von neuen Bedingungswörtern prüfen. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert. [Versuchsableitung](reports/2026-12-31-rw-10-sortierbahn-handbuchregeln.md#nächster-vergleich)
+Die Recovery-Prüfung hat die vorherige Übergabe anhand von `f43fdce`, den eingefrorenen Fällen und der Ergänzung zur lokalen Tokenizer-Kopie in `5337c2a` bestätigt. Die [Entwicklungsprüfung zur Freigabe](reports/2026-12-31-rw-10-sortierbahn-freigabe.md#entwicklungsprüfung) ist abgeschlossen. Markerregel und strukturierte Referenz lösten je 576/576 gültige Wiederholungen und enthielten sich bei 576/576 offenen Wiederholungen vor dem Abruf. Feste erste und letzte Auswahl lösten je 288/576 gültige Wiederholungen und lösten je 576 unberechtigte Abrufe aus. Als Nächstes die geprüfte Regel per lokalem Checkpoint einfrieren, dann vier frische Formulierungsfamilien vor dem Lauf annotieren und prüfen. Zuordnungen werden strukturiert übergeben. Reihenfolge und Kanalbelegung werden unabhängig gekreuzt. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
