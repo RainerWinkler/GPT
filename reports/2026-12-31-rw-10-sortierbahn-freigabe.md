@@ -25,3 +25,15 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 ```
 
 Markerregel und strukturierte Referenz trafen alle 16/16 eindeutigen Entscheidungen und alle 8/8 Enthaltungen über beide Entwicklungsfamilien und ihre Kreuzungen. Pro Format sind das 8 eindeutige und 4 offene Kombinationen. Beide Arme lösten alle 576/576 gültigen Weltwiederholungen mit einem richtigen Abruf, enthielten sich bei Ausfall und Fremdkanal je 576/576-mal und ließen alle 576/576 offenen Weltwiederholungen ohne Abruf. Feste erste und letzte Auswahl lösten jeweils 288/576 gültige Wiederholungen, riefen in den übrigen 288 einen anderen Kanal ab und lösten je 576 unberechtigte Abrufe bei offenen Vermerken aus. Die festgelegten Entwicklungskriterien sind erfüllt. Der Lauf dauerte 0,07 s bei 15.360 KiB Spitzen-RSS.
+
+## Frische Prüfung vor dem Lauf
+
+Checkpoint `57f9214f` friert die Markerregel ein. Die [zwölf neuen Freigabevermerke mit Sollwerten](../rw10_sorter_release_transfer.py) wurden danach aus dem Wortlaut annotiert. Dieselbe Instanz implementierte die Regel und formulierte die Fälle. Die Annotationen stehen vor der ersten Anwendung fest. Die vier Familien prüfen umgeordnete Einzelstatus mit doppelt erteilter Freigabe als offenem Fall, zeitliche Ablösung, ein irreführendes Freigabefeld im Musterformular und Freigabe in Verbindung mit einer ähnlich formulierten Verneinung.
+
+Pro Familie entstehen 8 eindeutige und 4 offene Kombinationen. Bei einer eindeutigen Freigabe wird nur mit der ihr entsprechenden latenten Verdrahtung geprüft. Bei offenen Freigaben werden beide möglichen Verdrahtungen geprüft. Pro Familie ergeben sich so je 192 Train- und 96 Dev-Wiederholungen für eindeutige und offene Fälle. „Train“ und „Dev“ bezeichnen die vorhandenen Sensorpaar-Splits. Alle zwölf Vermerke sind in beiden Welt-Splits frisch.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_release_transfer.py
+```
