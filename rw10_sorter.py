@@ -39,11 +39,16 @@ class Decision:
         return None
 
 
-def _exit_for(rule: Rule, ball: Ball, position: Position) -> Exit:
+def normal_exit(rule: Rule, ball: Ball) -> Exit:
     goes_left = ball.color == "red" if rule == "color" else ball.size == "small"
-    if position == "B":
-        goes_left = not goes_left
     return "left" if goes_left else "right"
+
+
+def _exit_for(rule: Rule, ball: Ball, position: Position) -> Exit:
+    exit = normal_exit(rule, ball)
+    if position == "normal":
+        return exit
+    return "right" if exit == "left" else "left"
 
 
 def decide(

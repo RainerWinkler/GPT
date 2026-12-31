@@ -4,7 +4,7 @@ State: ready
 
 Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
-Der erste RW‑10-Sortierbahn-Pilot ist abgeschlossen. Die strukturierte Regelreferenz erfüllt die vorab festgelegten Kriterien in allen acht Verläufen derselben Fallfamilie. Vier Verläufe lösen Regel und Zielausgang auf, vier bleiben korrekt offen. Beide gleichwertigen Normalproben wurden erkannt, die Umkehrung in Stellung B wurde geprüft. [Versuchsprotokoll und Befund](reports/2026-12-31-rw-10-sortierbahn.md) · [Referenz](rw10_sorter.py) · [Prüfer](test_rw10_sorter.py)
+Die strukturierte Prüfung der RW‑10-Sortierbahn mit zwei unabhängigen Klappen ist abgeschlossen. Die beobachtungsabhängige Strategie löst mit zwei Aktionen alle 8 vollständigen Welten. Jede der 6 festen Zweierfolgen löst 4 von 8. Vier Ausfallverläufe und die acht Kontrollen ohne Probenzugriff bleiben begründet offen. Es gab keine falsche Vorhersage. [Protokoll und Resultate](reports/2026-12-31-rw-10-sortierbahn-kalibrierung.md) · [Simulator](rw10_sorter_calibration.py) · [Unabhängiger Prüfer](test_rw10_sorter_calibration.py)
 
 ## Bisherige Erkenntnisse
 
@@ -17,21 +17,18 @@ Der erste RW‑10-Sortierbahn-Pilot ist abgeschlossen. Die strukturierte Regelre
 
 ## Letzter Lauf und nächstes Arbeitspaket
 
-Der Pilot lief mit `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 30s .venv/bin/python -B -m unittest -v test_rw10_sorter`. Beide Läufe bestanden die zwei Testmethoden einschließlich acht Untertests. Der Prüfer verwendet handberechnete Sollwerte, und die Referenz entscheidet anhand sichtbarer Eingaben. Im Pilot wurden weder ein Modell trainiert noch Durchsatz oder Speicherbedarf gemessen.
+Der letzte [Prüflauf](reports/2026-12-31-rw-10-sortierbahn-kalibrierung.md#ergebnis-auf-keks) bestand alle 8 Testmethoden, darunter 2 Regressionstests aus dem [ursprünglichen Pilot](reports/2026-12-31-rw-10-sortierbahn.md). Die Suite brauchte einschließlich Prozessstart 0,05 s bei 15,38 MiB Spitzen-RSS. Die vorab [handberechnete Solltabelle](reports/2026-12-31-rw-10-sortierbahn-folge.md#handberechnete-sollwerte) bestätigt Zielausgänge und fehlende Auflösbarkeit. Die Ausfälle wurden auch bei umgekehrter Aufrufposition geprüft. Ein Modell war an diesem Lauf nicht beteiligt.
 
 Der CPU-Vergleich bestand alle 14.007 Suiten. Der Einzelaufruf dauerte im Median 42,14 ms. Im laufenden Prozess waren es 0,1250 ms je Suite (8.002 Suiten/s), bei bis zu 14,0 MiB Spitzen-RSS. Die Suiten wiederholen dieselben acht Pilotverläufe. [Befehl, Messwerte und Auswertung](reports/2026-12-31-rw-10-sortierbahn-folge.md#messergebnis-auf-keks)
 
-Die [zurückgehaltene Fallgruppe mit zwei Kalibrierungen](reports/2026-12-31-rw-10-sortierbahn-folge.md#zurückgehaltene-fallgruppe-mit-zwei-kalibrierungen) ist auf Papier ausgearbeitet. Bei zwei Aktionen löst `N → R` oder `N → L` je nach Beobachtung 8 von 8 vollständigen Welten. Jedes feste Zweierpaar löst 4 von 8 bei null falschen Vorhersagen. Vier zusätzliche Verläufe prüfen Enthaltung nach fehlender Übermittlung. Diese Werte sind Sollwerte für die nächste Implementierung.
-
-**Nächster konkreter Schritt.** Die neue Regelvariante lokal als kleinen strukturierten Simulator mit unabhängiger Solltabelle umsetzen. Vorab Laufgrenze und Erfolgskriterien dokumentieren. Alle acht vollständigen Welten, sechs festen Zweierfolgen, vier Ausfallverläufe und die Kontrolle ohne Probe prüfen. Referenz und Prüfer des ursprünglichen Piloten als Vergleich heranziehen. Die neue Familie samt Varianten vom Training fernhalten. Erst nach bestandener strukturierter Prüfung einen Modellversuch mit eigener Hypothese und Ressourcengrenze planen.
+**Nächster konkreter Schritt.** Prüfe, welcher bereits lokal vorhandene eingefrorene Checkpoint für kurze Eingaben und ein eindeutiges Aktionsformat geeignet ist. Protokolliere dann einen kleinen CPU-Inferenzvergleich derselben Fälle mit eigener Probenwahl und mit bereits vorgelegtem relevantem Verlauf. Zähle Folgeprobe, Schlussfolgerung und Enthaltung getrennt und lege Erfolgskriterien, Parser-Regel als zusätzliche Vergleichslinie und Zeitgrenze vorab fest. Die Familie samt Varianten bleibt vom Training ausgeschlossen. Wenn kein passender Checkpoint lokal verfügbar ist, entwickle zunächst unabhängig davon das Auswertungsformat und die Parser-Vergleichslinie mit handgeschriebenen Ausgaben.
 
 ## Offene Fragen
 
-- Reproduzieren Simulator und unabhängiger Prüfer die handberechnete Lücke zwischen bedingter und fester Probenwahl, einschließlich Enthaltung bei fehlender Übermittlung?
 - Kann ein kleines Modell die passende Informationsquelle selbst wählen, den gefundenen Beleg korrekt deuten und bei fehlender Auflösung begründet offenlassen? Ein Vergleich mit bereits vorgelegtem Beleg hilft, Fehler beim Abruf von Fehlern bei der Auswertung zu unterscheiden. Der spätere Dokumentenversuch bietet dafür einen zweiten Anwendungsfall. [RW‑10-Bericht zum Methodenlernen](reports/2026-12-30-rw-10-methodenlernen.md)
-- Wie viel bringen lokales Gedächtnis, eigene Interaktion und Gewichtsänderungen jeweils? Diese Frage folgt nach der validierten Basisprüfung. Offline-Inferenz und spätere Anpassung auf dem konkreten T16 brauchen eigene Messungen. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
+- Wie viel bringen lokales Gedächtnis, eigene Interaktion und Gewichtsänderungen jeweils? Ein späterer Test mit erst nach dem Einfrieren festgelegten Fakten kann die Verwendung von Laufzeitbelegen gezielt prüfen. Offline-Inferenz und spätere Anpassung auf dem konkreten T16 brauchen eigene Messungen. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
 - Für geplante Weiterläufe sind der KEKS-Zeittrigger, die Wiederaufnahme des Status und die Durchsetzung der Budgets noch zu klären. Ein konkretes Wochenbudget und ein verifizierter Zugriff auf Nutzungsdaten stehen noch aus. [KEKS-Betriebsentwurf](research_plans/2026-12-31-keks-forschungsbetrieb.md)
 
 ## Entscheidungen des Menschen
 
-Für die strukturierte Prüfung der Fallgruppe ist keine Entscheidung erforderlich.
+Für den nächsten lokalen Arbeitsschritt ist keine Entscheidung erforderlich.

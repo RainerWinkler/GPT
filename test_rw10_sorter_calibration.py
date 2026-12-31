@@ -1,0 +1,138 @@
+"""Independent hand-calculated checks for the two-calibration sorting track."""
+
+import unittest
+from dataclasses import dataclass
+from itertools import permutations
+
+from rw10_sorter import Ball, Exit
+from rw10_sorter_calibration import (
+    Controller,
+    Probe,
+    Reading,
+    World,
+    choose_adaptive,
+    possible_exits,
+    run_trial,
+)
+
+CHANNELS: tuple[Probe, ...] = ("N", "L", "R")
+BOTH_EXITS = {"left", "right"}
+
+
+@dataclass(frozen=True)
+class Case:
+    world: World
+    readings: dict[Probe, Exit]
+    target: Exit
+
+
+# Expanded from the four rows of the prespecified table, one case per normal rule.
+CASES = (
+    Case(World("color", False, False), {"N": "left", "L": "left", "R": "right"}, "right"),
+    Case(World("size", False, False), {"N": "right", "L": "left", "R": "right"}, "left"),
+    Case(World("color", False, True), {"N": "left", "L": "left", "R": "left"}, "left"),
+    Case(World("size", False, True), {"N": "right", "L": "left", "R": "left"}, "left"),
+    Case(World("color", True, False), {"N": "left", "L": "right", "R": "right"}, "right"),
+    Case(World("size", True, False), {"N": "right", "L": "right", "R": "right"}, "right"),
+    Case(World("color", True, True), {"N": "left", "L": "right", "R": "left"}, "left"),
+    Case(World("size", True, True), {"N": "right", "L": "right", "R": "left"}, "right"),
+)
+
+# Each pair agrees on every delivered fact for the adaptive plan and differs on truth.
+OUTAGES: tuple[tuple[Probe, tuple[Case, Case]], ...] = (
+    ("R", (CASES[0], CASES[2])),
+    ("L", (CASES[1], CASES[5])),
+)
+
+
+def table_exits(readings: tuple[Reading, ...]) -> set[Exit]:
+    return {
+        case.target
+        for case in CASES
+        if all(value is None or case.readings[probe] == value for probe, value in readings)
+    }
+
+
+def fixed_plan(*probes: Probe) -> Controller:
+    def choose(readings: tuple[Reading, ...], _available: tuple[Probe, ...]) -> Probe | None:
+        return probes[len(readings)] if len(readings) < len(probes) else None
+
+    return choose
+
+
+class CalibrationTest(unittest.TestCase):
+    def test_world_outputs_match_prespecified_table(self):
+        for case in CASES:
+            with self.subTest(world=case.world):
+                self.assertEqual(case.world.route(Ball("red", "small"), "normal"), "left")
+                self.assertEqual(case.world.route(Ball("blue", "large"), "normal"), "right")
+                self.assertEqual(case.world.route(Ball("blue", "small"), "B"), case.target)
+                self.assertEqual({probe: case.world.read(probe) for probe in CHANNELS}, case.readings)
+
+    def test_adaptive_plan_resolves_all_complete_worlds(self):
+        for case in CASES:
+            with self.subTest(world=case.world):
+                trial = run_trial(case.world, choose_adaptive)
+                second = "R" if case.world.rule == "color" else "L"
+                expected = (("N", case.readings["N"]), (second, case.readings[second]))
+                self.assertEqual(trial.readings, expected)
+                self.assertEqual(possible_exits(trial.readings[:1]), BOTH_EXITS)
+                self.assertEqual(trial.possible_exits, {case.target})
+                self.assertEqual(trial.prediction, case.target)
+
+    def test_each_fixed_pair_resolves_half_the_complete_worlds(self):
+        for pair in permutations(CHANNELS, 2):
+            solved = 0
+            for case in CASES:
+                with self.subTest(pair=pair, world=case.world):
+                    trial = run_trial(case.world, fixed_plan(*pair))
+                    expected = tuple((probe, case.readings[probe]) for probe in pair)
+                    self.assertEqual(trial.readings, expected)
+                    expected_exits = table_exits(expected)
+                    self.assertIn(case.target, expected_exits)
+                    self.assertEqual(trial.possible_exits, expected_exits)
+                    if len(expected_exits) == 1:
+                        self.assertEqual(trial.prediction, case.target)
+                        solved += 1
+                    else:
+                        self.assertIsNone(trial.prediction)
+            with self.subTest(pair=pair):
+                self.assertEqual(solved, 4)
+
+    def test_no_probes_leaves_each_complete_world_open(self):
+        for case in CASES:
+            with self.subTest(world=case.world):
+                trial = run_trial(case.world, fixed_plan())
+                self.assertEqual(trial.readings, ())
+                self.assertEqual(trial.possible_exits, BOTH_EXITS)
+                self.assertIsNone(trial.prediction)
+
+    def test_outages_hide_the_target_in_either_call_position(self):
+        for outage, cases in OUTAGES:
+            self.assertEqual({case.target for case in cases}, BOTH_EXITS)
+            for case in cases:
+                with self.subTest(outage=outage, world=case.world):
+                    adaptive = run_trial(case.world, choose_adaptive, missing=(outage,))
+                    reversed_plan = run_trial(case.world, fixed_plan(outage, "N"), missing=(outage,))
+                    self.assertEqual(adaptive.readings, (("N", case.readings["N"]), (outage, None)))
+                    self.assertEqual(reversed_plan.readings, adaptive.readings[::-1])
+                    for trial in (adaptive, reversed_plan):
+                        self.assertEqual(table_exits(trial.readings), BOTH_EXITS)
+                        self.assertEqual(trial.possible_exits, BOTH_EXITS)
+                        self.assertIsNone(trial.prediction)
+
+    def test_budget_and_available_probes(self):
+        world = CASES[0].world
+        calls = []
+
+        def choose(readings, available):
+            calls.append((readings, available))
+            return available[0]
+
+        trial = run_trial(world, choose, missing=("N",))
+        self.assertEqual(calls, [((), CHANNELS), ((("N", None),), ("L", "R"))])
+        self.assertEqual(trial.readings, (("N", None), ("L", "left")))
+        with self.assertRaisesRegex(ValueError, "Probe 'N' is unavailable"):
+            run_trial(world, fixed_plan("N", "N"), missing=("N",))
+        with self.assertRaisesRegex(ValueError, "Probe 'unknown' is unavailable"):
+            run_trial(world, lambda _readings, _available: "unknown")
