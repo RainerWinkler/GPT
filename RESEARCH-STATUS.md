@@ -23,7 +23,7 @@ Das [Audit zu eingebetteten Ausnahmen](reports/2026-12-31-rw-10-sortierbahn-eing
 
 ## Nächster konkreter Schritt
 
-Prüfe in einem kleinen Versuch die Bindung der Ausnahme an die Vorschrift. Gib Klauselgrenzen vor und variiere den Bezug mit klaren Wiederaufnahmen, konkurrierenden Vorschriften und unzureichenden Verweisen in frischen Satzfamilien. Vergleiche eine einfache Regel für Bezugsgegenstände mit annotierten Kandidatenmengen. Wenn alle zulässigen Bezüge im Auftragskontext dieselbe Geltung ergeben, soll die Regel diesen Wert liefern. Bei unterschiedlichen Ergebnissen soll sie die Geltung offenlassen. Miss je Familie falsche und ausgelassene Anfragen sowie belegte und unbelegte Endauswahlen. Der Abstand zur strukturierten Referenz liefert die Grundlage für die Entscheidung über einen Lernvergleich.
+Der [Versuch zum Ausnahmebezug](reports/2026-12-31-rw-10-sortierbahn-ausnahmebezug.md) ist festgelegt und im [Audit](rw10_sorter_exception_binding_audit.py) implementiert. Zwei neue Satzfamilien variieren ausdrückliche Titel, Positionsverweise, Funktionsumschreibungen und offene Bezüge. Klauselgrenzen, Auftrags- und Ausnahmebereich sind vorgegeben. Führe das Audit mit dem dokumentierten Befehl aus, prüfe die strukturierte Referenz und vergleiche die Regelarme mit den vorab festgelegten Zählwerten. Für diesen Versuch liegt noch kein Ergebnis vor.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
