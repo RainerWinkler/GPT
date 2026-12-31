@@ -6,6 +6,10 @@ Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
 RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbeschaffung und Belegbewertung ein Modell in der Größenordnung von RW‑7 (11,29 Mio. Parameter) übernehmen kann. Für die kontrollierten Eingabeformate löst die Parser-Regel alle vollständigen Aufgaben. Die beiden bisherigen Lernpiloten verfehlten ihre Kriterien für Methodenlernen.
 
+## Vorbereitet zur Ausführung
+
+Der [Einschubversuch](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#festlegung-vor-dem-versuch) ist festgelegt und implementiert. Er vergleicht das eingefrorene Verbfenster mit einer Regel für Klammer- und Gedankenstricheinschübe sowie der strukturierten Referenz. 160 Vermerke prüfen zwei Familien, fünf Satzformen und beide Reihenfolgen der Signale. Sollwerte, Ressourcen und Reproduktion stehen im Bericht. Die Messung steht aus.
+
 ## Letzter abgeschlossener Versuch
 
 [Transfer mit finiten Verben](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md#ergebnis-auf-keks) kreuzte 1.152 Vermerke in 576 Signal-Gegenpaaren mit je 16 Protokollwelten. Die Referenz und das Verbfenster trafen je 18.432/18.432 Anfragen und 9.216/9.216 belegte Auswahlen. Die Regel für feste Anfangstypen traf 12.288 Anfragen und ließ bei anderem Vorfeld jede Anfrage aus. Auf der schwierigen Kombination aus Innenmarker und abweichendem Teilsatzanfang verfehlte sie je Aussagefolge 144/288 Vermerke, das Verbfenster 0/288. Die Schwelle für einen Modellvergleich lag bei 72/288 Fehlern in beiden Folgen. Alle Arme trafen sämtliche Enthaltungen. Checkpoint vor dem Lauf `1bc1d0e`, ein Thread, 0,33 s, 22.016 KiB Spitzen-RSS.
@@ -23,7 +27,7 @@ Die [Regressionsprüfung](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md#re
 
 ## Nächster konkreter Schritt
 
-Für einen frischen Transfer handgeschriebene Signal-Gegenpaare mit eingebetteten Wartungshinweisen und gleichrangigen Hauptsätzen vorbereiten. Prüfen, ob ein finites Verb sowohl an einer echten Grenze als auch im eingebetteten Hinweis das Verbfenster auslöst und die Signalwahl verändert. Die Freigabe und das Sollsignal vorab festlegen. Das eingefrorene Verbfenster, eine einfache Regel zur Abgrenzung klar markierter Einbettungen und die strukturierte Referenz vergleichen. Getrennt nach Einbettung und Aussagefolge auswerten. Bisher waren alle geprüften Satzanfänge höchstens vier Wörter lang und die Aufzählungen enthielten kein finites Verb.
+Den vorbereiteten Einschubversuch mit [dem dokumentierten Befehl](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#reproduktion) ausführen. Fallintegrität und strukturierte Referenz zuerst prüfen. Anschließend Fehlanfragen und ausgelassene Anfragen je Form und Signalreihenfolge auswerten und die Folgerung für einen späteren Modellvergleich festhalten.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
