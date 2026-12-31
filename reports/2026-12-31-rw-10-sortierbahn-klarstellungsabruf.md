@@ -23,3 +23,50 @@
 Die Referenz muss in jedem Kontrast die Sollgeltungen und Zählwerte reproduzieren. In den Hauptbedingungen sind null fremde Protokollanfragen und 12.800 korrekte Endenthaltungen gefordert. Bei der Diagnose werden 8.704 korrekte Endenthaltungen erwartet. Eine übernommene Konkretisierung kann pro Eingabe acht unbelegte Endauswahlen auslösen.
 
 **Ressourcen und Abbruch.** Lokaler Standardbibliothekslauf mit einem Thread, ohne Training. Erwartet unter drei Sekunden und 32 MiB Spitzen-RSS. Harte Zeitgrenze 30 Sekunden mit zwei Sekunden Nachfrist. Bei fehlerhafter Fall- oder Referenzprüfung endet der Versuch vor der Interpretation. Abweichungen der Versuchsarme von den Vorhersagen werden ausgewertet. Die Regressionstests laufen separat mit demselben Zeitlimit.
+
+## Reproduktion
+
+Der Kriterien-Checkpoint `c43cc20` enthält die Festlegung vor der Implementierung. Das [Versuchsskript](../rw10_sorter_exception_lookup_audit.py) erzeugt und prüft die Fälle und die Antwortkanäle lokal. Es benötigt keinen Zufallsstartwert. Ausführung vom Repository-Stamm.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_exception_lookup_audit.py
+```
+
+## Ergebnis auf KEKS
+
+Die Fall- und Referenzprüfungen bestätigten 1.088 Eingaben, 544 Trefferreihenfolgepaare und 17.408 Protokollwelten pro Arm und Antwortbedingung. Die Prüfsumme über die geordneten Fälle, Annotationen und Antworten lautet `5010b8029f02474468739a539bd9266ab706854c02cc7ba7b901804367be23d8` (SHA-256). Der Lauf dauerte 0,43 s bei 23.012 KiB Spitzen-RSS.
+
+| Arm oder Bedingung | Richtige Protokollanfragen / 576 | Ausgelassene Anfragen / 576 | Anfragen ohne Sollquelle / 512 | Belegte Auswahlen / 4.608 | Korrekte Endenthaltungen / 12.800 | Unbelegte Auswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz | 576 | 0 | 0 | 4.608 | 12.800 | 0 |
+| Textregel ohne Abruf | 256 | 320 | 0 | 2.048 | 12.800 | 0 |
+| Adaptiv mit passenden Antworten | 576 | 0 | 0 | 4.608 | 12.800 | 0 |
+| Adaptiv bei fehlender oder weiter offener Antwort, je Bedingung | 256 | 320 | 0 | 2.048 | 12.800 | 0 |
+| Adaptiv bei fremder Quelle, Revision, Kontext, Klausel oder Ziel, je Bedingung | 256 | 320 | 0 | 2.048 | 12.800 | 0 |
+| Diagnose mit unbelegter Konkretisierung | 576 | 0 | 512 | 4.608 | 8.704 | 4.096 |
+
+Es gab in jeder Antwortbedingung 832 richtig gerichtete Klarstellungsabrufe, 256 Eingaben ohne Abruf und null ausgelassene oder unnötige Abrufe. Mit passender Antwort wurden 320 Bezüge geklärt und 512 blieben offen. Die fehlenden, offenen und fremden Antworten ließen je Bedingung alle 832 Bezüge offen. In der Diagnose übernahm die Regel alle 832 Konkretisierungen. Es gab in keinem Arm Anfragen an eine andere Quelle als die eindeutige Sollquelle und keine zufällig richtige Endauswahl über eine falsche Quelle. Die beobachteten Zählwerte entsprachen in jedem Kontrast den Vorhersagen.
+
+Ein Beispiel aus den Fällen mit offenem Bezug zeigt den Unterschied. Bei gültiger Konkurrenz kann die Ausnahme entweder die Rutschenordnung oder die Kantenordnung betreffen. Laut passender Antwort bleibt der Bezug offen. Eine konkretisierende Antwort nennt die Rutschenordnung mit passendem Schlüssel. Dadurch fällt der Ausnahmevermerk weg und die Konkurrenz erscheint als einzige anwendbare Quelle. Bei einer eindeutigen Signalbeobachtung entsteht eine unbelegte Auswahl. Bei ungültiger Konkurrenz erreicht eine unbelegte Festlegung auf die Kantenordnung denselben Effekt über den Ausnahmevermerk.
+
+Ein gezielter Abruf schloss hier die Lücke der Textregel vollständig, wenn die vorgegebenen Antworten korrekt waren. Über die Fallmischung kostete eine zusätzliche belegte Protokollanfrage im Mittel 2,6 Klarstellungsabrufe (832 zu 320). Der vollständige Schlüssel belegt die Zuordnung einer Antwort. Ihr Inhalt braucht einen eigenen Beleg. Die Revision und Klauselkennung waren vorgegeben, und der synthetische Antwortkanal lieferte pro Fall höchstens einen Eintrag. Die Aussage gilt damit für die Verwendung einer bereitgestellten Klarstellung unter kontrollierten Bedingungen.
+
+## Regressionsprüfung
+
+Die Wiederholung mit `PYTHONHASHSEED=1` reproduzierte Prüfsumme und Zählwerte in 0,43 s bei 23.024 KiB Spitzen-RSS. Alle 23 Sortierbahn-Tests und alle 14 Wordform-Vorschautests bestanden. Sie liefen in 0,08 s bzw. 0,05 s bei 16.256 bzw. 15.744 KiB Spitzen-RSS. Für beide Tests gelten die Umgebungsvariablen des Hauptlaufs.
+
+```bash
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Nächster Versuch
+
+Ein kleiner, unabhängig formulierter Transfer auf lokale Dokumente kann prüfen, ob eine mitgelieferte Belegstelle eine Konkretisierung rechtfertigt. Bei vorgegebener Quellenautorität und aktiver Revision sollten die Sollentscheidungen vor der Implementierung feststehen. Eine Klarstellung mit passendem Schlüssel und eindeutiger Belegstelle, eine bloße Wiederholung der Mehrdeutigkeit und zwei gleichrangige widersprüchliche Belegstellen bilden den Mindestvergleich. Der heutige Schlüsselvergleich liefert die Basislinie für Abdeckung und unbelegte Entscheidungen.
