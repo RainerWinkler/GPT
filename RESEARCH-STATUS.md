@@ -20,7 +20,7 @@ Die [Prüfung zu Wortabstand und Satzgrenzen](reports/2026-12-31-rw-10-sortierba
 
 ## Nächster konkreter Schritt
 
-Im [Versuch zur Prädikatbindung](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#entwicklungsprüfung) trafen beide neuen Regeln und die Referenz 22/22 Entwicklungsentscheidungen. Die Nachbarschaftsregel sucht direkt vor dem Statuswort, die zweite Regel auf derselben Seite von `und`. Nach Sicherung der Regeln frische Wortstellungsvarianten mit gleicher Satzzeichenfolge und gleichem Wortbestand pro Abschnitt sichern und auswerten. Paarerfolg und Enthaltung vor Abruf gemeinsam bewerten.
+Im [Versuch zur Prädikatbindung](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#entwicklungsprüfung) trafen beide neuen Regeln und die Referenz 22/22 Entwicklungsentscheidungen. Die Regeln sind in `8401c7d` gesichert. Die [festgelegten Transfervermerke](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#transfer-vor-der-auswertung) unterscheiden sich durch die Position von `nicht` bei gleichem Wortbestand je Abschnitt. Als Nächstes Fälle kontrollieren und Paarerfolg und Enthaltung vor dem Abruf auswerten.
 
 ## Offene Fragen und Entscheidungen des Menschen
 

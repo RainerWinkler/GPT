@@ -23,3 +23,13 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_release_predicate_rules.py
 ```
+
+## Transfer vor der Auswertung
+
+Nach Sicherung der Regeln in `8401c7d` wurden die [Vorlagen](../rw10_sorter_release_predicate_cases.py) festgelegt. In allen Vermerken bezieht sich die Freigabe auf den Sortierbetrieb. Die Negation der Freigabe steht direkt vor `freigegeben` oder vor `für den Sortierbetrieb`. Bei einem fehlenden Registereintrag bleibt `nicht` hinter `steht`. Die Vermerke mit zwei Freigaben sind als Kontrolle in beiden Bedingungen identisch. Zusammen ergeben sich 16 Entscheidungen aus 14 verschiedenen Vermerken. Für den Bedingungsvergleich wechselt in den übrigen Fällen nur die Position von `nicht` in den Abschnitten mit verweigerter Freigabe. Die [Auswertung](../rw10_sorter_release_predicate_audit.py) prüft vor der Bewertung unter anderem die gleichen Wortbestände je Abschnitt, den Abstand von `nicht` zum Statuswort und die Trennung von allen früheren Fällen.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_release_predicate_audit.py
+```
