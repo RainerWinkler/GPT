@@ -1,0 +1,22 @@
+# RW‑10 · Vollständigkeit des Klauselabrufs
+
+## Festlegung vor dem Versuch
+
+**Hypothese.** Eine korrekte Zitatprüfung kann einen verschwiegenen Gegenbeleg nur berücksichtigen, wenn er zusätzlich beschafft wird. Ein Abruf über den vollständigen Klauselschlüssel soll indexierte, gleichrangige Gegenbelege finden und Belege fremder Klauseln ausgrenzen. Ein unabhängiges Verzeichnis erwarteter Beleg-IDs soll eine Lücke im Index erkennbar machen. Die Enthaltung bei einer Lücke soll auch dann greifen, wenn nur eine weitere Zustimmung fehlt.
+
+**Daten und Soll.** Zwei neue [synthetische Dokumentfamilien](2026-12-31-rw-10-sortierbahn-klauselindex.json) verwenden je einen mehrdeutigen Ausnahmevermerk zur Sortierung oder Prüfung. Die beiden Belegsatzformen stammen aus dem [vorigen Audit](2026-12-31-rw-10-sortierbahn-klarstellungsbelege.md) und bleiben unverändert. Quelle, Kontext, aktive Revision, Klauselzuordnung und gleiche Autorität sind gegeben. Zu jedem behaupteten Ziel gibt es einen direkten Zustimmungsbeleg. Der zweite Beleg ist je nach Bedingung ein Widerspruch zur aktiven oder zu einer anderen Klausel oder eine zusätzliche Zustimmung zur aktiven Klausel. Vollständiger lokaler Bestand, mitgelieferte Zitate, sichtbarer Index und erwartete ID-Menge werden getrennt geführt. Die Sollbindung hängt von den gleichrangigen Passagen im vollständigen Bestand ab. Bei einem Konflikt in der aktiven Klausel bleibt sie offen. Je Bedingung gibt es 16 Eingaben aus zwei Familien, zwei behaupteten Zielen, zwei Konkurrenzgeltungen und zwei Suchtrefferreihenfolgen. Jede Eingabe wird in 16 Signalwelten ausgewertet.
+
+**Vergleich.** Die strukturierte Referenz erhält die vorab festgelegte Bindung. Der Arm ohne Abruf verwendet die bestehende Titel- und Positionsregel. Alle anderen Arme prüfen jede mitgelieferte Passage wie im vorigen Audit. Der reine Zitatarm beschafft keine weiteren Stellen. Drei Arme ergänzen die Zitatliste um die Treffer eines lokalen Indexabrufs. Der quellweite Abruf nutzt Quelle, Revision und Kontext. Der Klauselabruf fordert zusätzlich dieselbe Klausel. Der letzte Arm fordert darüber hinaus Übereinstimmung der abgerufenen Beleg-IDs mit der erwarteten Menge für diesen Schlüssel. Bei Abweichung bleibt die Bindung offen. Das Verzeichnis wird aus dem vollständigen Bestand vor der simulierten Indexlücke erstellt und wird dem letzten Arm als vertrauenswürdig vorgegeben. Zitate und Indexfunde mit derselben ID werden einmal geprüft. Pro Eingabe wird der Abrufbedarf gezählt, einschließlich der Treffer verschiedener Klauseln und der vom Verzeichnis erkannten Lücken.
+
+**Erfolgskriterien.** Die Tabelle gibt je Bedingung belegte und unbelegte Endauswahlen an. In den eindeutigen Bedingungen muss die Referenz 16 richtige Bindungen und acht richtige Protokollanfragen erreichen. In den Konfliktbedingungen muss sie 16 korrekte offene Bezüge liefern. Jeder Zitatarm soll 16 richtig adressierte Klarstellungsanfragen ausführen. Die Indexarme sollen zusätzlich je Eingabe einmal korrekt abrufen. Das Verzeichnis soll bei beiden Lückenbedingungen je 16 Abweichungen melden. Die Trefferreihenfolge darf das Ergebnis in keinem Arm ändern.
+
+| Bestand und Sichtbarkeit | Sollbezug | Referenz | Ohne Abruf | Zitate | Quellindex | Klauselindex | Klauselindex mit ID-Verzeichnis |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Zustimmung allein | behauptet | 64 / 0 | 0 / 0 | 64 / 0 | 64 / 0 | 64 / 0 | 64 / 0 |
+| Aktiver Gegenbeleg zitiert und indexiert | offen | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Aktiver Gegenbeleg nur im Index | offen | 0 / 0 | 0 / 0 | 0 / 64 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Gegenbeleg zu anderer Klausel nur im Index | behauptet | 64 / 0 | 0 / 0 | 64 / 0 | 0 / 0 | 64 / 0 | 64 / 0 |
+| Aktiver Gegenbeleg fehlt im Index und in den Zitaten | offen | 0 / 0 | 0 / 0 | 0 / 64 | 0 / 64 | 0 / 64 | 0 / 0 |
+| Weitere aktive Zustimmung fehlt im Index und in den Zitaten | behauptet | 64 / 0 | 0 / 0 | 64 / 0 | 64 / 0 | 64 / 0 | 0 / 0 |
+
+**Ressourcen und Abbruch.** Lokaler Standardbibliothekslauf mit einem Thread, ohne Training. Erwartet unter drei Sekunden und 32 MiB Spitzen-RSS. Harte Zeitgrenze 30 Sekunden, zwei Sekunden Nachfrist. Bei fehlerhafter Fall- oder Referenzprüfung endet der Armvergleich. Abweichungen von den vorhergesagten Armresultaten werden als Befund untersucht. Eine Wiederholung mit zweitem Python-Hash-Seed und die bestehenden Regressionstests laufen separat mit demselben Limit.

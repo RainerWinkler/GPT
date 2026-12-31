@@ -28,7 +28,7 @@ Das Belegstellen-Audit prüfte 112 Eingaben in zwei synthetischen Dokumentfamili
 
 ## Nächster konkreter Schritt
 
-Prüfe die Vollständigkeit des Klarstellungsabrufs. Verwende neue lokale Dokumentfälle mit expliziten Belegen und vergleiche die gelieferte Zitatliste mit einem gezielten Abruf aller indexierten Stellen zur aktiven Klausel. Variiere, ob eine gleichrangige Gegenstelle mitgeliefert wird, nur im Klauselbestand liegt oder zu einer fremden Klausel gehört. Ein separater Arm mit unvollständigem Index prüft die Grenzen des Abrufs. [Nächster Versuch](reports/2026-12-31-rw-10-sortierbahn-klarstellungsbelege.md#nächster-versuch)
+Der [Versuch zum Klauselindex](reports/2026-12-31-rw-10-sortierbahn-klauselindex.md) ist vorab festgelegt. Implementiere die sechs Bedingungen mit expliziten Belegen, darunter einen unzitierten Gegenbeleg, eine fremde Klausel und zwei Indexlücken. Vergleiche Zitatprüfung, quellweiten und klauselspezifischen Indexabruf und eine zusätzliche Vollständigkeitsprüfung anhand eines vorgegebenen ID-Verzeichnisses. Prüfe zuerst die Sollwerte und führe anschließend den begrenzten CPU-Lauf aus.
 
 ## Offene Fragen und Entscheidungen des Menschen
 

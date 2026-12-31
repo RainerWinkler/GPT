@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Umlaufkarte",
+    "source": "F2",
+    "revision": 8,
+    "clause": "umsetzen-06",
+    "context": ["Rücklaufplatz", "Wechselbetrieb"],
+    "titles": ["Fächertafel", "Abgleichheft"],
+    "declarations": [
+      "Am Rücklaufplatz legt die Fächertafel im Wechselbetrieb die Zuordnung zu den Fächern fest.",
+      "Der Abgleich der zurückgelaufenen Teile erfolgt nach dem Abgleichheft."
+    ],
+    "exception": "Beim Umsetzen am Rücklaufplatz im Wechselbetrieb ist eine der beiden Anweisungen vorübergehend ausgesetzt.",
+    "passages": {
+      "direct_sort": "Die Ausnahme gilt nur für „Fächertafel“.",
+      "direct_check": "Die Ausnahme gilt nur für „Abgleichheft“.",
+      "confirm_sort": "Unter den Vorbehalt fällt allein „Fächertafel“.",
+      "confirm_check": "Unter den Vorbehalt fällt allein „Abgleichheft“."
+    }
+  },
+  {
+    "name": "Bereitstellungsmappe",
+    "source": "K7",
+    "revision": 11,
+    "clause": "auffuellen-17",
+    "context": ["Ausgabebank", "Pufferlauf"],
+    "titles": ["Boxenliste", "Kontrollbogen"],
+    "declarations": [
+      "Die Boxenliste gibt im Pufferlauf an der Ausgabebank die Zielboxen vor.",
+      "Der Kontrollbogen regelt die Vollständigkeitsprüfung vor der Ausgabe."
+    ],
+    "exception": "Für das Auffüllen an der Ausgabebank im Pufferlauf erfasst der Vorbehalt genau einen der beiden Schritte.",
+    "passages": {
+      "direct_sort": "Unter den Vorbehalt fällt allein „Boxenliste“.",
+      "direct_check": "Unter den Vorbehalt fällt allein „Kontrollbogen“.",
+      "confirm_sort": "Die Ausnahme gilt nur für „Boxenliste“.",
+      "confirm_check": "Die Ausnahme gilt nur für „Kontrollbogen“."
+    }
+  }
+]
