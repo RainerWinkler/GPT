@@ -13,3 +13,19 @@ Das [vorige Audit](2026-12-31-rw-10-sortierbahn-quellengeltung.md) trennte beleg
 **Erfolgskriterien.** Die strukturierte Referenz muss in jeder Familie 96/96 richtige Anfragen, 128/128 Enthaltungen vor der Anfrage, 768/768 belegte Endauswahlen und 2.816/2.816 Endenthaltungen erreichen. Die strikte Textregel soll mit bekannten Markern die Referenz erreichen. Beim neuen Ausnahmemarker soll sie weder aus der falschen Quelle noch bei unklarer Geltung anfragen, aber mindestens eine richtige Anfrage je betroffenem eindeutigem Layout auslassen. Der Arm ohne Prüfung unbekannter Quellen soll im Layout mit fehlender konkurrierender Angabe Anfragen ohne eindeutige Quelle auslösen. Der Arm mit übersprungenen Sätzen soll beim neuen Ausnahmemarker im Layout mit zwei ausgeschlossenen Quellen solche Anfragen auslösen. Bei Abweichung der Referenz wird zuerst Fallbau und Auswertung geprüft. Die Kriterien und die Regel werden vor dem Test gesichert.
 
 **Ressourcen und Abbruch.** Offline mit Standardbibliothek, ein Thread, kein Training. Erwartet unter drei Sekunden und 32 MiB Spitzen-RSS je Aufruf. Harte Zeitgrenze 30 Sekunden je Aufruf mit zwei Sekunden Nachfrist. Eine gescheiterte Fallprüfung bricht den Lauf vor der Auswertung ab.
+
+## Reproduktion
+
+Vom Repository-Stamm mit dem [Versuchsskript](../rw10_sorter_source_scope_text_audit.py). Quellen und Sollwerte sind im Skript enthalten. Beide Aufrufe sind deterministisch und verwenden keinen Zufallsstartwert.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_source_scope_text_audit.py development
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_source_scope_text_audit.py test
+```
+
+## Entwicklungslauf auf KEKS
+
+Checkpoint `785f818` sicherte den Extraktor und die Kriterien vor der Implementierung des Fallbaus. Die Entwicklungsfamilie erreichte mit der strikten Regel 448/448 richtige Einzelgeltungen, 96/96 richtige Anfragen, 128/128 Enthaltungen vor der Anfrage, 768/768 belegte Endauswahlen und 2.816/2.816 Endenthaltungen. Der Arm mit übersprungenen Sätzen lieferte dieselben Werte. Der Arm, der unbekannte Quellen bei der Wahl übergeht, stellte 32 Anfragen trotz fehlender Geltung der konkurrierenden Quelle und traf dadurch 256 unbelegte Auswahlen. Die Fallprüfung bestätigte 112 Paare mit vertauschter Trefferreihenfolge und die balancierten Quell-, Signal- und Kennungszuordnungen. Geordnete Eingaben `ca11d8c8568e26fe76ff1cde26ea440f323bb3bf7c899187c5ca007e20bd9109`. Laufzeit 0,10 s bei 21.120 KiB Spitzen-RSS.

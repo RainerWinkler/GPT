@@ -8,7 +8,7 @@ RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbescha
 
 ## Laufender Versuch
 
-Der [Freitexttransfer zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-geltungsfreitext.md) prüft explizite Beschränkungen, Ausnahmen und fehlende Angaben. Die Auswertung vergleicht annotierte Geltung mit drei Textarmen, die unbekannte Sätze oder Quellen unterschiedlich behandeln. Geplant sind getrennte Entwicklungs- und Testfamilien mit festen Signalbindungen, höchstens 30 Sekunden je Aufruf und ohne Training. Regeln und Kriterien werden vor dem Test im KEKS-Checkpoint festgehalten. Ergebnisse stehen aus.
+Der [Freitexttransfer zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-geltungsfreitext.md) prüft explizite Beschränkungen, Ausnahmen und fehlende Angaben. Regel und Kriterien sind in `785f818` gesichert. Im Entwicklungslauf traf die strikte Regel alle 448 Einzelgeltungen und alle 768 belegten Endauswahlen. Das Übergehen unbekannter Quellen führte zu 32 unbelegten Anfragen und 256 unbelegten Auswahlen. Fallbau, Reproduktion und Entwicklungswerte stehen im Bericht. Nächster Schritt ist der Testaufruf mit zwei gepaarten Formulierungsfamilien und anschließend die Regressionsprüfung. Höchstens 30 Sekunden je Aufruf, ein Thread und kein Training.
 
 ## Letzter abgeschlossener Versuch
 
