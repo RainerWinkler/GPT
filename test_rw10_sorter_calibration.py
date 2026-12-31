@@ -121,6 +121,67 @@ class CalibrationTest(unittest.TestCase):
                         self.assertEqual(trial.possible_exits, BOTH_EXITS)
                         self.assertIsNone(trial.prediction)
 
+    def test_normal_probe_outage_visibility_changes_available_evidence(self):
+        def choose_with_fallback(readings, available):
+            return choose_adaptive(readings, available) or next(iter(available), None)
+
+        arms = (
+            # Expected totals are (solved, open, delivered, failed calls).
+            ("intact", choose_with_fallback, (), False, None, (8, 0, 16, 0)),
+            ("announced", choose_with_fallback, ("N",), True, ("L", "R"), (4, 4, 16, 0)),
+            ("late with fallback", choose_with_fallback, ("N",), False, ("N", "L"), (0, 8, 8, 8)),
+            ("late with stop", choose_adaptive, ("N",), False, ("N",), (0, 8, 0, 8)),
+            ("late with fixed plan", fixed_plan("L", "R"), ("N",), False, ("L", "R"), (4, 4, 16, 0)),
+        )
+        for name, controller, missing, announce, plan, expected_totals in arms:
+            solved = open_cases = delivered = failed = 0
+            for case in CASES:
+                with self.subTest(arm=name, world=case.world):
+                    offers = []
+
+                    def record_offer(readings, available):
+                        offers.append(available)
+                        return controller(readings, available)
+
+                    trial = run_trial(
+                        case.world, record_offer, missing=missing, announce_missing=announce,
+                    )
+                    expected_plan = plan
+                    if expected_plan is None:
+                        second = "R" if case.readings["N"] == "left" else "L"
+                        expected_plan = ("N", second)
+                    expected = tuple(
+                        (probe, None if probe in missing else case.readings[probe])
+                        for probe in expected_plan
+                    )
+                    initial_offer = ("L", "R") if announce else CHANNELS
+                    second_offer = tuple(probe for probe in initial_offer if probe != expected_plan[0])
+                    expected_offers = [initial_offer, second_offer]
+                    self.assertEqual(offers, expected_offers)
+                    self.assertEqual(trial.readings, expected)
+                    expected_exits = table_exits(expected)
+                    self.assertEqual(trial.possible_exits, expected_exits)
+                    if len(expected_exits) == 1:
+                        self.assertEqual(trial.prediction, case.target)
+                        solved += 1
+                    else:
+                        self.assertEqual(expected_exits, BOTH_EXITS)
+                        self.assertIsNone(trial.prediction)
+                        open_cases += 1
+                    delivered += sum(value is not None for _, value in trial.readings)
+                    failed += sum(value is None for _, value in trial.readings)
+            with self.subTest(arm=name):
+                self.assertEqual((solved, open_cases, delivered, failed), expected_totals)
+
+    def test_one_calibration_cannot_resolve_target_after_normal_probe_outage(self):
+        for case in CASES:
+            for probe in ("L", "R"):
+                with self.subTest(world=case.world, probe=probe):
+                    reading = (probe, case.readings[probe])
+                    for history in ((reading,), (("N", None),), (("N", None), reading)):
+                        self.assertEqual(table_exits(history), BOTH_EXITS)
+                        self.assertEqual(possible_exits(history), BOTH_EXITS)
+
     def test_budget_and_available_probes(self):
         world = CASES[0].world
         calls = []
@@ -132,6 +193,8 @@ class CalibrationTest(unittest.TestCase):
         trial = run_trial(world, choose, missing=("N",))
         self.assertEqual(calls, [((), CHANNELS), ((("N", None),), ("L", "R"))])
         self.assertEqual(trial.readings, (("N", None), ("L", "left")))
+        with self.assertRaisesRegex(ValueError, "Probe 'N' is unavailable"):
+            run_trial(world, fixed_plan("N"), missing=("N",), announce_missing=True)
         with self.assertRaisesRegex(ValueError, "Probe 'N' is unavailable"):
             run_trial(world, fixed_plan("N", "N"), missing=("N",))
         with self.assertRaisesRegex(ValueError, "Probe 'unknown' is unavailable"):

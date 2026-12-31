@@ -75,10 +75,16 @@ class Trial:
         return None
 
 
-def run_trial(world: World, choose_probe: Controller, *, missing: Collection[Probe] = ()) -> Trial:
-    """Share only readings and remaining probes with the controller."""
+def run_trial(
+    world: World,
+    choose_probe: Controller,
+    *,
+    missing: Collection[Probe] = (),
+    announce_missing: bool = False,
+) -> Trial:
+    """Omit known outages from the offer; other outages consume a call."""
     readings: tuple[Reading, ...] = ()
-    available = tuple(PROBES)
+    available = tuple(probe for probe in PROBES if not announce_missing or probe not in missing)
     for _ in range(ACTION_BUDGET):
         probe = choose_probe(readings, available)
         if probe is None:
