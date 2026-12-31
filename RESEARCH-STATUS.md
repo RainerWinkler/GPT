@@ -21,7 +21,7 @@ Die [Prüfung der Prädikatbindung](reports/2026-12-31-rw-10-sortierbahn-praedik
 
 ## Nächster konkreter Schritt
 
-Eine kleine Negationsprüfung innerhalb des Freigabeteilsatzes vorbereiten. Zeitliche Einschränkung und Freigabe getrennt annotieren, Registerwerte unabhängig von Freigabewerten variieren. Die eingefrorene Regel mit Teilung an `und` und eine strukturierte Referenz an eindeutigem Freigabeentzug, verneinter Zeitgrenze bei fortbestehender Freigabe und unzureichender Zeitangabe vergleichen. Paarerfolg und Enthaltung vor Abruf bewerten. [Versuchsableitung](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#nächster-vergleich)
+Der [Zeitbezug-Versuch ist vorab festgelegt](reports/2026-12-31-rw-10-sortierbahn-zeitbezug.md#festlegung-vor-dem-versuch). Das [Prüfskript](rw10_sorter_release_time_audit.py) enthält fünf Freigabeformen, getrennte Annotationen und die Sollmatrix für 200 Entscheidungen. Als Nächstes den [Vergleich](reports/2026-12-31-rw-10-sortierbahn-zeitbezug.md#reproduktion) ausführen und Gegenpaare sowie Enthaltungen vor Abruf auswerten. Ein Thread, 30 Sekunden Zeitgrenze, kein Training.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
