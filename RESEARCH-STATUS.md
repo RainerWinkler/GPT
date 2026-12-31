@@ -29,7 +29,7 @@ Der Klauselindex-Versuch prüfte 96 Eingaben in zwei synthetischen Dokumentfamil
 
 ## Nächster konkreter Schritt
 
-Vergleiche bei einer vom ID-Verzeichnis erkannten Indexlücke die sofortige Enthaltung mit dem gezielten Nachabruf ausschließlich fehlender IDs aus einer unabhängigen lokalen Ablage. Variiere Zustimmung und Gegenbeleg sowie Erreichbarkeit und Fehlen der Passage. Miss zurückgewonnene belegte Auswahlen, unbelegte Auswahlen und Nachabrufaufwand. [Nächster Versuch](reports/2026-12-31-rw-10-sortierbahn-klauselindex.md#nächster-versuch)
+Hypothese, Vergleich und erwartete Ergebnisse für den [gezielten Nachabruf bei Indexlücken](reports/2026-12-31-rw-10-sortierbahn-indexnachabruf.md) sind festgelegt. Implementiere den Vergleich mit sofortiger Enthaltung für erreichbare und unerreichbare Zustimmungen und Gegenbelege. Prüfe Fallkonstruktion, Abrufzahlen und Auswahlen mit dem dokumentierten CPU-Limit.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
