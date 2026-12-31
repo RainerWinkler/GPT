@@ -6,6 +6,10 @@ Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
 RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbeschaffung und Belegbewertung ein Modell in der Größenordnung von RW‑7 (11,29 Mio. Parameter) übernehmen kann. Für die kontrollierten Eingabeformate löst die Parser-Regel alle vollständigen Aufgaben. Die beiden bisherigen Lernpiloten verfehlten ihre Kriterien für Methodenlernen.
 
+## Laufender Versuch
+
+Das [Audit zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-quellengeltung.md) ist vorab spezifiziert und das [Versuchsskript](rw10_sorter_source_scope_audit.py) liegt vor. Zwei widersprüchliche Vermerke werden in beiden Reihenfolgen angeboten. Der Versuch kreuzt ihre Geltung und prüft Quellenwahl, Protokollanfrage und belegte Auswahl getrennt. Die getrennte Signal- und Kennungszuordnung pro Quelle ist strukturiert vorgegeben. Die lokale Messung mit einem Thread steht aus.
+
 ## Letzter abgeschlossener Versuch
 
 [Eingebettete Wartungshinweise](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#ergebnis-auf-keks) kreuzten 160 Vermerke in 80 Signal-Gegenpaaren mit je 16 Protokollwelten. Die Referenz traf 160/160 Anfragen, das eingefrorene Verbfenster 32/160 und mit Ausblenden von Klammer- und Gedankenstrichinhalten 96/160. Beide Textarme verfehlten sämtliche 64 Komma- und Relativvermerke. Das Öffnungskomma löste in allen 64 Fällen einen Schnitt aus. Stand das Freigabesignal zuerst, fragten die Regeln 32-mal ein Fremdsignal an, andernfalls ließen sie 32-mal die Anfrage aus. Der strukturierte Signalabgleich verhinderte unbelegte Auswahlen. Checkpoint vor dem Lauf `4177c86`, ein Thread, 0,09 s und 20.224 KiB Spitzen-RSS.
@@ -24,7 +28,7 @@ Die [Regressionsprüfung](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#r
 
 ## Nächster konkreter Schritt
 
-Ein kleines Offline-Audit zur Nutzung widersprüchlicher Handbuchvermerke auf derselben Sortierbahn vorbereiten. In handgeschriebenen Gegenpaaren den Gültigkeitsbereich bzw. die Reihenfolge der beiden Quellen getrennt ändern und die passende Quelle, das Sollsignal und die Enthaltung vorab festlegen. Fälle mit gleich gültigen widersprüchlichen Quellen aufnehmen. Erste Fundstelle, einfache Gültigkeitsregel und strukturierte Referenz mit derselben Protokollabfrage vergleichen. Die Signalbindung für diesen Transfer strukturiert vorgeben, damit die Quellenauswahl eigenständig messbar wird.
+Das spezifizierte Audit mit strukturierter Geltungsregel, erster Fundstelle und annotierter Referenz ausführen. Die Ergebnisprüfung beginnt bei der strukturierten Referenz.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
