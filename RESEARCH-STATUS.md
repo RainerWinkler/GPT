@@ -22,7 +22,7 @@ Das [Audit zum Revisionsschlüssel](reports/2026-12-31-rw-10-sortierbahn-revisio
 
 ## Nächster konkreter Schritt
 
-Prüfe in einem kleinen Transferaudit, ob sich Geltungswerte aus der bereits eindeutig ausgewählten Fassung gewinnen lassen. Friere den [strikten Extraktor](rw10_sorter_source_scope_text_rules.py) ein. Annotiere zwei neue handbuchnahe Satzfamilien mit eingebetteten Ausnahmen, etwa einen Einschub und einen nachgestellten Nebensatz. Paare eine für den Auftrag wirksame Ausnahme mit einer Ausnahme für einen anderen Kontext und ergänze Fälle mit unklarem Bezugswort. Halte Revision und Protokollweg fest. Vergleiche je Satzfamilie mit der strukturierten Referenz und zähle falsche sowie ausgelassene Protokollanfragen und Endauswahlen. Der Vergleich soll zeigen, ob die Verarbeitung der Geltungssprache einen neuen Lernvergleich rechtfertigt.
+Die Übergabe zum Revisionsschlüssel stimmt mit dem lokalen Ergebniscommit `440012e` überein. Für das [Transferaudit zu eingebetteten Ausnahmen](reports/2026-12-31-rw-10-sortierbahn-eingebettete-ausnahmen.md) sind Hypothese, Layouts, Vergleichsarme, Sollzahlen und Abbruchgrenze festgelegt. Klammerzusatz und nachgestellter Nebensatz prüfen aktive, kontextfremde und unterschiedlich bezogene Ausnahmen bei feststehender Fassung. Der strikte Extraktor bleibt eingefroren. Als Diagnose dienen vorbereitete Markersätze mit derselben Bezugsangabe. [Fallbau und Audit](rw10_sorter_embedded_scope_audit.py) sind implementiert. Führe den dokumentierten Auditbefehl aus, prüfe die Zählwerte je Layout und sichere das Ergebnis. Für dieses Audit liegen noch keine Messwerte vor.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
