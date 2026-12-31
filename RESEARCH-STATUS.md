@@ -23,7 +23,7 @@ Im [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#e
 
 ## Nächster konkreter Schritt
 
-Für einen [Versuch mit genau einer Abfrage](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#nächster-vergleich) ein kleines Signalprotokoll anlegen. Aus einem frischen Vermerk soll die passende Abfrage gewählt werden. Fälle mit gegenläufigem und unbekanntem Signalstatus verwenden. Konkrete Protokollwerte nach dem Einfrieren der Regeln festlegen. Korrekt strukturierte Signalzuordnung, einfache Rohtextsuche und eine Variante ohne gezielten Abruf vergleichen. Anfrage, Auswahl und Enthaltung getrennt bewerten.
+Der [Versuch mit genau einer Abfrage](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#festlegung-vor-dem-versuch) ist spezifiziert und implementiert. Er trennt Anfrage und Freigabe bei 64 neuen Vermerken mit je 16 Protokollwelten. Als Nächstes Regeln und Kriterien per KEKS-Checkpoint einfrieren, dann einen Startwert für die Zuordnung der Protokollwerte festlegen, den Vergleich auf einem Thread ausführen und die Ergebnisse sichern. Der frühere Signalvergleich bleibt eine Regression für die gemeinsam verwendete Entscheidungsfunktion.
 
 ## Offene Fragen und Entscheidungen des Menschen
 

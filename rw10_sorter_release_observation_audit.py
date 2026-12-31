@@ -82,17 +82,28 @@ def build_notice(
 
 
 def temporal_choice(notice: Notice, view: str, *, match_signal: bool = True) -> Choice:
-    observation = notice.observations[view]
+    return choice_from_observation(
+        notice.plans, notice.conditions, notice.observations[view], match_signal=match_signal,
+    )
+
+
+def choice_from_observation(
+    plans: tuple[Plan, Plan],
+    conditions: tuple[SignalStatus, SignalStatus],
+    observation: SignalStatus | None,
+    *,
+    match_signal: bool = True,
+) -> Choice:
     if observation is None or observation.occurred is None:
         return None
 
     current = [
         condition.occurred == observation.occurred
         if not match_signal or condition.signal == observation.signal else None
-        for condition in notice.conditions
+        for condition in conditions
     ]
     if None not in current and current.count(True) == 1:
-        return notice.plans[current.index(True)]
+        return plans[current.index(True)]
     return None
 
 
