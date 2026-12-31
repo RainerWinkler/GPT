@@ -1,6 +1,8 @@
 """Measure handbook paraphrase coverage on the frozen RW-10 practice worlds."""
 
+from argparse import ArgumentParser
 from collections import Counter, defaultdict
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from rw10_sorter_method_cases import Channel, Context, choose_probe, conclude, worlds
@@ -99,11 +101,21 @@ def tally_outcomes(counters, world, target, action, finish):
         counters[stage][result] += 1
 
 
-def audit():
+def audit(
+    lines: Sequence[HandbookLine] = LINES,
+    extract: Callable[[str], tuple[Assignment, ...] | None] | None = None,
+):
     results = defaultdict(lambda: defaultdict(Counter))
-    for index, line in enumerate(LINES, start=1):
+    for index, line in enumerate(lines, start=1):
         labels = ",".join("".join(pair) for pair in line.possible) or "none"
-        print(f"line={index:02} family={line.family} possible={labels} {line.text}")
+        extracted = extract(line.text) if extract is not None else None
+        details = ""
+        if extract is not None:
+            found = "unsupported"
+            if extracted is not None:
+                found = ",".join("".join(pair) for pair in extracted) or "none"
+            details = f" rules={found}"
+        print(f"line={index:02} family={line.family} possible={labels}{details} {line.text}")
         assignment = line.possible[0] if len(line.possible) == 1 else None
         for world in worlds():
             context = world.context
@@ -138,10 +150,34 @@ def audit():
                 reason = "underdetermined" if line.possible else "inconsistent"
                 structured["extraction"][reason] += 1
                 structured["probe"]["no_call"] += 1
+
+            if extract is not None:
+                rules = results[line.family, split, "rules"]
+                if extracted is not None and len(extracted) == 1:
+                    actual = extracted[0]
+                    rules["extraction"]["exact" if actual == assignment else "wrong"] += 1
+                    visible = Context(RULE_BY_ASSIGNMENT[actual], context.first, context.second)
+                    tally_outcomes(
+                        rules, world, target, f"PROBE {choose_probe(visible)}",
+                        lambda channel, reading: conclude(visible, channel, reading),
+                    )
+                else:
+                    reason = {None: "unsupported", (): "inconsistent"}.get(extracted, "underdetermined")
+                    rules["extraction"][reason] += 1
+                    tally_outcomes(rules, world, target, None, lambda channel, reading: None)
     return results
 
 
-if __name__ == "__main__":
-    for (family, split, arm), counters in sorted(audit().items()):
+def print_results(results):
+    for (family, split, arm), counters in sorted(results.items()):
         stages = " ".join(f"{stage}={dict(counts)}" for stage, counts in counters.items())
         print(f"{family:15} {split:5} {arm:10} {stages}")
+
+
+if __name__ == "__main__":
+    from rw10_sorter_handbook_rules import extract_assignments
+
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--rules", action="store_true", help="include the rule-based handbook extractor")
+    args = cli.parse_args()
+    print_results(audit(extract=extract_assignments if args.rules else None))

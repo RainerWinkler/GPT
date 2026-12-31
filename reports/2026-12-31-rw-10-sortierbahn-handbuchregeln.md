@@ -1,0 +1,29 @@
+# RW‑10 · Regelreferenz für die Handbuchzeile
+
+## Festlegung vor dem Versuch
+
+**Hypothese.** Eine kleine Grammatik aus getrennten Bedingungen, Kanalzuweisungen und Ausschlüssen kann einen Teil frischer Formulierungen mit demselben Informationsgehalt verarbeiten. Sie soll bei fehlender eindeutiger Zuordnung keinen Abruf auslösen. Die strukturierte Referenz misst, wie viele Lösungen allein durch richtige Extraktion erreichbar wären.
+
+**Methode.** Entwicklung ausschließlich an den [18 bekannten Zeilen](../rw10_sorter_handbook_audit.py). Die Regel wertet erkannte Zuordnungen als Einschränkungen auf die beiden möglichen Verdrahtungen aus. Ein expliziter Ausschluss schließt den genannten Kanal für die Bedingung aus. Ein als Testhistorie erkennbarer Satz hat keine Geltung. Bei unbekannter Syntax oder unbekanntem Geltungsbereich der Aussagen enthält sich die Regel. Die Grammatik wird nach der Entwicklungsprüfung per KEKS-Checkpoint eingefroren. Danach werden fünf frische gültige Formulierungsfamilien mit je zwei gegenläufigen Zuordnungen und acht ungültige Zeilen vor der ersten Anwendung anhand des Textes annotiert. Die Annotation speist nur die strukturierte Referenz und die Bewertung.
+
+**Vergleich und Kriterien.** Kontrollierter Altparser, neue Regel und strukturierte Referenz auf denselben Welten. Nur die Handbuchzeile variiert. Ausgewertet werden je Familie exakte Zuordnung, korrekte Enthaltung, richtige Kanalwahl und belegte Lösung sowie vorgelegte Zielausfälle und Fremdkanäle. Die Entwicklungskontrolle fordert exakte Zuordnung für alle zwölf gültigen und keinen Abruf für alle sechs ungültigen Zeilen. Auf den frischen Fällen stützen mindestens drei von fünf vollständig gelöste Paare und acht von acht Enthaltungen die Hypothese. Dazu muss die strukturierte Referenz alle gültigen Welten lösen und alle ungültigen ablehnen. Jeder unberechtigte Abruf zählt als eigener Fehler. Weltwiederholungen sind keine unabhängigen Sprachbeispiele. Ein unbekanntes Format ist eine Enthaltungsursache, aus der sich weder Mehrdeutigkeit noch Widerspruch ableiten lässt.
+
+**Ressourcen und Abbruch.** Vollständige Enumeration auf einem CPU-Thread, ohne Training oder Downloads. Je Befehl maximal 30 Sekunden, mit 2 Sekunden bis zur erzwungenen Beendigung. Erwartet sind unter einer Sekunde und 32 MiB Spitzen-RSS je Lauf. Bei einem Fehler in der strukturierten Referenz oder den bekannten Formatkontrollen wird zuerst der Aufbau geprüft. Nach dem Einfrieren wird die Regel anhand der frischen Fälle nicht angepasst.
+
+## Entwicklungsprüfung
+
+Der [Extraktor](../rw10_sorter_handbook_rules.py) verarbeitet Felder sowie bekannte Klauseln mit Bedingung, Kanal, explizitem Ausschluss und Bezug auf den vorhergehenden Fall. Er prüft die ganze Zeile. Jede erkannte Klausel schränkt die beiden möglichen Verdrahtungen ein. Eine unbekannte Klausel führt auch dann zur Enthaltung, wenn ein anderer Satzteil isoliert eine Zuordnung ergäbe. Der [Runner](../rw10_sorter_handbook_audit.py) gibt je Zeile Soll und Extraktion aus. Bei eindeutiger Extraktion übergibt er die ermittelte Regel und die sichtbaren Sensorwerte an die bestehende Strategie für Probenwahl und Belegbewertung. Nur die strukturierte Referenz erhält die Sollzuordnung.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_handbook_audit.py --rules
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+```
+
+Der erste Entwicklungslauf (0,07 s, 16.000 KiB Spitzen-RSS) löste 10/12 gültige Zeilen beziehungsweise 360/432 Weltwiederholungen. Bei beiden Zeilen mit Kanal als Satzsubjekt fehlte in der zweiten Klausel das wiederholte Verb. Der Extraktor lehnte deshalb jeweils die ganze Zeile ab. Alle sechs ungültigen Zeilen blieben ohne Abruf. Für die erneute Entwicklungsprüfung wurde die bekannte kanalgeführte Kurzform mit ausgelassenem Verb zugelassen.
+
+Mit der Kurzform extrahierte die Regel alle 12/12 gültigen Zeilen exakt und löste 432/432 Weltwiederholungen mit je einem richtigen Abruf (288 Train, 144 Dev). Bei Zielausfall und vorgelegtem Fremdkanal enthielt sie sich jeweils in 432/432 Fällen korrekt. Alle 432 ungültigen Weltwiederholungen blieben ohne Abruf. Die beiden Widerspruchszeilen erkannte die Grammatik als unvereinbar, vier weitere Zeilen lehnte sie als unbekannte Syntax ab. Der unveränderte Altparser löste weiterhin 144/432 gültige Wiederholungen, die strukturierte Referenz 432/432. Der Lauf dauerte 0,12 s bei 15.872 KiB Spitzen-RSS. Alle 23 Sortierbahn-Regressionstests bestanden in 0,07 s bei 16.256 KiB. Damit ist das Entwicklungskriterium erreicht und die Grammatik kann für die frischen Fälle eingefroren werden.
