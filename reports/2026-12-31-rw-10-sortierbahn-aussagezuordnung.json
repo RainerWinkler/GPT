@@ -1,0 +1,57 @@
+{
+  "conditions": {
+    "bare": {"passages": ["bare"], "gold": "primary"},
+    "adopted": {"passages": ["adopted"], "gold": "primary"},
+    "reported": {"passages": ["reported"], "gold": null},
+    "adopted_variant": {"passages": ["adopted_variant"], "gold": "primary"},
+    "reported_variant": {"passages": ["reported_variant"], "gold": null},
+    "mixed_reported": {"passages": ["bare", "other_reported"], "gold": "primary"},
+    "mixed_adopted": {"passages": ["bare", "other_adopted"], "gold": null},
+    "mixed_reported_variant": {"passages": ["bare", "other_reported_variant"], "gold": "primary"},
+    "mixed_adopted_variant": {"passages": ["bare", "other_adopted_variant"], "gold": null}
+  },
+  "families": [
+    {
+      "name": "Abnahmebogen",
+      "source": "F2",
+      "revision": 4,
+      "clause": "anfahrfenster-21",
+      "context": ["Abgabestation", "Anfahrbetrieb"],
+      "titles": ["Fachfahrplan", "Prüfkarte"],
+      "declarations": [
+        "Der Fachfahrplan bestimmt im Anfahrbetrieb an der Abgabestation das Zielfach jeder Sendung.",
+        "Für die Sichtprüfung der eingelegten Sendung ist dort die Prüfkarte maßgeblich."
+      ],
+      "exception": "Während des Anfahrbetriebs an der Abgabestation ist genau eine der beiden Anweisungen ausgesetzt.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "forms": {
+        "bare": {"text": "{core}", "force": "asserted"},
+        "adopted": {"text": "Für diese Fassung hält die Leitung fest: »{core}«", "force": "asserted"},
+        "reported": {"text": "Im verworfenen Entwurf stand als Vermutung: »{core}«", "force": "reported"},
+        "adopted_variant": {"text": "»{core}« Diesen Satz setzt die Abnahme für den Betrieb in Kraft.", "force": "asserted"},
+        "reported_variant": {"text": "»{core}« So lautete die Arbeitshypothese vor der Abnahme. Eine Festlegung war damit nicht verbunden.", "force": "reported"}
+      }
+    },
+    {
+      "name": "Übergaberegister",
+      "source": "K7",
+      "revision": 7,
+      "clause": "einlauf-17",
+      "context": ["Einlaufplatz", "Einrichtbetrieb"],
+      "titles": ["Fächertafel", "Zählkarte"],
+      "declarations": [
+        "Im Einrichtbetrieb weist die Fächertafel am Einlaufplatz den Paketen ein Fach zu.",
+        "Mit der Zählkarte wird am selben Platz die Stückzahl kontrolliert."
+      ],
+      "exception": "Im Einrichtbetrieb am Einlaufplatz greift der Vorbehalt bei genau einem dieser Schritte.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "forms": {
+        "bare": {"text": "{core}", "force": "asserted"},
+        "adopted": {"text": "Als verbindliche Festlegung ist eingetragen: »{core}«", "force": "asserted"},
+        "reported": {"text": "Das Sitzungsblatt erinnert an die damalige Vermutung: »{core}«", "force": "reported"},
+        "adopted_variant": {"text": "Beim Abschluss wurde die folgende Abgrenzung übernommen und freigegeben. »{core}«", "force": "asserted"},
+        "reported_variant": {"text": "Zur Vorgeschichte gehört die folgende, damals erwogene Abgrenzung. »{core}« Übernommen wurde sie dabei nicht.", "force": "reported"}
+      }
+    }
+  ]
+}

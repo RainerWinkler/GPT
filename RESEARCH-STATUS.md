@@ -21,7 +21,7 @@ Bei 192 Eingaben und 16 Signalwelten je Eingabe erreichte der ID-Abgleich 384 be
 
 ## Nächster konkreter Schritt
 
-Untersuche bei vollständigem Zugriff den Unterschied zwischen einer eigenen Aussage zum Ausnahmebezug und einer bloß berichteten früheren Vermutung mit derselben Kernaussage. Erstelle unabhängige Textfamilien mit vorab annotierten Paaren, fixiere Revision und Autorität und vergleiche die bisherige Belegregel, eine einfache Zuordnungsregel und die strukturierte Referenz. Miss richtige und falsch akzeptierte Belege, um den Spielraum für einen späteren Lernvergleich abzugrenzen. [Nächster Versuch](reports/2026-12-31-rw-10-sortierbahn-verzeichnisrevision.md#nächster-versuch)
+Das Korpus und die Kriterien zum Unterschied zwischen eigener Festlegung und berichteter Vermutung sind vorab festgelegt. Zwei neue Textfamilien mit 288 Eingaben halten Revision, Autorität und Zugriff fest. Als Nächstes den Vergleich der bisherigen Belegregel, der Kernaussagensuche, der einfachen Zuordnungsregel und der strukturierten Referenz implementieren und ausführen. [Festlegung und Korpus](reports/2026-12-31-rw-10-sortierbahn-aussagezuordnung.md)
 
 ## Offene Fragen und Entscheidungen des Menschen
 

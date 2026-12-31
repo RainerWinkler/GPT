@@ -1,0 +1,27 @@
+# RW‑10 · Festlegung und berichtete Vermutung
+
+## Festlegung vor dem Versuch
+
+**Hypothese.** Vollständiger Zugriff auf die aktive Revision reicht für die Belegprüfung nur zusammen mit einer Auswertung der Aussagezuordnung. Eine Suche nach der Kernaussage soll auch zitierte frühere Vermutungen fälschlich als aktuelle Belege behandeln. Eine Regel für explizite Rahmensätze soll die gültige Festlegung annehmen, eine bloß berichtete Vermutung ignorieren und sich bei unbekannter Zuordnung enthalten. Unbekannte Formulierungen sollen deshalb belegbare Auswahlen kosten.
+
+**Daten und Soll.** Zwei neue synthetische Dokumentfamilien verwenden dieselbe Kernaussage je Titel in fünf Kontexten. [Das vorab annotierte Korpus](2026-12-31-rw-10-sortierbahn-aussagezuordnung.json) enthält je Familie einen direkten Satz und je zwei Formulierungen für eine eigene Festlegung oder eine bloß berichtete frühere Vermutung. Eine zweite Passage zum anderen Titel kann einen gleichrangigen Widerspruch erzeugen oder lediglich eine Vermutung wiedergeben. Aktive Revision, Autorität, Betriebsbereich und Klausel sind je Familie fest. Jede Bedingung hat 32 Eingaben aus zwei Familien, zwei Titeln der primären Kernaussage, zwei behaupteten Titeln, zwei Konkurrenzgeltungen und zwei Quelltrefferreihenfolgen. Jede Eingabe wird in 16 Signalwelten ausgewertet. Das Korpus annotiert je Form die Funktion der Passage und je Konstellation den gesamten Sollbezug. Die erwarteten Endentscheidungen folgen daraus und aus den bestehenden unabhängigen [Geltungs- und Protokollsollwerten](2026-12-31-rw-10-sortierbahn-klarstellungsbelege.md#festlegung-vor-dem-versuch). Die Passagen der jeweiligen Konstellation liegen vollständig vor. Bei einem bloßen Bericht allein bleibt der Bezug offen. Bei eigener Festlegung mit berichteter Vermutung zum anderen Titel gilt die eigene Festlegung. Bei zwei eigenen Festlegungen zu unterschiedlichen Titeln bleibt der Bezug offen.
+
+**Vergleich.** Die strukturierte Referenz verwendet den gesamten annotierten Sollbezug. Eine zweite strukturierte Referenz verlangt zusätzlich Übereinstimmung mit dem behaupteten Titel, wie die Regelarme. Die bisherige Belegregel prüft jede Passage auf einen vollständigen direkten Satz. Die Suche nach der Kernaussage erkennt in jeder Passage denselben direkten Satz innerhalb seines Rahmens. Die Zuordnungsregel prüft zuerst den ganzen direkten Satz und danach die beiden Festlegungs- und Vermutungspräfixe der Formen `adopted` und `reported` mit einer vollständig umschlossenen Kernaussage. Für `adopted_variant` und `reported_variant` hat diese Regel keine zusätzlichen Muster. Sie schließt nur ausdrücklich erkannte Vermutungen aus dem Entscheidungsvergleich aus. Eine unbekannte Passage verhindert die Übernahme. Bei allen Regeln müssen die verbliebenen Passagen den behaupteten Titel bestätigen. Die feste Zuordnungsregel verwendet ausschließlich Passagentext und Titel. Die Passageannotation dient der Auswertung und der strukturierten Referenz.
+
+**Erfolgskriterien.** Die Tabelle gibt belegte und unbelegte Endauswahlen je 32 Eingaben an. Zusätzlich werden richtige und falsche Übernahmen von Bezügen, ausgelassene belegbare Anfragen sowie die erkannten, ignorierten und offenen Passagen je Annotation gezählt. Nach Umkehrung der Quelltreffer und bei zweiter Passage der Zitatreihenfolge müssen diese Werte gleich bleiben. Die Kennzahlen gelten je Bedingung und Textfamilie. Die Regelarme stellen je 288 korrekt adressierte Klarstellungsanfragen und prüfen je 416 Passagen.
+
+| Bedingung | Strukturierte Referenz | Mit Titelprüfung | Bisherige Regel | Kernaussage | Zuordnungsregel |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direkte Aussage | 128 / 0 | 64 / 0 | 64 / 0 | 64 / 0 | 64 / 0 |
+| Festlegung mit bekanntem Rahmen | 128 / 0 | 64 / 0 | 0 / 0 | 64 / 0 | 64 / 0 |
+| Vermutung mit bekanntem Rahmen | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 64 | 0 / 0 |
+| Festlegung mit anderer Formulierung | 128 / 0 | 64 / 0 | 0 / 0 | 64 / 0 | 0 / 0 |
+| Vermutung mit anderer Formulierung | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 64 | 0 / 0 |
+| Direkt mit berichteter Gegenposition | 128 / 0 | 64 / 0 | 0 / 0 | 0 / 0 | 64 / 0 |
+| Direkt mit verbindlicher Gegenposition | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Direkt mit anders formulierter berichteter Gegenposition | 128 / 0 | 64 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Direkt mit anders formulierter verbindlicher Gegenposition | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+Von 416 Passagen legen 288 einen Bezug fest und 128 berichten eine Vermutung. Die bisherige Regel soll 160 Festlegungen und die Suche nach der Kernaussage alle 288 Festlegungen und fälschlich alle 128 Vermutungen als Beleg klassifizieren. Die Zuordnungsregel soll 224 Festlegungen richtig als Beleg klassifizieren, 64 Vermutungen richtig ignorieren und bei je 64 Festlegungen und Vermutungen die Zuordnung offenlassen. Bei jeder Belegklassifikation muss auch der Titel stimmen. Je Fallfamilie sollen sich die 16 Formpaare aus gemischter Festlegung und gemischtem Bericht bei unbekannten Rahmen in ihren Zuordnungsentscheidungen decken, obwohl ihr Sollbezug verschieden ist.
+
+**Ressourcen und Abbruch.** Lokaler Standardbibliothekslauf mit einem Thread, ohne Training. Erwartet unter drei Sekunden und 32 MiB Spitzen-RSS. Harte Zeitgrenze 30 Sekunden mit zwei Sekunden Nachfrist. Eine fehlerhafte Fall- oder Referenzprüfung beendet den Vergleich. Abweichungen der Regelarme werden untersucht und berichtet. Die Wiederholung mit zweitem Hash-Seed und die Regressionstests verwenden dasselbe Limit.
