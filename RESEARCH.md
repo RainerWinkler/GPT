@@ -5,7 +5,7 @@
 
 Untersuche, inwieweit kleine, lokal betreibbare Sprachmodelle trotz begrenzten eigenen Wissens komplexe kognitive Aufgaben lösen können.
 
-Untersuche insbesondere die Hypothese, dass solche Modelle primär Methoden statt Faktenwissen erlernen und dadurch externe Wissensspeicher, Algorithmen und Werkzeuge gezielt einsetzen können.
+Untersuche insbesondere die Hypothese, dass solche Modelle primär Methoden statt Faktenwissen erlernen können und dadurch externe Wissensspeicher, Algorithmen und Werkzeuge gezielt einsetzen können.
 
 Berücksichtige dabei auch grundsätzlich andere Trainingskonzepte, Modellarchitekturen, Formen der Wissensrepräsentation und algorithmische Unterstützung. Beschränke die Forschung nicht auf die heute üblichen LLM-Architekturen und Trainingsverfahren.
 
@@ -15,24 +15,9 @@ Es ist ausdrücklich offen, ob und unter welchen Voraussetzungen dieses Ziel err
 
 ## Aktueller Forschungsschwerpunkt
 
-Untersuche in RW-10, ob ein kleines Sprachmodell in der Größenordnung von RW-7 (rund elf Millionen Parameter) bei neuen lokalen Aufgaben:
+Der aktuelle Forschungsschwerpunkt ist beschrieben in RESEARCH-ACTUAL-FOCUS.md.
 
-- fehlende Informationen erkennt und gezielt beschafft,
-- einfache Werkzeuge sinnvoll einsetzt,
-- geeignete Methoden auswählt und kombiniert,
-- vorhandenes Wissen aus externen Speichern nutzt,
-- Entscheidungen anhand neuer Beobachtungen revidiert,
-- zwischen hinreichendem und unzureichendem Wissen unterscheidet.
-
-Miss, welchen Beitrag Modell, Regeln, Werkzeuge, Algorithmen und lokaler Speicher jeweils leisten.
-
-Die Sortierbahn ist der erste kontrollierte Versuch. Prüfe zuerst Regeln, Testfälle und Vergleichsverfahren. Untersuche das Modell erst auf dieser Grundlage.
-
-Lokale Dokumente mit widersprüchlichen Informationen sind ein möglicher späterer Transferfall.
-
-Verwende RW-7 als Größen- und Laufzeitreferenz und RW-9 als methodischen Vergleich für einfache Regeln und unabhängige Ergebnisprüfung.
-
-Die Sortierbahn ist ein experimenteller Zugang zur übergeordneten Forschungsfrage, nicht das abschließende Forschungsziel.
+Passe das Dokument RESEARCH-ACTUAL-FOCUS.md selbständig an, wenn es sinnvoll ist den aktuellen Forschungsschwerpunkt zu ändern.
 
 ## Wissenschaftliche Freiheit und Forschungsstrategie
 
@@ -51,12 +36,6 @@ Die Sortierbahn ist ein experimenteller Zugang zur übergeordneten Forschungsfra
 Das Ziel ist Erkenntnisgewinn, nicht möglichst viel erzeugter Programmcode.
 
 ## Selbstständiges Arbeiten
-
-Lies zu Beginn jedes Auftrags:
-
-1. AGENTS.md
-2. RESEARCH.md
-3. RESEARCH-STATUS.md
 
 Aktuelle ausdrückliche Anweisungen des Auftraggebers haben Vorrang.
 
