@@ -133,9 +133,9 @@ def add_exception(
     return replace(clauses, exception=text, exception_scope=scope), gold
 
 
-def build_fixtures(family: Family) -> tuple[Fixture, ...]:
+def build_fixtures(family: Family, layouts: tuple[Layout, ...] = LAYOUTS) -> tuple[Fixture, ...]:
     fixtures = []
-    for (scenario, context, other, signals), layout, sorting_index in product(SCENARIOS, LAYOUTS, (0, 1)):
+    for (scenario, context, other, signals), layout, sorting_index in product(SCENARIOS, layouts, (0, 1)):
         restriction = context if layout.restriction_here else other
         exception_scope = context if layout.exception_here else other
         subject, binding = add_exception(family, make_clauses(family, restriction, sorting_index),

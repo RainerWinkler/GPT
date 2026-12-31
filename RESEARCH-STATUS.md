@@ -22,9 +22,9 @@ Das [Audit zum Ausnahmebezug](reports/2026-12-31-rw-10-sortierbahn-ausnahmebezug
 - [Rohtextpilot](reports/2026-12-31-rw-10-sortierbahn-cpu-pilot.md#ergebnis-auf-keks) und [Gleichheitssignal](reports/2026-12-31-rw-10-sortierbahn-gleichheitssignal.md#ergebnis-auf-keks) erreichten je Dev-Fassung 4/6 richtige Probenwahlen und 16/24 belegte Lösungen. Signalvertauschung änderte 0/216 Klassenausgaben. Die [Parser-Regel](reports/2026-12-31-rw-10-sortierbahn-methodentexte.md#ergebnis-auf-keks) löste je Fassung 48/48 Train- und 24/24 Dev-Welten.
 - Die [Kalibrierungsfamilie](reports/2026-12-31-rw-10-sortierbahn-kalibrierung.md) bleibt für getrennten Transfer reserviert. [RW‑7](reports/2026-12-25-world-v1-gpt-training-rw-7.md) liefert die Größenreferenz. Tokenizer und Ausgabeformat für den Inferenzarm sind offen. [RW‑9](reports/2026-12-30-rw-9-typescript-repair.md) dient als Methodenvergleich.
 
-## Nächster konkreter Schritt
+## Laufender Versuch und nächster konkreter Schritt
 
-Prüfe Funktionsumschreibungen bei kontrollierter Wortüberlappung und vorgegebenen Klauselgrenzen. Verwende neue Beschreibungen mit eindeutiger Überlappung, einem lexikalisch ähnlichen falschen Kandidaten und vergleichbar plausiblen Kandidaten. Vergleiche eine kleine Suchregel mit den annotierten Kandidatenmengen, bevor ein Lernarm geplant wird. Halte unbekannte Positionsformulierungen aus diesem Funktionsvergleich heraus. Miss Auslassungen und unbelegte Auswahlen neben den Treffern bei der Kandidatenbestimmung.
+Das [Audit zum Funktionsbezug](reports/2026-12-31-rw-10-sortierbahn-funktionsbezug.md) ist festgelegt und implementiert. Zehn Kontraste mit 640 Eingaben halten Klauselgrenzen und Geltungskontext vorgegeben und prüfen klare Treffer, irreführende Treffer, Gleichstände und echte Alternativen. Die Hypothese erwartet mehr belegte Auswahlen und zugleich unbelegte Auswahlen, wenn eine offene Alternative einen gleich hohen lexikalischen Vorsprung wie ein klarer Bezug hat. Nächster Schritt ist der begrenzte CPU-Lauf mit unabhängiger Referenzprüfung und anschließender Auswertung der Kontraste.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
