@@ -23,3 +23,9 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_release_scope_rules.py
 ```
+
+## Frischer Prüfsatz vor der Auswertung
+
+Die Regeln und die Entwicklungsprüfung wurden in `34e8879` gesichert. Danach wurden die [zwölf Transfer-Vorlagen mit Annotationen](../rw10_sorter_release_scope_transfer_cases.py) festgelegt. In der ersten Familie steht die Verneinung nach ihrer Kennung. Der Zusatz „nach Prüfung durch die Leitstelle“ macht im Gegenpaar dieselbe folgende Kennung zur nächstgelegenen. Die zweite Familie kehrt die Richtung um. „Keine Freigabe“ steht vor ihrer Kennung, und im Gegenpaar ist dieselbe frühere Kennung näher. In der dritten Familie ist die Negation einmal auf den Registereintrag bezogen. Ein weiterer Vermerk verwirft ausdrücklich beide zitierten Freigabeaussagen. Alle vier Vorlagen dieser Familie enthalten zwei Vorkommen von `freigegeben` und ein Vorkommen von `nicht`. Die Vorlage mit verneintem Registereintrag hat auch denselben vollständigen Wortbestand wie die beiden eindeutigen Vorlagen.
+
+Die Statuswerte wurden aus dem Wortlaut abgeleitet und die Sollauswahl als eigenes Feld erfasst. Beide Annotationen stammen von derselben Instanz. Der Transfer prüft die eingefrorenen Regeln an gezielt entworfenen Gegenbeispielen.

@@ -24,7 +24,7 @@ Die [Prüfung zum Negationsbezug](reports/2026-12-31-rw-10-sortierbahn-negations
 
 ## Nächster konkreter Schritt
 
-Die [Regeln zu Wortabstand und Satzgrenzen](rw10_sorter_release_scope_rules.py) treffen alle 16 Entwicklungsentscheidungen und enthalten sich bei allen 24 Vermerken der früheren Prüffamilien. [Protokoll und Entwicklungsprüfung](reports/2026-12-31-rw-10-sortierbahn-abstand-und-satzgrenzen.md#entwicklungsprüfung) Als Nächstes die frischen Familien mit entkoppeltem Wortabstand sowie gleichlautenden Statuswörtern in offenen Fällen ausarbeiten und vor dem ersten Transferlauf gesondert sichern. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert.
+Die [Regeln zu Wortabstand und Satzgrenzen](rw10_sorter_release_scope_rules.py) treffen alle 16 Entwicklungsentscheidungen und enthalten sich bei allen 24 Vermerken der früheren Prüffamilien. Sie sind in `34e8879` gesichert. Die danach festgelegten [Transfer-Vorlagen](rw10_sorter_release_scope_transfer_cases.py) entkoppeln Wortabstand und Negationsbezug und enthalten offene Fälle mit denselben Statuswörtern. Die Vorlagen vor dem ersten Transferlauf gesondert sichern. Dann Balance, Trennung, Distanzprofile und Wortbestände prüfen und die Regeln vergleichen. [Versuchsprotokoll](reports/2026-12-31-rw-10-sortierbahn-abstand-und-satzgrenzen.md#frischer-prüfsatz-vor-der-auswertung) Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
