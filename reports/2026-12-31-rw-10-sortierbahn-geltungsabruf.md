@@ -15,3 +15,56 @@ Im [Freitextaudit](2026-12-31-rw-10-sortierbahn-geltungsfreitext.md#ergebnis-auf
 **Abrufkosten.** Pro Antwortbedingung werden 192 auf die annotierte offene Einzelgeltung gerichtete Abrufe und null Abrufe bei vollständig erkannter Geltung erwartet. Bei passenden Antworten sollen 128 Abrufe die Geltung klären. Davon ermöglichen 64 eine zusätzliche Protokollanfrage und 64 belegen den Konflikt oder den Ausschluss beider Quellen. Die übrigen 64 lassen eine Einzelgeltung offen. Abrufzahlen zählen Eingaben, Endentscheidungen zählen Protokollwelten. Als unnötig gilt ein Geltungsabruf, wenn er auf eine andere als die annotierte offene Einzelgeltung zielt oder wenn keine Einzelgeltung offen ist. Ein ergebnisloser Abruf wird separat gezählt.
 
 **Ressourcen und Abbruch.** Lokaler Standardbibliothekslauf mit einem Thread, ohne Training. Erwartet unter drei Sekunden und 32 MiB Spitzen-RSS. Harte Zeitgrenze 30 Sekunden mit zwei Sekunden Nachfrist. Bei fehlerhafter Fall- oder Referenzprüfung wird vor der Interpretation abgebrochen. Die Regressionstests laufen separat mit demselben Zeitlimit.
+
+## Reproduktion
+
+Checkpoint `9ef6e7a` fixiert Versuchsplan und Erfolgskriterien vor der Implementierung. Das [Versuchsskript](../rw10_sorter_source_scope_lookup_audit.py) baut alle Fälle und Antworten lokal auf und überprüft die gepaarten Trefferreihenfolgen und die Metadatenanfragen. Das Skript benötigt keinen Zufallsstartwert. Ausführung vom Repository-Stamm.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_source_scope_lookup_audit.py
+```
+
+## Ergebnis auf KEKS
+
+Die Fallprüfung bestätigte 224 Eingaben, 112 Paare mit vertauschter Trefferreihenfolge und 16 Protokollwelten pro Eingabe. Über vier Antwortbedingungen wurden je Arm 14.336 Endentscheidungen geprüft. Der SHA-256 der geordneten Texte und Antwortdatensätze ist `24ee8c49f9e37ef67c15edff96034586738332dd415bba0876d70460e7fe9bfb`. Der Lauf dauerte unter CPython 3.12.3 mit einem Thread 0,14 s bei 20.736 KiB Spitzen-RSS.
+
+| Arm und Antwortbedingung | Richtige Protokollanfragen / 96 | Ausgelassene Protokollanfragen / 96 | Belegte Endauswahlen / 768 | Korrekte Endenthaltungen / 2.816 | Unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz, je Bedingung | 96 | 0 | 768 | 2.816 | 0 |
+| Strikte Textregel, je Bedingung | 32 | 64 | 256 | 2.816 | 0 |
+| Adaptiv, passende Antwort | 96 | 0 | 768 | 2.816 | 0 |
+| Adaptiv, kein Datensatz | 32 | 64 | 256 | 2.816 | 0 |
+| Adaptiv, fremde Quelle | 32 | 64 | 256 | 2.816 | 0 |
+| Adaptiv, fremder Kontext | 32 | 64 | 256 | 2.816 | 0 |
+
+Jeder Arm enthielt sich je Bedingung in allen 128 Eingaben ohne eindeutige Sollquelle vor der Protokollanfrage. Es gab null Protokollanfragen zur falschen Quelle, null falsche Kennungen und null zufällig richtige Kennungen über die falsche Quelle. In beiden eindeutigen Ausnahme-Layouts gewann die adaptive Regel mit passender Antwort je 32 Protokollanfragen und 256 belegte Auswahlen zurück. Ungeklärte oder fehlende Signalbeobachtungen führten weiterhin zur Endenthaltung.
+
+| Antwortbedingung | Geltungsabrufe / 224 | Davon unnötig | Geklärte Einzelgeltungen | Weiter offene Einzelgeltungen |
+| --- | ---: | ---: | ---: | ---: |
+| Passende Antwort | 192 | 0 | 128 | 64 |
+| Kein Datensatz | 192 | 0 | 0 | 192 |
+| Fremde Quelle | 192 | 0 | 0 | 192 |
+| Fremder Kontext | 192 | 0 | 0 | 192 |
+
+Bei passender Antwort ermöglichten 64 der 192 Abrufe eine zusätzliche Protokollanfrage. Weitere 64 klärten die Geltung und bestätigten die Enthaltung. In 32 davon blieben beide Quellen anwendbar, in 32 waren beide ausgeschlossen. Die letzten 64 Abrufe lieferten `unknown`. In den drei gestörten Antwortbedingungen blieb jeder Geltungsabruf ergebnislos. Die 32 Eingaben mit vollständig erkannter Geltung benötigten in jeder Bedingung keinen Geltungsabruf. Damit kostete in der passenden Bedingung eine zusätzlich autorisierte Protokollanfrage drei Geltungsabrufe über den gesamten Fallmix.
+
+Beispiel mit wirksamer Ausnahme. Beim Sortieren im Bereich Nord gilt `F2` laut Freitext, während der Ausnahmesatz des gleichrangigen Vermerks `K7` unbekannt bleibt. Die Antwort `K7`, Nord, Sortieren, `excluded` klärt den Ausschluss. Erst danach wird das Signal von `F2` abgefragt. Ein Ausschluss von `K7` für Süd, Sortieren, lässt die Geltung für Nord offen, obwohl er denselben Statuswert trägt.
+
+Alle Erfolgskriterien sind erreicht. In diesem kontrollierten Fall decken eine gezielte Metadatenanfrage und ein Schlüsselvergleich die Lücke des Freitextextraktors ab. Die Antwortqualität bestimmt den Gewinn. Die Metadaten stammen aus der Fallannotation, und die passenden definitiven Antworten sind per Konstruktion korrekt. Der Versuch misst die Auswahl und Verwendung dieser Informationen unter einem Abrufbudget. Eine Suche im Dokumentbestand, die Erzeugung von Metadaten aus Text oder die Zuverlässigkeit von Antworten mit passendem Schlüssel waren keine Versuchsvariablen. Ein Folgeschritt kann prüfen, ob eine falsche Quellenrevision trotz passender Quellkennung und passendem Auftragskontext zu unbelegten Auswahlen führt und ob eine vorab bekannte Revision genügt, um diesen Fehler abzufangen.
+
+## Regressionsprüfung
+
+Alle 23 Sortierbahn-Tests (0,08 s und 16.128 KiB Spitzen-RSS) und alle 14 Wordform-Vorschautests (0,05 s und 15.744 KiB Spitzen-RSS) bestanden.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
