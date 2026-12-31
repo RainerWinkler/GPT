@@ -23,3 +23,40 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_source_scope_audit.py
 ```
+
+## Ergebnis auf KEKS
+
+Der KEKS-Checkpoint `1633573` sicherte Fallbau, Kriterien und Auswertung vor dem Lauf. Die Fallprüfung bestätigte 64 verschiedene Eingaben, 32 Gegenpaare mit umgekehrter Trefferreihenfolge und eine ausgeglichene Verteilung der Signale und Kennungen auf die beiden eindeutigen Geltungsfälle. Die SHA-256-Prüfsumme der geordneten Eingaben lautet `daded351c3b716628f7b81d492612dd30f9f0980490783e960092e16275f457b`. Der Lauf mit CPython 3.12.3 und einem Thread dauerte 0,07 s bei 19.968 KiB Spitzen-RSS.
+
+| Arm | Gültige Anfrage / 32 | Fremdanfrage / 32 | Anfrage ohne eindeutige Quelle / 32 | Enthaltung vor Anfrage / 32 |
+| --- | ---: | ---: | ---: | ---: |
+| Annotierte Referenz | 32 | 0 | 0 | 32 |
+| Erste Fundstelle | 16 | 16 | 32 | 0 |
+| Eindeutige Geltung | 32 | 0 | 0 | 32 |
+
+| Arm | Belegte Auswahl / 256 | Zufällig richtige Kennung | Falsche Kennung | Verpasste Auswahl | Auswahl trotz Soll-Enthaltung | Richtige Enthaltung / 768 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Annotierte Referenz | 256 | 0 | 0 | 0 | 0 | 768 |
+| Erste Fundstelle | 128 | 32 | 32 | 64 | 320 | 448 |
+| Eindeutige Geltung | 256 | 0 | 0 | 0 | 0 | 768 |
+
+Bei der ersten Fundstelle entfielen je 128 Auswahlen trotz Soll-Enthaltung auf die Fälle mit zwei bzw. ohne gültige Quellen. Die übrigen 64 entstanden bei einer eindeutig gültigen Quelle mit unbekanntem oder fehlendem Zielstatus und bekanntem Status des Fremdsignals. Bei eindeutig gültiger Quelle enthielten sich Referenz und Geltungsregel für unbekannten und fehlenden Zielstatus jeweils in 128/128 Fällen. Die erste Fundstelle traf je 96/128.
+
+Beispiel für einen zufälligen Treffer. Im Bereich Nord beim Sortieren gilt F2 mit Kennung A nach Bogenpuls. Der Treffer K7 steht zuerst, gilt in Süd und nennt A vor Feldpuls. Wenn Bogenpuls eingetreten und Feldpuls ausgeblieben ist, liefern beide Pfade A. Nur der Abruf von Bogenpuls über F2 belegt A für diesen Auftrag. Ein Endkennungsmaß würde der ersten Fundstelle 160/256 Treffer zuschreiben, die Quellenprüfung 128/256. Bei gleichbleibenden Quellen und Laufzeitfakten reicht in den eindeutigen Fällen die Umkehrung der Trefferreihenfolge aus, um die erste Fundstelle von der gültigen zur ungültigen Quelle zu bewegen.
+
+Alle Erfolgskriterien sind erreicht. Für beide kontrollierten Situationen reicht der Vergleich der expliziten Geltungsfelder. Die 1.024 Protokollwelten pro Arm testen den Folgeeffekt dieser Entscheidung. Die Aufgaben setzen die Trefferliste, die strukturierten Geltungsfelder, die Signalbindung und gleiche Autorität der Quellen voraus. Offen bleibt die Bestimmung der Geltung bei Freitext, Ausnahmen oder fehlender Geltungsangabe. Als nächster Schritt eignet sich ein getrennter Transfer zur Extraktion aus Geltungssätzen mit eingefrorener Regel und frischen Formulierungsfamilien. Der belegbezogene Endentscheid bleibt dabei die Messgröße.
+
+## Regressionsprüfung
+
+Alle 23 Sortierbahn-Tests (0,09 s und 16.128 KiB Spitzen-RSS) und alle 14 Wordform-Vorschautests (0,05 s und 15.744 KiB Spitzen-RSS) bestanden.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```

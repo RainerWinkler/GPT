@@ -6,18 +6,13 @@ Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
 RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbeschaffung und Belegbewertung ein Modell in der Größenordnung von RW‑7 (11,29 Mio. Parameter) übernehmen kann. Für die kontrollierten Eingabeformate löst die Parser-Regel alle vollständigen Aufgaben. Die beiden bisherigen Lernpiloten verfehlten ihre Kriterien für Methodenlernen.
 
-## Laufender Versuch
-
-Das [Audit zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-quellengeltung.md) ist vorab spezifiziert und das [Versuchsskript](rw10_sorter_source_scope_audit.py) liegt vor. Zwei widersprüchliche Vermerke werden in beiden Reihenfolgen angeboten. Der Versuch kreuzt ihre Geltung und prüft Quellenwahl, Protokollanfrage und belegte Auswahl getrennt. Die getrennte Signal- und Kennungszuordnung pro Quelle ist strukturiert vorgegeben. Die lokale Messung mit einem Thread steht aus.
-
 ## Letzter abgeschlossener Versuch
 
-[Eingebettete Wartungshinweise](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#ergebnis-auf-keks) kreuzten 160 Vermerke in 80 Signal-Gegenpaaren mit je 16 Protokollwelten. Die Referenz traf 160/160 Anfragen, das eingefrorene Verbfenster 32/160 und mit Ausblenden von Klammer- und Gedankenstrichinhalten 96/160. Beide Textarme verfehlten sämtliche 64 Komma- und Relativvermerke. Das Öffnungskomma löste in allen 64 Fällen einen Schnitt aus. Stand das Freigabesignal zuerst, fragten die Regeln 32-mal ein Fremdsignal an, andernfalls ließen sie 32-mal die Anfrage aus. Der strukturierte Signalabgleich verhinderte unbelegte Auswahlen. Checkpoint vor dem Lauf `4177c86`, ein Thread, 0,09 s und 20.224 KiB Spitzen-RSS.
-
-Die [Regressionsprüfung](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#regressionsprüfung) reproduzierte das eingefrorene Verbfensteraudit. Alle 23 Sortierbahn- und 14 Wordform-Tests bestanden.
+Das [Audit zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-quellengeltung.md#ergebnis-auf-keks) kreuzte die Geltung zweier widersprüchlicher Handbuchvermerke mit Trefferreihenfolge, Signalbelegung und Kennungsrichtung. Auf 64 Eingaben mit je 16 Protokollwelten erreichten Geltungsregel und annotierte Referenz 256/256 belegte Auswahlen und 768/768 Enthaltungen. Die erste Fundstelle erreichte 128 belegte und 32 zufällig richtige Auswahlen über eine ungültige Quelle. Bei 32 Eingaben ohne eindeutige Quelle stellte sie eine Anfrage. Die Signalbindung und die Geltungsfelder waren strukturiert vorgegeben. Checkpoint vor dem Lauf `1633573`, ein Thread, 0,07 s und 19.968 KiB Spitzen-RSS. Alle 23 Sortierbahn- und 14 Wordform-Tests bestanden. [Testbefehle und Messwerte](reports/2026-12-31-rw-10-sortierbahn-quellengeltung.md#regressionsprüfung)
 
 ## Vergleichsgrundlage
 
+- Bei [eingebetteten Wartungshinweisen](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#ergebnis-auf-keks) traf das Verbfenster 32/160 Anfragen, mit Ausblenden von Klammer- und Gedankenstrichinhalten 96/160 und die strukturierte Referenz 160/160. Beide Textarme verfehlten alle 64 Komma- und Relativvermerke, je zur Hälfte Fremdanfragen und ausgelassene Anfragen.
 - Der [Transfer mit finiten Verben](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md#ergebnis-auf-keks) traf 1.152/1.152 Vermerke mit Vorfeldern bis vier Wörtern und Aufzählungen ohne finite Verben. Die Regel mit festen Anfangstypen ließ sämtliche sonstigen Vorfelder aus.
 - Bei den [Teilsatzgrenzen](reports/2026-12-31-rw-10-sortierbahn-teilsatzgrenzen.md#ergebnis-auf-keks) ließen beide früheren Teilsatzregeln alle 144 Anfragen bei kombiniertem Innenmarker und vorangestellter Zeitangabe aus.
 - In der [Signalbindung](reports/2026-12-31-rw-10-sortierbahn-signalbindung.md#ergebnis-auf-keks) traf die Satzregel separate Freigabesätze und ließ alle 512 Anfragen bei gleichrangigen Teilsätzen aus. Beim [Einzelabruf](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#ergebnis-auf-keks) führten vorangestellte Klammerangaben die Positionsregel im Kennungsabschnitt in allen 256 Fällen zum Wartungssignal. Im [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#ergebnis-auf-keks) entstanden ohne Signalabgleich 128/128 unbegründete Auswahlen in den Fremdsignal-Kontrollen.
@@ -28,10 +23,10 @@ Die [Regressionsprüfung](reports/2026-12-31-rw-10-sortierbahn-einbettungen.md#r
 
 ## Nächster konkreter Schritt
 
-Das spezifizierte Audit mit strukturierter Geltungsregel, erster Fundstelle und annotierter Referenz ausführen. Die Ergebnisprüfung beginnt bei der strukturierten Referenz.
+Einen kleinen Transfer zur Extraktion von Geltungsbereichen aus Freitext vorbereiten. Bestehende Quellenkennungen, Protokollabfrage und strukturierte Referenz weiterverwenden. Vorab getrennte Entwicklungs- und Testfamilien mit ausdrücklicher Einschränkung, Ausnahme und fehlender Geltungsangabe festlegen. Eine kleine Extraktionsregel vor dem Test einfrieren. Quellenwahl, Fremdanfragen, belegte Auswahl und Enthaltung wie im vorliegenden Audit messen. Signalbindung und Trefferliste für diesen Vergleich vorgeben.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
-Ein Lernvergleich zur Signalbindung braucht unabhängige Textfamilien und eine stärkere Strukturregel für Kommaeinschübe. Die bisherigen Regelarme erhalten nach der Anfrage strukturierte Protokollantworten und Freigabebedingungen. Der nächste Transfer prüft die Quellenauswahl als eigene Fähigkeit zur Nutzung von Laufzeitwissen. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
+Offen sind der Umgang mit Geltung im Freitext, Ausnahmen und unterschiedlichen Autoritäten. Ein Lernvergleich zur Signalbindung braucht unabhängige Textfamilien und eine stärkere Strukturregel für Kommaeinschübe. Die bisherigen Regelarme erhalten nach der Anfrage strukturierte Protokollantworten und Freigabebedingungen. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
 
 Für den nächsten lokalen Vergleich ist keine Entscheidung erforderlich. Nutzungsbudget und Zeittrigger betreffen die spätere KEKS-Planung. [Betriebsentwurf](research_plans/2026-12-31-keks-forschungsbetrieb.md)
