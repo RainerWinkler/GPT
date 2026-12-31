@@ -24,7 +24,7 @@ Die [Prüfung zum Negationsbezug](reports/2026-12-31-rw-10-sortierbahn-negations
 
 ## Nächster konkreter Schritt
 
-Vor einem Lernarm eine einfache positionsabhängige Regel und eine Regel mit Satz- oder Teilsatzgrenzen anhand der zwei Entwicklungsfamilien festlegen. Die jetzt ausgewerteten 40 Vermerke zur Diagnose verwenden. Frische Gegenpaare für den Transfer erst nach Festlegung der Regeln sichern. Sie sollen Abstand der Negationsmarke und tatsächlichen Bezug entkoppeln sowie offene Kontrollen mit denselben Statuswörtern umfassen. Erfolg an vollständigen Gegenpaaren und korrekten Enthaltungen vor Abruf messen. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert. [Versuchsableitung](reports/2026-12-31-rw-10-sortierbahn-negationsbezug.md#nächster-vergleich)
+Die [Regeln zu Wortabstand und Satzgrenzen](rw10_sorter_release_scope_rules.py) treffen alle 16 Entwicklungsentscheidungen und enthalten sich bei allen 24 Vermerken der früheren Prüffamilien. [Protokoll und Entwicklungsprüfung](reports/2026-12-31-rw-10-sortierbahn-abstand-und-satzgrenzen.md#entwicklungsprüfung) Als Nächstes die frischen Familien mit entkoppeltem Wortabstand sowie gleichlautenden Statuswörtern in offenen Fällen ausarbeiten und vor dem ersten Transferlauf gesondert sichern. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
