@@ -1,0 +1,19 @@
+# RW‑10 · Negationsbezug in Freigabevermerken
+
+## Festlegung vor dem Versuch
+
+Die [isolierte Freigabeprüfung](2026-12-31-rw-10-sortierbahn-freigabe.md#ergebnis-der-frischen-prüfung) ließ beide eindeutigen Vermerke mit verneinter Freigabe offen. Die folgende Datenprüfung bereitet einen späteren Vergleich vor, der die Zuordnung des Freigabestatus zu einer Kennung misst.
+
+**Hypothese.** Der Wechsel des Bezugs der Negation lässt sich in mehreren Formulierungsfamilien bei unverändertem Wortbestand testen. Dann kann eine deterministische Wortzählung pro Gegenpaar höchstens eine Seite richtig entscheiden. Die bisherige Markerregel dürfte bei den eindeutigen Fällen überwiegend offen bleiben. Die strukturierte Auswahl soll die Annotation vollständig abbilden.
+
+**Methode.** Zwei Entwicklungs- und drei zurückgehaltene Formulierungsfamilien mit je vier separat annotierten Vorlagen. Je Familie gibt es zwei eindeutige Freigaben mit verschiedenem Bezug und zwei offene Fälle ohne oder mit doppelter Freigabe. Jede Vorlage wird mit beiden Reihenfolgen der Kennungen realisiert. Innerhalb jeder Reihenfolge bilden die eindeutigen Fälle ein Gegenpaar. Untersucht wird die Entscheidung vor dem Abruf. Die bestehende Freigabeprüfung hat Kanalauswahl und Belegbewertung für beide Verdrahtungen bereits getrennt geprüft.
+
+**Vergleich.** Eingefrorene Markerregel, erste und letzte Kennung im Vermerk, deterministische Wortzählung mit Mehrheitsauswahl je beobachtetem Wortbestand und Enthaltung bei Gleichstand oder unbekanntem Bestand. Die Wortzählung verwendet kleingeschriebene Wörter ohne Satzzeichen und zählt ihre Häufigkeit. Eine zusätzlich auf den Sollwerten berechnete Obergrenze für diese Repräsentation hängt nicht vom Verfahren zur Mehrheitsauswahl ab. Die strukturierte Referenz erhält die von Hand annotierten Freigabestatus beider Kennungen und wählt nur bei genau einem positiven Status. Die Sollauswahl wird gesondert annotiert.
+
+**Kriterien.** Acht verschiedene Vermerke pro Familie, genau zwei je Ausgangstyp (A, B, beide, keiner). Jede Variante enthält beide Kennungen einmal in der vorgesehenen Reihenfolge. Die beiden eindeutigen Texte jeder Reihenfolge müssen denselben Wortbestand, aber verschiedene Sollkennungen besitzen. Kein Text und keine Formulierungsfamilie darf in beiden Splits liegen. Die strukturierte Referenz muss jede Entscheidung und beide Seiten jedes Gegenpaars treffen. Feste Positionen müssen je Familie die Hälfte der eindeutigen und keinen offenen Fall treffen. Gezählt werden richtige eindeutige Auswahlen, falsche Auswahlen, verfehlte Auswahlen, offene Fälle ohne Abruf und vollständig gelöste Gegenpaare. Die ersten zwölf Vermerke des früheren Freigabetransfers sind Entwicklungsbelege für die Konstruktion. Der neue Prüfsatz soll vor der ersten Anwendung der Vergleichsarme im Repository gesichert werden.
+
+**Ressourcen und Abbruch.** Enumeration von 40 Vermerken auf einem Thread, ohne Stichprobenstartwert, Training oder externe Daten. Maximal 30 Sekunden je Lauf mit 2 Sekunden Nachfrist, erwartet unter einer Sekunde und 32 MiB Spitzen-RSS. Bei fehlerhafter Balance, Kollision zwischen Splits oder Abweichung der strukturierten Referenz wird der Vergleich gestoppt und zunächst die Datengrundlage geprüft.
+
+## Festgelegter Bestand
+
+Die [20 Vorlagen und Annotationen](../rw10_sorter_release_scope_cases.py) wurden aus dem Wortlaut von einer Instanz festgelegt. Die Entwicklungsfamilien verwenden Satznegation und nominale Verneinung. Die Prüffamilien verwenden Objektvoranstellung im zweiten Satz, elliptische Ja-Nein-Antworten und ein gemeinsames Prädikat. Jede Vorlage erhält getrennte Annotationen für beide Statuswerte und die Sollauswahl. Beide Kennungsreihenfolgen entstehen durch Umbenennung. Damit sind verwandte Texte im selben Split, aber innerhalb einer Familie abhängig. Die Prüfung deckt fünf gezielt gewählte Formulierungsmuster ab. Sie schätzt keine Häufigkeiten in natürlichen Betriebsdokumenten.

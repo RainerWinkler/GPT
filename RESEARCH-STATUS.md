@@ -23,7 +23,7 @@ Die [isolierte Freigabeprüfung](reports/2026-12-31-rw-10-sortierbahn-freigabe.m
 
 ## Nächster konkreter Schritt
 
-Für verneinte Freigaben frische Gegenpaare mit identischen Worthäufigkeiten und verschiedenem Bezug der Negation konstruieren. Reihenfolge der Kennungen im Vermerk ausgleichen und offene Kontrollen ergänzen. Ganze Formulierungsfamilien nach Split trennen. Zuerst Klassenbalance und Gegenpaare prüfen und Wortzählung, eingefrorene Markerregel und strukturierte Referenz auswerten. Erst danach über einen kleinen Lernarm entscheiden. Die zwölf vorliegenden Freigabevermerke sind Entwicklungsbelege. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert. [Versuchsableitung](reports/2026-12-31-rw-10-sortierbahn-freigabe.md#nächster-vergleich)
+Für die [Datenprüfung zum Negationsbezug](reports/2026-12-31-rw-10-sortierbahn-negationsbezug.md#festgelegter-bestand) sind 20 annotierte Vorlagen in zwei Entwicklungs- und drei Prüffamilien festgelegt. Sie ergeben 40 Vermerke mit ausgeglichener Kennungsreihenfolge und offenen Kontrollen. Als Nächstes den Prüflauf implementieren und Klassenbalance, die eingefrorene Markerregel, die Wortzählungs- und Positionsarme sowie die strukturierte Referenz prüfen. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
