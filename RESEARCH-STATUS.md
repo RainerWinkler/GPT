@@ -8,10 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob ein Modell in der Größenor
 
 ## Letzter abgeschlossener Versuch
 
-Das Belegstellen-Audit prüfte 112 Eingaben in zwei synthetischen Dokumentfamilien und je 16 Signalwelten. Der Schlüsselvergleich erzielte 128 belegte und 320 unbelegte Endauswahlen. Die Prüfung aller zitierten Passagen erzielte 64 von 192 belegbaren und null unbelegte Auswahlen. Beim Überspringen unerkannter Passagen erzeugte ein umschriebener Gegenbeleg 64 unbelegte Auswahlen bei gleicher Abdeckung. Der Arm ohne Abruf blieb in allen Fällen offen. Revision, Autorität, Klauselzuordnung und Zitatliste waren vorgegeben. Kriterien-Checkpoint `6deefd0`. Hauptlauf 0,12 s bei 21.756 KiB Spitzen-RSS. Wiederholung und alle 23 Sortierbahn- sowie 14 Wordform-Tests bestanden. [Versuchsbericht, Daten und Reproduktion](reports/2026-12-31-rw-10-sortierbahn-klarstellungsbelege.md)
+Der Klauselindex-Versuch prüfte 96 Eingaben in zwei synthetischen Dokumentfamilien mit je 16 Signalwelten. Von 192 belegbaren Auswahlen erreichte die Zitatprüfung 192 bei 128 unbelegten. Der Klauselindex erreichte 192 bei 64 unbelegten. Mit vorgegebenem ID-Verzeichnis erkannte er 32 Indexlücken und erzielte 128 belegte sowie null unbelegte Auswahlen. Der quellweite Index verlor wegen fremder Gegenstellen 64 belegbare Auswahlen. Kriterien-Checkpoint `48f0b24`. Hauptlauf 0,12 s bei 21.376 KiB Spitzen-RSS. Wiederholung, früheres Belegstellen-Audit und alle 23 Sortierbahn- sowie 14 Wordform-Tests bestanden. [Versuchsbericht, Daten und Reproduktion](reports/2026-12-31-rw-10-sortierbahn-klauselindex.md)
 
 ## Vergleichsgrundlage
 
+- Im [Belegstellen-Audit](reports/2026-12-31-rw-10-sortierbahn-klarstellungsbelege.md) erzielte die Prüfung aller zitierten Passagen 64/192 belegte und null unbelegte Auswahlen. Das Überspringen unbekannter Passagen kostete bei einem umschriebenen Gegenbeleg 64 unbelegte Auswahlen bei gleicher Abdeckung.
 - Der [Klarstellungsabruf](reports/2026-12-31-rw-10-sortierbahn-klarstellungsabruf.md) klärte mit passenden Antworten 320 von 832 richtig adressierten Abrufen und steigerte die belegten Auswahlen von 2.048 auf 4.608. Unbelegte Konkretisierungen mit passendem Schlüssel erzeugten 4.096 unbelegte Auswahlen.
 - Das [Audit zu Alternativebenen](reports/2026-12-31-rw-10-sortierbahn-alternativebenen.md) zeigte über beide Konkurrenzgeltungen 3.072 belegte und 2.048 unbelegte Auswahlen per Wortüberlapp. Die annotierte Alternativebene bewahrte alle belegten Auswahlen und verhinderte alle unbelegten. Die „oder“-Sperre erzielte 1.536 belegte und 512 unbelegte, die Kopfregel 2.560 belegte und 1.024 unbelegte Auswahlen.
 - Im [Audit zum Funktionsbezug](reports/2026-12-31-rw-10-sortierbahn-funktionsbezug.md#ergebnis-auf-keks) lag derselbe Worttreffervektor bei richtigem, falschem und offenem Bezug vor. Ein Vorsprung von einem Wort lieferte 2.048 belegte und 512 unbelegte Auswahlen. Ein strengerer Grenzwert erzielte 1.024 belegte und null unbelegte Auswahlen.
@@ -28,10 +29,10 @@ Das Belegstellen-Audit prüfte 112 Eingaben in zwei synthetischen Dokumentfamili
 
 ## Nächster konkreter Schritt
 
-Der [Versuch zum Klauselindex](reports/2026-12-31-rw-10-sortierbahn-klauselindex.md) ist vorab festgelegt. Implementiere die sechs Bedingungen mit expliziten Belegen, darunter einen unzitierten Gegenbeleg, eine fremde Klausel und zwei Indexlücken. Vergleiche Zitatprüfung, quellweiten und klauselspezifischen Indexabruf und eine zusätzliche Vollständigkeitsprüfung anhand eines vorgegebenen ID-Verzeichnisses. Prüfe zuerst die Sollwerte und führe anschließend den begrenzten CPU-Lauf aus.
+Vergleiche bei einer vom ID-Verzeichnis erkannten Indexlücke die sofortige Enthaltung mit dem gezielten Nachabruf ausschließlich fehlender IDs aus einer unabhängigen lokalen Ablage. Variiere Zustimmung und Gegenbeleg sowie Erreichbarkeit und Fehlen der Passage. Miss zurückgewonnene belegte Auswahlen, unbelegte Auswahlen und Nachabrufaufwand. [Nächster Versuch](reports/2026-12-31-rw-10-sortierbahn-klauselindex.md#nächster-versuch)
 
 ## Offene Fragen und Entscheidungen des Menschen
 
-Offen bleiben eigenständig beschaffte Gegenstellen, die Auswertung sinngemäßer Belege, der Umgang mit unterschiedlichen Autoritäten und das Ermitteln der aktiven Revision. Ein erneuter Lernvergleich zur Signalbindung braucht unabhängige Textfamilien und eine stärkere Strukturregel für Kommaeinschübe. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
+Offen bleiben die Verlässlichkeit des ID-Verzeichnisses, der Nachabruf ausgelassener Stellen, sinngemäße Belege, unterschiedliche Autoritäten und das Ermitteln der aktiven Revision. Ein erneuter Lernvergleich zur Signalbindung braucht unabhängige Textfamilien und eine stärkere Strukturregel für Kommaeinschübe. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
 
 Für den nächsten lokalen Versuch ist keine Entscheidung erforderlich. Nutzungsbudget und Zeittrigger betreffen die spätere KEKS-Planung. [Betriebsentwurf](research_plans/2026-12-31-keks-forschungsbetrieb.md)

@@ -70,7 +70,28 @@ class Fixture:
         return (subject, rival) if self.subject_index == 0 else (rival, subject)
 
 
-def build_fixtures(document: Document) -> tuple[Fixture, ...]:
+EvidenceCondition = tuple[str, tuple[str, ...], str | None]
+
+
+def cited_conditions(given: str) -> tuple[EvidenceCondition, ...]:
+    other = ROLES[1 - ROLES.index(given)]
+    direct, contrary = f"direct_{given}", f"direct_{other}"
+    # The last column annotates what the passages establish, independently of the parser.
+    return (
+        ("direct", (direct,), given),
+        ("repeat", ("repeat",), None),
+        ("incidental", (f"incidental_{given}",), None),
+        ("conflict", (direct, contrary), None),
+        ("paraphrase", (f"paraphrase_{given}",), given),
+        ("mixed_conflict", (direct, f"paraphrase_{other}"), None),
+        ("opposite", (contrary,), other),
+    )
+
+
+def build_fixtures(
+    document: Document,
+    conditions_for: Callable[[str], tuple[EvidenceCondition, ...]] = cited_conditions,
+) -> tuple[Fixture, ...]:
     rival_id, = (source for source in SOURCE_IDS if source != document.source)
     subject = Notice(document.source, " ".join((*document.declarations, document.exception)),
                      "Ablagezeichen", TARGETS_BY_SOURCE[document.source, False])
@@ -78,22 +99,10 @@ def build_fixtures(document: Document) -> tuple[Fixture, ...]:
     key = Key(document.source, document.revision, document.context, document.clause)
     rows = []
     for given, rival_applies in product(ROLES, (False, True)):
-        other = ROLES[1 - ROLES.index(given)]
-        direct, contrary = f"direct_{given}", f"direct_{other}"
-        # The last column annotates what the passages establish, independently of the parser.
-        conditions = (
-            ("direct", (direct,), given),
-            ("repeat", ("repeat",), None),
-            ("incidental", (f"incidental_{given}",), None),
-            ("conflict", (direct, contrary), None),
-            ("paraphrase", (f"paraphrase_{given}",), given),
-            ("mixed_conflict", (direct, f"paraphrase_{other}"), None),
-            ("opposite", (contrary,), other),
-        )
         rival_text = "Die Konkurrenz gilt hier." if rival_applies else "Die Konkurrenz gilt nur am Probepult."
         rival = Notice(rival_id, rival_text, "Fachzeichen", TARGETS_BY_SOURCE[rival_id, False])
         notices = subject, rival
-        for condition, citations, gold in conditions:
+        for condition, citations, gold in conditions_for(given):
             first, second, gold_index = GOLD[gold, rival_applies]
             gold_source = gold_signal = None
             gold_choices = dict.fromkeys(STATUSES)
