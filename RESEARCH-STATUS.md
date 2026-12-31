@@ -22,7 +22,7 @@ Die [Zeitbezug-Prüfung](reports/2026-12-31-rw-10-sortierbahn-zeitbezug.md#ergeb
 
 ## Nächster konkreter Schritt
 
-Für einen [Vergleich vor und nach einer Beobachtung](reports/2026-12-31-rw-10-sortierbahn-zeitbezug.md#nächster-vergleich) wortgleiche Vermerke mit bedingter Freigabe verwenden. Bei einer frischen Formulierung drei Beobachtungen trennen. Der Eintritt des maßgeblichen Signals ist belegt, für den Prüfzeitpunkt ausgeschlossen oder weiterhin unbekannt. Eine Meldung über ein anderes Signal dient als Kontrolle. Sollentscheidungen vorab fixieren. Eingefrorene Textregeln und eine kleine Zeitregel mit strukturierten Angaben vergleichen. Enthaltungen und belegte Auswahlwechsel pro Vermerk messen.
+Der [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#festlegung-vor-dem-versuch) ist vorab definiert. Das [Prüfskript](rw10_sorter_release_observation_audit.py) enthält die Fallmatrix und die separat festgelegten Sollpositionen. Für 64 Vermerke über je sechs Sichtstände werden die eingefrorenen Textregeln, eine strukturierte Zeitregel und dieselbe Regel ohne Signalabgleich verglichen. Als Nächstes den dokumentierten Lauf ausführen und die Auswahlen, Enthaltungen und Folgen pro Vermerk auswerten.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
