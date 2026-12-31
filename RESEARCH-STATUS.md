@@ -19,15 +19,19 @@ Der erste RW‑10-Sortierbahn-Pilot ist abgeschlossen. Die strukturierte Regelre
 
 Der Pilot lief mit `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 30s .venv/bin/python -B -m unittest -v test_rw10_sorter`. Beide Läufe bestanden die zwei Testmethoden einschließlich acht Untertests. Der Prüfer verwendet handberechnete Sollwerte, und die Referenz entscheidet anhand sichtbarer Eingaben. Im Pilot wurden weder ein Modell trainiert noch Durchsatz oder Speicherbedarf gemessen.
 
-Protokolliere vorab einen kurzen CPU-Vergleich zwischen einem Einzelaufruf mit Prozessstart und wiederholten vollständigen Fallprüfungen im selben Prozess. Berichte Durchsatz und Spitzen-RSS mit Prüfkonfiguration und Zeitgrenze. Danach konkretisiere eine zurückgehaltene Fallgruppe, bei der ein möglicher Modellbeitrag gegenüber einer einfachen Probenstrategie überprüfbar wäre. Modelltraining bleibt ein nachgelagertes Arbeitspaket mit eigener Hypothese und Ressourcengrenze.
+Der CPU-Vergleich bestand alle 14.007 Suiten. Der Einzelaufruf dauerte im Median 42,14 ms. Im laufenden Prozess waren es 0,1250 ms je Suite (8.002 Suiten/s), bei bis zu 14,0 MiB Spitzen-RSS. Die Suiten wiederholen dieselben acht Pilotverläufe. [Befehl, Messwerte und Auswertung](reports/2026-12-31-rw-10-sortierbahn-folge.md#messergebnis-auf-keks)
+
+Die [zurückgehaltene Fallgruppe mit zwei Kalibrierungen](reports/2026-12-31-rw-10-sortierbahn-folge.md#zurückgehaltene-fallgruppe-mit-zwei-kalibrierungen) ist auf Papier ausgearbeitet. Bei zwei Aktionen löst `N → R` oder `N → L` je nach Beobachtung 8 von 8 vollständigen Welten. Jedes feste Zweierpaar löst 4 von 8 bei null falschen Vorhersagen. Vier zusätzliche Verläufe prüfen Enthaltung nach fehlender Übermittlung. Diese Werte sind Sollwerte für die nächste Implementierung.
+
+**Nächster konkreter Schritt.** Die neue Regelvariante lokal als kleinen strukturierten Simulator mit unabhängiger Solltabelle umsetzen. Vorab Laufgrenze und Erfolgskriterien dokumentieren. Alle acht vollständigen Welten, sechs festen Zweierfolgen, vier Ausfallverläufe und die Kontrolle ohne Probe prüfen. Referenz und Prüfer des ursprünglichen Piloten als Vergleich heranziehen. Die neue Familie samt Varianten vom Training fernhalten. Erst nach bestandener strukturierter Prüfung einen Modellversuch mit eigener Hypothese und Ressourcengrenze planen.
 
 ## Offene Fragen
 
-- Welche zurückgehaltenen Fälle brauchen eine abweichende Handlung oder eine zweite Probe? Solche Fälle prüfen, ob eine gelernte Strategie über eine feste Abfolge hinausreicht.
+- Reproduzieren Simulator und unabhängiger Prüfer die handberechnete Lücke zwischen bedingter und fester Probenwahl, einschließlich Enthaltung bei fehlender Übermittlung?
 - Kann ein kleines Modell die passende Informationsquelle selbst wählen, den gefundenen Beleg korrekt deuten und bei fehlender Auflösung begründet offenlassen? Ein Vergleich mit bereits vorgelegtem Beleg hilft, Fehler beim Abruf von Fehlern bei der Auswertung zu unterscheiden. Der spätere Dokumentenversuch bietet dafür einen zweiten Anwendungsfall. [RW‑10-Bericht zum Methodenlernen](reports/2026-12-30-rw-10-methodenlernen.md)
 - Wie viel bringen lokales Gedächtnis, eigene Interaktion und Gewichtsänderungen jeweils? Diese Frage folgt nach der validierten Basisprüfung. Offline-Inferenz und spätere Anpassung auf dem konkreten T16 brauchen eigene Messungen. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
 - Für geplante Weiterläufe sind der KEKS-Zeittrigger, die Wiederaufnahme des Status und die Durchsetzung der Budgets noch zu klären. Ein konkretes Wochenbudget und ein verifizierter Zugriff auf Nutzungsdaten stehen noch aus. [KEKS-Betriebsentwurf](research_plans/2026-12-31-keks-forschungsbetrieb.md)
 
 ## Entscheidungen des Menschen
 
-Für die lokale Wiederholungs- und Kostenmessung ist keine Entscheidung erforderlich.
+Für die strukturierte Prüfung der Fallgruppe ist keine Entscheidung erforderlich.
