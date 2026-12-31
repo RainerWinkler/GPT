@@ -22,7 +22,7 @@ Die [Regression](reports/2026-12-31-rw-10-sortierbahn-teilsatzgrenzen.md#regress
 
 ## Nächster konkreter Schritt
 
-Einen frischen Transfer für eine Teilsatzregel vorbereiten, die an möglichen Grenzen nach Subjekt mit finitem Verb oder nach vorangestellter Zeitangabe mit anschließendem finiten Verb sucht. Andere Subjekte und Prädikate, Innenmarker und Aussagefolgen kreuzen. Regel und Kriterien vorab festhalten. Bestehende Arme und strukturierte Referenz beibehalten. Ein Modellvergleich ist begründet, wenn selbst die stärkste eingefrorene Regel in beiden Aussagefolgen mindestens ein Viertel der Vermerke mit Innenmarker und abweichendem Teilsatzanfang verfehlt.
+Der [Transfer mit finiten Verben](reports/2026-12-31-rw-10-sortierbahn-verbfenster.md) ist festgelegt und implementiert. Er vergleicht feste Teilsatzanfänge und ein allgemeineres Verbfenster mit den bisherigen Armen auf 1.152 frischen Vermerken. Den reproduzierbaren CPU-Lauf ausführen und zuerst prüfen, ob die strukturierte Referenz vollständig trifft. Dann die Anfragezahlen, die harten Gruppen beider Aussagefolgen und den Bedarf für einen Modellvergleich auswerten. Ergebnisse stehen noch aus.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
