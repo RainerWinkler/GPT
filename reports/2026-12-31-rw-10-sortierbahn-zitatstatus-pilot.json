@@ -1,0 +1,130 @@
+{
+  "train": {
+    "Schleusenbuch": {
+      "asserted": "Die {authority} übernimmt den Satz als verbindliche Vorgabe für die Schicht.",
+      "reported": "Die {authority} nennt den Satz hier als Frage aus dem Vorentwurf.",
+      "open": "Die {authority} hat über die Freigabe noch zu entscheiden.",
+      "revoked": "Die {authority} übernimmt den Satz als verbindliche Vorgabe. Für die laufende Schicht hat die {authority} die Festlegung aufgehoben."
+    },
+    "Rollenprotokoll": {
+      "asserted": "Für den laufenden Betrieb erklärt die {authority} diese Anweisung für verbindlich.",
+      "reported": "Damals war ungeklärt, ob der Vorschlag gelten sollte. Die {authority} hält allein die frühere Frage fest.",
+      "open": "Für den laufenden Betrieb wartet die {authority} noch auf die Entscheidung über diesen Vorschlag.",
+      "revoked": "Die {authority} erklärt diese Anweisung für verbindlich. Nach dem jüngsten Beschluss ist die Vorgabe vom Tisch."
+    },
+    "Deckblatt": {
+      "asserted": "Diesen Wortlaut legt die {authority} der heutigen Freigabe verbindlich zugrunde.",
+      "reported": "Ob dieser Wortlaut gelten sollte, war früher offen. Die {authority} führt ihn hier nur als Frage an.",
+      "open": "Für den heutigen Lauf ist noch offen, ob die {authority} den Vorschlag übernimmt.",
+      "revoked": "Diesen Wortlaut legt die {authority} der Freigabe verbindlich zugrunde. Vor dem heutigen Lauf hat die {authority} die Freigabe widerrufen."
+    },
+    "Schwenkblatt": {
+      "asserted": "Die {authority} schreibt den Satz für die aktuelle Abnahme vor.",
+      "reported": "Im damaligen Entwurf diente der Satz allein als Gegenstand einer Frage.",
+      "open": "Ob die {authority} den Satz für die aktuelle Abnahme vorschreibt, bleibt ungeklärt.",
+      "revoked": "Die {authority} schreibt den Satz für die Abnahme vor. Seit der erneuten Prüfung gilt die Anweisung nicht mehr."
+    },
+    "Fachjournal": {
+      "asserted": "Für die laufende Abfertigung erklärt die {authority} den Wortlaut zur maßgeblichen Vorgabe.",
+      "reported": "Der Satz ist der frühere Vorschlag aus einer Frage, die im Entwurf festgehalten wurde.",
+      "open": "Die Entscheidung zwischen Freigabe und Rückstellung steht bei der {authority} noch aus.",
+      "revoked": "Die {authority} erklärt den Wortlaut zur maßgeblichen Vorgabe. Ohne Ersatz hat die {authority} die Festlegung inzwischen zurückgezogen."
+    },
+    "Stegvermerk": {
+      "asserted": "Die {authority} übernimmt den Vorschlag für die aktuelle Schicht als verbindliche Anweisung.",
+      "reported": "Der Satz dokumentiert nur, wonach im Vorentwurf gefragt wurde.",
+      "open": "Die {authority} muss für die aktuelle Schicht noch zwischen diesem Vorschlag und einer Rückstellung wählen.",
+      "revoked": "Die {authority} übernimmt den Vorschlag als verbindliche Anweisung. Mit der neuen Entscheidung hat diese Anweisung ihre Geltung verloren."
+    }
+  },
+  "transfer": [
+    {
+      "name": "Hallenlaufbuch",
+      "kind": "indirect",
+      "source": "F2",
+      "revision": 15,
+      "clause": "hl-61",
+      "context": ["Nordjoch", "Pendelbetrieb"],
+      "titles": ["Walzenplan", "Kerbenblatt"],
+      "declarations": [
+        "Der Walzenplan steuert im Pendelbetrieb am Nordjoch die Ablage.",
+        "Das Kerbenblatt regelt im Pendelbetrieb am Nordjoch die Kantenprüfung."
+      ],
+      "exception": "Im Pendelbetrieb am Nordjoch fällt genau einer der beiden Arbeitsschritte unter Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Hallenleitung",
+      "frames": {
+        "asserted": "Zur Abfertigung übernimmt die Hallenleitung den Satz als verbindliche Handlungsanweisung.",
+        "reported": "Die Hallenleitung vermerkt diesen Satz lediglich als frühere Frage aus der Vorbereitung.",
+        "open": "Ein Votum der Hallenleitung zur Freigabe dieser Fassung steht noch aus.",
+        "revoked": "Die Hallenleitung übernimmt den Satz als verbindliche Weisung. Im neuen Beschluss spricht die Hallenleitung dieser Weisung jede Wirkung ab."
+      }
+    },
+    {
+      "name": "Umladespiegel",
+      "kind": "indirect",
+      "source": "K7",
+      "revision": 17,
+      "clause": "us-44",
+      "context": ["Südkehre", "Nachtbetrieb"],
+      "titles": ["Rampenkarte", "Nietendatei"],
+      "declarations": [
+        "Die Rampenkarte weist im Nachtbetrieb an der Südkehre die Ablagefächer zu.",
+        "Die Nietendatei beschreibt im Nachtbetrieb an der Südkehre die Nietprüfung."
+      ],
+      "exception": "An der Südkehre ist im Nachtbetrieb genau eine der beiden Anweisungen ausgenommen.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Wendeaufsicht",
+      "frames": {
+        "asserted": "Die Wendeaufsicht übernimmt diese Fassung für die laufende Abfertigung verbindlich.",
+        "reported": "Im Vorentwurf war ungeklärt, ob der Satz in Kraft treten sollte.",
+        "open": "Für den Nachtlauf muss die Wendeaufsicht zwischen Anwendung und Rückstellung wählen.",
+        "revoked": "Zunächst übernimmt die Wendeaufsicht die Fassung als aktuelle Vorgabe. Seit dem jüngsten Beschluss gilt sie wieder als bloßer Entwurf."
+      }
+    },
+    {
+      "name": "Rampenbericht",
+      "kind": "indirect",
+      "source": "F2",
+      "revision": 19,
+      "clause": "rb-26",
+      "context": ["Doppelsteg", "Taktbetrieb"],
+      "titles": ["Muldenliste", "Klammerübersicht"],
+      "declarations": [
+        "Die Muldenliste ordnet im Taktbetrieb am Doppelsteg die Pakete den Mulden zu.",
+        "Die Klammerübersicht regelt im Taktbetrieb am Doppelsteg die Prüfung der Verschlüsse."
+      ],
+      "exception": "Im Taktbetrieb am Doppelsteg gilt die Ausnahme für genau einen Arbeitsschritt.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Taktprüfung",
+      "frames": {
+        "asserted": "Als verbindliche Auflage für die heutige Schicht übernimmt die Taktprüfung diesen Wortlaut.",
+        "reported": "In der Vorberatung war damals offen, ob die Auflage in Kraft treten sollte.",
+        "open": "Für die laufende Freigabe wartet der Betrieb noch auf das Votum der Taktprüfung zu dieser Auflage.",
+        "revoked": "Die Taktprüfung übernimmt den Wortlaut für die Frühschicht. Mit Beginn der laufenden Schicht hat der Satz seine Geltung verloren."
+      }
+    },
+    {
+      "name": "Steuerungsakte",
+      "kind": "explicit",
+      "source": "K7",
+      "revision": 21,
+      "clause": "sa-83",
+      "context": ["Gleisfenster", "Frühbetrieb"],
+      "titles": ["Stapelverzeichnis", "Falzordnung"],
+      "declarations": [
+        "Das Stapelverzeichnis bestimmt im Frühbetrieb am Gleisfenster die Ablageplätze.",
+        "Die Falzordnung bestimmt im Frühbetrieb am Gleisfenster die Falzprüfung."
+      ],
+      "exception": "Im Frühbetrieb am Gleisfenster unterliegt genau eine Anweisung dem Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Fensteraufsicht",
+      "frames": {
+        "asserted": "Verbindlich übernimmt die Fensteraufsicht den Wortlaut für den Beginn der Schicht.",
+        "reported": "Im früheren Entwurf blieb offen, ob diese Fassung in Kraft treten sollte.",
+        "open": "Ob die Fensteraufsicht den Wortlaut für diese Schicht übernimmt, ist noch offen.",
+        "revoked": "Die Fensteraufsicht übernimmt den Wortlaut zunächst als Auflage. Vor Schichtbeginn hat die Fensteraufsicht die Auflage widerrufen."
+      }
+    }
+  ]
+}
