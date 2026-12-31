@@ -28,3 +28,36 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_quote_scope_audit.py
 ```
+
+## Hauptlauf auf KEKS
+
+Festlegung und Korpus liegen im Checkpoint `d83f2df`. Das [Versuchsskript](../rw10_sorter_quote_scope_audit.py) erzeugt 128 Paare, 256 Eingaben und 4.096 Signalwelten pro Arm. Der Hauptlauf dauerte 0,17 s bei 22.400 KiB Spitzen-RSS. Die SHA-256-Prüfsumme des Korpus lautet `884fecbc9aa5c0257669e44db9f94f6c41e229e58e53da54be7d6f517074c319`. Alle 20 Vergleiche nach Familie und Arm entsprachen den vorab festgelegten Werten. Vollständig richtige Zuordnungen und vollständig richtige Entscheidungen stimmten in allen 20 Vergleichen überein. Kein Arm erzielte unbelegte oder falsche Endauswahlen. Die drei Regelarme riefen jeweils 256 passende Klarstellungen ab. Rahmenposition, Zitatreihenfolge und Quellreihenfolge hatten bei gleichem behaupteten Titel und gleicher Konkurrenzgeltung keinen Einfluss auf die Zählwerte.
+
+| Arm | Vollständige Paare Entwicklung / 64 | Vollständige Paare Transfer / 64 | Richtige Bezüge / 256 | Belegte Endauswahlen / 1.024 | Ausgelassene belegbare Endauswahlen | Unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz | 64 | 64 | 256 | 1.024 | 0 | 0 |
+| Strukturierte Referenz mit Titelprüfung | 64 | 64 | 128 | 512 | 512 | 0 |
+| Präfixregel | 0 | 0 | 0 | 0 | 1.024 | 0 |
+| Blockregel | 32 | 0 | 32 | 128 | 896 | 0 |
+| Satzregel | 64 | 32 | 96 | 384 | 640 | 0 |
+
+Im Prüfjournal reicht der Satz mit der ausfertigenden Stelle auch bei neuer Wortstellung für 32/32 vollständige Paare. Die Satzregel gewinnt dort 128 belegte Endauswahlen gegenüber den beiden anderen Textregeln. Im Freigabeblatt enthält ein Satz über eine offene Frage im Entwurf sowohl `übernimmt` als auch `vermerkt` und nennt dieselbe Stelle wie die aktuelle Festlegung. Die Regel enthält sich bei allen Fassungen, selbst wenn ein anderer Satz im Zitatblock die aktuelle Entscheidung ausdrücklich formuliert. Dort fehlen 128 Endauswahlen gegenüber der titelgeprüften Referenz. Weitere 512 Auswahlen liegen wegen unpassender Titel im Antwortvorschlag außerhalb der gemeinsamen Übernahmebedingung. Die Titelprüfung lässt sich damit von der fehlenden Zuordnung zum Zitat getrennt bewerten.
+
+Die Fallzahlen umfassen Permutationen von vier Textfamilien. Pro Transferfamilie gibt es genau ein Paar von Rahmensätzen. Die Messung belegt eine Grenze der satzlokalen Regel bei dieser Konstruktion. Wie oft sie in anderen Dokumenten auftritt und ob ein Modell sie besser behandelt, bleibt offen. Der explizite Stellenname, die Zeilenstruktur und die bekannte Kernaussage sind kontrollierte Eingabehilfen.
+
+## Wiederholung und Regressionstests
+
+Die Läufe mit `PYTHONHASHSEED=0` und `PYTHONHASHSEED=1` ergaben identische Ausgaben. Der zweite Lauf dauerte 0,18 s bei 22.016 KiB Spitzen-RSS. Das vorherige Audit zur Aussagezuordnung bestand in 0,16 s bei 22.228 KiB. Alle 23 Sortierbahn-Tests und 14 Wordform-Vorschautests bestanden in 0,07 s bei 16.256 KiB bzw. 0,05 s bei 15.744 KiB Spitzen-RSS.
+
+```bash
+timeout -k 2s 30s .venv/bin/python -B rw10_sorter_statement_attribution_audit.py
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Folgerung für den nächsten Versuch
+
+Der wiederholte Fehler im Freigabeblatt lässt sich plausibel mit einer kleinen Regel für die zeitliche Geltung erklären. Prüfe, ob eine Regel zur Unterscheidung früherer Fragen und aktuell gültiger Entscheidungen auch bei neuen Satzformen trägt. Verwende das Freigabeblatt für die Entwicklung und halte neue Familien für die Messung zurück. Ergänze Kontrollen mit einer noch offenen aktuellen Frage und einer früher verbindlichen, inzwischen aufgehobenen Festlegung. Bei gleicher Titelprüfung und gleichem Zugriff soll die neue Regel mehr vollständige Paare als die Satzregel richtig entscheiden und null unbelegte Endauswahlen erzielen. Ein lokales Modell ist als Vergleich für die Zuordnungsentscheidung sinnvoll, wenn gegenüber dieser stärkeren Regel auf unabhängigen Familien eine reproduzierbare Lücke bleibt. Die Fallfamilien sollten dafür frühere Aussagefunktion, aktuelle Geltung und Quellenidentität als getrennte Ursachen prüfen.
