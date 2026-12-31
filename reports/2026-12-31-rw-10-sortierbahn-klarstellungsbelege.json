@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Schichtmappe",
+    "source": "F2",
+    "revision": 3,
+    "clause": "vorlauf-12",
+    "context": ["Packtisch", "Frühschicht"],
+    "titles": ["Leitplan", "Sichtbuch"],
+    "declarations": [
+      "Am Packtisch steuert der Leitplan in der Frühschicht die Übergabe an die Fächer.",
+      "Die Sichtung der eingelegten Teile richtet sich nach dem Sichtbuch."
+    ],
+    "exception": "Für den Vorlauf am Packtisch in der Frühschicht bleibt eine der beiden Anweisungen ausgesetzt.",
+    "passages": {
+      "direct_sort": "Die Ausnahme gilt nur für „Leitplan“.",
+      "direct_check": "Die Ausnahme gilt nur für „Sichtbuch“.",
+      "repeat": "Der Vorbehalt erfasst entweder die Fächerübergabe oder die Sichtung. Die Mappe legt das hier nicht fest.",
+      "incidental_sort": "Der Ausdruck mit der Überschrift „Leitplan“ steckt direkt hinter dem Deckblatt.",
+      "incidental_check": "Bei der Ablage liegt das „Sichtbuch“ neben den Formularen für Rückläufer.",
+      "paraphrase_sort": "Vom Vorbehalt bleibt allein die Sichtung verschont. Für die Zuteilung zu den Fächern ist die Anweisung im Vorlauf ausgesetzt.",
+      "paraphrase_check": "Die Fächer werden im Vorlauf weiter nach Vorgabe belegt. Ausgesetzt ist einzig die Anweisung für die anschließende Sichtung."
+    }
+  },
+  {
+    "name": "Ablagehinweis",
+    "source": "K7",
+    "revision": 5,
+    "clause": "start-04",
+    "context": ["Sammelstrecke", "Anlaufbetrieb"],
+    "titles": ["Fachschema", "Zählblatt"],
+    "declarations": [
+      "Im Anlaufbetrieb gibt das Fachschema an der Sammelstrecke die Zielfächer vor.",
+      "Die Vollständigkeit jeder fertig abgelegten Gruppe wird nach dem Zählblatt geprüft."
+    ],
+    "exception": "Beim Anlaufen der Sammelstrecke greift der Vorbehalt bei genau einem der soeben genannten Schritte.",
+    "passages": {
+      "direct_sort": "Unter den Vorbehalt fällt allein „Fachschema“.",
+      "direct_check": "Unter den Vorbehalt fällt allein „Zählblatt“.",
+      "repeat": "Ob der Vorbehalt die Zuordnung zum Zielfach oder die Vollständigkeitsprüfung erfasst, bleibt im Ablagehinweis offen.",
+      "incidental_sort": "Die Karte „Fachschema“ trägt am rechten Rand einen blauen Streifen.",
+      "incidental_check": "Auf der Folgeseite beginnt eine Kopie des Formulars „Zählblatt“.",
+      "paraphrase_sort": "Bei der Vollständigkeitsprüfung bleibt alles wie vorgesehen. Die Entscheidung über das Zielfach ist der einzige vom Vorbehalt erfasste Schritt.",
+      "paraphrase_check": "Der Vorbehalt greift erst nach dem Ablegen bei der Kontrolle, ob die Gruppe komplett ist. Die Zielfachwahl bleibt davon unberührt."
+    }
+  }
+]

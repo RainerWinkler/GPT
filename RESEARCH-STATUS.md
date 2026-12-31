@@ -27,7 +27,7 @@ Der gezielte Klarstellungsabruf prüfte 1.088 Eingaben und je 16 Protokollwelten
 
 ## Nächster konkreter Schritt
 
-Prüfe in einem kleinen Transferfall mit unabhängig formulierten lokalen Dokumenten, ob mitgelieferte Belegstellen die Klarstellung inhaltlich stützen. Verwende vorgegebene aktive Revision und Quellenautorität. Vergleiche bei passendem Antwortschlüssel einen eindeutigen Beleg, eine Wiederholung der offenen Formulierung und zwei gleichrangige widersprüchliche Belege. Miss den Gewinn an belegten Auswahlen und die unbelegten Auswahlen gegenüber dem bloßen Schlüsselvergleich. [Versuchsgrenze und nächster Versuch](reports/2026-12-31-rw-10-sortierbahn-klarstellungsabruf.md#nächster-versuch)
+Der Transfer auf lokale Dokumentauszüge ist vor der Ausführung festgelegt. Zwei neue Textfamilien prüfen bei korrektem Antwortschlüssel direkte und umschriebene Belege, Mehrdeutigkeit, bloße Nennung und gleichrangige Widersprüche. Implementiere den Vergleich von Schlüsselprüfung, Belegprüfung aller Passagen und Belegprüfung nur erkannter Passagen mit den bestehenden Geltungs- und Protokollregeln. [Versuchsplan und Sollwerte](reports/2026-12-31-rw-10-sortierbahn-klarstellungsbelege.md) · [Daten](reports/2026-12-31-rw-10-sortierbahn-klarstellungsbelege.json)
 
 ## Offene Fragen und Entscheidungen des Menschen
 
