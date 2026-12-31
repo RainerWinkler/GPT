@@ -6,6 +6,10 @@ Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
 RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbeschaffung und Belegbewertung ein Modell in der Größenordnung von RW‑7 (11,29 Mio. Parameter) übernehmen kann. Für die kontrollierten Eingabeformate löst die Parser-Regel alle vollständigen Aufgaben. Die beiden bisherigen Lernpiloten verfehlten ihre Kriterien für Methodenlernen.
 
+## Laufender Versuch
+
+[Teilsatzgrenzen beim Signalabruf](reports/2026-12-31-rw-10-sortierbahn-teilsatzgrenzen.md#festlegung-vor-dem-versuch) ist vorab spezifiziert und in [Fallgenerator und Auswertung](rw10_sorter_release_lookup_clause_audit.py) implementiert. Echte Grenzen, interne Aufzählungsmarker, Aussagefolge und Anfang des zweiten Teilsatzes werden gekreuzt. Als Nächstes den dokumentierten Einthread-Vergleich ausführen. Für die Auswertung liegt noch kein Lauf vor.
+
 ## Letzter abgeschlossener Versuch
 
 [Signalbindung bei gleichen Zeitwörtern](reports/2026-12-31-rw-10-sortierbahn-signalbindung.md#ergebnis-auf-keks) kreuzte 96 Vermerke in 48 Gegenpaaren mit je 16 Protokollwelten. Die strukturierte Referenz traf 1.536/1.536 Anfragen und 768/768 belegte Auswahlen. Die erste Erwähnung traf 768/1.536 und 384/768. Erste Zeitangabe ohne Klammern und Bindung an den Freigabesatz trafen je 1.024/1.536 und 512/768. Die Satzregel gewann 256 passende Anfragen bei separater vorangestellter Wartung und verlor 256 bei nachgestellter Wartung im selben Satz. Sie ließ 512 Anfragen aus und machte null Fremdanfragen. Alle Arme trafen 768/768 Enthaltungen. Checkpoint vor dem Lauf `369e472`. Ein Thread, 0,08 s, 19.840 KiB Spitzen-RSS, kein Training.
