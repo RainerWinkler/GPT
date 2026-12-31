@@ -6,6 +6,8 @@ Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md)
 
 RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbeschaffung und Belegbewertung ein Modell in der Größenordnung von RW‑7 übernehmen kann. Für die kontrollierten Eingabeformate löst die Parser-Regel alle vollständigen Aufgaben. Die beiden bisherigen Lernpiloten verfehlten ihre Kriterien für Methodenlernen.
 
+Für neue Versuche zur Wortform-Vorverarbeitung steht die [lokal gepflegte Kopie des Wordform Pre-Tokenizers](research_dependencies/Wordform-Pre-Tokenizer/README.md) zur Verfügung. Sie kann im Rahmen freigegebener GPT-Arbeiten direkt weiterentwickelt werden.
+
 ## Letzter abgeschlossener Versuch
 
 Die [eingefrorene Handbuchregel](reports/2026-12-31-rw-10-sortierbahn-handbuchregeln.md#ergebnis-der-frischen-prüfung) löste auf frischen Fällen 3/5 gültige Zeilenpaare beziehungsweise 216/360 Weltwiederholungen mit einem richtigen Abruf. Der Altparser löste 0/360 und die strukturierte Referenz mit Sollzuordnung 360/360. Bei 8/8 ungültigen Zeilen blieben alle drei Arme ohne Abruf (576/576 Wiederholungen). Die Regel kombinierte bekannte Klauseln, verlor aber beide gültigen Paare mit neuen Bedingungswörtern oder einem verbindlichen Nachtrag. Nur die Handbuchzeile variierte. Transferlauf 0,06 s bei 15.232 KiB Spitzen-RSS mit einem Thread. Die [Entwicklungsprüfung](reports/2026-12-31-rw-10-sortierbahn-handbuchregeln.md#entwicklungsprüfung) löste 12/12 gültige Zeilen, alle 23 Regressionstests bestanden. Grammatik in `5afc3a06`, vor dem Prüflauf annotierte [frische Fälle](rw10_sorter_handbook_transfer.py) in `4e54342`.

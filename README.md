@@ -47,6 +47,10 @@ Starting from the tutorial implementation, the project evolved into independent 
 | `WhiteSpace tokenizer.ipynb` | Exploratory experiments with WordPiece and BPE tokenization. |
 | `Tiktoken.ipynb` | Investigation of the BPE algorithm and GPT-4 tokenization using Tiktoken. |
 
+The [Wordform Pre-Tokenizer](research_dependencies/Wordform-Pre-Tokenizer/README.md) is maintained in this repository under `research_dependencies/Wordform-Pre-Tokenizer/`. Use that copy for new Wordform Pre-Tokenizer development and experiments. Its README documents the preview and how to run its tests on KEKS.
+
+RW-7 and RW-8 define their Wordform Pre-Tokenizer logic in notebook cells. Using the local copy in either notebook requires an explicit integration. For new runs, record the Wordform Pre-Tokenizer revision and rule settings alongside the BPE tokenizer and matching model checkpoint.
+
 ### Training Data
 
 | File | Description |
