@@ -23,3 +23,36 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 60s .venv/bin/python -Bu rw10_sorter_quote_order_audit.py
 ```
+
+## Hauptlauf auf KEKS
+
+Korpus, Auswerter und Erfolgskriterien wurden vor dem Hauptlauf in `abedac8` gesichert. Pro Arm und Startwert wurden 384 Fassungen in 6.144 Signalwelten ausgewertet. Jede Fassung löste genau einen gezielten Klarstellungsabruf aus. Einschließlich der sechs Fits dauerte der Lauf 3,31 s bei 325.200 KiB Spitzen-RSS. Beide Lernarme mit je 3.750 Parametern reproduzierten für alle drei Starts 72/72 richtige Trainingsentscheidungen. Die Prüfung bestätigte bei allen 128 Festlegungspaaren identische Modelleingaben.
+
+| Arm | Satzfolge und Uhrzeit / 64 | Andere Zeitbezüge / 64 | Kontrollen / 64 | Richtige / unbelegte Bindungen | Belegte / unbelegte Endauswahlen | Ausgelassene belegbare Auswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Titelgeprüfte Referenz | 64 | 64 | 64 | 128 / 0 | 512 / 0 | 0 |
+| Eingefrorene Geltungsregel | 0 | 0 | 64 | 0 / 0 | 0 / 0 | 512 |
+| Regel für die letzte Handlung | 64 | 0 | 64 | 64 / 0 | 256 / 0 | 256 |
+| Reine Ziellabels, je Start | 0 | 0 | 64 | 0 / 0 | 0 / 0 | 512 |
+| Ziel- und Statuslabels, je Start | 0 | 0 | 64 | 0 / 0 | 0 / 0 | 512 |
+
+Die Rohpaarzahlen stimmen für alle Arme mit den titelgeprüften Paarzahlen überein. Beide Lernarme enthielten sich in jeder der 256 Festlegungsfassungen und jeder der 128 Kontrollfassungen. Der theoretisch erreichbare Wert von höchstens einer richtigen Rohentscheidung je Festlegungspaar setzt voraus, dass das Modell einen Titel wählt. Die im Pilot verwendeten zusätzlichen Statuslabels ändern die Wortzählrepräsentation nicht. Die 32 Wortsequenz-Kollisionen im Fachchronometer zeigen eine zweite Grenze des bisherigen Tokenisierers. Auch ein reihenfolgesensitives Modell braucht dort die Ziffern oder daraus geparste Zeitwerte.
+
+Die einfache Folgeregel erfüllte das vorab festgelegte Kriterium. Sie löste 32/32 Paare im Weichenjournal und 32/32 im Fachchronometer. Beide Kontrollfamilien ergaben je 64/64 richtige Enthaltungen bereits bei der Rohzuordnung. In der Pultabschrift und im Fachberatungsbogen ließ die Regel alle 128 Fassungen offen. Die fehlenden 256 belegbaren Auswahlen verteilen sich gleichmäßig auf beide Familien. Dieser Abstand misst die fehlende Unterstützung zweier konkreter Zeitbezüge. Die 32 Varianten pro Familie teilen dieselben Rahmen und erlauben keine Schätzung für reale Dokumente. Die Satzfolgeregel beruht auf der garantierten Chronologie unmarkierter Meldungen in diesem Versuch.
+
+## Wiederholung und Regressionen
+
+Bei `PYTHONHASHSEED=1` war die Standardausgabe des Hauptlaufs identisch. Die Wiederholung benötigte 3,39 s bei 325.100 KiB Spitzen-RSS. Das eingefrorene Geltungsaudit bestand mit 480 Paaren in 0,30 s. Alle 23 Sortierbahntests und 14 Wordform-Vorschautests bestanden in 0,07 s beziehungsweise 0,04 s.
+
+```bash
+timeout -k 2s 30s .venv/bin/python -B rw10_sorter_quote_validity_audit.py
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Folgerung
+
+Gezielt variiert wurde die Zuordnung von Handlungen zur Zeit. Bei eindeutig strukturierten Angaben genügte eine kleine Regel. Ein anschließender Versuch kann die zwei übrigen Familien als Entwicklungsbeispiele für getrennte Ereigniserkennung und Chronologieauflösung verwenden. Dafür neue, vorab annotierte Familien mit vorwärts und rückwärts genannten Ereignissen, umformulierter Zeitrelation sowie fehlenden oder widersprüchlichen Relationen zurückhalten. Auf diesen zunächst strukturierte Ereignisse mit einer kleinen Ordnungsregel und deren Textvarianten vergleichen. Der mögliche Beitrag eines Modells liegt dann in der Extraktion von Ereignissen und Zeitrelationen aus Text. Ein Lernpilot ist sinnvoll, wenn dort auf zurückgehaltenen Formulierungen eine relevante Lücke bleibt und die Eingabe Reihenfolge und Zahlen erhält.
