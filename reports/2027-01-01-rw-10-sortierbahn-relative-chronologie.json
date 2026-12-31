@@ -1,0 +1,188 @@
+{
+  "development": {
+    "Pultabschrift": {
+      "asserted": {"events": [["1", "asserted"], ["2", "revoked"]], "before": [["2", "1"]]},
+      "revoked": {"events": [["1", "asserted"], ["2", "revoked"]], "before": [["1", "2"]]}
+    },
+    "Fachberatungsbogen": {
+      "asserted": {"events": [["schlussberatung", "asserted"], ["vorbesprechung", "revoked"]], "before": [["vorbesprechung", "schlussberatung"]]},
+      "revoked": {"events": [["vorbesprechung", "asserted"], ["schlussberatung", "revoked"]], "before": [["vorbesprechung", "schlussberatung"]]}
+    }
+  },
+  "transfer": [
+    {
+      "name": "Stegabschrift",
+      "kind": "known",
+      "source": "F2",
+      "revision": 30,
+      "clause": "sa-09",
+      "context": ["Innensteg", "Hakeldienst"],
+      "titles": ["Seilplan", "Hakenheft"],
+      "declarations": [
+        "Der Seilplan bestimmt im Hakeldienst am Innensteg die Ablage.",
+        "Das Hakenheft regelt im Hakeldienst am Innensteg die Hakenprüfung."
+      ],
+      "exception": "Im Hakeldienst am Innensteg gilt die Ausnahme für genau einen Arbeitsschritt.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Innenstegaufsicht",
+      "profile": ["asserted", "revoked"],
+      "frames": {
+        "asserted": {
+          "text": "Die Innenstegaufsicht hat die Auflage widerrufen. Die Innenstegaufsicht übernimmt den Wortlaut verbindlich. Der erste Eintrag ist älter als der zweite.",
+          "events": [["1", "revoked"], ["2", "asserted"]],
+          "before": [["1", "2"]]
+        },
+        "revoked": {
+          "text": "Die Innenstegaufsicht hat die Auflage widerrufen. Die Innenstegaufsicht übernimmt den Wortlaut verbindlich. Der zweite Eintrag ist älter als der erste.",
+          "events": [["1", "revoked"], ["2", "asserted"]],
+          "before": [["2", "1"]]
+        }
+      }
+    },
+    {
+      "name": "Kranberatung",
+      "kind": "known",
+      "source": "K7",
+      "revision": 31,
+      "clause": "kb-14",
+      "context": ["Hebebucht", "Kranbetrieb"],
+      "titles": ["Gurtenplan", "Hubregister"],
+      "declarations": [
+        "Der Gurtenplan regelt im Kranbetrieb an der Hebebucht die Ablage.",
+        "Das Hubregister regelt im Kranbetrieb an der Hebebucht die Hubprüfung."
+      ],
+      "exception": "Im Kranbetrieb an der Hebebucht fällt genau ein Arbeitsschritt unter Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Kranaufsicht",
+      "profile": ["asserted", "revoked"],
+      "frames": {
+        "asserted": {
+          "text": "In der Buchtrunde hat die Kranaufsicht die Auflage aufgehoben. In der Stegrunde übernimmt die Kranaufsicht die Fassung als Auflage. Der Beschluss aus der Stegrunde ersetzt den Beschluss aus der Buchtrunde.",
+          "events": [["buchtrunde", "revoked"], ["stegrunde", "asserted"]],
+          "before": [["buchtrunde", "stegrunde"]]
+        },
+        "revoked": {
+          "text": "In der Buchtrunde hat die Kranaufsicht die Auflage aufgehoben. In der Stegrunde übernimmt die Kranaufsicht die Fassung als Auflage. Der Beschluss aus der Buchtrunde ersetzt den Beschluss aus der Stegrunde.",
+          "events": [["buchtrunde", "revoked"], ["stegrunde", "asserted"]],
+          "before": [["stegrunde", "buchtrunde"]]
+        }
+      }
+    },
+    {
+      "name": "Spätvermerk",
+      "kind": "paraphrase",
+      "source": "F2",
+      "revision": 32,
+      "clause": "sv-28",
+      "context": ["Südspur", "Fachbetrieb"],
+      "titles": ["Fachkarte", "Sperrbogen"],
+      "declarations": [
+        "Die Fachkarte bestimmt im Fachbetrieb an der Südspur die Ablage.",
+        "Der Sperrbogen regelt im Fachbetrieb an der Südspur die Sperrprüfung."
+      ],
+      "exception": "Im Fachbetrieb an der Südspur gilt die Ausnahme für genau einen Arbeitsschritt.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Fachaufsicht",
+      "profile": ["asserted", "revoked"],
+      "frames": {
+        "asserted": {
+          "text": "Die Fachaufsicht übernimmt diesen Satz als verbindliche Auflage. Die Fachaufsicht hat die Auflage widerrufen. Die Handlung im ersten Eintrag erfolgte nach der Handlung im zweiten.",
+          "events": [["1", "asserted"], ["2", "revoked"]],
+          "before": [["2", "1"]]
+        },
+        "revoked": {
+          "text": "Die Fachaufsicht übernimmt diesen Satz als verbindliche Auflage. Die Fachaufsicht hat die Auflage widerrufen. Die Handlung im zweiten Eintrag erfolgte nach der Handlung im ersten.",
+          "events": [["1", "asserted"], ["2", "revoked"]],
+          "before": [["1", "2"]]
+        }
+      }
+    },
+    {
+      "name": "Geltungsblatt",
+      "kind": "paraphrase",
+      "source": "K7",
+      "revision": 33,
+      "clause": "gb-36",
+      "context": ["Schrägfach", "Leitdienst"],
+      "titles": ["Leitkarte", "Strebenheft"],
+      "declarations": [
+        "Die Leitkarte bestimmt im Leitdienst am Schrägfach die Ablage.",
+        "Das Strebenheft regelt im Leitdienst am Schrägfach die Strebenprüfung."
+      ],
+      "exception": "Im Leitdienst am Schrägfach fällt genau ein Arbeitsschritt unter Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Leitaufsicht",
+      "profile": ["asserted", "revoked"],
+      "frames": {
+        "asserted": {
+          "text": "In der Nordrunde übernimmt die Leitaufsicht die Fassung als Auflage. In der Südrunde hat die Leitaufsicht die Auflage aufgehoben. Der Beschluss aus der Nordrunde trat zeitlich nach dem Beschluss aus der Südrunde in Kraft.",
+          "events": [["nordrunde", "asserted"], ["südrunde", "revoked"]],
+          "before": [["südrunde", "nordrunde"]]
+        },
+        "revoked": {
+          "text": "In der Nordrunde übernimmt die Leitaufsicht die Fassung als Auflage. In der Südrunde hat die Leitaufsicht die Auflage aufgehoben. Der Beschluss aus der Südrunde trat zeitlich nach dem Beschluss aus der Nordrunde in Kraft.",
+          "events": [["nordrunde", "asserted"], ["südrunde", "revoked"]],
+          "before": [["nordrunde", "südrunde"]]
+        }
+      }
+    },
+    {
+      "name": "Fachabschrift",
+      "kind": "missing",
+      "source": "F2",
+      "revision": 34,
+      "clause": "fa-41",
+      "context": ["Gleisnische", "Stoßdienst"],
+      "titles": ["Laschenplan", "Bolzenbuch"],
+      "declarations": [
+        "Der Laschenplan bestimmt im Stoßdienst an der Gleisnische die Ablage.",
+        "Das Bolzenbuch regelt im Stoßdienst an der Gleisnische die Bolzenprüfung."
+      ],
+      "exception": "Im Stoßdienst an der Gleisnische gilt die Ausnahme für genau einen Arbeitsschritt.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Nischenaufsicht",
+      "profile": ["open", "revoked"],
+      "frames": {
+        "open": {
+          "text": "Die Nischenaufsicht hat die Auflage widerrufen. Die Nischenaufsicht übernimmt den Wortlaut verbindlich.",
+          "events": [["1", "revoked"], ["2", "asserted"]],
+          "before": []
+        },
+        "revoked": {
+          "text": "Die Nischenaufsicht hat die Auflage widerrufen. Die Nischenaufsicht übernimmt den Wortlaut verbindlich. Der zweite Eintrag ist älter als der erste.",
+          "events": [["1", "revoked"], ["2", "asserted"]],
+          "before": [["2", "1"]]
+        }
+      }
+    },
+    {
+      "name": "Beratungsabgleich",
+      "kind": "conflict",
+      "source": "K7",
+      "revision": 35,
+      "clause": "ba-48",
+      "context": ["Außenfeld", "Zugdienst"],
+      "titles": ["Zugkarte", "Kupplungsheft"],
+      "declarations": [
+        "Die Zugkarte bestimmt im Zugdienst am Außenfeld die Ablage.",
+        "Das Kupplungsheft regelt im Zugdienst am Außenfeld die Kupplungsprüfung."
+      ],
+      "exception": "Im Zugdienst am Außenfeld fällt genau ein Arbeitsschritt unter Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Zugaufsicht",
+      "profile": ["open", "revoked"],
+      "frames": {
+        "open": {
+          "text": "In der Feldrunde übernimmt die Zugaufsicht die Fassung als Auflage. In der Gleisrunde hat die Zugaufsicht die Auflage aufgehoben. Der Beschluss aus der Gleisrunde ersetzt den Beschluss aus der Feldrunde. Der Beschluss aus der Feldrunde ersetzt den Beschluss aus der Gleisrunde.",
+          "events": [["feldrunde", "asserted"], ["gleisrunde", "revoked"]],
+          "before": [["feldrunde", "gleisrunde"], ["gleisrunde", "feldrunde"]]
+        },
+        "revoked": {
+          "text": "In der Feldrunde übernimmt die Zugaufsicht die Fassung als Auflage. In der Gleisrunde hat die Zugaufsicht die Auflage aufgehoben. Der Beschluss aus der Gleisrunde ersetzt den Beschluss aus der Feldrunde.",
+          "events": [["feldrunde", "asserted"], ["gleisrunde", "revoked"]],
+          "before": [["feldrunde", "gleisrunde"]]
+        }
+      }
+    }
+  ]
+}

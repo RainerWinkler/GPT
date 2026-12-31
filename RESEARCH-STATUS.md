@@ -10,9 +10,9 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 Bei sechs synthetischen Familien löste die Referenz 128/128 Festlegungs- und 64/64 Kontrollpaare. Alle Festlegungspaare erzeugten identische Wortzählvektoren pro Block. Beide Varianten des Klassifikators mit 3.750 Parametern enthielten sich bei je drei Starts durchgehend und erzielten wie die eingefrorene Geltungsregel 0/128 Festlegungspaare und 64/64 Kontrollpaare. Die einfache Regel für die letzte Handlung erreichte 64/64 Paare mit garantierter Satzfolge oder ausdrücklicher Uhrzeit, 0/64 bei zwei anderen Zeitbezügen und 64/64 Kontrollen. Sie traf 256 belegte und null unbelegte Endauswahlen. Im Uhrzeitprofil kollidieren auch alle 32 geordneten Wortsequenzen paarweise, da der bisherige Tokenisierer Ziffern verwirft. Hauptlauf 3,31 s bei 325.200 KiB Spitzen-RSS. Wiederholung bei zweitem Hash-Seed mit identischer Standardausgabe. Geltungsaudit, 23 Sortierbahn- und 14 Wordform-Tests bestanden. [Versuchsbericht und Reproduktion](reports/2027-01-01-rw-10-sortierbahn-ereignisfolge.md)
 
-## Nächster konkreter Schritt
+## Laufender Versuch und nächster konkreter Schritt
 
-Für die relative Chronologie Pultabschrift und Fachberatungsbogen als Entwicklungsfälle nutzen. Eine kleine Ordnungsregel mit handannotierten Ereignissen und Zeitrelationen sowie eine einfache Textextraktion auf wenigen neuen Familien mit umformulierter, fehlender und widersprüchlicher Zeitrelation vergleichen. Titelprüfung und Abruf konstant halten. Eine verbleibende Referenzlücke bei der Textextraktion begründet einen Lernvergleich mit einer Eingabe, die Reihenfolge und Ziffern erhält.
+Der [Versuch zur relativen Chronologie](reports/2027-01-01-rw-10-sortierbahn-relative-chronologie.md) ist vorbereitet. Korpus, Auswerter, Ressourcenlimit und Erfolgskriterien für zwei Entwicklungs- und sechs Transferfamilien sind festgeschrieben. Als Nächstes Hauptlauf und Wiederholung mit zweitem Hash-Seed durchführen. Titelprüfung und Abruf stammen aus dem Ereignisfolgeversuch. Eine verbleibende Referenzlücke bei der Textextraktion begründet einen gezielten Lernvergleich mit einer Eingabe, die Reihenfolge und Ziffern erhält.
 
 ## Vergleichsgrundlage und offene Fragen
 
