@@ -12,7 +12,7 @@ Der [Versuch zum Geltungsbereich](reports/2027-01-01-rw-10-sortierbahn-geltungsb
 
 ## Nächster konkreter Schritt
 
-Die vier Koordinationskontraste als Entwicklungsfälle nutzen. Frische Fälle sollen selbstständige koordinierte Zeitaussagen neben einer Frage oder Bedingung von koordinierten Aussagen unter demselben Marker unterscheiden. Die jetzige Regel, eine Teilung bei `und` und eine Regel für den Beginn eines selbstständigen Teilsatzes vergleichen. Abruf und Richtung weiter konstant halten. Erfolg sind mehr belegte Auswahlen bei null unbelegten Bindungen und Endauswahlen.
+Das [Protokoll zur Zeitkoordination](reports/2027-01-01-rw-10-sortierbahn-zeitkoordination.md) legt den nächsten Versuch vorab fest. [Transferkorpus](reports/2027-01-01-rw-10-sortierbahn-zeitkoordination.json) und [Auswerter](rw10_sorter_temporal_coordination_audit.py) sind vorbereitet, der Lauf steht aus. Die vier alten Koordinationskontraste dienen der Entwicklung. Zwei neue Szenarien prüfen Teilung bei `und`, Teilung bei `, und` und eine konservative Regel für den Beginn eines selbstständigen Teilsatzes gegen die bisherige Regel. Gemeinsame Bedingungen mit Verbzweitstellung, direkte Fragen und lange Nominalphrasen ergänzen die Kontraste. Abruf und handannotierte Richtung bleiben konstant. Nächster Schritt ist der dokumentierte serielle Vergleich unter zwei Hash-Seeds.
 
 ## Vergleichsgrundlage und offene Fragen
 

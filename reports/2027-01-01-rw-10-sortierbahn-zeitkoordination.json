@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Hubjournal",
+    "context": ["Hubstation", "Lastdienst"],
+    "events": [["lastrunde", "asserted"], ["waagerunde", "revoked"]],
+    "revoked": "Die Waagerunde wurde nach der Lastrunde abgeschlossen.",
+    "contrasts": [
+      {
+        "kind": "ob/short",
+        "aside": "Offen bleibt, ob der Fundort im Hauptheft steht, und die Lastrunde wurde nach der Waagerunde abgeschlossen.",
+        "relation": "Offen bleibt, ob der Fundort im Hauptheft steht und die Lastrunde nach der Waagerunde abgeschlossen wurde."
+      },
+      {
+        "kind": "ob/insertion",
+        "aside": "Offen bleibt, ob der Fundort im Hauptheft steht, wie die Aufsicht vermutet, und nach der Waagerunde wurde die Lastrunde abgeschlossen.",
+        "relation": "Offen bleibt, ob der Fundort im Hauptheft steht, wie die Aufsicht vermutet, und nach der Waagerunde die Lastrunde abgeschlossen wurde."
+      },
+      {
+        "kind": "wenn",
+        "aside": "Die Lastrunde wurde nach der Waagerunde abgeschlossen, und wenn der Fundort im Hauptheft steht, ist der Prüfbericht vollständig.",
+        "relation": "Wenn der Fundort im Hauptheft steht und die Lastrunde nach der Waagerunde abgeschlossen wurde, ist der Prüfbericht vollständig."
+      },
+      {
+        "kind": "falls",
+        "aside": "Nach der Waagerunde wurde die Lastrunde abgeschlossen, und falls die Fundseite im Register steht, ist die Abschrift freigegeben.",
+        "relation": "Falls die Fundseite im Register steht und nach der Waagerunde die Lastrunde abgeschlossen wurde, ist die Abschrift freigegeben."
+      }
+    ],
+    "shared_condition": "Wenn der Prüfbericht vollständig ist, dann steht der Fundort im Hauptheft, und die Lastrunde wurde unter derselben Voraussetzung nach der Waagerunde abgeschlossen.",
+    "direct_question": "Steht der Fundort im Hauptheft und wurde die Lastrunde nach der Waagerunde abgeschlossen?",
+    "long_subject": "Offen bleibt, ob der Fundort im Hauptheft steht, und die Abnahme aus der Lastrunde wurde nach der Abnahme aus der Waagerunde erteilt."
+  },
+  {
+    "name": "Rastjournal",
+    "context": ["Rastschleuse", "Hebedienst"],
+    "events": [["hubrunde", "revoked"], ["rastrunde", "asserted"]],
+    "revoked": "Nach der Rastrunde war die Hubrunde beendet.",
+    "contrasts": [
+      {
+        "kind": "ob/short",
+        "aside": "Ungeklärt ist, ob der Aushang die Fundseite nennt, und nach der Hubrunde war die Rastrunde beendet.",
+        "relation": "Ungeklärt ist, ob der Aushang die Fundseite nennt und nach der Hubrunde die Rastrunde beendet war."
+      },
+      {
+        "kind": "ob/insertion",
+        "aside": "Ungeklärt ist, ob der Aushang die Fundseite nennt, wie der Schichtdienst vermutet, und die Rastrunde war nach der Hubrunde beendet.",
+        "relation": "Ungeklärt ist, ob der Aushang die Fundseite nennt, wie der Schichtdienst vermutet, und die Rastrunde nach der Hubrunde beendet war."
+      },
+      {
+        "kind": "wenn",
+        "aside": "Nach der Hubrunde war die Rastrunde beendet, und wenn der Aushang die Fundseite nennt, gilt das Register als vollständig.",
+        "relation": "Wenn der Aushang die Fundseite nennt und nach der Hubrunde die Rastrunde beendet war, gilt das Register als vollständig."
+      },
+      {
+        "kind": "falls",
+        "aside": "Die Rastrunde war nach der Hubrunde beendet, und falls das Sammelblatt den Fundort nennt, genügt der Verweis.",
+        "relation": "Falls das Sammelblatt den Fundort nennt und die Rastrunde nach der Hubrunde beendet war, genügt der Verweis."
+      }
+    ],
+    "shared_condition": "Falls der Aushang vollständig ist, dann nennt er die Fundseite, und nach der Hubrunde war die Rastrunde unter derselben Voraussetzung beendet.",
+    "direct_question": "Nennt der Aushang die Fundseite und war die Rastrunde nach der Hubrunde beendet?",
+    "long_subject": "Ungeklärt ist, ob der Aushang die Fundseite nennt, und die letzte Freigabe aus der Rastrunde war nach der letzten Freigabe aus der Hubrunde erfolgt."
+  }
+]
