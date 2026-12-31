@@ -23,3 +23,35 @@ PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
 PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_relative_chronology_audit.py
 ```
+
+## Hauptlauf auf KEKS
+
+Korpus, Auswerter und Erfolgskriterien wurden vor dem Lauf in `fbc6438` gesichert. Der Lauf dauerte 1,57 s bei 233.432 KiB Spitzen-RSS. Pro Arm prüfte der Transfer 384 Fassungen in 6.144 Signalwelten mit je einem gezielten Klarstellungsabruf pro Fassung. Dazu kamen 128 Fassungen der zwei Entwicklungsfamilien. Alle Paar-, Titel- und Referenzprüfungen bestanden. Korpus-SHA-256 `fcf26257fd77680104c5f8c73bbc279edd88d5be25267ffca0025e005c825874`. Die Entwicklungstexte stammen unverändert aus dem vorigen Korpus mit SHA-256 `83babccc006d0933200f9def8949cf0adb183e30d97a92d721f6a99dcfcfb79f`.
+
+| Arm, nur Transfer | Bekannte Muster / 64 | Neue Formulierungen / 64 | Kontrollpaare / 64 | Belegte / unbelegte Endauswahlen | Ausgelassene belegbare Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Annotierte Ereignisse und Relationen | 64 | 64 | 64 | 512 / 0 | 0 |
+| Annotierte Ereignisse, Relationen aus Text | 64 | 0 | 64 | 256 / 0 | 256 |
+| Ereignisse und Relationen aus Text | 64 | 0 | 64 | 256 / 0 | 256 |
+
+Die Rohpaarzahlen entsprachen bei allen Armen den titelgeprüften Paarzahlen. In den zwei Transferfamilien mit bekannten Satzmustern traf der Textarm 128/128 Rohentscheidungen und 64 belegte Bindungen. Er enthielt sich bei allen 128 Kontrollfassungen korrekt. Die fehlende Relation wurde als leere Relationsliste erkannt. Die widersprüchliche Relation lieferte beide Richtungen, sodass die Ordnungsregel den Rahmen offenließ. Bei den umformulierten Relationen enthielten sich beide Textarme in allen 128 Fassungen. Die Referenz band dort 64 Titel und erzielte 256 belegte Endauswahlen.
+
+Die Extraktion traf in beiden Entwicklungsfamilien alle vier Ereignislisten, Relationsmengen und Rahmenstatus. Im Transfer traf sie 12/12 Ereignislisten, 8/12 Relationsmengen und 8/12 Rahmenstatus. Im Spätvermerk und Geltungsblatt erkannte sie zusammen 4/4 Ereignislisten, 0/4 Relationsmengen und 0/4 Rahmenstatus. Die gleichen Fehler traten bei vorgegebenen Ereignissen auf. Die beobachtete Lücke liegt damit in der Extraktion der Zeitrelation aus den beiden Formulierungen. Der Versuch enthält je Familie zwei eigenständige Rahmen und gezielt eng gefasste Satzmuster. Aussagen über die Häufigkeit dieser Fehler in realen Dokumenten oder über den Zusatznutzen eines Modells erfordern weitere Daten.
+
+## Wiederholung und Regressionen
+
+Der Vergleich der Standardausgaben mit `PYTHONHASHSEED=0` und `PYTHONHASHSEED=1` war bytegleich. Für diesen Vergleich liefen beide Prozesse mit je einem Rechenthread. Der Laufzeit- und Speicherwert des Hauptlaufs stammt aus dem sequenziellen Einzelaufruf. Das bisherige Geltungsaudit bestand mit 480 Transferpaaren. Alle 23 Sortierbahntests und 14 Wordform-Vorschautests bestanden.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+timeout -k 2s 30s .venv/bin/python -B rw10_sorter_quote_validity_audit.py
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Folgerung
+
+Der nächste Vergleich kann den Lernauftrag auf Zeitrichtung und Referenzzuordnung begrenzen. Die beiden jetzigen Paraphrasen eignen sich als Entwicklungsfälle für eine breitere Satzregel und einen kleinen reihenfolgesensitiven Extraktor. Beide erhalten dieselben Ereignisse und reichen ihre Relationen an die geprüfte Ordnungsregel weiter. Übrig bleiben müssen neue, nach Formulierungsfamilien getrennte Minimalpaare mit vertauschten Referenzen sowie Kontrollen mit fehlenden, widersprüchlichen und nur teilweise lesbaren Relationen. Ein Modellbeitrag wäre an zusätzlichen vollständigen Paaren ohne zusätzliche unbelegte Endauswahlen zu erkennen. Besonders bei teilweiser Extraktion muss die Endprüfung offene Fälle von tatsächlich eindeutiger Chronologie unterscheiden.
