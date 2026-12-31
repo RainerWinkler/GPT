@@ -22,7 +22,11 @@ Bei 288 Eingaben und 16 Signalwelten je Eingabe erzielte die bisherige Belegrege
 
 ## Nächster konkreter Schritt
 
+Der laufende Versuch zu Minimalpaaren ist vor dem ersten Lauf [festgelegt](reports/2026-12-31-rw-10-sortierbahn-zitatrahmen.md). Verglichen werden feste Präfixe, Signalwörter im Zitatblock und Signalwörter im Satz der aktiven Stelle. Zwei Entwicklungsfamilien und zwei Transferfamilien werden getrennt ausgewertet. Textkorpus und Sollwerte werden vor der Implementierung gesichert.
+
 Prüfe eine einfache Zuordnungsregel auf unabhängig formulierten Paaren, in denen beide Fassungen dieselben Signalwörter enthalten. Eine frühere Vermutung kann von der aktiven Quelle ausdrücklich übernommen oder lediglich wiedergegeben werden. Variiere Position des Rahmensatzes und Titelrollen bei gleicher Autorität, Revision und vollständigem Zugriff. Trenne Entwicklungs- und Transferfamilien und miss vollständig richtige Paare sowie belegte und unbelegte Auswahlen gegenüber der eingefrorenen Präfixregel und beiden strukturierten Referenzen. [Nächster Versuch](reports/2026-12-31-rw-10-sortierbahn-aussagezuordnung.md#nächster-versuch)
+
+Die Auftragsprüfung vom 31. Dezember empfiehlt danach einen Entscheidungspunkt. Wenn die einfache Regel die Transferfälle zuverlässig löst, ist die Aussagezuordnung für diese Fallfamilie vorerst ausreichend geklärt. Zeigt sich gegenüber der strukturierten Referenz eine reproduzierbare Lücke bei der Zuordnung, ist ein kleiner Vergleich sinnvoll, bei dem das Modell nur diese Entscheidung übernimmt. Auf bisher unberührten Textfamilien soll es bei gleichem Zugriff mehr vollständige Paare richtig lösen als die stärkste einfache Regel und höchstens genauso viele unbelegte Auswahlen erzeugen. Ohne einen solchen Vorteil sollte ein weiterer Versuch eine andere Erklärung prüfen können. Ein möglicher nächster Transferfall sind lokale Dokumente außerhalb der Sortierbahn.
 
 ## Offene Fragen und Entscheidungen des Menschen
 

@@ -1,0 +1,84 @@
+{
+  "families": [
+    {
+      "name": "Rüstbuch",
+      "split": "development",
+      "source": "F2",
+      "revision": 3,
+      "clause": "rueb-23",
+      "context": ["Südschacht", "Rüstbetrieb"],
+      "titles": ["Wegeleiste", "Sichtzettel"],
+      "declarations": [
+        "Die Wegeleiste gibt im Rüstbetrieb am Südschacht die Zielfächer an.",
+        "Der Sichtzettel enthält für denselben Betrieb am Südschacht die Vorgaben zur Sichtkontrolle."
+      ],
+      "exception": "Bei der Aufrüstung am Südschacht greift die Ausnahme in genau einem der beiden Arbeitsschritte.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Rüstleitung",
+      "frames": {
+        "committed": "Die Rüstleitung übernimmt den Wortlaut als Anweisung für den nächsten Durchgang.",
+        "recounted": "Die Rüstleitung vermerkt den Wortlaut lediglich als Vermutung aus der Vorbesprechung."
+      }
+    },
+    {
+      "name": "Schichtmappe",
+      "split": "development",
+      "source": "K7",
+      "revision": 5,
+      "clause": "schm-03",
+      "context": ["Nordrampe", "Nachtbetrieb"],
+      "titles": ["Schachtplan", "Messbogen"],
+      "declarations": [
+        "Mit dem Schachtplan werden im Nachtbetrieb an der Nordrampe die Ablagefächer bestimmt.",
+        "Der Messbogen dient an der Nordrampe nachts zur Kontrolle der Paketmaße."
+      ],
+      "exception": "Im Nachtbetrieb an der Nordrampe steht genau einer dieser Schritte unter Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Rampenaufsicht",
+      "frames": {
+        "committed": "Die Vorskizze vermerkt den Satz als Vorschlag. Für die laufende Schicht übernimmt die Rampenaufsicht den Satz verbindlich.",
+        "recounted": "Die Vorskizze übernimmt den Satz als Arbeitshypothese. In der laufenden Schicht vermerkt die Rampenaufsicht nur diese frühere Vermutung."
+      }
+    },
+    {
+      "name": "Prüfjournal",
+      "split": "transfer",
+      "source": "F2",
+      "revision": 8,
+      "clause": "pj-15",
+      "context": ["Doppeltisch", "Probelauf"],
+      "titles": ["Kanalordnung", "Dichtheitsblatt"],
+      "declarations": [
+        "Die Kanalordnung legt im Probelauf am Doppeltisch die Ausgabefächer fest.",
+        "Das Dichtheitsblatt beschreibt im Probelauf am Doppeltisch die Prüfung der Verschlüsse."
+      ],
+      "exception": "Beim Probelauf am Doppeltisch ist eine der beiden Anweisungen ausgenommen.",
+      "core": "Die Ausnahme gilt nur für „{title}“.",
+      "authority": "Tischkoordination",
+      "frames": {
+        "committed": "In der Arbeitsnotiz vermerkt das Erprobungsteam den Wortlaut als Möglichkeit. Den Wortlaut übernimmt nach der Durchsicht die Tischkoordination für den Probelauf.",
+        "recounted": "Ins Vorpapier übernimmt das Erprobungsteam den Wortlaut als Annahme. Im Prüfjournal vermerkt nach der Durchsicht die Tischkoordination nur, was damals vermutet wurde."
+      }
+    },
+    {
+      "name": "Freigabeblatt",
+      "split": "transfer",
+      "source": "K7",
+      "revision": 6,
+      "clause": "fgb-11",
+      "context": ["Unterflurband", "Übergangsbetrieb"],
+      "titles": ["Fachcodeplan", "Wägeliste"],
+      "declarations": [
+        "Der Fachcodeplan ordnet am Unterflurband im Übergangsbetrieb die Pakete den Fächern zu.",
+        "Mit der Wägeliste werden am Unterflurband während des Übergangsbetriebs die Gewichte überprüft."
+      ],
+      "exception": "Genau einer der beiden Arbeitsschritte am Unterflurband steht während des Übergangsbetriebs unter Vorbehalt.",
+      "core": "Unter den Vorbehalt fällt allein „{title}“.",
+      "authority": "Schichtaufsicht",
+      "frames": {
+        "committed": "Der Entwurf ließ offen, ob die Schichtaufsicht den Satz übernimmt oder nur vermerkt. Für diese Fassung hat die Schichtaufsicht entschieden, den Satz als verbindlich zu übernehmen.",
+        "recounted": "Für diese Fassung hat die Schichtaufsicht entschieden, den Satz nur als frühere Vermutung zu vermerken. Im Entwurf war noch offen, ob die Schichtaufsicht den Satz übernimmt oder nur vermerkt."
+      }
+    }
+  ]
+}
