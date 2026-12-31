@@ -27,3 +27,15 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 Der erste Entwicklungslauf (0,07 s, 16.000 KiB Spitzen-RSS) löste 10/12 gültige Zeilen beziehungsweise 360/432 Weltwiederholungen. Bei beiden Zeilen mit Kanal als Satzsubjekt fehlte in der zweiten Klausel das wiederholte Verb. Der Extraktor lehnte deshalb jeweils die ganze Zeile ab. Alle sechs ungültigen Zeilen blieben ohne Abruf. Für die erneute Entwicklungsprüfung wurde die bekannte kanalgeführte Kurzform mit ausgelassenem Verb zugelassen.
 
 Mit der Kurzform extrahierte die Regel alle 12/12 gültigen Zeilen exakt und löste 432/432 Weltwiederholungen mit je einem richtigen Abruf (288 Train, 144 Dev). Bei Zielausfall und vorgelegtem Fremdkanal enthielt sie sich jeweils in 432/432 Fällen korrekt. Alle 432 ungültigen Weltwiederholungen blieben ohne Abruf. Die beiden Widerspruchszeilen erkannte die Grammatik als unvereinbar, vier weitere Zeilen lehnte sie als unbekannte Syntax ab. Der unveränderte Altparser löste weiterhin 144/432 gültige Wiederholungen, die strukturierte Referenz 432/432. Der Lauf dauerte 0,12 s bei 15.872 KiB Spitzen-RSS. Alle 23 Sortierbahn-Regressionstests bestanden in 0,07 s bei 16.256 KiB. Damit ist das Entwicklungskriterium erreicht und die Grammatik kann für die frischen Fälle eingefroren werden.
+
+## Frische Prüfung vor dem Lauf
+
+Der lokale Checkpoint `5afc3a06` friert die Entwicklungsgrammatik ein. Die [neuen Zeilen und ihre Sollwerte](../rw10_sorter_handbook_transfer.py) wurden danach aus dem Wortlaut annotiert, vor der ersten Anwendung des Extraktors. Ein einzelner Ausschluss reicht wegen der zwei verschiedenen Kanäle aus. Zwei weitere Familien prüfen den Rückbezug nach satzinitialer Kanalnennung und eine zwischen zwei Zuordnungen erwähnte Testhistorie. Diese drei Familien sind Transfer im Vokabular der Grammatik. Zwei weitere prüfen neue Bedingungswörter und den Vorrang eines verbindlichen Nachtrags vor einem aufgehobenen Plan. Die ungültigen Kontrollen enthalten offene Entwürfe, fehlende Angaben, widersprüchliche Zuweisungen und aufgehobene Regeln ohne Ersatz. Die Zeilen wurden von derselben Instanz formuliert und annotiert, die die Regel implementiert hat. Die Sollwerte wurden unabhängig von den Ausgaben festgelegt. Die Prüfung deckt gezielt konstruierte Fälle ab.
+
+Jede gültige Familie wird in 48 Train- und 24 Dev-Welten geprüft. Bei ungültigen Zeilen wird jede latente Verdrahtung bei gleichem Handbuchtext geprüft. Das ergibt je ungültiger Familie 96 Train- und 48 Dev-Wiederholungen. Train und Dev bezeichnen die vorhandenen Sensorpaar-Splits der Welten. Die Handbuchtexte dieser Prüfung sind in beiden Welt-Splits frisch.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_handbook_transfer.py
+```

@@ -19,7 +19,7 @@ Bei der [Prüfserie zur Handbuchzuordnung](reports/2026-12-31-rw-10-sortierbahn-
 
 ## Laufender Versuch und nächster konkreter Schritt
 
-In der [Entwicklungsprüfung](reports/2026-12-31-rw-10-sortierbahn-handbuchregeln.md#entwicklungsprüfung) löste die Regel nach Ergänzung der Verbellipse alle 12 gültigen Zeilen (432/432 Weltwiederholungen) und löste bei allen sechs ungültigen keinen Abruf aus. 23 Regressionstests bestanden. Die so geprüfte Grammatik per lokalem Checkpoint einfrieren. Danach fünf frische gültige Zeilenpaare und acht ungültige Zeilen vor dem ersten Prüflauf annotieren. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert.
+In der [Entwicklungsprüfung](reports/2026-12-31-rw-10-sortierbahn-handbuchregeln.md#entwicklungsprüfung) löste die Regel nach Ergänzung der Verbellipse alle 12 gültigen Zeilen (432/432 Weltwiederholungen) und löste bei allen sechs ungültigen keinen Abruf aus. 23 Regressionstests bestanden. Die Grammatik ist in `5afc3a06` eingefroren. Fünf frische gültige Zeilenpaare und acht ungültige Zeilen sind annotiert. Als Nächstes [frische Prüfung](reports/2026-12-31-rw-10-sortierbahn-handbuchregeln.md#frische-prüfung-vor-dem-lauf) mit dem gespeicherten Befehl ausführen und auswerten. Die Kalibrierungsfamilie mit zwei Klappen bleibt für einen getrennten Transfer reserviert.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
