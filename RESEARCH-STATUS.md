@@ -20,7 +20,7 @@ Bei 96 Eingaben und 16 Signalwelten je Eingabe steigerte gezielter Nachabruf die
 
 ## Nächster konkreter Schritt
 
-Prüfe gemeinsam fehlende Gegenstellen in Suchindex und ID-Verzeichnis. Vergleiche den ID-Abgleich mit einer Revisionsprüfung und einer direkten Auflistung aktiver Beleg-IDs. Trenne vollständig aktuelle Verzeichnisse, erkennbare alte Revisionen und Lücken bei aktueller Revisionsangabe. Miss unbelegte Auswahlen, entgangene belegbare Auswahlen und zusätzliche Zugriffe. [Nächster Versuch](reports/2026-12-31-rw-10-sortierbahn-indexnachabruf.md#nächster-versuch)
+Die Untersuchung gemeinsam fehlender Gegenstellen in Suchindex und ID-Verzeichnis ist vorab festgelegt. Vier Dokumentinhalte werden mit drei Verzeichniszuständen gekreuzt. Verglichen werden ID-Abgleich, zusätzlicher Revisionsabgleich und eine direkte Auflistung mit und ohne Zugriff auf die aktive Dokumentablage. Nächster Schritt ist die Implementierung und Ausführung der Fallmatrix einschließlich der Kontrollpaare mit gleichem sichtbarem Inhalt. [Hypothese, Kriterien und Reproduktion](reports/2026-12-31-rw-10-sortierbahn-verzeichnisrevision.md)
 
 ## Offene Fragen und Entscheidungen des Menschen
 
