@@ -12,7 +12,7 @@ Die strukturierte Referenz löste alle 128 Festlegungs- und 128 Kontrollpaare. S
 
 ## Nächster konkreter Schritt
 
-Die Feststellung einer Zeitrelation und die Zuordnung ihrer Richtung getrennt prüfen. Umlaufnotiz und Klärungsvermerk als Entwicklungsfälle verwenden. Neue Familien sollen bei gleichbleibender Richtung die Satzstellung und bei gleichbleibendem Relationswort den Aussagecharakter variieren. Für die beiden Teilprüfungen jeweils die andere Entscheidung handannotiert vorgeben. Kurze Regeln gegen die strukturierte Referenz vergleichen, bei konstantem Abruf, vorgegebenen Ereignissen und gleicher Titelprüfung. Erfolg sind zusätzliche vollständige Festlegungspaare und belegte Endauswahlen bei null unbelegten Bindungen oder Endauswahlen und korrekten Kontrollen.
+Der [Versuch zu Aussageform und Richtung](reports/2027-01-01-rw-10-sortierbahn-aussage-und-richtung.md) ist festgelegt und implementiert. Die beiden neuen Regeln werden einzeln mit Handannotation der jeweils anderen Komponente und gemeinsam auf neuen Satzstellungs- und Aussagevarianten geprüft. Nächster Schritt ist der sequenzielle Hauptlauf mit Referenzprüfung, maximal 30 Sekunden und einem Rechenthread. Anschließend den zweiten Hash-Seed und die vorhandenen Regressionstests ausführen und die Ergebnisse sichern.
 
 ## Vergleichsgrundlage und offene Fragen
 

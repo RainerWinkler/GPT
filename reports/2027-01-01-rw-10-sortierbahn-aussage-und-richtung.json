@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Taktjournal",
+    "scenario": "freigabe",
+    "kind": "medial",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "asserted": [
+        {"text": "Die Handlung zur Prüfrunde wurde nach der Handlung zur Kantenrunde ausgeführt.", "asserts": true, "before": ["kantenrunde", "prüfrunde"]}
+      ],
+      "revoked": [
+        {"text": "Die Handlung zur Kantenrunde wurde nach der Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Taktumlauf",
+    "scenario": "freigabe",
+    "kind": "preposed",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "asserted": [
+        {"text": "Nach der Handlung zur Kantenrunde wurde die Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["kantenrunde", "prüfrunde"]}
+      ],
+      "revoked": [
+        {"text": "Nach der Handlung zur Prüfrunde wurde die Handlung zur Kantenrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Pressenjournal",
+    "scenario": "beschluss",
+    "kind": "medial",
+    "context": ["Pressenbucht", "Falzdienst"],
+    "events": [["walzrunde", "revoked"], ["falzrunde", "asserted"]],
+    "frames": {
+      "asserted": [
+        {"text": "Der Beschluss aus der Falzrunde wurde erst nach dem Beschluss aus der Walzrunde gefasst.", "asserts": true, "before": ["walzrunde", "falzrunde"]}
+      ],
+      "revoked": [
+        {"text": "Der Beschluss aus der Walzrunde wurde erst nach dem Beschluss aus der Falzrunde gefasst.", "asserts": true, "before": ["falzrunde", "walzrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Pressenumlauf",
+    "scenario": "beschluss",
+    "kind": "preposed",
+    "context": ["Pressenbucht", "Falzdienst"],
+    "events": [["walzrunde", "revoked"], ["falzrunde", "asserted"]],
+    "frames": {
+      "asserted": [
+        {"text": "Erst nach dem Beschluss aus der Walzrunde wurde der Beschluss aus der Falzrunde gefasst.", "asserts": true, "before": ["walzrunde", "falzrunde"]}
+      ],
+      "revoked": [
+        {"text": "Erst nach dem Beschluss aus der Falzrunde wurde der Beschluss aus der Walzrunde gefasst.", "asserts": true, "before": ["falzrunde", "walzrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Pressenbeiblatt",
+    "scenario": "beschluss",
+    "kind": "local_condition",
+    "context": ["Pressenbucht", "Falzdienst"],
+    "events": [["walzrunde", "revoked"], ["falzrunde", "asserted"]],
+    "frames": {
+      "asserted": [
+        {"text": "Der Beschluss aus der Falzrunde wurde (wenn die Blattangabe stimmt, im Hauptbuch auf Seite acht) erst nach dem Beschluss aus der Walzrunde gefasst.", "asserts": true, "before": ["walzrunde", "falzrunde"]}
+      ],
+      "revoked": [
+        {"text": "Der Beschluss aus der Walzrunde wurde (wenn die Blattangabe stimmt, im Hauptbuch auf Seite acht) erst nach dem Beschluss aus der Falzrunde gefasst.", "asserts": true, "before": ["falzrunde", "walzrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Taktrückfrage",
+    "scenario": "freigabe",
+    "kind": "direct_question",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "open": [
+        {"text": "Wurde die Handlung zur Prüfrunde nach der Handlung zur Kantenrunde ausgeführt?", "asserts": false, "before": ["kantenrunde", "prüfrunde"]}
+      ],
+      "revoked": [
+        {"text": "Die Handlung zur Kantenrunde wurde nach der Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Taktanfrage",
+    "scenario": "freigabe",
+    "kind": "indirect_question",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "open": [
+        {"text": "Zu prüfen bleibt, ob die Handlung zur Prüfrunde nach der Handlung zur Kantenrunde ausgeführt wurde.", "asserts": false, "before": ["kantenrunde", "prüfrunde"]}
+      ],
+      "revoked": [
+        {"text": "Die Handlung zur Kantenrunde wurde nach der Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Taktvorbehalt",
+    "scenario": "freigabe",
+    "kind": "condition",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "open": [
+        {"text": "Wenn die Handlung zur Prüfrunde nach der Handlung zur Kantenrunde ausgeführt wurde, ist der Vorgang nachzutragen.", "asserts": false, "before": ["kantenrunde", "prüfrunde"]}
+      ],
+      "revoked": [
+        {"text": "Die Handlung zur Kantenrunde wurde nach der Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Pressenvermutung",
+    "scenario": "beschluss",
+    "kind": "uncertainty",
+    "context": ["Pressenbucht", "Falzdienst"],
+    "events": [["walzrunde", "revoked"], ["falzrunde", "asserted"]],
+    "frames": {
+      "open": [
+        {"text": "Der Beschluss aus der Falzrunde wurde möglicherweise erst nach dem Beschluss aus der Walzrunde gefasst.", "asserts": false, "before": ["walzrunde", "falzrunde"]}
+      ],
+      "revoked": [
+        {"text": "Der Beschluss aus der Walzrunde wurde erst nach dem Beschluss aus der Falzrunde gefasst.", "asserts": true, "before": ["falzrunde", "walzrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Taktlücke",
+    "scenario": "freigabe",
+    "kind": "missing",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "open": [],
+      "revoked": [
+        {"text": "Die Handlung zur Kantenrunde wurde nach der Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Taktdissens",
+    "scenario": "freigabe",
+    "kind": "conflict",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "open": [
+        {"text": "Die Handlung zur Prüfrunde wurde nach der Handlung zur Kantenrunde ausgeführt.", "asserts": true, "before": ["kantenrunde", "prüfrunde"]},
+        {"text": "Nach der Handlung zur Prüfrunde wurde die Handlung zur Kantenrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ],
+      "revoked": [
+        {"text": "Die Handlung zur Kantenrunde wurde nach der Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  },
+  {
+    "name": "Taktschaden",
+    "scenario": "freigabe",
+    "kind": "partial",
+    "context": ["Taktbucht", "Prüfdienst"],
+    "events": [["prüfrunde", "asserted"], ["kantenrunde", "revoked"]],
+    "frames": {
+      "open": [
+        {"text": "Die Handlung zur Prüfrunde wurde nach der Handlung zur Kantenrunde ausgeführt.", "asserts": true, "before": ["kantenrunde", "prüfrunde"]},
+        {"text": "Nach der Handlung zur Prüfrunde wurde die Handlung zur […] ausgeführt.", "asserts": null, "before": null}
+      ],
+      "revoked": [
+        {"text": "Die Handlung zur Kantenrunde wurde nach der Handlung zur Prüfrunde ausgeführt.", "asserts": true, "before": ["prüfrunde", "kantenrunde"]}
+      ]
+    }
+  }
+]
