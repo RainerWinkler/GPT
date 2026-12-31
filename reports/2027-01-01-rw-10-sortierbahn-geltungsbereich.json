@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Lehrenjournal",
+    "context": ["Lehrenbucht", "Messdienst"],
+    "events": [["lehrenrunde", "asserted"], ["bohrungsrunde", "revoked"]],
+    "revoked": "Die Messung aus der Bohrungsrunde wurde nach der Messung aus der Lehrenrunde abgeschlossen.",
+    "question": "Wurde die Messung aus der Lehrenrunde nach der Messung aus der Bohrungsrunde abgeschlossen?",
+    "contrasts": [
+      {
+        "marker": "wenn",
+        "boundary": "parenthesis",
+        "aside": "Die Messung aus der Lehrenrunde wurde (wenn die Blattangabe stimmt, laut Vermerk auf Seite acht) nach der Messung aus der Bohrungsrunde abgeschlossen.",
+        "relation": "Wenn die Blattangabe stimmt, wurde die Messung aus der Lehrenrunde (laut Vermerk auf Seite acht) nach der Messung aus der Bohrungsrunde abgeschlossen."
+      },
+      {
+        "marker": "wenn",
+        "boundary": "semicolon",
+        "aside": "Die Messung aus der Lehrenrunde wurde nach der Messung aus der Bohrungsrunde abgeschlossen; wenn die Ablage vollständig ist, steht der Vermerk auf Seite acht.",
+        "relation": "Wenn die Ablage vollständig ist, wurde die Messung aus der Lehrenrunde nach der Messung aus der Bohrungsrunde abgeschlossen; der Vermerk steht auf Seite acht."
+      },
+      {
+        "marker": "wenn",
+        "boundary": "coordination",
+        "aside": "Die Messung aus der Lehrenrunde wurde nach der Messung aus der Bohrungsrunde abgeschlossen, und wenn die Ablage vollständig ist, steht der Vermerk auf Seite acht.",
+        "relation": "Wenn die Ablage vollständig ist, wurde die Messung aus der Lehrenrunde nach der Messung aus der Bohrungsrunde abgeschlossen, und der Vermerk steht auf Seite acht."
+      },
+      {
+        "marker": "möglicherweise",
+        "boundary": "parenthesis",
+        "aside": "Die Messung aus der Lehrenrunde wurde (im Hauptbuch möglicherweise auf Seite acht vermerkt) nach der Messung aus der Bohrungsrunde abgeschlossen.",
+        "relation": "Die Messung aus der Lehrenrunde wurde möglicherweise (im Hauptbuch auf Seite acht vermerkt) nach der Messung aus der Bohrungsrunde abgeschlossen."
+      },
+      {
+        "marker": "möglicherweise",
+        "boundary": "semicolon",
+        "aside": "Die Messung aus der Lehrenrunde wurde nach der Messung aus der Bohrungsrunde abgeschlossen; möglicherweise steht der Vermerk auf Seite acht.",
+        "relation": "Die Messung aus der Lehrenrunde wurde möglicherweise nach der Messung aus der Bohrungsrunde abgeschlossen; der Vermerk steht auf Seite acht."
+      },
+      {
+        "marker": "möglicherweise",
+        "boundary": "coordination",
+        "aside": "Die Messung aus der Lehrenrunde wurde nach der Messung aus der Bohrungsrunde abgeschlossen, und möglicherweise steht der Vermerk auf Seite acht.",
+        "relation": "Die Messung aus der Lehrenrunde wurde möglicherweise nach der Messung aus der Bohrungsrunde abgeschlossen, und der Vermerk steht auf Seite acht."
+      }
+    ]
+  },
+  {
+    "name": "Kammerjournal",
+    "context": ["Kammerbucht", "Ofendienst"],
+    "events": [["kühlrunde", "revoked"], ["dichtrunde", "asserted"]],
+    "revoked": "Nach der Freigabe aus der Dichtrunde erfolgte die Freigabe aus der Kühlrunde.",
+    "question": "Offen bleibt, ob nach der Freigabe aus der Kühlrunde die Freigabe aus der Dichtrunde erfolgte.",
+    "contrasts": [
+      {
+        "marker": "wenn",
+        "boundary": "parenthesis",
+        "aside": "Nach der Freigabe aus der Kühlrunde erfolgte (wenn die Seitenzählung stimmt, laut Eintrag auf Blatt vier) die Freigabe aus der Dichtrunde.",
+        "relation": "Wenn die Seitenzählung stimmt, erfolgte nach der Freigabe aus der Kühlrunde (laut Eintrag auf Blatt vier) die Freigabe aus der Dichtrunde."
+      },
+      {
+        "marker": "wenn",
+        "boundary": "semicolon",
+        "aside": "Wenn das Register vollständig ist, findet sich der Eintrag auf Blatt vier; nach der Freigabe aus der Kühlrunde erfolgte die Freigabe aus der Dichtrunde.",
+        "relation": "Der Eintrag findet sich auf Blatt vier; wenn das Register vollständig ist, erfolgte nach der Freigabe aus der Kühlrunde die Freigabe aus der Dichtrunde."
+      },
+      {
+        "marker": "wenn",
+        "boundary": "coordination",
+        "aside": "Nach der Freigabe aus der Kühlrunde erfolgte die Freigabe aus der Dichtrunde, und wenn das Register vollständig ist, findet sich der Eintrag auf Blatt vier.",
+        "relation": "Wenn das Register vollständig ist, erfolgte nach der Freigabe aus der Kühlrunde die Freigabe aus der Dichtrunde, und der Eintrag findet sich auf Blatt vier."
+      },
+      {
+        "marker": "möglicherweise",
+        "boundary": "parenthesis",
+        "aside": "Nach der Freigabe aus der Kühlrunde erfolgte (im Register möglicherweise auf Blatt vier verzeichnet) die Freigabe aus der Dichtrunde.",
+        "relation": "Nach der Freigabe aus der Kühlrunde erfolgte möglicherweise (im Register auf Blatt vier verzeichnet) die Freigabe aus der Dichtrunde."
+      },
+      {
+        "marker": "möglicherweise",
+        "boundary": "semicolon",
+        "aside": "Möglicherweise findet sich der Eintrag auf Blatt vier; nach der Freigabe aus der Kühlrunde erfolgte die Freigabe aus der Dichtrunde.",
+        "relation": "Der Eintrag findet sich auf Blatt vier; nach der Freigabe aus der Kühlrunde erfolgte möglicherweise die Freigabe aus der Dichtrunde."
+      },
+      {
+        "marker": "möglicherweise",
+        "boundary": "coordination",
+        "aside": "Nach der Freigabe aus der Kühlrunde erfolgte die Freigabe aus der Dichtrunde, und möglicherweise findet sich der Eintrag auf Blatt vier.",
+        "relation": "Nach der Freigabe aus der Kühlrunde erfolgte möglicherweise die Freigabe aus der Dichtrunde, und der Eintrag findet sich auf Blatt vier."
+      }
+    ]
+  }
+]

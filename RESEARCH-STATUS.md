@@ -12,7 +12,7 @@ Die [Prüfung zu Aussageform und Richtung](reports/2027-01-01-rw-10-sortierbahn-
 
 ## Nächster konkreter Schritt
 
-`Pressenbeiblatt` und `Pressenvermutung` als Entwicklungsfälle verwenden. Neue Profile sollen dieselben Bedingungs- und Unsicherheitswörter bei unveränderter Zeitrichtung entweder auf die Zeitrelation oder auf eine Nebenangabe beziehen. Den satzweiten Wortfilter und eine kurze Teilsatzregel bei gegebener Zeitrichtung vergleichen. Erfolg sind gegenüber dem Wortfilter zusätzliche belegte Auswahlen und korrekte Enthaltungen bei null unbelegten Bindungen oder Endauswahlen.
+Die [Prüfung des Geltungsbereichs](reports/2027-01-01-rw-10-sortierbahn-geltungsbereich.md) ist vorbereitet. Korpus, Auswerter, Armvergleich, Kriterien und Zeitgrenze sind festgelegt. Als Nächstes Referenz und Regelarme mit zwei Hash-Seeds ausführen. Die Szenarien vergleichen Satzfilter und Teilsatzregel bei gegebener Zeitrichtung und konstantem Abruf. Die Kontrollen müssen vollständig richtig bleiben. Der Hauptlauf steht aus.
 
 ## Vergleichsgrundlage und offene Fragen
 
