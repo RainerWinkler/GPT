@@ -23,7 +23,7 @@ Bei 128 Minimalpaaren mit identischem Wortbestand löste die Satzregel 64/64 Ent
 
 ## Nächster konkreter Schritt
 
-Entwickle am Freigabeblatt eine kleine Regel, die frühere offene Fragen von aktuell gültigen Entscheidungen unterscheidet. Prüfe sie an neuen, getrennten Textfamilien mit einer noch offenen aktuellen Frage und einer früher verbindlichen, inzwischen aufgehobenen Festlegung als Kontrollen. Bei gleichem Zugriff und gleicher Titelprüfung muss sie mehr vollständige Paare als die Satzregel richtig entscheiden und null unbelegte Endauswahlen erzielen. Bleibt gegenüber der titelgeprüften Referenz eine reproduzierbare Lücke, vergleiche ein kleines Modell nur für diese Zuordnungsentscheidung auf weiteren unberührten Familien. [Folgerung und Versuchsgrenze](reports/2026-12-31-rw-10-sortierbahn-zitatrahmen.md#folgerung-für-den-nächsten-versuch)
+Die [Regel für zeitliche Zitatgeltung](reports/2026-12-31-rw-10-sortierbahn-zeitliche-zitatgeltung.md) löst am Freigabeblatt 32/32 Paare mit 128 belegten und null unbelegten Endauswahlen. Die Satzregel löst 0/32 Paare. Regel und Auswerter sind für den Transfer eingefroren. Erzeuge fünf Paarprofile in drei neuen Familien und prüfe sie mit denselben Abruf- und Titelbedingungen. Der Gewinn muss in Paaren mit Festlegung liegen. Kontrollpaare prüfen Enthaltungen bei noch offenen Fragen und aufgehobenen Festlegungen.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
