@@ -29,3 +29,49 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 ## Entwicklungslauf auf KEKS
 
 Checkpoint `785f818` sicherte den Extraktor und die Kriterien vor der Implementierung des Fallbaus. Die Entwicklungsfamilie erreichte mit der strikten Regel 448/448 richtige Einzelgeltungen, 96/96 richtige Anfragen, 128/128 Enthaltungen vor der Anfrage, 768/768 belegte Endauswahlen und 2.816/2.816 Endenthaltungen. Der Arm mit übersprungenen Sätzen lieferte dieselben Werte. Der Arm, der unbekannte Quellen bei der Wahl übergeht, stellte 32 Anfragen trotz fehlender Geltung der konkurrierenden Quelle und traf dadurch 256 unbelegte Auswahlen. Die Fallprüfung bestätigte 112 Paare mit vertauschter Trefferreihenfolge und die balancierten Quell-, Signal- und Kennungszuordnungen. Geordnete Eingaben `ca11d8c8568e26fe76ff1cde26ea440f323bb3bf7c899187c5ca007e20bd9109`. Laufzeit 0,10 s bei 21.120 KiB Spitzen-RSS.
+
+## Ergebnis auf KEKS
+
+Checkpoint `a3ada3c` enthält den Versuchscode und die Entwicklungswerte vor dem Testlauf. Die Fallprüfung bestätigte je Testfamilie 224 unterschiedliche Eingaben und 112 Gegenpaare mit vertauschter Trefferreihenfolge. Die zweite Familie ändert bei 128 der 224 gepaarten Eingaben genau den Ausnahmesatz einer Quelle. Sollwerte, Signale, Kennungen und Reihenfolge sind paarweise identisch. Zusammen prüft der Lauf 7.168 Protokollwelten pro Arm. Er dauerte unter CPython 3.12.3 mit einem Thread 0,12 s bei 21.248 KiB Spitzen-RSS.
+
+| Testfamilie | SHA-256 der geordneten Eingaben |
+| --- | --- |
+| Bekannte Marker | `24004b1a4b9b12c643b02ccde2c1ea95d79539818e9e314570f37f3a83040820` |
+| Neuer Ausnahmesatz | `f748c848298c88b2dc95b7127495caa6bbc6551a3c8d586c7c1a115e9ffa6933` |
+
+Bei bekannten Markern in neuen Satzrahmen trafen beide Extraktoren 448/448 Einzelgeltungen. Die Referenz, die strikte Regel und der Arm, der unerkannte Sätze überspringt, trafen je 96/96 richtige Anfragen, 128/128 Enthaltungen vor der Anfrage, 768/768 belegte Auswahlen und 2.816/2.816 Endenthaltungen. Der Arm, der ungeklärte Quellen bei der Wahl übergeht, erreichte dieselben 96 richtigen Anfragen und 768 belegten Auswahlen. Im Layout mit fehlender Geltung der konkurrierenden Quelle stellte er zusätzlich 32 Anfragen und traf 256 unbelegte Auswahlen. Seine Endenthaltungen sanken auf 2.560/2.816.
+
+| Arm beim neuen Ausnahmesatz | Richtige Anfragen / 96 | Ausgelassene Anfragen / 96 | Anfragen ohne eindeutige Quelle / 128 | Enthaltungen vor Anfrage / 128 |
+| --- | ---: | ---: | ---: | ---: |
+| Annotierte Referenz | 96 | 0 | 0 | 128 |
+| Strikte Regel | 32 | 64 | 0 | 128 |
+| Ungeklärte Quellen bei der Wahl übergehen | 64 | 32 | 64 | 64 |
+| Unerkannte Sätze überspringen | 64 | 32 | 32 | 96 |
+
+| Arm beim neuen Ausnahmesatz | Belegte Auswahlen / 768 | Verpasste Auswahlen / 768 | Unbelegte Auswahlen / 2.816 | Richtige Endenthaltungen / 2.816 |
+| --- | ---: | ---: | ---: | ---: |
+| Annotierte Referenz | 768 | 0 | 0 | 2.816 |
+| Strikte Regel | 256 | 512 | 0 | 2.816 |
+| Ungeklärte Quellen bei der Wahl übergehen | 512 | 256 | 512 | 2.304 |
+| Unerkannte Sätze überspringen | 512 | 256 | 256 | 2.560 |
+
+In beiden Familien traten keine Fremdanfragen bei eindeutiger Sollquelle, falschen Kennungen oder zufällig richtigen Kennungen über die falsche Quelle auf. Beim neuen Ausnahmesatz stufte der strikte Extraktor zusätzlich 128 Quellen als unbekannt ein, davon 64 tatsächlich anwendbare und 64 tatsächlich ausgeschlossene. Dadurch verpasste er in beiden eindeutigen Ausnahme-Layouts jeweils alle 32 Anfragen. Das Übergehen unbekannter Quellen gewann alle 32 Anfragen im Layout mit wirksamem Ausschluss zurück und erzeugte je 32 unbelegte Anfragen im Konfliktlayout und bei fehlender Angabe. Das Überspringen unerkannter Sätze gewann alle 32 richtigen Anfragen im Layout mit inaktiver Ausnahme zurück. Es stufte 64 ausgeschlossene Einzelquellen als anwendbar ein. In 32 Eingaben mit zwei ausgeschlossenen Sollquellen löste es dadurch eine Anfrage aus.
+
+Beispiel aus dem letzten Layout. Im Bereich Nord beim Sortieren ist der erste Vermerk auf Süd beschränkt. Der zweite benennt Nord beim Sortieren und ergänzt „Beim Betrieb im Bereich Nord in der Betriebsart Sortieren entfällt diese Vorschrift.“ Wenn der Extraktor den zweiten Satz überspringt, fragt er das Signal des zweiten Vermerks ab. Jede bekannte Protokollantwort liefert dann eine unbelegte Auswahl. Beim fehlenden konkurrierenden Vermerk entsteht derselbe Endfehler durch die Auswahllogik, obwohl der Extraktor die Geltung korrekt als unbekannt einordnet.
+
+Alle festgelegten Kriterien sind erreicht. Der Versuch lokalisiert zwei Ursachen für unbelegte Entscheidungen, die fehlerhafte Auslegung eines Quellensatzes und die Wahl trotz ungeklärter Konkurrenz. Bekannte Marker genügen für die kontrollierten Satzrahmen. Die strikte Wahl schützt bei der neuen Formulierung in dieser Stichprobe vor unbelegten Auswahlen und kostet zwei Drittel der belegbaren Lösungen. Der Vergleich der deterministischen Arme setzt gleichrangige Quellen, übergebene Signal- und Kennungsbindungen, getrennte Sätze mit je einem Geltungspaar und einen strukturierten Auftragskontext voraus. Ob ein gezielter Geltungsabruf verlorene Lösungen ohne zusätzliche unbelegte Auswahlen wiedergewinnt, lässt sich mit einer separaten lokalen Metadatenantwort prüfen.
+
+## Regressionsprüfung
+
+Alle 23 Sortierbahn-Tests (0,09 s und 16.128 KiB Spitzen-RSS) und alle 14 Wordform-Vorschautests (0,05 s und 15.744 KiB Spitzen-RSS) bestanden.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
