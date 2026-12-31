@@ -25,7 +25,7 @@ Das [Audit zum Funktionsbezug](reports/2026-12-31-rw-10-sortierbahn-funktionsbez
 
 ## Nächster konkreter Schritt
 
-Prüfe, ob eine kleine Koordinationsregel zwei mögliche Vorschriften von einer Alternative innerhalb derselben Funktionsbeschreibung unterscheiden kann. Verwende neue Satzpaare mit vergleichbarem Wortüberlapp und vorgegebenen Klauselgrenzen. Vergleiche annotierte Alternativebenen, Wortüberlapp und Koordinationsregel. Miss unbelegte Auswahlen und verlorene klare Bezüge.
+Der [Versuch zu Alternativebenen](reports/2026-12-31-rw-10-sortierbahn-alternativebenen.md) ist geplant, die Auswertung steht aus. Vergleiche an den festgelegten Satzkontrasten Wortüberlapp mit annotierter Alternativebene, einer „oder“-Sperre und einer Regel für koordinierte Vorschriftenköpfe. Erhebe unbelegte Auswahlen und verlorene klare Bezüge. Der Bericht hält Kriterien, Reproduktionsbefehl und die Zeitgrenze von 30 Sekunden fest.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
