@@ -19,9 +19,38 @@ Der Textgenerator kombiniert Ereignisse, Wortschatz und grammatische Satzmuster.
 
 ## Der erste Versuch
 
-Ein Ball landet in einer von zwei Schachteln. Das Kind sieht das Einräumen, bekommt einen passenden Satz zu hören, schüttelt eine geschlossene Schachtel oder erhält keinen Hinweis auf die konkrete Seite. Stimmen, Ballfarben und Fragen wechseln in allen Bedingungen. Beide möglichen Ablageorte kommen vor. Die Referenzantwort ergibt sich daraus, welche der beiden Welten zu allen beobachteten Momenten passen. Stimmen beide überein, bleibt der Ort offen. Geschlossene Schachteln sehen bei beiden Ablageorten pixelgleich aus.
+Der Simulator legt einen Ball in eine von zwei feststehenden Schachteln und schließt beide Deckel. Der Pilot erzeugt dazu Textpaare als JSONL. Notebook 10 rendert die Momente mit sichtbarem Szenenzustand als RGB-Bilder. Wenn das Kind beim Einräumen wegschaut, entfällt das Bild für diesen Moment.
 
-Der Pilot erzeugt Textpaare als JSONL und rendert in Notebook 10 kleine RGB-Bilder aus dem sichtbaren Szenenzustand. Schütteln ist eine vorgegebene Handlung. Geräusch und Tastsinn sind Textkanäle. Der Versuch enthält einen Ball, zwei feststehende Schachteln und eine vereinfachte Regel für den Stoß beim Schütteln. Ein trainiertes Sprach- oder Bildmodell ist ein eigener Versuch.
+### Vier Bilder aus Notebook 10
+
+Die Bilder stammen aus demselben Renderer wie die Notebook-Ausgabe. Jedes Original hat 128 × 80 Pixel und ist hier auf 256 × 160 Pixel vergrößert.
+
+![Vor dem Einräumen liegt der rote Ball zwischen den beiden offenen Schachteln.](images/rw10-ball-mitte.png)
+
+*Vor dem Einräumen liegt der Ball zwischen den beiden offenen Schachteln.*
+
+![Der rote Ball ist in der linken offenen Schachtel sichtbar.](images/rw10-ball-links.png) ![Der rote Ball ist in der rechten offenen Schachtel sichtbar.](images/rw10-ball-rechts.png)
+
+*Der Ball wird in einem Verlauf links und im anderen rechts eingelegt.*
+
+![Zwei geschlossene Schachteln. Der rote Ball ist verdeckt.](images/rw10-schachteln-geschlossen.png)
+
+*Nach dem Schließen ist das RGB-Bild in beiden Verläufen pixelgleich.*
+
+### Beobachtungen und Sollantwort
+
+In allen vier Bedingungen variiert der Generator Ballfarbe, Stimme und Frage. Beide tatsächlichen Ablageorte kommen vor. Das Schütteln ist eine vorgegebene Handlung. Geräusch und Tastsinn erscheinen als Textmeldungen.
+
+| Bedingung | Verfügbarer Hinweis auf den Ort | Unterschiedliche Textpaare |
+| --- | --- | ---: |
+| Sehen | Der Ball ist beim Einräumen in einer offenen Schachtel sichtbar. | 36 |
+| Sprache | Das Kind schaut beim Einräumen weg und hört, welche Schachtel die Bezugsperson nennt. | 36 |
+| Schütteln | Klopfen und ein fühlbarer Stoß zeigen an, dass der Ball in der geschüttelten Schachtel liegt. Stille ohne Stoß weist nach der Simulatorregel auf die andere Schachtel. | 72 |
+| Kein Ortshinweis | Das Kind schaut beim Einräumen weg und hört nur, dass der Ball weggeräumt wird. Beide Ablageorte bleiben möglich. | 18 |
+
+In der Standarddemo von Notebook 10 liegt der rote Ball rechts und das Kind schüttelt links. Die Textmeldungen lauten „Es bleibt still“ und „Ich spüre keinen Stoß von innen“. Bei geschlossenem Deckel liefert also der Verlauf den Hinweis auf die rechte Schachtel.
+
+Für die Sollantwort vergleicht der Generator den vollständigen beobachtbaren Verlauf mit beiden möglichen Welten. Passt genau eine, nennt er den Ablageort. Passen beide, lautet die Antwort „Das kann ich noch nicht sicher sagen“. Insgesamt entstehen 162 unterschiedliche JSONL-Paare, davon 72 mit „links“, 72 mit „rechts“ und 18 mit offener Antwort. Ein trainiertes Sprach- oder Bildmodell ist ein eigener Versuch.
 
 Als erste Lernfrage bietet sich an, ob ein kleines GPT **den Ort aus wechselnden Beobachtungen erschließt und bei fehlender Information offenlässt**. Ein Test verwendet separat formulierte Fragen und zurückgehaltene Szenenvarianten. Alle Fassungen eines Verlaufs gehören beim Aufteilen zusammen. Besonders aussagekräftig sind Fälle mit gleichem Endbild und geändertem Verlauf sowie Gegenproben, bei denen nur der informative Kanal fehlt. Eine nächste Situation könnte den Ball unter einem Tuch verbergen oder zwei Schachteln nach dem Einräumen vertauschen. Beides erweitert die zeitlichen Zusammenhänge, die das Modell lernen kann.
 
