@@ -47,3 +47,60 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_coordination_audit.py
 ```
+
+## Hauptlauf auf KEKS
+
+Der Lauf von Kriterien-Checkpoint `70ec6f7` bestätigte 704 Eingaben und 352 Trefferreihenfolgepaare. Für jeden Arm wurden 11.264 Protokollwelten ausgewertet. Das Skript lief 0,21 s bei 25.388 KiB Spitzen-RSS. SHA-256 der geordneten Falldaten: `4f3fd5136f83e6fd29f0b70378ba65aa3594943d44146e5e85e27006cc1191a4`.
+
+| Arm | Exakte Kandidatenmengen / 704 | Richtige Anfragen / 448 | Ausgelassene Anfragen / 448 | Anfragen ohne Sollquelle / 256 | Belegte Auswahlen / 3.584 | Unbelegte Auswahlen / 7.680 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Annotierte Kandidaten | 704 | 448 | 0 | 0 | 3.584 | 0 |
+| Wortüberlapp | 256 | 384 | 64 | 128 | 3.072 | 1.024 |
+| Annotierte Alternativebene und Wortüberlapp | 640 | 384 | 64 | 0 | 3.072 | 0 |
+| „oder“ und Wortüberlapp | 384 | 192 | 256 | 0 | 1.536 | 0 |
+| Koordinierte Vorschriftenköpfe und Wortüberlapp | 448 | 320 | 128 | 64 | 2.560 | 512 |
+
+Die richtige Alternativebene bewahrte alle 3.072 Auswahlen des Wortüberlapps und verhinderte alle 1.024 unbelegten Auswahlen. Die Regel für Vorschriftenköpfe erkannte die expliziten Alternativen und bewahrte beide klaren internen Funktionsbezüge. Sie verfehlte die Ellipse und die Umschreibung und verlor 512 belegte Auswahlen in `embedded_heads`. Die breitere Sperre bei „oder“ unterdrückte alle im Hauptlauf beobachteten unbelegten Auswahlen und kostete zusätzlich zu `embedded_heads` je 512 belegte Auswahlen in `internal_sort` und `internal_check`. Beide Regeln verfehlten damit das kombinierte Erfolgskriterium.
+
+Die Vorhersage überschätzte die Zahl unbelegter Auswahlen in beiden prüflastigen offenen Kontrasten. Bei einem falschen Einzelbezug auf die Prüfvorschrift gilt der Ausnahmevermerk weiterhin für die Sortierung. Die Konkurrenz gilt im Hauptlauf ebenfalls. Die Quellenauswahl enthält sich bei zwei geltenden Quellen und verdeckt so den falschen Bezug. Bei einem falschen Einzelbezug auf die Sortiervorschrift fällt der Ausnahmevermerk weg. Die Konkurrenz bleibt allein übrig. Damit hängt das Auftreten unbelegter Auswahlen auch von der Geltung der Konkurrenz ab. Das sequentielle Detailprotokoll des ersten Laufs verwendete die Namen des Vorgängeraudits und gab deswegen leere Kontrastzeilen aus. Die Summen wurden aus allen Kontrasten gebildet. Für die Wiederholung wird die Ausgabe an die tatsächlich erzeugten Kontraste gebunden.
+
+## Ergänzende Diagnose vor der Ausführung
+
+**Fragestellung und Vergleich.** Die vier offenen Kontraste werden zusätzlich mit ungültiger Konkurrenz erzeugt. Satzvorlagen für Ausnahme und Zielvorschrift, Überlappungsprofile, Faktoren und Auswertung bleiben gleich. Es ändert sich nur die Geltung der Konkurrenz. Der Zusatzlauf verwendet dieselben fünf Arme und 256 Eingaben mit 4.096 Protokollwelten je Arm.
+
+**Vorhersage und Kriterium.** Die Referenz muss sich in allen Welten enthalten. Die Richtungswirkung soll sich umkehren. Ein falscher Bezug auf die Prüfvorschrift lässt den Ausnahmevermerk als einzige Quelle erscheinen. Ein falscher Bezug auf die Sortiervorschrift lässt keine geltende Quelle übrig. Erwartet werden zwei fehlerhafte Kontraste beim Wortüberlapp (`explicit_check`, `paraphrased`) und je einer bei den beiden Markerregeln (jeweils `paraphrased`). Das entspricht 1.024 beziehungsweise je 512 unbelegten Auswahlen. Die annotierte Alternativebene soll diese Fehler vollständig unterdrücken. Fallprüfung, Zeitgrenze, Abbruchbedingungen und Ressourcen entsprechen dem Hauptlauf.
+
+```bash
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_sorter_coordination_audit.py --without-rival-controls
+```
+
+## Ergebnis der Zusatzdiagnose
+
+Die Zusatzdiagnose bestätigte 256 Eingaben und 128 Trefferreihenfolgepaare. Sie lief 0,12 s bei 22.400 KiB Spitzen-RSS. SHA-256 der geordneten Falldaten: `640f10deb9b7a54e855f8dba8a3574beec480dc24872c773a743116b375041b6`.
+
+| Arm | Exakte Kandidatenmengen / 256 | Anfragen ohne Sollquelle / 256 | Unbelegte Auswahlen / 4.096 | Korrekte Enthaltungen / 4.096 |
+| --- | ---: | ---: | ---: | ---: |
+| Annotierte Kandidaten | 256 | 0 | 0 | 4.096 |
+| Wortüberlapp | 0 | 128 | 1.024 | 3.072 |
+| Annotierte Alternativebene und Wortüberlapp | 256 | 0 | 0 | 4.096 |
+| „oder“ und Wortüberlapp | 192 | 64 | 512 | 3.584 |
+| Koordinierte Vorschriftenköpfe und Wortüberlapp | 128 | 64 | 512 | 3.584 |
+
+Wie vorhergesagt, lagen beim Wortüberlapp nun alle unbelegten Auswahlen in `explicit_check` und `paraphrased`. Die Markerregeln ließen beide die Umschreibung `paraphrased` durch. Die Kopfregel band zusätzlich `elliptic` fälschlich an die Sortiervorschrift. Dieser Fehler blieb bei ungültiger Konkurrenz ohne Endauswahl, weil damit beide Quellen als ausgeschlossen galten. Über beide Rivalenbedingungen hinweg lieferte Wortüberlapp 2.048 unbelegte Auswahlen, die „oder“-Sperre 512 und die Kopfregel 1.024. Die annotierte Alternativebene verhinderte alle diese Auswahlen bei unveränderter Abdeckung. Bei ihr blieb der eindeutige Bezug mit Wortgleichstand offen und kostete 512 belegbare Auswahlen.
+
+Die Ergebnisse zeigen an einer konstruierten Satzfamilie, dass die Endauswahl alleine falsche Bindungen verdecken kann. Der Geltungswechsel der Konkurrenz genügte, um zuvor folgenlose falsche Bezüge in unbelegte Auswahlen zu verwandeln. Die Prüfung hielt Klauselgrenzen, Geltung, Quellenfassung und Sortierrolle fest. Sie liefert keine Schätzung für reale Handbücher. Als nächster begrenzter Test bietet sich ein gezielter Abruf der fehlenden Bindungsinformation an. Eine lokal bereitgestellte Klarstellung kann bei offenem Bezug probeweise nach Quellenkennung, Revision, Kontext und Ausnahme gezielt abgefragt werden. Die Vergleichsarme sollten auch fehlende, unpassende und weiterhin mehrdeutige Antworten prüfen.
+
+## Regressionsprüfung
+
+Der Hauptlauf mit korrigierter Einzelkontrastausgabe reproduzierte Prüfsumme und Summen in 0,21 s bei 25.924 KiB Spitzen-RSS. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Sie liefen in 0,09 s und 0,05 s bei 16.128 und 15.744 KiB Spitzen-RSS. Die Reproduktion verwendet dieselben Umgebungsvariablen wie der Hauptlauf.
+
+```bash
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+/usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```

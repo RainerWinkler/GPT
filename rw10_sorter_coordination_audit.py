@@ -1,12 +1,14 @@
 """Audit whether coordination cues distinguish alternative exception referents."""
 
+import argparse
 import re
+from collections import Counter
 from dataclasses import replace
 from functools import partial
 from hashlib import sha256
 
 from rw10_sorter_exception_binding_audit import (
-    BOTH, LAYOUTS, Clauses, Family, Fixture, audit, build_fixtures, print_results,
+    BOTH, LAYOUTS, Clauses, Family, Fixture, audit, build_fixtures,
 )
 from rw10_sorter_function_binding_audit import (
     CASES_PER_CONTRAST, Contrast, bind_by_overlap, overlap_scores,
@@ -54,6 +56,10 @@ CONTRASTS = (
     Contrast("outside_exception", "open_outside_exception", EXPLICIT_SORT, (2, 0)),
     Contrast("outside_restriction", "open_outside_restriction", EXPLICIT_CHECK, (0, 2)),
 )
+WITHOUT_RIVAL = tuple(
+    replace(contrast, name=f"{contrast.name}_without_rival", layout="open_without_rival")
+    for contrast in CONTRASTS if contrast.layout == "open_with_rival"
+)
 OR = re.compile(r"\boder\b", re.IGNORECASE)
 HEAD = r"die (?:vorgabe|regel|vorschrift)\b"
 COORDINATED_HEADS = re.compile(rf"\bentweder {HEAD}.*?\boder {HEAD}", re.IGNORECASE)
@@ -71,10 +77,10 @@ def bind_with_marker(clauses: Clauses, *, pattern: re.Pattern[str]) -> frozenset
     return bind_by_overlap(clauses, minimum_gap=1)
 
 
-def make_fixtures() -> tuple[Fixture, ...]:
+def make_fixtures(contrasts: tuple[Contrast, ...]) -> tuple[Fixture, ...]:
     layouts = {layout.name: layout for layout in LAYOUTS}
     fixtures = []
-    for contrast in CONTRASTS:
+    for contrast in contrasts:
         layout = replace(layouts[contrast.layout], name=contrast.name)
         family = replace(FAMILY, functions=(contrast.reference,) * 2, open_reference=contrast.reference)
         rows = build_fixtures(family, (layout,))
@@ -93,7 +99,12 @@ def make_fixtures() -> tuple[Fixture, ...]:
 
 
 def main() -> None:
-    rows = make_fixtures()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--without-rival-controls", action="store_true",
+                        help="run the four open references with an inapplicable rival")
+    args = parser.parse_args()
+    contrasts = WITHOUT_RIVAL if args.without_rival_controls else CONTRASTS
+    rows = make_fixtures(contrasts)
     reference = audit(rows)
     alternatives = frozenset(
         clauses.exception
@@ -104,11 +115,11 @@ def main() -> None:
     for row in rows:
         for clauses, gold in zip(row.clauses, row.gold_bindings, strict=True):
             assert (clauses.exception in alternatives) == (gold == BOTH)
-    assert reference.keys() == {contrast.name for contrast in CONTRASTS}
-    for contrast in CONTRASTS:
+    assert reference.keys() == {contrast.name for contrast in contrasts}
+    for contrast in contrasts:
         expected = (
             {"exact_bindings": 64, "scope_abstention": 64, "correct_abstention": 1024}
-            if contrast.layout == "open_with_rival"
+            if contrast.layout in {"open_with_rival", "open_without_rival"}
             else {"exact_bindings": 64, "correct_query": 64, "supported_choice": 512, "correct_abstention": 512}
         )
         assert reference[contrast.name] == expected, (contrast, reference[contrast.name])
@@ -123,7 +134,12 @@ def main() -> None:
         ("or_marker", audit(rows, partial(bind_with_marker, pattern=OR))),
         ("coordinated_heads", audit(rows, partial(bind_with_marker, pattern=COORDINATED_HEADS))),
     ):
-        print_results("coordination", name, results)
+        totals = Counter()
+        for counts in results.values():
+            totals.update(counts)
+        print(f"{name}: {dict(sorted(totals.items()))}")
+        for contrast in contrasts:
+            print(f"  {contrast.name}: {dict(sorted(results[contrast.name].items()))}")
 
 
 if __name__ == "__main__":
