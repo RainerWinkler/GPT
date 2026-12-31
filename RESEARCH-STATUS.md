@@ -19,7 +19,7 @@ Das [Freitextaudit zur Quellengeltung](reports/2026-12-31-rw-10-sortierbahn-gelt
 
 ## Nächster konkreter Schritt
 
-Prüfe, ob ein gezielter lokaler Geltungsabruf einen Teil der 512 verlorenen Endauswahlen bei der neuen Ausnahmeformulierung zurückgewinnen kann. Verwende die Fälle mit problematischer Einzelgeltung aus dem [Freitextaudit](reports/2026-12-31-rw-10-sortierbahn-geltungsfreitext.md) und ergänze paarweise Metadatenantworten, die zur angefragten Quelle und zum Kontext passen, fehlen oder zu einer fremden Quelle gehören. Lege Sollentscheidungen vor der Ausführung fest. Vergleiche strikte Enthaltung, adaptive Regel mit höchstens einem zusätzlichen Geltungsabruf vor dem Protokollabruf und eine vollständig strukturierte Referenz. Zähle wiedergewonnene belegte Lösungen, unbelegte Entscheidungen sowie notwendige und unnötige Abrufe. Erfolg bedeutet belegte Gewinne bei passenden Antworten und null zusätzliche unbelegte Entscheidungen in den Kontrollen. Ein Thread, lokale Testdaten und ein enger Zeitrahmen genügen.
+Der [gezielte Geltungsabruf](reports/2026-12-31-rw-10-sortierbahn-geltungsabruf.md#festlegung-vor-dem-versuch) ist vor der Implementierung festgelegt. Die vier gepaarten Antwortbedingungen prüfen passende, fehlende, quellenfremde und kontextfremde Metadaten bei unveränderten Freitextfällen. Implementiere den zustandslosen lokalen Antwortkanal und die drei Vergleichsarme, prüfe die unabhängig annotierten Abrufziele und führe den deterministischen Lauf aus. Erwartet sind die 512 wiedergewonnenen belegten Endauswahlen bei passender Antwort und null zusätzliche unbelegte Entscheidungen. Anschließend die Sortierbahn- und Wordform-Regressionstests ausführen und diese Übergabe fortschreiben.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
