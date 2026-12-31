@@ -13,7 +13,7 @@ from rw10_sorter_release_lookup_audit import STATUSES
 
 FAMILY = Family(
     ("Ablaufordnung", "Abnahmeordnung"),
-    "„{title}“ verteilt im Bereich {area} bei {mode} Sendungen auf die Zielbahnen und bestimmt die Auslaufnummer.",
+    "„{title}“ verteilt in Zone {area} unter {mode} Sendungen auf die Zielbahnen und bestimmt die Auslaufnummer.",
     "„{title}“ regelt die Sichtprüfung der Sendungen und erfasst Oberflächenfehler.",
     "Im Bereich {area} bei {mode} gilt die Ausnahme für {reference}.",
     ("", ""),
