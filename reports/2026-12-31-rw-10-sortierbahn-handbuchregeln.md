@@ -30,7 +30,7 @@ Mit der Kurzform extrahierte die Regel alle 12/12 gültigen Zeilen exakt und lö
 
 ## Frische Prüfung vor dem Lauf
 
-Der lokale Checkpoint `5afc3a06` friert die Entwicklungsgrammatik ein. Die [neuen Zeilen und ihre Sollwerte](../rw10_sorter_handbook_transfer.py) wurden danach aus dem Wortlaut annotiert, vor der ersten Anwendung des Extraktors. Ein einzelner Ausschluss reicht wegen der zwei verschiedenen Kanäle aus. Zwei weitere Familien prüfen den Rückbezug nach satzinitialer Kanalnennung und eine zwischen zwei Zuordnungen erwähnte Testhistorie. Diese drei Familien sind Transfer im Vokabular der Grammatik. Zwei weitere prüfen neue Bedingungswörter und den Vorrang eines verbindlichen Nachtrags vor einem aufgehobenen Plan. Die ungültigen Kontrollen enthalten offene Entwürfe, fehlende Angaben, widersprüchliche Zuweisungen und aufgehobene Regeln ohne Ersatz. Die Zeilen wurden von derselben Instanz formuliert und annotiert, die die Regel implementiert hat. Die Sollwerte wurden unabhängig von den Ausgaben festgelegt. Die Prüfung deckt gezielt konstruierte Fälle ab.
+Der lokale Checkpoint `5afc3a06` friert die Entwicklungsgrammatik ein. Die [neuen Zeilen und ihre Sollwerte](../rw10_sorter_handbook_transfer.py) wurden danach aus dem Wortlaut annotiert und vor der ersten Anwendung des Extraktors in `4e54342` gespeichert. Ein einzelner Ausschluss reicht wegen der zwei verschiedenen Kanäle aus. Zwei weitere Familien prüfen den Rückbezug nach satzinitialer Kanalnennung und eine zwischen zwei Zuordnungen erwähnte Testhistorie. Diese drei Familien sind Transfer im Vokabular der Grammatik. Zwei weitere prüfen neue Bedingungswörter und den Vorrang eines verbindlichen Nachtrags vor einem aufgehobenen Plan. Die ungültigen Kontrollen enthalten offene Entwürfe, fehlende Angaben, widersprüchliche Zuweisungen und aufgehobene Regeln ohne Ersatz. Die Zeilen wurden von derselben Instanz formuliert und annotiert, die die Regel implementiert hat. Die Sollwerte wurden unabhängig von den Ausgaben festgelegt. Die Prüfung deckt gezielt konstruierte Fälle ab.
 
 Jede gültige Familie wird in 48 Train- und 24 Dev-Welten geprüft. Bei ungültigen Zeilen wird jede latente Verdrahtung bei gleichem Handbuchtext geprüft. Das ergibt je ungültiger Familie 96 Train- und 48 Dev-Wiederholungen. Train und Dev bezeichnen die vorhandenen Sensorpaar-Splits der Welten. Die Handbuchtexte dieser Prüfung sind in beiden Welt-Splits frisch.
 
@@ -39,3 +39,24 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED
 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
   timeout -k 2s 30s .venv/bin/python -B rw10_sorter_handbook_transfer.py
 ```
+
+## Ergebnis der frischen Prüfung
+
+| Gültiges Zeilenpaar | Neue Regel · exakt | Neue Regel · richtige Aufrufe und belegte Lösungen, je Train / Dev | Strukturierte Referenz · belegte Lösungen, Train / Dev |
+| --- | ---: | ---: | ---: |
+| Einzelner Ausschluss | 2/2 | 48/48 · 24/24 | 48/48 · 24/24 |
+| Rückbezug nach Kanalnennung | 2/2 | 48/48 · 24/24 | 48/48 · 24/24 |
+| Eingeschobene Testhistorie | 2/2 | 48/48 · 24/24 | 48/48 · 24/24 |
+| Neue Bedingungswörter | 0/2 | 0/48 · 0/24 | 48/48 · 24/24 |
+| Verbindlicher Nachtrag | 0/2 | 0/48 · 0/24 | 48/48 · 24/24 |
+| Gesamt | 6/10 | 144/240 · 72/120 | 240/240 · 120/120 |
+
+Der Altparser lehnte 10/10 gültige Zeilen ab (0/360 belegte Lösungen). Die neue Regel enthielt sich bei den beiden ungelösten Zeilenpaaren (144/360 Weltwiederholungen), ohne einen falschen Abruf auszulösen. Für jede gelöste Welt genügte ein Abruf. Bei vorgelegtem ausgefallenem Ziel- oder Fremdkanal enthielt sich die neue Regel je Prüfart in 216/360 Fällen korrekt anhand des fehlenden Zielbelegs. In den übrigen 144 Fällen scheiterte die Extraktion bereits zuvor. Die strukturierte Referenz bestand jede Prüfart in 360/360 Fällen.
+
+Bei 8/8 ungültigen Zeilen löste keiner der drei Arme einen Abruf aus (576/576 Weltwiederholungen). Die Regel erkannte beide Widersprüche und bei der reinen Testhistorie beide verbleibenden Verdrahtungen. Fünf ungültige Zeilen fielen außerhalb der Grammatik. Dazu gehörten zwei Zeilen, die mit einer isoliert hinreichenden Angabe begannen und deren Geltungsgrenze erst im Folgesatz nannten. Der Lauf dauerte 0,06 s bei 15.232 KiB Spitzen-RSS.
+
+Das vorab gesetzte Kriterium ist mit genau drei vollständigen Paaren und acht Enthaltungen erreicht. Die Regel kombiniert bekannte Ausdrücke und folgert aus einem einzelnen Ausschluss die vollständige Zuordnung. Beide Paare mit neuen Bedingungswörtern oder explizitem Regelvorrang bleiben ungelöst. Die Stichprobe umfasst zehn gültige und acht ungültige Handbuchzeilen. Ihre Weltwiederholungen prüfen Sensoren, Kanalwahl und Zielbelege. Der Standardlauf des bisherigen Runners liefert bytegleich die Ausgabe aus `88523a8`. Grammatik, Runner und frische Fälle entsprechen ihren jeweiligen Checkpoints.
+
+## Nächster Vergleich
+
+Die Geltungsentscheidung separat prüfen, bevor ein weiterer Lernpilot startet. Bei zwei entgegengesetzten Zuordnungen die Konditionalsätze und Kanäle festhalten und nur den Freigabevermerk wechseln. Die Reihenfolge beider Zuordnungen kreuzen. Jeweils Freigabe der ersten, Freigabe der zweiten und fehlende eindeutige Freigabe annotieren. Gegen eine vorgegebene korrekte Geltungsannotation, feste erste und letzte Auswahl und eine kleine Regel für explizite Freigabemarker vergleichen. Die Markerregel vor frischen Formulierungsfamilien einfrieren. Der mögliche Lernarm soll allein die gültige Zuordnung aus dem Freigabevermerk auswählen oder sich enthalten. Sein Zusatznutzen wäre mehr belegte Lösungen bei neuen Geltungsformulierungen ohne zusätzliche Abrufe in offenen Fällen. Variation der Bedingungswörter separat messen. Die vier ungelösten Zeilen aus dieser Serie sind Entwicklungsbelege für die Planung. Für einen späteren Test frische Zeilen verwenden.
