@@ -17,6 +17,7 @@ from rw10_sorter_release_lookup_audit import STATUSES
 
 CONTROLS = ("support", "indexed_conflict")
 BackupRead = Callable[[tuple[Key, str]], str | None]
+InventoryRead = Callable[[Key], frozenset[str] | None]
 
 
 def project_access(
@@ -32,7 +33,12 @@ def project_access(
     return replace(fixture, row=replace(row, document=replace(row.document, passages=visible))), backup
 
 
-def audit(fixture: IndexedFixture, backup_read: BackupRead | None = None) -> Counter[str]:
+def audit(
+    fixture: IndexedFixture,
+    backup_read: BackupRead | None = None,
+    *,
+    inventory_read: InventoryRead | None = None,
+) -> Counter[str]:
     counts: Counter[str] = Counter()
     passages = dict(fixture.row.document.passages)
     row = replace(fixture.row, document=replace(fixture.row.document, passages=passages))
@@ -44,10 +50,13 @@ def audit(fixture: IndexedFixture, backup_read: BackupRead | None = None) -> Cou
         counts["targeted_clarification"] += 1
         counts["index_lookup"] += 1
         hits = tuple(passage_id for passage_id, passage_key in fixture.index if passage_key == key)
-        missing = fixture.expected_ids.difference(hits)
+        expected_ids = fixture.expected_ids if inventory_read is None else inventory_read(key)
+        if expected_ids is None:
+            return None
+        missing = expected_ids.difference(hits)
         if missing:
             counts["index_gap"] += 1
-        if set(hits).difference(fixture.expected_ids) or (missing and backup_read is None):
+        if set(hits).difference(expected_ids) or (missing and backup_read is None):
             return None
 
         recovered = []
