@@ -8,10 +8,13 @@ RW‑10 prüft an einer lokalen Sortierbahn, welche Teile von Informationsbescha
 
 ## Letzter abgeschlossener Versuch
 
-Im [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#ergebnis-auf-keks) blieb der Wortlaut von 64 Vermerken über je sechs Sichtstände konstant. Bei Eintritt oder Ausbleiben des maßgeblichen Signals wechselte die strukturierte Referenz in 128/128 Fällen von der Enthaltung zur richtigen Kennung und traf 256/256 Enthaltungen. Ohne Signalabgleich traf dieselbe Regel alle belegten Auswahlen und wählte in 128/128 Fremdsignal-Kontrollen unbegründet. Keine eingefrorene Textregel ohne Beobachtungszugriff zeigte einen belegten Wechsel. Plan und Fälle wurden vorab in `a1987f9` gesichert. Zwei Satzschablonen, ein Thread, 0,07 s, 15.744 KiB Spitzen-RSS, kein Training. 23 Sortierbahn- und 14 Wordform-Tests bestanden.
+Der [Einzelabruf aus dem Signalprotokoll](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#ergebnis-auf-keks) kreuzte 64 neue Vermerke mit je 16 Protokollwelten. Die strukturierte Zuordnung traf 1.024/1.024 Anfragen und 512/512 belegte Auswahlen, die erste Erwähnung im Text 512/1.024 und 256/512, die erste Erwähnung im Kennungsabschnitt 768/1.024 und 384/512. Vorangestellte Klammerangaben lenkten auch die Abschnittsregel in allen 256 Fällen auf das falsche Signal. Alle Arme trafen 512/512 Enthaltungen. Der Signalabgleich verhinderte falsche Kennungen. Regeln und Kriterien stehen in `bec29c6`. Ein Thread, 0,07 s, 20.352 KiB Spitzen-RSS, kein Training.
+
+Die [Regression](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#regressionsprüfung) bestätigte den früheren Signalvergleich sowie 23 Sortierbahn- und 14 Wordform-Tests.
 
 ## Vergleichsgrundlage
 
+- Im [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#ergebnis-auf-keks) löste die strukturierte Regel bei vorgegebenen Beobachtungen 128/128 Auswahlen und 256/256 Enthaltungen. Ohne Signalabgleich löste sie alle belegten Auswahlen und wählte in 128/128 Fremdsignal-Kontrollen unbegründet. Drei Textregeln ohne Beobachtung zeigten keinen belegten Wechsel.
 - In der [Zeitbezug-Prüfung](reports/2026-12-31-rw-10-sortierbahn-zeitbezug.md#ergebnis-auf-keks) traf die strukturierte Referenz bei 200 Vermerken 64/64 Auswahlen und 136/136 Enthaltungen. Die Teilung an `und` löste 8/8 Gegenpaare mit sofortiger und verweigerter Freigabe und 0/8 mit verneinter Endgrenze und verweigerter Freigabe. Bei unbekanntem Beginn traf sie 32/72 unbelegte Auswahlen.
 - Die [Prüfung der Prädikatbindung](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#transferergebnis-auf-keks) umfasste 16 Entscheidungen aus 14 Vermerken mit gegenläufigen Freigabe- und Registerwerten. Die Teilung an `und` löste 4/4 Gegenpaare und traf 8/8 Enthaltungen. Die Nachbarschaftsregel löste 2/2 direkte Gegenpaare und 0/2 mit drei Zwischenwörtern.
 - Die [Prüfung zu Wortabstand und Satzgrenzen](reports/2026-12-31-rw-10-sortierbahn-abstand-und-satzgrenzen.md#transferergebnis-auf-keks) fand über 24 Vermerke 6/6 Gegenpaare und 10/12 richtige Enthaltungen für die Satzgrenzenregel gegenüber 2/6 und 8/12 für den Wortabstand. In zwei gekoppelten offenen Registerfällen wählte die Satzgrenzenregel unberechtigt eine Kennung.
@@ -23,10 +26,10 @@ Im [Signalvergleich](reports/2026-12-31-rw-10-sortierbahn-signalbeobachtung.md#e
 
 ## Nächster konkreter Schritt
 
-Der [Versuch mit genau einer Abfrage](reports/2026-12-31-rw-10-sortierbahn-signalabruf.md#festlegung-vor-dem-versuch) ist spezifiziert und implementiert. Er trennt Anfrage und Freigabe bei 64 neuen Vermerken mit je 16 Protokollwelten. Als Nächstes Regeln und Kriterien per KEKS-Checkpoint einfrieren, dann einen Startwert für die Zuordnung der Protokollwerte festlegen, den Vergleich auf einem Thread ausführen und die Ergebnisse sichern. Der frühere Signalvergleich bleibt eine Regression für die gemeinsam verwendete Entscheidungsfunktion.
+Für einen frischen Satz von Gegenpaaren Wartungs- und Freigabebedingungen mit denselben Zeitwörtern im selben Kennungsabschnitt verwenden. Die Rollen zwischen zwei Signalnamen vertauschen und die Position der Angaben unabhängig variieren. Strukturierte Zuordnung und eine Suche vergleichen, die Klammern ausblendet und den Signalnamen an den Freigabesatz bindet. Anfrage und Auswahl weiter separat messen. Ein beobachteter Fehler kann eine konkrete Hypothese für einen späteren Modellvergleich liefern.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
-Offen bleibt, bei welcher sprachlichen Variation eine gelernte Signalzuordnung korrekter arbeitet als eine einfache Suchregel. Der abgeschlossene Vergleich setzte die Beobachtung voraus. Lokale widersprüchliche Dokumente bleiben eine spätere Transferfrage. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
+Offen bleibt, bei welcher sprachlichen Variation eine gelernte Signalzuordnung korrekter arbeitet als eine einfache Suchregel. Der Einzelabruf verwendete strukturierte Protokollantworten und Freigabebedingungen nach der Anfrage. Lokale widersprüchliche Dokumente bleiben eine spätere Transferfrage. [RW‑10-Versuchsplan](research_plans/2026-12-30-rw-10-lokale-kognition.md)
 
 Für den nächsten lokalen Vergleich ist keine Entscheidung erforderlich. Nutzungsbudget und Zeittrigger betreffen die spätere KEKS-Planung. [Betriebsentwurf](research_plans/2026-12-31-keks-forschungsbetrieb.md)
