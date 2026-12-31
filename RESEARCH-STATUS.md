@@ -2,7 +2,7 @@ State: ready
 
 # Forschungsstand und Übergabe
 
-Stand 31. Dezember 2026 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
+Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
 RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Die Parser-Regel löst die bisherigen vollständigen Aufgaben in kontrollierten Eingabeformaten. Die früheren Lernpiloten verfehlten die Kriterien für gezielte Probenwahl. Der jüngste Versuch isoliert die Auswertung einer bereits abgerufenen Belegpassage.
 
@@ -10,9 +10,9 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 Ein Klassifikator mit 3.750 Parametern erhielt normalisierte Wortzählungen für zwei Zitatblöcke. Beide Lernarme lösten bei je drei gepaarten Starts 288/288 indirekte und 96/96 explizite Festlegungspaare, 384/384 Kontrollpaare und erzielten 1.536 belegte sowie null unbelegte Endauswahlen. Die eingefrorene Geltungsregel erreichte 96/288 indirekte und 96/96 explizite Festlegungspaare sowie 384/384 Kontrollpaare. Zusätzliche Zitatstatuslabels verbesserten 0/3 Starts. Der Ziellabelarm erreichte bereits die Referenz. Die vier Transferfamilien teilen Wörter und einzelne Formulierungsbausteine mit den Trainingsfamilien. Innerhalb eines Blocks blieben zeitliche Statuswechsel über unterschiedliche Wortbestände unterscheidbar. Hauptlauf 3,95 s bei 327.268 KiB Spitzen-RSS, Wiederholung mit zweitem Hash-Seed bytegleich. Geltungsaudit, 23 Sortierbahn- und 14 Wordform-Tests bestanden. [Versuchsbericht und Reproduktion](reports/2026-12-31-rw-10-sortierbahn-zitatstatus-pilot.md)
 
-## Nächster konkreter Schritt
+## Laufender Versuch und nächster konkreter Schritt
 
-Lege wenige Gegenpaare fest, bei denen Übernahme und Widerruf in derselben Zitatumgebung dieselben Wörter haben, ihre zeitliche Reihenfolge aber die Geltung ändert. Prüfe explizite Zeitfolge und bloße Satzreihenfolge getrennt und ergänze Kontrollen mit ungeklärter Chronologie. Sichere die handannotierten Sollstatus vor der Auswertung. Vergleiche die strukturierte Referenz, die eingefrorene Geltungsregel, den aktuellen Wortzählklassifikator und eine einfache Regel für die letzte wirksame Handlung. Halte Abruf und Titelprüfung konstant. Erst eine verbleibende Lücke bei unabhängig formulierten Zeitbezügen begründet einen Lernvergleich mit reihenfolgesensitiver Eingabe. [Versuchsansatz](reports/2026-12-31-rw-10-sortierbahn-zitatstatus-pilot.md#nächster-versuch)
+Der [Versuchsplan mit Vorprüfung](reports/2027-01-01-rw-10-sortierbahn-ereignisfolge.md), der [handannotierte Korpus](reports/2027-01-01-rw-10-sortierbahn-ereignisfolge.json) und der [Auswerter](rw10_sorter_quote_order_audit.py) sind angelegt. Die Referenz löste 128/128 Festlegungs- und 64/64 Kontrollpaare. Alle Festlegungspaare sind pro Block wort- und zahlgleich. In der Uhrzeitfamilie erzeugt der bisherige Tokenisierer zusätzlich 32/32 gleiche Wortsequenzen. Als Nächstes den Regelvergleich und die sechs unveränderten Fits des früheren Wortzählpiloten unter Ein-Thread-Limits ausführen. Die Befehle stehen im Versuchsbericht.
 
 ## Vergleichsgrundlage und offene Fragen
 

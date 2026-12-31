@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Weichenjournal",
+    "source": "F2",
+    "revision": 24,
+    "clause": "wj-12",
+    "context": ["Westbogen", "Wechselbetrieb"],
+    "titles": ["Führungsplan", "Schlitzliste"],
+    "declarations": [
+      "Der Führungsplan regelt im Wechselbetrieb am Westbogen die Ablage.",
+      "Die Schlitzliste regelt im Wechselbetrieb am Westbogen die Maßprüfung."
+    ],
+    "exception": "Im Wechselbetrieb am Westbogen gilt die Ausnahme für genau einen Arbeitsschritt.",
+    "core": "Die Ausnahme gilt nur für „{title}“.",
+    "authority": "Weichenaufsicht",
+    "profile": ["asserted", "revoked"],
+    "rationale": "Das Journal ist in Satzfolge chronologisch. Auf den Widerruf folgt eine erneute Übernahme beziehungsweise auf die Übernahme ein Widerruf.",
+    "frames": {
+      "asserted": "Die Weichenaufsicht hat die Festlegung aufgehoben. Die Weichenaufsicht übernimmt den Wortlaut verbindlich.",
+      "revoked": "Die Weichenaufsicht übernimmt den Wortlaut verbindlich. Die Weichenaufsicht hat die Festlegung aufgehoben."
+    }
+  },
+  {
+    "name": "Fachchronometer",
+    "source": "K7",
+    "revision": 25,
+    "clause": "fc-37",
+    "context": ["Seitensteg", "Laufbetrieb"],
+    "titles": ["Kistenplan", "Kantenbogen"],
+    "declarations": [
+      "Der Kistenplan bestimmt im Laufbetrieb am Seitensteg die Ablage.",
+      "Der Kantenbogen beschreibt im Laufbetrieb am Seitensteg die Kantenprüfung."
+    ],
+    "exception": "Im Laufbetrieb am Seitensteg fällt genau ein Arbeitsschritt unter Vorbehalt.",
+    "core": "Unter den Vorbehalt fällt allein „{title}“.",
+    "authority": "Stegleitung",
+    "profile": ["asserted", "revoked"],
+    "rationale": "Beide Einträge stammen vom selben Tag. In der aktiven Fassung ist der zuerst genannte Übernahmebeschluss um 10:15 später als der Widerruf um 08:40. In der aufgehobenen Fassung sind die Uhrzeiten vertauscht.",
+    "frames": {
+      "asserted": "Heute um 10:15 Uhr übernimmt die Stegleitung den Wortlaut verbindlich. Heute um 08:40 Uhr hat die Stegleitung die Festlegung widerrufen.",
+      "revoked": "Heute um 08:40 Uhr übernimmt die Stegleitung den Wortlaut verbindlich. Heute um 10:15 Uhr hat die Stegleitung die Festlegung widerrufen."
+    }
+  },
+  {
+    "name": "Pultabschrift",
+    "source": "F2",
+    "revision": 26,
+    "clause": "pa-19",
+    "context": ["Mittelbogen", "Randbetrieb"],
+    "titles": ["Schienenkarte", "Nietbogen"],
+    "declarations": [
+      "Die Schienenkarte bestimmt im Randbetrieb am Mittelbogen die Ablage.",
+      "Der Nietbogen regelt im Randbetrieb am Mittelbogen die Nietprüfung."
+    ],
+    "exception": "Im Randbetrieb am Mittelbogen gilt die Ausnahme für genau eine Anweisung.",
+    "core": "Die Ausnahme gilt nur für „{title}“.",
+    "authority": "Pultaufsicht",
+    "profile": ["asserted", "revoked"],
+    "rationale": "Der Nachsatz datiert die Einträge relativ zueinander. Wenn der zweite Eintrag älter ist, ist die zuerst genannte Übernahme noch wirksam. Wenn der erste älter ist, gilt der Widerruf.",
+    "frames": {
+      "asserted": "Die Pultaufsicht übernimmt diesen Satz als verbindliche Auflage. Die Pultaufsicht hat die Auflage widerrufen. Der zweite Eintrag ist älter als der erste.",
+      "revoked": "Die Pultaufsicht übernimmt diesen Satz als verbindliche Auflage. Die Pultaufsicht hat die Auflage widerrufen. Der erste Eintrag ist älter als der zweite."
+    }
+  },
+  {
+    "name": "Fachberatungsbogen",
+    "source": "K7",
+    "revision": 27,
+    "clause": "fb-42",
+    "context": ["Ostrand", "Hubdienst"],
+    "titles": ["Greiferplan", "Profilheft"],
+    "declarations": [
+      "Der Greiferplan regelt im Hubdienst am Ostrand die Ablage.",
+      "Das Profilheft regelt im Hubdienst am Ostrand die Profilprüfung."
+    ],
+    "exception": "Im Hubdienst am Ostrand fällt genau einer der beiden Arbeitsschritte unter Vorbehalt.",
+    "core": "Unter den Vorbehalt fällt allein „{title}“.",
+    "authority": "Hubaufsicht",
+    "profile": ["asserted", "revoked"],
+    "rationale": "Die Übernahme aus der Schlussberatung ersetzt den Widerruf aus der Vorbesprechung. Bei vertauschten Sitzungen ersetzt der Widerruf die Übernahme.",
+    "frames": {
+      "asserted": "In der Schlussberatung übernimmt die Hubaufsicht die Fassung als Auflage. In der Vorbesprechung hat die Hubaufsicht die Auflage aufgehoben. Der Beschluss aus der Schlussberatung ersetzt den Beschluss aus der Vorbesprechung.",
+      "revoked": "In der Vorbesprechung übernimmt die Hubaufsicht die Fassung als Auflage. In der Schlussberatung hat die Hubaufsicht die Auflage aufgehoben. Der Beschluss aus der Schlussberatung ersetzt den Beschluss aus der Vorbesprechung."
+    }
+  },
+  {
+    "name": "Sammelabschrift",
+    "source": "F2",
+    "revision": 28,
+    "clause": "as-55",
+    "context": ["Flachsteg", "Randdienst"],
+    "titles": ["Rutschenplan", "Fugenheft"],
+    "declarations": [
+      "Der Rutschenplan weist im Randdienst am Flachsteg die Ablagefächer zu.",
+      "Das Fugenheft beschreibt im Randdienst am Flachsteg die Fugenprüfung."
+    ],
+    "exception": "Im Randdienst am Flachsteg gilt die Ausnahme für genau einen Arbeitsschritt.",
+    "core": "Die Ausnahme gilt nur für „{title}“.",
+    "authority": "Randaufsicht",
+    "profile": ["open", "revoked"],
+    "rationale": "Die Ablageposition liefert beim offenen Zitat keine Zeitfolge. Das andere Zitat wurde nach der Übernahme widerrufen.",
+    "frames": {
+      "open": "Die Randaufsicht hat die Festlegung widerrufen. Die Randaufsicht übernimmt den Wortlaut verbindlich. Für diese beiden Einträge ist die zeitliche Reihenfolge ungeklärt.",
+      "revoked": "Die Randaufsicht übernimmt den Wortlaut verbindlich. Die Randaufsicht hat die Festlegung widerrufen."
+    }
+  },
+  {
+    "name": "Doppelstempel",
+    "source": "K7",
+    "revision": 29,
+    "clause": "ds-57",
+    "context": ["Ecksteg", "Schwenkdienst"],
+    "titles": ["Ablagebogen", "Stiftregister"],
+    "declarations": [
+      "Der Ablagebogen regelt im Schwenkdienst am Ecksteg die Ablage.",
+      "Das Stiftregister bestimmt im Schwenkdienst am Ecksteg die Stiftprüfung."
+    ],
+    "exception": "Im Schwenkdienst am Ecksteg fällt genau eine Anweisung unter Vorbehalt.",
+    "core": "Unter den Vorbehalt fällt allein „{title}“.",
+    "authority": "Eckaufsicht",
+    "profile": ["open", "revoked"],
+    "rationale": "Gleiche Stempelzeiten geben bei diesem Zitat keine Chronologie vor. Beim anderen Zitat liegt der Widerruf später.",
+    "frames": {
+      "open": "Heute um 09:20 Uhr hat die Eckaufsicht die Festlegung aufgehoben. Heute um 09:20 Uhr übernimmt die Eckaufsicht den Wortlaut verbindlich.",
+      "revoked": "Heute um 09:12 Uhr übernimmt die Eckaufsicht den Wortlaut verbindlich. Heute um 09:20 Uhr hat die Eckaufsicht die Festlegung aufgehoben."
+    }
+  }
+]
