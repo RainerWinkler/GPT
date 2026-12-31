@@ -20,7 +20,7 @@ Die [Prüfung zu Wortabstand und Satzgrenzen](reports/2026-12-31-rw-10-sortierba
 
 ## Nächster konkreter Schritt
 
-Freigabe- und Registerprädikat in einer strukturierten Referenz getrennt annotieren. Eine einfache Regel mit Bindung der Negation an den Statusausdruck anhand der vorhandenen Registervorlage und der zwei Entwicklungsfamilien festlegen. Danach frische Status- und Registervarianten mit gleichem Wortbestand und gleichen Satzgrenzen sichern. Sie sollen prüfen, wann dieselbe Art von Verneinung eine Freigabe kippt oder den Registereintrag betrifft und wann die Position zum Statuswort als Signal versagt. Paarerfolg und Enthaltung vor Abruf gemeinsam bewerten. [Versuchsableitung](reports/2026-12-31-rw-10-sortierbahn-abstand-und-satzgrenzen.md#nächster-vergleich)
+Im [Versuch zur Prädikatbindung](reports/2026-12-31-rw-10-sortierbahn-praedikatbindung.md#entwicklungsprüfung) trafen beide neuen Regeln und die Referenz 22/22 Entwicklungsentscheidungen. Die Nachbarschaftsregel sucht direkt vor dem Statuswort, die zweite Regel auf derselben Seite von `und`. Nach Sicherung der Regeln frische Wortstellungsvarianten mit gleicher Satzzeichenfolge und gleichem Wortbestand pro Abschnitt sichern und auswerten. Paarerfolg und Enthaltung vor Abruf gemeinsam bewerten.
 
 ## Offene Fragen und Entscheidungen des Menschen
 
