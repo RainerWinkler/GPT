@@ -12,7 +12,7 @@ Rechter Satzkontext löste 4/4 neue transitive Koordinationspaare und alle kurze
 
 ## Offene Frage und nächster Schritt
 
-Prüfen, ob ein gezielter Abruf die Geltung bei einer unveränderten mehrdeutigen Kurznotiz klärt. Kleine neue Familien mit einer aktuellen ausgeschriebenen Fassung, einem veralteten Eintrag und einem Fall mit unzureichendem Beleg vorab festlegen. Enthaltung ohne Abruf, pauschalen Abruf und Abruf nur bei offener Grenze gegen strukturierte Sollwerte vergleichen. Abrufe der Vollfassung und Aliasabrufe getrennt erfassen. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-kontextvergleichs)
+Der [Vollfassungsversuch](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-vollfassungsversuch) ist vorab festgelegt. Vier neue Archivfamilien trennen bei identischem Kurztext aktuelle, veraltete und unzureichende Belege. Nächster Schritt ist der lokale Vergleich ohne Abruf, mit pauschalem Abruf und mit Abruf nur bei offener Grenze. Vollfassungs- und Aliasabrufe werden getrennt gezählt. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

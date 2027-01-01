@@ -1076,3 +1076,34 @@ Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentie
 Die 176 Zustände beruhen auf 40 gerahmten Formulierungen und acht ungerahmten Kontrolltexten in vier Familien. Die Zeitangaben wurden gezielt so konstruiert, dass ihr Beginn wie der eines Akkusativobjekts aussehen kann. Die Ergebnisse begrenzen das geprüfte Oberflächenmerkmal. Sie messen weder die Häufigkeit solcher Fragmente in freien Dokumenten noch die Leistung einer Syntaxanalyse oder eines Lernmodells.
 
 Ein nächster Versuch kann bei identischer mehrdeutiger Kurznotiz prüfen, ob der gezielte Abruf einer ausgeschriebenen, aktuellen Fassung die Geltung klärt. Ein kleines Korpus sollte bei gleichbleibendem Kurztext die ausgeschriebene Fassung, einen veralteten Eintrag und einen Fall ohne ausreichenden Beleg unterscheiden. Verglichen werden Enthaltung ohne Abruf, pauschaler Abruf, Abruf nur bei offener Grenze und eine strukturierte Referenz. Abrufe der Vollfassung und Aliasabrufe getrennt zählen.
+
+## Gezielter Vollfassungsabruf bei offener Handlungsgrenze
+
+### Festlegung vor dem Vollfassungsversuch
+
+Wir prüfen, ob eine passend adressierte, aktuelle Vollfassung die Geltung bei einer unveränderten Kurznotiz klärt. Die enge Grenzregel sollte bei Unklarheit gezielt nachladen und bei eindeutiger lokaler Satzgrenze ohne Nachschlagen auskommen. Der [frühere Klarstellungsabruf](archive/rw-10/2026-12-31-rw-10-sortierbahn-klarstellungsbelege.md) betraf den Bezug einer Ausnahme bei vorgegebener Satzgrenze. Hier soll der gelieferte Text die Handlungsgrenze selbst explizit machen.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-vollfassungsabruf.json) enthält vier konstruierte Archivfamilien. In sieben Bedingungen bleibt pro Familie und Zitatwort derselbe Kurztext stehen. Der lokale Testabruf liefert eine aktuelle Vollfassung mit geltender Übernahme, eine aktuelle Vollfassung mit ausstehender Übernahme, eine ausschließlich veraltete Fassung, eine aktuell wiederholte Mehrdeutigkeit neben einem eindeutigen Archiveintrag, keine Fassung, eine aktuelle Fassung zu einer anderen Notiz oder eine aktuelle Fassung mit ausgetauschtem Zitat. In den ersten beiden Bedingungen liefert der Testabruf zusätzlich eine veraltete Fassung mit gegenteiligem Freigabebezug. Zwei lokale eindeutige Kontrollen, je eine pro Freigabestatus, können beide dieselbe Information zusätzlich aus dem Speicher abrufen. Wir kombinieren die neun Bedingungen mit zwei Zitatrollen und zwei aktiven Aliaszielen. Das ergibt 144 Zustände. Die archivierte Aliasrevision zeigt jeweils auf das andere Ziel.
+
+Die drei Regeln starten mit der eingefrorenen Handlungstrennung. Ein expliziter Satzpunkt setzt eine Grenze im engen Format dieser Dokumente. Bei einem offenen Koordinationsanschluss enthält sich der erste Arm ohne Abruf. Der pauschale Arm ruft in allen Fällen einmal ab, der gezielte nur bei offener Grenze. Beide verwenden dasselbe Verfahren für Antworten. Sie dürfen den lokalen Textstatus nur bei offener Grenze aus genau einem Treffer zum Schlüssel aus Quelle, aktiver Revision und Notiz-ID ergänzen. Das Zitatwort muss mit der Kurznotiz übereinstimmen und der passende Text muss die Grenze klären. Trefferlisten und Aliasregister werden zusätzlich in umgekehrter Reihenfolge geprüft. Die vierte Auswertung erhält den im Korpus annotierten Geltungsstatus. Alle Arme verwenden die bisherige Beleg- und Aliaslogik.
+
+Die Sollstatus lauten `adopted` für aktuelle explizite Übernahme und die entsprechende klare Kontrolle, `pending` für aktuelle explizit aufgeschobene Übernahme und deren Kontrolle sowie `open` für die fünf übrigen Abrufbedingungen. Nur bei `adopted` darf das Zitat als Beleg gelten. Bei geltendem „Beschluss“ ist der Aliasabruf erforderlich und die Bestätigung darf nur stehen bleiben, wenn der Alias auf den anderen Namen zeigt. In allen anderen Zuständen ist Enthaltung vorgesehen. Die strukturierte Referenz muss 144/144 Status-, Beleg-, Auswahl- und Aliasentscheidungen treffen, davon acht mit Auswahl, 136 mit Enthaltung und 16 mit Aliasabruf. Abrufe der Vollfassung werden separat pro Zustand erfasst. Eine Klärung liefert den belegten Status `adopted` oder `pending` bei vorher offener Grenze. Ein ergebnisloser Abruf an offener Grenze und ein vermeidbarer Abruf bei bereits klarer Grenze zählen getrennt.
+
+Das Erfolgskriterium verlangt 144/144 vollständige Entscheidungen für beide Abrufarme, null unbelegte Auswahlen und null unnötige Aliasabrufe. Ohne Abruf erwarten wir 112 vollständige Entscheidungen mit vier belegten Auswahlen und acht Aliasabrufen. Der gezielte Arm muss gegenüber dem pauschalen genau die 32 Abrufe der klaren Kontrollen einsparen und dieselben 32 offenen Zustände klären. Die fünf Gegenbedingungen müssen in allen 80 Zuständen offen bleiben. Fehlerhafte Korpus-, Referenz- oder Invarianzprüfungen brechen den Vergleich ab. Die Regeln, Texte und Kriterien bleiben nach dem Lauf fest.
+
+Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die harte Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Vorgängervergleich soll seine dokumentierte Prüfsumme reproduzieren. Training und externe Ressourcen sind nicht erforderlich.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-full-note.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_full_note.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-vollfassungsabruf.json
+rg '^total|^profile|^criterion' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_verb_context.py | sha256sum
+```

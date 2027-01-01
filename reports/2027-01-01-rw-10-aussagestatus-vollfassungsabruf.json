@@ -1,0 +1,75 @@
+{
+  "quoted_words": {
+    "reported": "Wiedergabe",
+    "denied": "Beschluss"
+  },
+  "profiles": {
+    "active_adopted": ["short", ["archived_pending", "current_adopted"], "adopted"],
+    "active_pending": ["short", ["current_pending", "archived_adopted"], "pending"],
+    "archive_only": ["short", ["archived_adopted"], "open"],
+    "insufficient": ["short", ["archived_adopted", "current_short"], "open"],
+    "missing": ["short", [], "open"],
+    "wrong_note": ["short", ["foreign_adopted"], "open"],
+    "wrong_quote": ["short", ["current_swapped_quote"], "open"],
+    "clear_adopted": ["adopted", ["current_adopted"], "adopted"],
+    "clear_pending": ["pending", ["current_pending"], "pending"]
+  },
+  "documents": [
+    {
+      "source": "folienkabinett",
+      "revision": 481,
+      "note": "fahne-12",
+      "other_note": "fahne-13",
+      "requested": "Inventar der Schutzfolien",
+      "alias": "Liste der Trägerbögen",
+      "other": "Register der Sichtfenster",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Schutzfolien“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "short": "Für diese Zeile übernimmt die Fachstelle {quote} als eigene Einordnung, und die Klappe blockiert erst nach Eingang des Prüfzettels",
+      "adopted": "Für diese Zeile übernimmt die Fachstelle {quote} als eigene Einordnung. Die Klappe blockiert den Schacht erst nach Eingang des Prüfzettels",
+      "pending": "Für diese Zeile übernimmt die Fachstelle erst nach Eingang des Prüfzettels {quote} als eigene Einordnung. Die Klappe blockiert den Schacht"
+    },
+    {
+      "source": "sondenablage",
+      "revision": 517,
+      "note": "blatt-7",
+      "other_note": "blatt-8",
+      "requested": "Verzeichnis der Temperatursonden",
+      "alias": "Ablage der Fühlerkarten",
+      "other": "Buch der Messhülsen",
+      "confirmation": "Die Sammlung bestätigt „Verzeichnis der Temperatursonden“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "short": "Für diese Zeile übernimmt das Depot {quote} als eigene Einordnung, und das Rohr beschichtet nur bei vorliegendem Materialnachweis",
+      "adopted": "Für diese Zeile übernimmt das Depot {quote} als eigene Einordnung. Das Rohr beschichtet die Sonde nur bei vorliegendem Materialnachweis",
+      "pending": "Für diese Zeile übernimmt das Depot nur bei vorliegendem Materialnachweis {quote} als eigene Einordnung. Das Rohr beschichtet die Sonde"
+    },
+    {
+      "source": "formenmagazin",
+      "revision": 563,
+      "note": "streifen-4",
+      "other_note": "streifen-5",
+      "requested": "Bestandsbuch der Gießformen",
+      "alias": "Kartei der Probemodelle",
+      "other": "Liste der Mischbehälter",
+      "confirmation": "Die Sammlung bestätigt „Bestandsbuch der Gießformen“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "short": "Für diese Zeile übernimmt die Sammlung {quote} als eigene Einordnung, und der Hebel arretiert erst nach Freigabe des Formplans",
+      "adopted": "Für diese Zeile übernimmt die Sammlung {quote} als eigene Einordnung. Der Hebel arretiert den Schieber erst nach Freigabe des Formplans",
+      "pending": "Für diese Zeile übernimmt die Sammlung erst nach Freigabe des Formplans {quote} als eigene Einordnung. Der Hebel arretiert den Schieber"
+    },
+    {
+      "source": "siebkammer",
+      "revision": 609,
+      "note": "bogen-21",
+      "other_note": "bogen-22",
+      "requested": "Buch der Prüfsiebe",
+      "alias": "Verzeichnis der Filtereinsätze",
+      "other": "Liste der Waagschalen",
+      "confirmation": "Die Sammlung bestätigt „Buch der Prüfsiebe“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "short": "Für diese Zeile übernimmt das Archiv {quote} als eigene Einordnung, und der Rahmen verkantet nur bei fehlendem Abstandhalter",
+      "adopted": "Für diese Zeile übernimmt das Archiv {quote} als eigene Einordnung. Der Rahmen verkantet die Führung nur bei fehlendem Abstandhalter",
+      "pending": "Für diese Zeile übernimmt das Archiv nur bei fehlendem Abstandhalter {quote} als eigene Einordnung. Der Rahmen verkantet die Führung"
+    }
+  ]
+}
