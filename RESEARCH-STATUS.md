@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei zwei sichtbaren Kennungen löste die Teilsatzregel 256 von 256 Entwicklungsbindungen und 256 von 384 Transferbindungen. Sie trennte direkte Geltung von Musterwiedergabe und Aufhebung. Der übersehene Fristablauf kostete im Transfer 128 Bindungen und verursachte in einer offenen Kontrolle 64 unbegründete Bindungen mit 96 unbelegten Endauswahlen. Die Handannotation löste alle 3.584 Folgezustände. Beide Läufe waren bytegleich, der Vorgänger ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-formelvergleichs)
+Bei vier festen Glossarhinweisen mit absoluter Frist stimmte die Zeitregel in allen 3.328 Folgezuständen mit der Handannotation überein. Gegenüber der Teilsatzregel verhinderte sie 192 unbegründete Bindungen und 288 unbelegte Endauswahlen und gewann 64 richtige Bindungen sowie 96 belegte Endauswahlen. Beide Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-stichtagsvergleichs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Offen ist, ob ein vorgegebenes Bezugsdatum die falschen Abrufe verhindert. Für vier feste Hinweistexte sind Zeitprofile, Sollbindungen und Kontrollen festgelegt. Als Nächstes den [Stichtagsvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-stichtagsvergleich) zweimal seriell ausführen, Bindungen und Abrufe auswerten und die Ausgabe des Vorgängers prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob sich das Bezugsdatum gezielt aus einer lokalen Quelle beschaffen und dem richtigen Hinweis zuordnen lässt. Als Nächstes das Datum aus dem vorgegebenen Kontext in einen separaten Metadatensatz verlegen. Gezielten Abruf nur bei einer Frist eines Korrekturstandes gegen ständigen Abruf, Enthaltung ohne Abruf und Handannotation vergleichen. Fehlende, widersprüchliche und fremde Datumsbelege als Kontrollen vorsehen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

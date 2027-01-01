@@ -2979,3 +2979,24 @@ PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
 printf 'fafe856f57b0f2e1b5739971a1e90371d4a087fa0e19f2828d405632d8cf1ba8  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Stichtagsvergleichs
+
+Die Zeitregel erfüllte das vorab festgelegte Kriterium. G1 und G2 wurden bei identischem Hinweis vor und am Stichtag gebunden. Nach dem Stichtag blieben beide befristeten Hinweise offen. Bei zwei Korrekturständen blieb die Auswahl vor dem Stichtag und ohne Bezugsdatum offen. Nach dem Stichtag wurde der unbefristete Stand G2 eindeutig. Die drei Fassungen mit Frist im Teilsatz der Vergleichsnotiz führten stets zu G2.
+
+| Gruppe | Arm | Richtige Bindungen | Richtige Enthaltungen | Unbegründete Bindungen | Fehlende Bindungen | Vollständige Folgezustände | Belegte / unbelegte Auswahlen |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stichtag | Teilsatzregel | 256 | 0 | 128 | 0 | 1.280 / 1.536 | 384 / 192 |
+| Stichtag | Zeitregel | 256 | 128 | 0 | 0 | 1.536 / 1.536 | 384 / 0 |
+| Stichtag | Handannotation | 256 | 128 | 0 | 0 | 1.536 / 1.536 | 384 / 0 |
+| Kontrollen | Teilsatzregel | 192 | 128 | 64 | 64 | 1.536 / 1.792 | 288 / 96 |
+| Kontrollen | Zeitregel | 256 | 192 | 0 | 0 | 1.792 / 1.792 | 384 / 0 |
+| Kontrollen | Handannotation | 256 | 192 | 0 | 0 | 1.792 / 1.792 | 384 / 0 |
+
+Gegenüber der Teilsatzregel verhinderte die Zeitprüfung 192 unbegründete Bindungen, 384 Fehlklärungen, 288 unbelegte Endauswahlen und 192 unnötige Aliasabrufe. Sie gewann 64 richtige Bindungen und 96 belegte Endauswahlen, indem sie den abgelaufenen Konkurrenten aus der Eindeutigkeitsprüfung entfernte. Die Rollenprüfung erfasste je gewähltem Stand und Kunstwort 288 Abfragen. Die Zeitregel sparte 3.456 Abfragen in verfallenen oder zeitlich ungeklärten Ständen und führte 1.152 Abfragen im verbleibenden Stand des Konkurrenzfalls aus. Alle 3.328 Belegabrufe je Arm trafen den Sollanker. Je Teillauf und Arm bestanden alle 144 geerbten Kontrollzustände.
+
+Vorabfestlegung, Daten und Auswerter sind in `9393673b6c846d9a2fcd0ef5122b796bc3e28be8` gesichert. Die seriellen Läufe unter Python 3.12.3 dauerten 7,22 und 7,06 Sekunden bei 234.812 und 234.732 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `7d12fc5fdc00265e6596642532f36c0baf282ab243f2c731e7b279f546311868`. Der Korpus hat SHA-256 `c7c1d0fdcad0f24bc1b801f3e6ca7297a74890ba254297a90b3a156e07742557`. Der Formelvergleich reproduzierte nach der Auslagerung der gemeinsamen Kandidatenextraktion seine dokumentierte Ausgabe. [Daten](2027-01-01-rw-10-aussagestatus-belegobjekt-glossarfristen.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_deadlines.py) · [Reproduktion](#festlegung-vor-dem-stichtagsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund beruht auf vier Hinweisen mit vorgegebenen Teilsatzgrenzen, einer expliziten absoluten Fristform und einem vorbereiteten Datumsfeld. Relative Fristen und freier Sprachtransfer bleiben offen. Für die geprüfte Zeitentscheidung genügt eine Regel. Der nächste Vergleich kann prüfen, ob der Datumsabruf gezielt aus einer lokalen Quelle erfolgt. Dafür das Bezugsdatum in einen separaten Metadatensatz verlegen und gezielten Abruf gegen ständigen Abruf und Enthaltung ohne Abruf prüfen. Gültige, fehlende und widersprüchliche Zeitbelege sowie ein Datum aus einer anderen Notiz liefern Kontrollen für die Zuordnung zum Korrekturhinweis.
