@@ -417,3 +417,26 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_transfer_pilot.py | sha256sum` die Prüfsumme des [Vorgängerpiloten](#ergebnis-des-lernpiloten).
 
 Die sechs eigens konstruierten Familien prüfen vertraute Wörter in verschiedenen Geltungsbereichen. Ein Zugewinn bei den Wiedergaben war nur in der Gruppe ohne Signalwörter möglich. Die vertrauten Rahmen prüften vor allem Fehlfreigaben. Die 60 Profile beruhen auf 30 Textprofilen in sechs Familien und erlauben keine allgemeine Fehlerrate für Archivtexte. Als nächster Schritt bietet sich ein kleiner Vergleich zur Bindung der Verneinung an den jeweils geltenden Teilsatz an. Dazu vorab neue Kontrastpaare mit gleicher Signalwortmenge und vertauschter Teilsatzfunktion festlegen. Eine Teilsatzregel soll mit vorgegebenen Teilsatzgrenzen zuerst den Beitrag der Zuordnung messen. Danach lässt sich getrennt prüfen, ob der Textarm diese Grenzen und Zuordnungen selbst erschließen kann. Die Kontrolle mit wechselndem aktiven Aliasziel bleibt erhalten.
+
+## Bindung der Verneinung an den zuständigen Teilsatz
+
+### Festlegung vor dem Lauf
+
+Wir erwarten, dass die Zuordnung zum zuständigen Teilsatz den Aussagestatus auch bei identischem Wortbestand des gesamten Rahmens bestimmt. Eine geltende Verneinung soll erst nach der Abfrage des aktiven Aliasziels die Auswahl freigeben, sofern der Alias auf einen fremden Eintrag verweist. Eine wiedergegebene Verneinung soll in beiden Registerständen ohne Abfrage zur Auswahl führen.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-teilsatz.json) enthält vier neue konstruierte Archivfamilien. Jedes Kontrastpaar vertauscht die Prädikate der beiden Teilsätze, während deren Zeilenbezüge und der Wortlaut der Verneinung gleich bleiben. Die vollständigen Rahmen haben dieselben Worthäufigkeiten. Zwei Familien verwenden Signalwörter der eingefrorenen Wortregel, zwei keines. In jeder Gruppe steht der Zielteilsatz einmal zuerst und einmal zuletzt. Je Familie gibt es sechs Profile: Bestätigung allein, direkte Verneinung, wiedergegebene Verneinung, geltend gerahmte Verneinung sowie zwei unklare Rahmen. In den unklaren Rahmen beanspruchen entweder zwei widersprüchliche Teilsätze dieselbe Zeile oder nur der Nachbarteilsatz enthält ein Statussignal. Die aktive Revision verweist entweder auf den bestätigten oder den fremden Namen. Die archivierte Revision verweist jeweils auf den anderen Namen. Aussagestatus und Sollauswahl sind im Korpus unabhängig von der Entscheidungslogik festgehalten. Die 48 Zustände stammen aus 24 Textprofilen in vier Familien.
+
+Der [Auswerter](../rw10_sorter_attribution_clause_scope.py) vergleicht die eingefrorene Textregel, die unveränderte Wortregel und den Lernarm mit den zwölf Entwicklungsrahmen und der bisherigen Schwelle. Zwei neue Regeln teilen sich die Statuswörter: `wiedergabe`, `zitiert`, `abgelichtet`, `veranschaulichung` für Wiedergabe und `beschluss`, `erlässt`, `unterzeichnet` für geltende Verneinung. Ein Status erfordert Signale für genau eine der beiden Rollen. Die Rahmenregel wendet dies auf alle Wörter an. Die Teilsatzregel bekommt die Grenzen vorgegeben und wertet genau den einen Teilsatz aus, der mit „Für diese Zeile“ beginnt. Bei fehlender eindeutiger Zuordnung bleibt der Status offen. Beide Regeln verwenden denselben erkennbaren Verneinungskernsatz und dieselbe Revisionslogik wie die eingefrorenen Arme. Die handannotierte Referenz erhält den Status direkt. Gemessen wird damit die Zuordnung unter bekannten Grenzen und einem festen Bezugssignal.
+
+Das Erfolgskriterium fordert, dass die Teilsatzregel alle 48 Zustände mit richtiger Endentscheidung, Aussage, Ziel und Registerspur löst und je Signalwortgruppe mindestens ein vollständiges Kontrastpaar löst, das die Rahmenregel verfehlt. Ein vollständiges Paar umfasst beide Texte in beiden Registerständen. Erfasst werden auch Fehlfreigaben, ausgelassene Auswahlen, falsch erkannte Wiedergaben und die acht direkten Kontrollen. Die strukturierte Referenz muss 24 Auswahlen, 24 Enthaltungen, 16 Registertreffer und null Leerabrufe liefern. Die Prüfungen sichern neue Familien, die Wortgleichheit der Gegenstücke, die Positionsbalance, die Verneinungsgrammatik und Invarianz bei umgekehrter Passagen- und Registerreihenfolge. Bei einem Fehler in Korpus, Referenz oder Reproduzierbarkeit wird der Vergleich abgebrochen. Nach der Ausführung bleiben Korpus, Regeln und Kriterien fest.
+
+Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet werden jeweils unter zehn Sekunden und 384 MiB Spitzen-RSS. Je Lauf gilt eine Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Für den Vergleich ist kein zusätzliches Training nötig.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_clause_scope.py
+done
+```

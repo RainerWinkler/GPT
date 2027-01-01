@@ -12,7 +12,7 @@ Auf sechs neuen Dokumentfamilien traf der eingefrorene Lernarm dieselben Entsche
 
 ## Offene Frage und nächster Schritt
 
-Einen Vergleich zur Bindung der Verneinung an den jeweils geltenden Teilsatz vorbereiten. Neue Kontrastpaare mit derselben Signalwortmenge und vertauschter Teilsatzfunktion vorab festlegen. Zuerst eine Teilsatzregel mit vorgegebenen Grenzen gegen die handannotierte Referenz und die eingefrorenen Arme prüfen. Der Wechsel des aktiven Aliasziels bleibt als Kontrolle erhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-wortregelvergleichs)
+Der Vergleich zur Bindung der Verneinung ist vorbereitet. Vier neue Kontrastpaare verwenden dieselben Worthäufigkeiten und vertauschte Teilsatzfunktionen. Der Auswerter vergleicht eine Teilsatzregel mit vorgegebenen Grenzen, dieselbe Statuswortregel auf dem ganzen Rahmen, die eingefrorenen Arme und eine handannotierte Referenz. Die aktive Aliasreferenz wechselt. Als Nächstes zwei serielle CPU-Läufe nach Vorabfestlegung ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#bindung-der-verneinung-an-den-zuständigen-teilsatz)
 
 ## Fortgeschriebene Forschungsberichte
 

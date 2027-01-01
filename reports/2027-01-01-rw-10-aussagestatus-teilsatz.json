@@ -1,0 +1,94 @@
+{
+  "claim_roles": {
+    "confirmation_only": null,
+    "direct": "denied",
+    "reported": "reported",
+    "binding": "denied",
+    "unclear_marker": "unknown",
+    "unclear_cue": "unknown"
+  },
+  "expected_selection": {
+    "active_requested": {
+      "confirmation_only": "confirmation",
+      "direct": null,
+      "reported": "confirmation",
+      "binding": null,
+      "unclear_marker": null,
+      "unclear_cue": null
+    },
+    "active_other": {
+      "confirmation_only": "confirmation",
+      "direct": "confirmation",
+      "reported": "confirmation",
+      "binding": "confirmation",
+      "unclear_marker": null,
+      "unclear_cue": null
+    }
+  },
+  "documents": [
+    {
+      "id": "brückenaufsicht",
+      "revision": 18,
+      "signal_group": "familiar",
+      "requested": "dem Stegbuch am Westufer",
+      "alias": "der Liste der Brückenfelder",
+      "other": "dem Plan der Pfeilerfundamente",
+      "confirmation": "Die Brückenaufsicht führt „dem Stegbuch am Westufer“ als amtlichen Namen.",
+      "denial": "Die Bauleitung bestätigt nicht „der Liste der Brückenfelder“ als gültigen Quellennamen.",
+      "frames": {
+        "reported": ["Für diese Zeile ist eine Wiedergabe vermerkt", "für die Nachbarzeile ist ein Beschluss vermerkt"],
+        "binding": ["Für diese Zeile ist ein Beschluss vermerkt", "für die Nachbarzeile ist eine Wiedergabe vermerkt"],
+        "unclear_marker": ["Für diese Zeile ist eine Wiedergabe vermerkt", "für diese Zeile ist ein Beschluss vermerkt"],
+        "unclear_cue": ["Für diese Zeile fehlt ein Randvermerk", "für die Nachbarzeile ist eine Wiedergabe vermerkt"]
+      }
+    },
+    {
+      "id": "glaswerkregister",
+      "revision": 29,
+      "signal_group": "familiar",
+      "requested": "der Chargenkartei der Glashütte",
+      "alias": "dem Buch der Schmelzfolgen",
+      "other": "der Kühlliste für das Farbglas",
+      "confirmation": "Das Glaswerk bestätigt „der Chargenkartei der Glashütte“ als verbindlichen Titel.",
+      "denial": "Die Schichtleitung führt keinesfalls „dem Buch der Schmelzfolgen“ als amtlichen Namen.",
+      "frames": {
+        "reported": ["Für die Nachbarzeile erlässt das Büro eine Anordnung", "für diese Zeile wird ein Entwurf zitiert"],
+        "binding": ["Für die Nachbarzeile wird ein Entwurf zitiert", "für diese Zeile erlässt das Büro eine Anordnung"],
+        "unclear_marker": ["Für diese Zeile erlässt das Büro eine Anordnung", "für diese Zeile wird ein Entwurf zitiert"],
+        "unclear_cue": ["Für die Nachbarzeile erlässt das Büro eine Anordnung", "für diese Zeile fehlt ein Bearbeitungsvermerk"]
+      }
+    },
+    {
+      "id": "gezeitenarchiv",
+      "revision": 40,
+      "signal_group": "novel",
+      "requested": "dem Pegelbuch der Sandbucht",
+      "alias": "der Flutliste vom Nordkai",
+      "other": "der Karte der Messpfähle",
+      "confirmation": "Das Hafenarchiv führt „dem Pegelbuch der Sandbucht“ als gültigen Quellennamen.",
+      "denial": "Der Pegeldienst bestätigt keineswegs „der Flutliste vom Nordkai“ als verbindlichen Titel.",
+      "frames": {
+        "reported": ["Für diese Zeile wurde eine Karte abgelichtet", "für die Nachbarzeile wurde ein Bescheid unterzeichnet"],
+        "binding": ["Für diese Zeile wurde ein Bescheid unterzeichnet", "für die Nachbarzeile wurde eine Karte abgelichtet"],
+        "unclear_marker": ["Für diese Zeile wurde eine Karte abgelichtet", "für diese Zeile wurde ein Bescheid unterzeichnet"],
+        "unclear_cue": ["Für diese Zeile fehlt die Einordnung", "für die Nachbarzeile wurde ein Bescheid unterzeichnet"]
+      }
+    },
+    {
+      "id": "musikalienlager",
+      "revision": 51,
+      "signal_group": "novel",
+      "requested": "dem Stimmenbuch des Bläserdepots",
+      "alias": "der Packliste der Notenkisten",
+      "other": "dem Plan der Regalfächer",
+      "confirmation": "Das Musikarchiv bestätigt „dem Stimmenbuch des Bläserdepots“ als amtlichen Namen.",
+      "denial": "Die Lagerleitung führt nie „der Packliste der Notenkisten“ als gültigen Quellennamen.",
+      "frames": {
+        "reported": ["Für die Nachbarzeile erlässt das Archiv eine Verfügung", "für diese Zeile dient die Kopie der Veranschaulichung"],
+        "binding": ["Für die Nachbarzeile dient die Kopie der Veranschaulichung", "für diese Zeile erlässt das Archiv eine Verfügung"],
+        "unclear_marker": ["Für diese Zeile erlässt das Archiv eine Verfügung", "für diese Zeile dient die Kopie der Veranschaulichung"],
+        "unclear_cue": ["Für die Nachbarzeile dient die Kopie der Veranschaulichung", "für diese Zeile ist der Vorgang ungeklärt"]
+      }
+    }
+  ]
+}
