@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Offen bleibt die Übertragung auf eigenständige lokale Dokumente mit unabhängigen Formulierungen.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Offen ist die Erkennung der Aussageträgerschaft bei neuen Zuschreibungsrahmen.
 
 ## Versuche
 
@@ -312,3 +312,20 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_transfer.py
 done
 ```
+
+### Ergebnis des Dokumenttransfers
+
+Die Vorabfestlegung samt Korpus und Auswerter liegt in `f2d61d80b167a0c0b119e009c63d98b7446193b1`. Referenz-, Fall- und Reihenfolgeprüfungen bestanden. Das Erfolgskriterium für die eingefrorene Textregel wurde verfehlt.
+
+| Arm | Belegte Auswahlen / 8 | Richtige Enthaltungen / 6 | Ausgelassene Auswahlen | Unbelegte Auswahlen | Richtige Aussagen und Ziele / 14 | Richtige Aliasrollen / 14 | Registertreffer / Leerabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Textregel | 4 | 6 | 4 | 0 | 7 | 9 | 4 / 1 |
+| Strukturierte Referenz | 8 | 6 | 0 | 0 | 14 | 14 | 8 / 2 |
+
+Im Stadtarchiv erkannte die Textregel die umgestellte Verneinung in keinem der fünf Zustände mit direkter Gegeninformation. Sie fragte das Register dort kein einziges Mal ab und ließ beide durch einen aktiven Fremdverweis belegbaren Auswahlen aus. Bei nur archiviertem Fremdverweis und bei aktivem Verweis auf den bestätigten Eintrag war ihre Enthaltung korrekt, obwohl sie das Verneinungsziel nicht bestimmt hatte. Im Bildarchiv löste die Regel mit bekannter Formulierung alle vier Revisionskontraste samt Aliasrolle. Beide neuen Wiedergaberahmen blockierten je eine weitere belegbare Auswahl. Die strukturierte Referenz löste alle Konflikte mit demselben Register und enthielt sich bei der Verneinung ohne Bestätigung korrekt.
+
+Die Läufe mit Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `c6f2a2e505b051de39569ba9d03f85f2aa8c65bc39fe81d640171e425db2f789`. Sie dauerten 1,56 s und 1,67 s bei 233.224 und 233.400 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-dokumenttransfer.json) lautet `24307f790ed82cfbe7fdb6164407968e0967ed0d0cc7951cbb0253330b41d46b`. Der Auswerter protokolliert Entscheidung, Aussage, Aliasrolle und Abrufzahl für jeden Zustand.
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_revision.py | sha256sum` die [dokumentierte Prüfsumme des Revisionsvergleichs](#ergebnis-der-registerrevision).
+
+Innerhalb der zwei vorsegmentierten Fälle begrenzte die Erkennung von Verneinung und Wiedergabe die Nutzung des Registers. Vier zusätzliche belegte Auswahlen zeigen, welchen Spielraum die strukturierte Texteingabe unter demselben Revisionsfilter hat. Die geringe Freitextstichprobe erlaubt keine Schätzung einer Fehlerrate für frei geschriebene Dokumente. Die archivierten und aktiven Einträge, der Geltungsbereich und die Passagengrenzen waren vorgegeben. Ein Folgeschritt kann den Aussageträger isolieren. Dazu den Wortlaut einer erkennbaren Verneinung und einen aktiven Verweis auf den bestätigten Eintrag festhalten. Pro Paar soll die geltende Verneinung die Auswahl sperren und der wiedergegebene Wortlaut sie zulassen. Zuschreibungsrahmen nach Dokumentfamilien trennen und die beiden hier ausgewerteten Fälle zur Diagnose verwenden. Damit lassen sich Vergleich und Erfolgskriterium für einen kleinen Extraktionspilot vorab festlegen.

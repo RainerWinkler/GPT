@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 ## Letztes Ergebnis
 
-Der Registerabruf mit aktiver Revision löste 20/20 Kontraste und ermöglichte gegenüber der Sperre ohne Register 1.024 zusätzliche belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Ohne Revisionsfilter verursachte ein Archivtreffer 512 unbelegte Endauswahlen. Zwei Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und das Vorgängeraudit reproduzierte seine Prüfsumme. [Ergebnis der Registerrevision](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-registerrevision)
+In zwei neuen lokalen Archivfällen fand die eingefrorene Textregel 4 von 8 belegbaren Auswahlen und alle 6 Sollenthaltungen. Die strukturierte Referenz löste alle 14 Zustände mit identischem Revisionsabruf. Im Stadtarchiv blieb die umgestellte Verneinung vor dem Registerabruf unerkannt. Beide neuen Wiedergaberahmen kosteten je eine belegbare Auswahl. Kein Arm traf eine unbelegte Auswahl. Zwei Läufe lieferten bytegleiche Ausgaben, alle 37 Regressionstests bestanden und das Vorgängeraudit reproduzierte seine Prüfsumme. [Dokumenttransfer und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-dokumenttransfers)
 
 ## Offene Frage und nächster Schritt
 
-Zwei neue lokale Archivfälle mit wechselnder Registerlage und separat festgelegten Sollrollen und Endentscheidungen sind vorbereitet. Nächster Schritt ist der eingefrorene Vergleich von Textregel und strukturierter Referenz bei identischem Revisionsabruf. Der Versuch wurde noch nicht ausgeführt. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Festlegung, Daten und Reproduktion](reports/rw-10-verzeichnisnotizen.md#transfer-auf-lokale-archivdokumente)
+Für einen Extraktionspilot den Aussageträger isolieren. Neue Kontrastpaare aus direkter und wiedergegebener Verneinung mit identischem Wortlaut vorbereiten und den Alias in der aktiven Revision in beiden Varianten auf den bestätigten Eintrag verweisen lassen. So soll die direkte Verneinung die Auswahl sperren und die Wiedergabe sie zulassen. Zuschreibungsrahmen nach Dokumentfamilien trennen und die zwei ausgewerteten Archivfälle zur Diagnose verwenden. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Festlegung und Grenzen](reports/rw-10-verzeichnisnotizen.md#transfer-auf-lokale-archivdokumente)
 
 ## Fortgeschriebene Forschungsberichte
 
