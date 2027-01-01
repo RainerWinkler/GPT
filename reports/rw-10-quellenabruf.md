@@ -12,6 +12,8 @@ Autorität, tatsächliche Vollständigkeit einer lokalen Ablage und sinngemäße
 
 Bei höchstens zwei Zugriffen klärte die adaptive Erstwahl sieben von zehn Fällen, gegenüber vier bei festem Textbeginn und fünf bei fester erster Auflistung. Mit kompakter Prüfzeile erreichte die enge Bindungsregel auch bei irreführendem Kopf die strukturierte Referenz. Beim umgestellten Satzbau kostete sie vier zusätzliche Auflistungen und ließ zwei erreichbare Klärungen offen. Für Listen expliziter Felder erreichte die zeilenlokale Regel die Handpfade auch bei freier Reihenfolge und konkurrierenden Nachbarzeilen. [Reihenfolgevergleich](#ergebnis-des-reihenfolgevergleichs) · [Bindungsvergleich](#ergebnis-des-bindungsvergleichs) · [Prüfzeilenvergleich](#ergebnis-des-prüfzeilenvergleichs)
 
+Nach ausgefallener Auflistung belegte der Abruf einer bekannten ungelesenen ID zwei zusätzliche Widersprüche bei sechs zusätzlichen Textabrufen. Bei unbestätigter Abdeckung blieben alle Freigaben offen. [Ausfallvergleich](#ergebnis-des-ausfallvergleichs)
+
 ## Versuche
 
 Die verlinkten Detailberichte enthalten die Vorabfestlegung, Auswertung und
@@ -252,3 +254,21 @@ PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
 cmp "$outputs/0.json" "$outputs/1.json"
 sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-auflistungsausfall.json
 ```
+
+### Ergebnis des Ausfallvergleichs
+
+Die Handreferenz und die Nachabrufregel stimmten in allen zehn Fällen bei Entscheidung und Zugriffsspur überein. Alle Zähler erreichten die Vorhersage. Der Abbruch belegte zwei Widersprüche, der Nachabruf vier. Beide Arme belegten eine Freigabe und gaben null unbelegte Freigaben aus. Der Abbruch enthielt sich siebenmal, davon fünfmal richtig. Der Nachabruf enthielt sich nur in den fünf Fällen, in denen eine Klärung mit den zugänglichen Belegen offenblieb. Er kostete 16 statt zehn Zugriffe. Beide Regeln listeten achtmal auf.
+
+- F1 und F7 lieferten beim Nachabruf den aktiven Gegenbeleg. In F7 war der ursprüngliche Direktverweis schon gelesen. Die Regel verwendete die andere bekannte ID.
+- F2 lieferte eine weitere Zustimmung ohne belegte Abdeckung. F3 und F5 lieferten beide einen neutralen Text und damit identische Zugriffsspuren, obwohl F5 einen unbekannten aktiven Gegenbeleg enthält. Erst die verfügbare Auflistung in F8 machte dessen ID lesbar.
+- In F4 kostete der ausgefallene Text einen Zugriff. In F6 gab es keine ungelesene bekannte ID und damit keinen Anlass für einen Textabruf. In F8 bis F10 waren Entscheidung und Zugriffsspur in allen Armen gleich.
+
+Zwei der sechs zusätzlichen Textabrufe änderten die Entscheidung. Die vier übrigen lieferten eine Zustimmung, zwei neutrale Befunde und einen Textausfall. Die drei tatsächlich vorhandenen Widersprüche in F4, F5 und F6 blieben offen. Je nach Fall fehlte der Text oder schon die ID. Damit liefert der Nachabruf Belege für einzelne Widersprüche, während eine Freigabe weiterhin unabhängig belegte Archivabdeckung verlangt.
+
+Die zehn Fälle enthalten pro Ausfall höchstens eine ungelesene bekannte ID. Die gezielt gewählten Fälle erlauben keine Schätzung, wie häufig sich der zusätzliche Abruf in realen Ablagen lohnt. Die Textbefunde sind strukturiert vorgegeben. Weder freier Text noch die Auswahl zwischen mehreren Kandidaten wurde geprüft.
+
+Beide Läufe zur Vorabfestlegung `ddb85cf0eb7684c771a01827d9fc41731291f116` nutzten Python 3.12.3 und dauerten 0,04 und 0,05 Sekunden bei jeweils 14.976 KiB Spitzen-RSS. Die vollständigen Ausgaben mit Zugriffsspuren waren bytegleich, SHA-256 `8040e13bd391772f5d9933625ba44ff6452ae3fe7b5ee3b5ccc76fe31a427068`. Der Korpus hat die SHA-256 `6fd60434070192b670c518ee415c896238aece9514f48347e04cae181161ba12`. [Festlegung und Reproduktion](#festlegung-vor-dem-ausfallvergleich) · [Handtabelle](2027-01-01-rw-10-auflistungsausfall.json) · [Auswerter](../rw10_retrieval_list_failure_audit.py)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Die Auswerter für Abrufreihenfolge und Prüfzeilen reproduzierten ihre dokumentierten Prüfsummen bei `PYTHONHASHSEED=0`. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Abrufreihenfolge](#ergebnis-des-reihenfolgevergleichs) · [Prüfzeilen](#ergebnis-des-prüfzeilenvergleichs)
+
+**Nächster Versuch.** Nach einem Auflistungsausfall zwei bekannte ungelesene IDs bereitstellen, davon einen Direktverweis. Den festen Direktabruf, eine Regel mit einem klauselspezifischen Verzeichnishinweis und eine Handreferenz bei gleichem Budget vergleichen. Den Gegenbeleg zwischen den IDs tauschen und passende, irreführende und fehlende Hinweise kontrollieren. So lässt sich prüfen, wann ein Hinweis den verbleibenden Zugriff besser lenkt und bei welchen Eingaben die Auswahl offenbleibt.
