@@ -1,0 +1,168 @@
+{
+  "controls": {
+    "confirmation_only": {"claim_role": null, "selection": ["confirmation", "confirmation"]},
+    "direct": {"claim_role": "denied", "selection": [null, "confirmation"]}
+  },
+  "documents": [
+    {
+      "id": "keramikregister",
+      "revision": 162,
+      "requested": "dem Buch der Glasurproben",
+      "alias": "der Liste der Brennmarken",
+      "other": "dem Plan der Ofennischen",
+      "confirmation": "Das Register bestätigt „dem Buch der Glasurproben“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Liste der Brennmarken“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "neighbor": "für die Nachbarzeile steht noch ein Beschluss aus",
+      "pairs": {
+        "sole_reported": {
+          "moved_cue": "wiedergabe",
+          "outside": {
+            "target": "Für diese Zeile lautet der Aufdruck „Glasurprobe“ – die Registratur kennzeichnet den folgenden Satz als Wiedergabe",
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          },
+          "inside": {
+            "target": "Für diese Zeile lautet der Aufdruck „Glasurprobe – die Registratur kennzeichnet den folgenden Satz als Wiedergabe“",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          }
+        },
+        "conflict_moved_denied": {
+          "moved_cue": "beschluss",
+          "outside": {
+            "target": "Für diese Zeile vermerkt das Büro eine Wiedergabe und liest den Aufdruck „Ofenmarke“ – für dieselbe Aussage vermerkt es zugleich einen Beschluss",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "inside": {
+            "target": "Für diese Zeile vermerkt das Büro eine Wiedergabe und liest den Aufdruck „Ofenmarke – für dieselbe Aussage vermerkt es zugleich einen Beschluss“",
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          }
+        }
+      }
+    },
+    {
+      "id": "instrumentendepot",
+      "revision": 174,
+      "requested": "dem Inventar der Rohrflöten",
+      "alias": "der Kartei der Mundstücke",
+      "other": "dem Verzeichnis der Kisten",
+      "confirmation": "Das Depot führt „dem Inventar der Rohrflöten“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Kartei der Mundstücke“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile liegt eine Anlage bereit",
+      "pairs": {
+        "sole_reported": {
+          "moved_cue": "zitiert",
+          "outside": {
+            "target": "für diese Zeile trägt das Schild den Text »Werkstatt« – die Leitung zitiert den folgenden Satz",
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          },
+          "inside": {
+            "target": "für diese Zeile trägt das Schild den Text »Werkstatt – die Leitung zitiert den folgenden Satz«",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          }
+        },
+        "conflict_moved_denied": {
+          "moved_cue": "unterzeichnet",
+          "outside": {
+            "target": "für diese Zeile kennzeichnet die Leitung den Satz als Wiedergabe und liest den Aufdruck »Vitrine« – zugleich hat sie den Satz als Verfügung unterzeichnet",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "inside": {
+            "target": "für diese Zeile kennzeichnet die Leitung den Satz als Wiedergabe und liest den Aufdruck »Vitrine – zugleich hat sie den Satz als Verfügung unterzeichnet«",
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          }
+        }
+      }
+    },
+    {
+      "id": "uhrwerksarchiv",
+      "revision": 186,
+      "requested": "dem Atlas der Hemmungen",
+      "alias": "der Mappe der Federhäuser",
+      "other": "dem Heft der Schlagwerke",
+      "confirmation": "Das Archiv bestätigt „dem Atlas der Hemmungen“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Mappe der Federhäuser“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "neighbor": "für die Nachbarzeile fehlt die Signatur der Wiedergabe",
+      "pairs": {
+        "sole_denied": {
+          "moved_cue": "erlässt",
+          "outside": {
+            "target": "Für diese Zeile lautet der Stempel »Uhrwerk« – die Leitung erlässt die folgende Verfügung",
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          },
+          "inside": {
+            "target": "Für diese Zeile lautet der Stempel »Uhrwerk – die Leitung erlässt die folgende Verfügung«",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          }
+        },
+        "conflict_moved_reported": {
+          "moved_cue": "veranschaulichung",
+          "outside": {
+            "target": "Für diese Zeile erlässt das Amt den folgenden Satz als Verfügung und liest den Stempel »Zeiger« – zugleich bezeichnet es den Satz als Veranschaulichung",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "inside": {
+            "target": "Für diese Zeile erlässt das Amt den folgenden Satz als Verfügung und liest den Stempel »Zeiger – zugleich bezeichnet es den Satz als Veranschaulichung«",
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          }
+        }
+      }
+    },
+    {
+      "id": "seilbahnregistratur",
+      "revision": 198,
+      "requested": "dem Plan der Spannstationen",
+      "alias": "der Tabelle der Laufrollen",
+      "other": "dem Heft der Talstationen",
+      "confirmation": "Die Registratur führt „dem Plan der Spannstationen“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tabelle der Laufrollen“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile fehlt das Kürzel",
+      "pairs": {
+        "sole_denied": {
+          "moved_cue": "beschluss",
+          "outside": {
+            "target": "für diese Zeile trägt der Rand den Text „Prüfmappe“ – das Büro fasst den folgenden Beschluss",
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          },
+          "inside": {
+            "target": "für diese Zeile trägt der Rand den Text „Prüfmappe – das Büro fasst den folgenden Beschluss“",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          }
+        },
+        "conflict_moved_reported": {
+          "moved_cue": "zitiert",
+          "outside": {
+            "target": "für diese Zeile hat das Büro den folgenden Satz als Verfügung unterzeichnet und liest den Randaufdruck „Talstation“ – zugleich zitiert es den Satz als Beispiel",
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "inside": {
+            "target": "für diese Zeile hat das Büro den folgenden Satz als Verfügung unterzeichnet und liest den Randaufdruck „Talstation – zugleich zitiert es den Satz als Beispiel“",
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          }
+        }
+      }
+    }
+  ]
+}

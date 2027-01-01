@@ -545,3 +545,26 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_segmentation.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-segmentierungsvergleichs).
 
 Die acht konstruierten Kontrastpaare isolieren die Wirkung der Zitatspannen auf die Segmentierung. Die Statuswörter kamen ausschließlich außerhalb der Zitate vor. Die Grenzregel erhält den zitierten Wortlaut im Teilsatz, sodass die unveränderte Statussuche weiterhin auf Wörter in Zitaten reagieren kann. Ein Folgeschritt kann bei festen Teilsatzgrenzen dieselben Statuswörter innerhalb und außerhalb der Anführungszeichen platzieren. Zu vergleichen sind die unveränderte Statussuche, die Suche außerhalb einfacher Zitatspannen und handannotierte Aussagestatus. Die Registerstände und die vier möglichen Folgen für Auswahl und Enthaltung können wie im vorliegenden Versuch kontrolliert werden.
+
+## Statuswörter innerhalb einfacher Zitate
+
+### Festlegung vor dem Lauf
+
+Wir erwarten, dass die eingefrorene Statussuche auch bei korrekten Teilsatzgrenzen auf zitierte Statuswörter reagiert. Ein einzelnes zitiertes Wiedergabesignal kann so eine Auswahl ohne Beleg freigeben. Ein einzelnes zitiertes Signal für eine geltende Verneinung kann einen unnötigen Aliasabruf auslösen und beim Fremdverweis zur Fehlfreigabe führen. Trifft ein zitiertes Signal auf ein tatsächlich geltendes Signal der Gegenrolle, kann der scheinbare Konflikt eine belegte Auswahl verhindern.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-zitatwoerter.json) enthält vier neue konstruierte Archivfamilien mit je zwei Kontrastpaaren. Pro Paar verschiebt sich ausschließlich das schließende Anführungszeichen im Zielteilsatz. Der Kandidat steht dadurch einmal außerhalb und einmal innerhalb des Zitats. Vier Paartypen decken einzeln auftretende Wiedergabe- und Verneinungssignale sowie die beiden Richtungen eines Konflikts mit einem weiteren Statuswort ab. Jeder Typ kommt in zwei Familien mit unterschiedlichen Anführungszeichen („…“ und »…«) und unterschiedlicher Position des Zielteilsatzes vor. Die Nachbarzeile bleibt im Paar identisch und enthält in zwei Familien ein eigenes Statuswort. Bestätigung und direkte Verneinung bilden zwei ungerahmte Kontrollen je Familie. Die aktive Revision verweist entweder auf den bestätigten oder auf den fremden Namen. Die archivierte Revision verweist jeweils auf den anderen Namen. Damit entstehen 32 gerahmte und 16 ungerahmte Zustände. Die handannotierten Rollen und Endauswahlen stehen separat im Korpus.
+
+Der [Auswerter](../rw10_sorter_attribution_quoted_cues.py) gibt beiden Textarmen dieselben handannotierten Teilsätze. Er vergleicht die eingefrorene Statussuche mit derselben Suche, die vor der Tokenisierung einfache, vollständig geschlossene Zitate durch ein Leerzeichen ersetzt. Die strukturierte Referenz erhält den handannotierten Aussagestatus. Statuswortschatz, Zeilenbezug, Parser für Bestätigung und Verneinung sowie Register- und Auswahlentscheidung stammen aus den früheren Vergleichen. Ein Zustand zählt als vollständig richtig, wenn Aussagestatus, genanntes Ziel, Endauswahl, Aliasrolle und Registerspur jeweils dem Soll entsprechen. Fehlende und unnötige Treffer werden getrennt gezählt.
+
+Das primäre Kriterium verlangt 48 vollständig richtige Zustände und keine unbelegte Auswahl für die Suche außerhalb von Zitaten. In jedem der vier Paartypen muss sie bei zitiertem Kandidaten mindestens einen vollständigen Zustand zusätzlich lösen. Die eingefrorene Suche muss die 16 Zustände mit außen liegendem Kandidaten und alle 16 ungerahmten Kontrollen lösen. Die strukturierte Referenz muss 24 belegte Auswahlen, 24 Enthaltungen und 16 Registertreffer ohne Leerabruf liefern. Bei verletzten Kontrast-, Kontroll-, Referenz- oder Reihenfolgeprüfungen wird der Versuch abgebrochen. Ein verfehltes primäres Kriterium bleibt als Befund stehen. Verschachtelte, unvollständige und inhaltlich ausdrücklich übernommene Zitate liegen außerhalb dieses Versuchs.
+
+Zwei serielle CPU-Läufe mit je einem Thread und verschiedenen Python-Hash-Seeds. Erwartet werden jeweils unter zehn Sekunden und 384 MiB Spitzen-RSS. Je Lauf gilt eine Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Für den Vergleich ist kein Training nötig. Die beiden Standardausgaben müssen bytegleich sein.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quoted_cues.py
+done
+```

@@ -12,7 +12,7 @@ Die Trennung mit Zitatgrenzen fand alle 16 annotierten Segmentierungen und löst
 
 ## Offene Frage und nächster Schritt
 
-Die Zitatregel lässt den zitierten Wortlaut im Teilsatz stehen. Prüfen, ob ein Statuswort innerhalb eines Zitats bei korrekten Teilsatzgrenzen als geltendes Signal ausgewertet wird. Dazu neue Paare mit identischem Wortlaut und innen oder außen liegendem Statuswort vorab festlegen. Bei festen Grenzen die alte Statussuche, eine Variante mit Ausschluss einfacher Zitatspannen und die handannotierte Referenz vergleichen. Beide aktiven Aliasziele und Fälle mit unzureichendem Statusbeleg in den Kontrollen behalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatgrenzenvergleichs)
+Der Vergleich zur Geltung zitierter Statuswörter ist vorab festgelegt und noch nicht ausgeführt. Er hält die Teilsatzgrenzen fest und vergleicht die eingefrorene Statussuche, eine Suche außerhalb einfacher Zitate und die handannotierte Referenz. Die vier neuen Familien prüfen zwei Statusrollen, Konflikte und beide aktiven Aliasziele. Als Nächstes den festgelegten Auswerter mit zwei Python-Hash-Seeds ausführen und die Registerspuren getrennt von den Entscheidungen auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#statuswörter-innerhalb-einfacher-zitate)
 
 ## Fortgeschriebene Forschungsberichte
 
