@@ -1,0 +1,168 @@
+{
+  "controls": {
+    "confirmation_only": {"claim_role": null, "selection": ["confirmation", "confirmation"]},
+    "direct": {"claim_role": "denied", "selection": [null, "confirmation"]}
+  },
+  "documents": [
+    {
+      "id": "flugblattdepot",
+      "revision": 121,
+      "requested": "dem Plakatbuch des Depots",
+      "alias": "der Mappe der Festblätter",
+      "other": "dem Plan der Schränke",
+      "confirmation": "Das Depot bestätigt „dem Plakatbuch des Depots“ als amtlichen Namen.",
+      "denial": "Die Sammlungsleitung führt nicht „der Mappe der Festblätter“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "primary_separator": ", ",
+      "candidate_separator": ", ",
+      "target_first": true,
+      "candidate_marker": "target",
+      "pairs": {
+        "reported": {
+          "real": {
+            "clauses": ["Für diese Zeile vermerkt das Büro eine Wiedergabe zum Aufdruck „Aushang“", "für diese Zeile liegt ein Blatt bei", "für die Nachbarzeile fehlt ein Nachtrag"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "quoted": {
+            "clauses": ["Für diese Zeile vermerkt das Büro eine Wiedergabe zum Aufdruck „Aushang, für diese Zeile liegt ein Blatt bei“", "für die Nachbarzeile fehlt ein Nachtrag"],
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          }
+        },
+        "binding": {
+          "real": {
+            "clauses": ["Für diese Zeile vermerkt das Büro einen Beschluss zum Aufdruck „Aushang“", "für diese Zeile liegt ein Blatt bei", "für die Nachbarzeile fehlt ein Nachtrag"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "quoted": {
+            "clauses": ["Für diese Zeile vermerkt das Büro einen Beschluss zum Aufdruck „Aushang, für diese Zeile liegt ein Blatt bei“", "für die Nachbarzeile fehlt ein Nachtrag"],
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          }
+        }
+      }
+    },
+    {
+      "id": "kanalbauarchiv",
+      "revision": 133,
+      "requested": "dem Heft der Schleusen",
+      "alias": "der Liste der Pegeltafeln",
+      "other": "dem Bauplan am Wehr",
+      "confirmation": "Das Bauarchiv führt „dem Heft der Schleusen“ als verbindlichen Titel.",
+      "denial": "Das Bauamt bestätigt keinesfalls „der Liste der Pegeltafeln“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "primary_separator": ", ",
+      "candidate_separator": "; ",
+      "target_first": false,
+      "candidate_marker": "target",
+      "pairs": {
+        "reported": {
+          "real": {
+            "clauses": ["Für die Nachbarzeile steht noch ein Vermerk aus", "für diese Zeile zitiert das Amt den Bogen mit dem Aufdruck »Vormerkung«", "für diese Zeile fehlt die Nummer"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "quoted": {
+            "clauses": ["Für die Nachbarzeile steht noch ein Vermerk aus", "für diese Zeile zitiert das Amt den Bogen mit dem Aufdruck »Vormerkung; für diese Zeile fehlt die Nummer«"],
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          }
+        },
+        "binding": {
+          "real": {
+            "clauses": ["Für die Nachbarzeile steht noch ein Vermerk aus", "für diese Zeile unterzeichnet das Amt die Verfügung mit dem Aufdruck »Vormerkung«", "für diese Zeile fehlt die Nummer"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "quoted": {
+            "clauses": ["Für die Nachbarzeile steht noch ein Vermerk aus", "für diese Zeile unterzeichnet das Amt die Verfügung mit dem Aufdruck »Vormerkung; für diese Zeile fehlt die Nummer«"],
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          }
+        }
+      }
+    },
+    {
+      "id": "holzsammlung",
+      "revision": 147,
+      "requested": "dem Buch der Stammproben",
+      "alias": "der Kartei der Schnittbilder",
+      "other": "dem Plan der Lagerböcke",
+      "confirmation": "Die Sammlung bestätigt „dem Buch der Stammproben“ als gültigen Quellennamen.",
+      "denial": "Das Labor führt keineswegs „der Kartei der Schnittbilder“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "primary_separator": "; ",
+      "candidate_separator": " – ",
+      "target_first": true,
+      "candidate_marker": "neighbor",
+      "pairs": {
+        "conflict": {
+          "real": {
+            "clauses": ["Für diese Zeile dokumentiert die Sammlungsleitung eine Wiedergabe neben dem Aufdruck »Merkblatt«", "für die Nachbarzeile erfasst sie die Anlage und vermerkt einen Beschluss", "für die Nachbarzeile fehlt zudem das Datum"],
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          },
+          "quoted": {
+            "clauses": ["Für diese Zeile dokumentiert die Sammlungsleitung eine Wiedergabe neben dem Aufdruck »Merkblatt – für die Nachbarzeile erfasst sie die Anlage« und vermerkt einen Beschluss", "für die Nachbarzeile fehlt zudem das Datum"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          }
+        },
+        "binding": {
+          "real": {
+            "clauses": ["Für diese Zeile dokumentiert die Sammlungsleitung eine Randnotiz neben dem Aufdruck »Merkblatt«", "für die Nachbarzeile erfasst sie die Anlage und vermerkt einen Beschluss", "für die Nachbarzeile fehlt zudem das Datum"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "quoted": {
+            "clauses": ["Für diese Zeile dokumentiert die Sammlungsleitung eine Randnotiz neben dem Aufdruck »Merkblatt – für die Nachbarzeile erfasst sie die Anlage« und vermerkt einen Beschluss", "für die Nachbarzeile fehlt zudem das Datum"],
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          }
+        }
+      }
+    },
+    {
+      "id": "kartenwerkstatt",
+      "revision": 156,
+      "requested": "dem Buch der Geländeskizzen",
+      "alias": "der Rolle mit den Höhenlinien",
+      "other": "dem Lageplan der Grenzsteine",
+      "confirmation": "Die Werkstatt führt „dem Buch der Geländeskizzen“ als amtlichen Namen.",
+      "denial": "Die Registratur bestätigt nie „der Rolle mit den Höhenlinien“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "primary_separator": " – ",
+      "candidate_separator": ", ",
+      "target_first": false,
+      "candidate_marker": "neighbor",
+      "pairs": {
+        "conflict": {
+          "real": {
+            "clauses": ["Für die Nachbarzeile fehlt die Signatur", "für diese Zeile vermerkt die Registratur eine Wiedergabe beim Aufdruck „Arbeitsblatt“", "für die Nachbarzeile prüft sie das Blatt und hat die Verfügung unterzeichnet"],
+            "claim_role": "reported",
+            "selection": ["confirmation", "confirmation"]
+          },
+          "quoted": {
+            "clauses": ["Für die Nachbarzeile fehlt die Signatur", "für diese Zeile vermerkt die Registratur eine Wiedergabe beim Aufdruck „Arbeitsblatt, für die Nachbarzeile prüft sie das Blatt“ und hat die Verfügung unterzeichnet"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          }
+        },
+        "binding": {
+          "real": {
+            "clauses": ["Für die Nachbarzeile fehlt die Signatur", "für diese Zeile vermerkt die Registratur eine Ergänzung beim Aufdruck „Arbeitsblatt“", "für die Nachbarzeile prüft sie das Blatt und hat die Verfügung unterzeichnet"],
+            "claim_role": "unknown",
+            "selection": [null, null]
+          },
+          "quoted": {
+            "clauses": ["Für die Nachbarzeile fehlt die Signatur", "für diese Zeile vermerkt die Registratur eine Ergänzung beim Aufdruck „Arbeitsblatt, für die Nachbarzeile prüft sie das Blatt“ und hat die Verfügung unterzeichnet"],
+            "claim_role": "denied",
+            "selection": [null, "confirmation"]
+          }
+        }
+      }
+    }
+  ]
+}

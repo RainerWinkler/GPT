@@ -503,3 +503,26 @@ Die beiden CPU-Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_clause_scope.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-teilsatzvergleichs).
 
 Die vier konstruierten Familien machen den Nutzen einer einfachen Grenzregel bei bekanntem Zeilenbezug messbar. Die 64 gerahmten Texte variieren 16 Grundrahmen. Jeder echte Trenner steht direkt vor einem der beiden bekannten Zeilenbezüge und die Einschübe enthalten keinen dieser Bezüge. Offen bleibt, ob die Regel einen Zeilenbezug in einer eingebetteten Bemerkung fälschlich als Beginn eines eigenen Teilsatzes liest. Ein nächster Vergleich kann echte und nur zitierte Zeilenbezüge mit gleicher Zeichensetzung kontrastieren und die eingefrorene Regel, eine Regel mit Zitatgrenzen und die handannotierten Grenzen bei gleicher Status- und Aliaslogik vergleichen.
+
+## Zitierte Zeilenbezüge und Teilsatzgrenzen
+
+### Festlegung vor dem Lauf
+
+Wir erwarten, dass die eingefrorene Trennung einen Zeilenbezug in einer zitierten Bemerkung fälschlich als Teilsatzbeginn liest. Ein zitierter Zielbezug kann dadurch zwei zuständige Teilsätze vortäuschen. Ein zitierter Nachbarbezug kann ein Statuswort aus dem zuständigen Teilsatz herauslösen. Sind beide Statusrollen im Zielteilsatz vertreten, könnte dieser zweite Fehler sogar eine unbelegte Auswahl freigeben. Eine Trennung, die einfache Zitatspannen überspringt, soll beide Fehler vermeiden und echte Grenzen weiterhin erkennen.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-zitatgrenzen.json) enthält vier neue konstruierte Archivfamilien mit je zwei Kontrastpaaren. Pro Paar verschiebt sich ausschließlich das schließende Anführungszeichen. Die betreffende Folge aus Satzzeichen und Zeilenbezug steht einmal außerhalb und einmal innerhalb des Zitats. Eine zweite, echte Grenze bleibt in beiden Texten erhalten. Zwei Familien prüfen einen vermeintlichen zusätzlichen Zielbezug und zwei einen vermeintlichen Nachbarbezug. In jeder Gruppe steht der Zielteilsatz einmal zuerst und einmal nach einem echten Nachbarteilsatz. Die Kandidatengrenzen verwenden Komma, Semikolon oder Gedankenstrich. Der Korpus verwendet je zwei Familien mit „…“ und »…«. Kein Zitat enthält eines der unveränderten Statuswörter. Zu jedem der 16 gerahmten Texte kommen zwei Registerstände mit aktivem Verweis auf den bestätigten oder einen fremden Eintrag und entgegengesetztem Verweis in der archivierten Revision. Die Bestätigung allein und die direkte Verneinung ergeben 16 ungerahmte Kontrollzustände. Die annotierten Teilsätze, Aussagestatus und zwölf Sollentscheidungen je Familie stehen im Korpus.
+
+Der [Auswerter](../rw10_sorter_attribution_quote_boundaries.py) vergleicht die eingefrorene Trennung, dieselbe Grenzregel mit Überspringen der beiden einfachen Zitatspannen, handannotierte Grenzen und eine strukturierte Referenz mit handannotiertem Aussagestatus. Statuswörter, Teilsatzauswahl, Namensparser, Registerabruf und Endentscheidung bleiben identisch. Wir messen exakte Segmentierungen getrennt von vollständig richtigen Zuständen. Letztere verlangen richtige Aussage, erwähntes Ziel, Endauswahl, Aliasrolle und Registerspur. Zusätzlich zählen wir unbelegte und ausgelassene Auswahlen.
+
+Die beiden Referenzen müssen alle 48 Zustände vollständig lösen, davon 24 belegte Auswahlen, 24 Enthaltungen und 16 Registertreffer ohne Leerabruf. Das primäre Kriterium verlangt für die Variante mit Zitatgrenzen alle 16 exakten Segmentierungen, alle 48 vollständig richtigen Zustände und keine unbelegte Auswahl. Auf den acht Texten mit echter Kandidatengrenze müssen beide automatischen Regeln die annotierten Grenzen reproduzieren. In den Zuständen mit zitierter Kandidatengrenze muss die Variante mit Zitatgrenzen mindestens einen zusätzlichen vollständigen Zustand lösen. Bei verletzten Kontrast-, Referenz- oder Reihenfolgeprüfungen wird der Versuch abgebrochen. Die Dateien werden nach dem Lauf anhand dieser Kriterien ausgewertet. Für verschachtelte oder unvollständige Zitate sowie Statuswörter innerhalb von Zitaten lässt dieser Versuchsaufbau keine Aussage zu.
+
+Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet werden je Lauf unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Für den Vergleich ist kein Training nötig. Die beiden Standardausgaben müssen bytegleich sein.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_boundaries.py
+done
+```
