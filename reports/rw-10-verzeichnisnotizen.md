@@ -660,5 +660,34 @@ for seed in 0 1; do
 done
 cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" "$outputs/1.txt" reports/2027-01-01-rw-10-aussagestatus-uebernahmetransfer.json
-rg '^fit|^score|^pair|^total|^condition|^full_pairs' "$outputs/0.txt"
+rg '^fit|^score|^pair|^total|^distance|^condition|^full_pairs' "$outputs/0.txt"
 ```
+
+### Ergebnis des Transfervergleichs
+
+Der Vergleich erreichte das Gesamtkriterium nicht. Der Arm mit Wortpaaren löste 4/4 zurückgehaltene Kontrastpaare vollständig, darunter beide Familien mit mindestens drei Wörtern zwischen Zitat und Negation. Die Suche außerhalb von Zitaten, die feste Regel und Wortzählung lösten jeweils 0/4 Paare. Bei offener Freigabe übernahm der Wortpaararm das Statuswort in zwei der vier Familien. Das führte zu sechs unbelegten Auswahlen und vier unnötigen Aliasabrufen. Alle vier Textarme lösten die 16 ungerahmten Kontrollen vollständig. Bei offener Freigabe löste der Wortpaararm 8/16 Zustände vollständig, die übrigen Textarme lösten dort alle 16.
+
+| Arm | Vollständige Zustände / 64 | Richtige Auswahlen / 24 | Richtige Enthaltungen / 40 | Unbelegte Auswahlen | Richtige Registerspuren / 64 | Fehlende / unnötige Treffer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Suche außerhalb von Zitaten | 48 | 12 | 40 | 0 | 56 | 8 / 0 |
+| Feste Übernahmeregel | 48 | 12 | 40 | 0 | 56 | 8 / 0 |
+| Einzelwörter | 48 | 12 | 40 | 0 | 56 | 8 / 0 |
+| Einzelwörter und Wortpaare | 56 | 24 | 34 | 6 | 60 | 0 / 4 |
+| Strukturierte Referenz | 64 | 24 | 40 | 0 | 64 | 0 / 0 |
+
+| Rahmung und aktives Aliasziel | Vollständig / 8 | Richtige Auswahlen | Richtige Enthaltungen | Unbelegte Auswahlen | Erforderliche / unnötige Treffer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Übernahme, bestätigter Name | 8 | 4 | 4 | 0 | 4 / 0 |
+| Übernahme, fremder Name | 8 | 8 | 0 | 0 | 4 / 0 |
+| Offene Freigabe, bestätigter Name | 4 | 0 | 6 | 2 | 0 / 2 |
+| Offene Freigabe, fremder Name | 4 | 0 | 4 | 4 | 0 / 2 |
+
+Die zweite Tabelle zeigt den Wortpaararm. Bei offener Freigabe mit Alias zum bestätigten Namen erreichte er in zwei Fällen trotz Statusfehler die richtige Enthaltung, weil der unnötige Abruf die Auswahl sperrte. Mit Fremdverweis führten dieselben Abrufe zur unbelegten Auswahl. Alle Arme hatten null Register-Leerabrufe.
+
+Die Einzelwörter hatten wegen der gleichen Worthäufigkeiten ein Likelihood-Verhältnis von eins in allen Fällen. Im Wortpaararm hatten zwei echte Übernahmen und beide falsch übernommenen Freigaben exakt den Wert zwei. Bei den offenen Freigaben genügte jeweils das Paar aus Zitatplatzhalter und „als“. Bei den weiter entfernten verneinten Übernahmen lagen die Werte bei eins. Eine davon hatte gegenläufige Beiträge, die andere kein unterscheidendes Wortpaar aus dem Training. Der Befund belegt eine Trennung dieser konstruierten Kontraste anhand lokaler Wortfolgen. Ob der Arm den Bezug der Negation bei einer anderen Kombination der Teilsätze erkennen würde, bleibt offen. Die Formulierungen stammen aus vier konstruierten Familien. Die zwei Zitatwörter und zwei Registerstände prüfen Folgen einer Statuszuordnung und sind keine unabhängigen sprachlichen Beispiele.
+
+Die [Vorabfestlegung](#festlegung-vor-dem-transfervergleich) wurde als `285a3b91b19a6b93475d5224eba698d8ba2f8fbb` gesichert. Die seriellen CPU-Läufe mit Python 3.12.3 dauerten 1,52 s und 1,47 s bei 233.848 und 233.820 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich mit SHA-256 `ab56dabd5e7a6d57e603c8a1ce062fd2730c8a33870402164c715b95d6c69b8f`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-uebernahmetransfer.json) lautet `dd50c1a1404b01bf4be0067c608076a07d9101d6d394a65e2bff150ee88d5538`. Der [Auswerter](../rw10_sorter_attribution_adoption_transfer.py) protokolliert je Rahmung die beitragenden Merkmale und je Zustand die Sollwerte und Entscheidungen.
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_adoption.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-übernahmevergleichs).
+
+Offen bleibt, ob separat trainierte Freigabebeispiele die Fehlübernahmen bei neuen Formulierungen reduzieren und die richtige Übernahme erhalten. Ein nächster Versuch kann aktive und aufgeschobene Freigaben bei gleichem Zitat und gleichem Übernahmewortlaut paaren. Familienweise zurückgehaltene Freigabekonstruktionen sollten dabei einen eingefrorenen Wortpaararm, eine vorab festgelegte Freigaberegel und einen Lernarm mit eigener Freigabeklasse unterscheiden. Beide Aliasziele und die verneinten Übernahmen bleiben als Kontrollen erhalten.

@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn und in konstruierten Archivdokum
 
 ## Letztes Ergebnis
 
-Bei festen Teilsatzgrenzen löste die feste Übernahmeregel 56/64 Zustände vollständig, die Suche außerhalb von Zitaten 48/64 und die strukturierte Referenz 64/64. Die Regel gewann im festgelegten Satzmuster sechs belegte Auswahlen und vier erforderliche Aliasabrufe. Beide Textarme lösten die 48 Kontrollen vollständig und erreichten bei den acht anders formulierten Übernahmen 0/8 vollständige Zustände. Zwei CPU-Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-übernahmevergleichs)
+Bei festen Teilsatzgrenzen lösten gelernte Wortpaare 4/4 zurückgehaltene Kontrastpaare vollständig, Wortzählung und feste Übernahmeregel 0/4. Der Wortpaararm verfehlte das Gesamtkriterium durch sechs unbelegte Auswahlen und vier unnötige Aliasabrufe bei offener Freigabe. Vollständig richtig waren 56/64 Zustände mit Wortpaaren, 48/64 bei den drei anderen Textarmen und 64/64 in der strukturierten Referenz. Zwei CPU-Läufe lieferten bytegleiche Ausgaben, alle 37 Regressionstests bestanden und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-transfervergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Transfervergleich ist vorab festgelegt. Acht wortgleiche Trainingsrahmen und vier getrennte Testfamilien prüfen, ob lokale Wortfolgen die Geltung eines Zitats anzeigen. Vier Arme und die handannotierte Referenz werden über 64 Zustände verglichen. Als Nächstes die zwei seriellen CPU-Läufe ausführen, beide Aliasziele getrennt auswerten und die Übergabe aktualisieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Korpus, Kriterien und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-transfervergleich)
+Zwei richtige Übernahmen und beide falsch übernommenen Freigaben hatten dieselbe Bewertung. Offen ist, ob eigene Trainingsbeispiele für ausstehende Freigaben helfen. Als Nächstes aktive und aufgeschobene Freigaben mit identischem Übernahmewortlaut paaren und neue Freigabekonstruktionen familienweise zurückhalten. Den eingefrorenen Wortpaararm, eine vorab festgelegte Freigaberegel und einen Lernarm mit eigener Freigabeklasse vergleichen. Beide Aliasziele und verneinte Übernahmen als Kontrollen behalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Grenzen und Folgefrage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-transfervergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 
