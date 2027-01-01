@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Kontrastpaare mit identischen Zitaten sollen prüfen, ob ein Negationsmerkmal innerhalb der Zuschreibung Bestätigung und Verneinung trennt. Eine lexikalische Regel dient als Kontrolle. Negation außerhalb der Zuschreibung, bloße Zitate, Vorschläge und gemischte Bedingungen sind Gegenfälle. Trainingsdaten und Schwellen werden vor dem Test auf neuen Satzrahmen und Szenarien eingefroren. Der Vergleich misst zusätzliche belegte Auswahlen gegenüber der strengen Regel bei null unbelegten Bindungen und Auswahlen.
+Die lexikalische Regel trennte drei der vier Kontrastpaare und gewann 384 belegte Endauswahlen ohne unbelegte Bindung oder Auswahl. Das satzlokale Merkmal erhöhte die Ausbeute des Lernarms gegenüber dem Textarm um 256 belegte Endauswahlen. Die 256 unbelegten Endauswahlen aus zwei eingebetteten Zitaten blieben bestehen. Der nächste Vergleich soll direkte Aussagen und die bloße Wiedergabe derselben Aussage anhand ihres Teilsatzbezugs trennen.
 
 ## Versuche
 
@@ -38,3 +38,63 @@ Verglichen werden die strenge Zuschreibungsregel, eine eng gefasste lexikalische
 Primäres Kriterium ist mindestens eine zusätzliche belegte Endauswahl gegenüber der strengen Regel bei null unbelegten Bindungen und Endauswahlen über alle 92 Sortierbahnprofile mit je 32 Paaren. Zusätzlich soll auf Ebene der 20 freien Testnotizen kein unberechtigter Beleg aus einer Zitatspanne extrahiert werden. Für jedes Kontrastpaar werden Merkmalsgleichheit, akzeptierte Rollen und Enthaltungen ausgewiesen. Für die drei Paare ohne negierten Nebensatz soll das lokale Merkmal beide Seiten trennen. Im Nebensatzpaar wird eine Merkmalskollision erwartet. Die strukturierte Verzeichnisreferenz muss 448 Festlegungs- und 2.496 Enthaltungspaare korrekt lösen. Die Sortierbahnvarianten sind Wiederholungen derselben Notizbedingungen.
 
 Alle Lernarme verwenden eine lineare Abbildung mit Nullinitialisierung und 100 Vollbatch-Schritten AdamW bei Lernrate 0,03. Zwei aufeinanderfolgende Läufe mit je einem CPU-Thread, unterschiedlichen Python-Hash-Seeds und identischen übrigen Einstellungen prüfen die Reproduzierbarkeit. Pro Lauf sind unter 20 Sekunden und 768 MiB Spitzen-RSS zu erwarten. Die Zeitgrenze beträgt 45 Sekunden mit zwei Sekunden Nachfrist. Bei fehlerhafter Split-, Fall- oder Referenzprüfung wird der Lauf abgebrochen. Negative Ergebnisse werden ohne Nachkalibrierung am Test dokumentiert.
+
+### Ausführung und Ergebnis
+
+Vorabfestlegung, Daten und [Auswerter](../rw10_sorter_directory_note_negation.py) wurden in `60cf6ba40a133a2390fe11627beaaa4312245286` vor dem ersten Lauf gesichert. Die Split- und Kontrastprüfungen, die Gleichheit der sichtbaren Eingaben über elf Verzeichnisstände sowie die unabhängige Statusreferenz bestanden. Jeder Verzeichnisarm hatte 40 Treffer und vier erfolglose Abrufe auf Satzrahmenebene. Umgekehrte Reihenfolge der Notizen änderte weder Entscheidung noch Abruf.
+
+| Arm | Festlegungspaare / 448 | Enthaltungspaare / 2.496 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen | Fälschlich extrahierte Belege / 20 Notizen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strenge Zuschreibungsregel | 192 | 2.496 | 768 | 0 | 0 | 0 |
+| Lexikalische Regel | 288 | 2.496 | 1.152 | 0 | 0 | 0 |
+| Textklassifikation | 288 | 2.432 | 1.152 | 64 | 256 | 2 |
+| Text plus globale Negation | 288 | 2.432 | 1.152 | 64 | 256 | 2 |
+| Text plus satzlokale Negation | 352 | 2.432 | 1.408 | 64 | 256 | 2 |
+| Strukturierte Referenz | 448 | 2.496 | 1.792 | 0 | 0 | 0 |
+
+Die lexikalische Regel erfüllte das Kriterium mit 384 zusätzlichen belegten Endauswahlen. Sie bestätigte drei der vier paraphrasierten Namen und enthielt sich bei der Zuschreibung mit negiertem Nebensatz. Gegenüber der strengen Regel gewann der satzlokale Lernarm 640 belegte Endauswahlen. Alle Lernarme verfehlten wegen derselben zwei eingebetteten Zitate das Kriterium. Sie behandelten die Wiedergabe einer bestätigenden Aussage als eigene Bestätigung. Lag nur das Zitat vor, erzeugte das je 128 unbelegte Endauswahlen. Lag zusätzlich eine direkte Bestätigung vor, blieb die Endauswahl richtig, obwohl der Lernarm dem Zitat fälschlich Belegkraft zuschrieb. Die vier gemischten Widersprüche blieben in allen drei Lernarmen offen. Das satzlokale Modell erkannte eine der vier paraphrasierten Bedingungen und enthielt sich bei den anderen.
+
+| Lernarm | Parameter | Korrekt im Training | Schwelle | Korrekt akzeptiert in Kalibrierung | Test korrekt akzeptiert | Test falsch akzeptiert | Test Enthaltung |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Text | 861 | 72/72 | 0,99 | 8/36 | 1 | 2 | 17 |
+| Globale Negation | 864 | 72/72 | 0,99 | 8/36 | 1 | 2 | 17 |
+| Satzlokale Negation | 864 | 72/72 | 0,95 | 18/36 | 5 | 2 | 13 |
+
+Der Textarm und der globale Arm gewannen ihre 384 belegten Endauswahlen in Profilen mit direkter Bestätigung und zusätzlichem Zitat. Sie akzeptierten dort ein Zitat korrekt als bloße Erwähnung und zwei fälschlich als Bestätigung. Die 256 zusätzlichen belegten Endauswahlen des satzlokalen Arms entsprachen zwei korrekt akzeptierten paraphrasierten Bestätigungen. Mit der experimentell vorgesehenen eigenen Kalibrierung änderten sich Merkmal und gewählte Schwelle gemeinsam.
+
+| Kontrolle im Kontrastpaar | Globales Merkmal, Bestätigung / Verneinung | Satzlokales Merkmal, Bestätigung / Verneinung | Lexikalische Regel, Bestätigung / Verneinung | Satzlokaler Lernarm, Bestätigung / Verneinung |
+| --- | --- | --- | --- | --- |
+| Einfache Zuschreibung | 0 / 1 | 0 / 1 | Name / keine Zuschreibung | Name / offen |
+| Negierter Nachbarsatz | 1 / 1 | 0 / 1 | Name / keine Zuschreibung | offen / keine Zuschreibung |
+| Negation im Zitat | 0 / 1 | 0 / 1 | Name / keine Zuschreibung | Name / offen |
+| Negierter Nebensatz | 1 / 1 | 1 / 1 | offen / offen | offen / offen |
+
+Das satzlokale Merkmal trennte wie erwartet drei der vier Paare und kollidierte im Nebensatzpaar. Bei den vollständigen Eingabevektoren unterschied bereits die Textdarstellung beide Seiten aller vier neuen Paare. Im Schnitt mit dem Lernvokabular fehlte auf der verneinten Seite jeweils genau das Bigramm `bestätigt zitattoken` oder `führt zitattoken`. Keiner der drei Lernarme akzeptierte beide Sollrollen eines Paares korrekt. Die lexikalische Regel löste drei Paare innerhalb ihres absichtlich engen Musters.
+
+### Reproduktion und Grenzen
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 45s .venv/bin/python -Bu rw10_sorter_directory_note_negation.py
+done
+```
+
+Die Standardausgaben waren bytegleich, SHA-256 `14f471e85d94a9b5aafa470b6ed3668629722a40f5a38daeeb2a3cad30491430`. Die Läufe unter Python 3.12.3 dauerten 5,98 s und 5,86 s bei 330.072 und 329.884 KiB Spitzen-RSS. Der SHA-256 des Kontrastkorpus lautet `eccb1c57de3baf3278ac0a6881045782eb72a8dce3da0b6178a4ebe46811960f`. Der Auswerter protokolliert die übrigen Datenprüfsummen, Rollenentscheidungen, Abrufe und Profilzähler. Zur Bigrammdiagnose die mit `text_features` berechneten Merkmale jeder Paarseite mit dem Lernvokabular schneiden und die Differenz der Mengen bilden.
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Das Vorgängeraudit reproduzierte den dokumentierten Ausgabewert `a6f66e4bd41ecb67e58180d5062e69a37904027861ca8362881c2833fe900159`.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_audit.py | sha256sum
+```
+
+Der Versuch umfasst 20 konstruierte freie Notizen in zwei Szenarien, bei festgelegter Zeitrichtung und festen Abrufschlüsseln. Die lexikalische Regel wurde auf Varianten eines von ihr ausdrücklich erfassten Satzmusters geprüft. Ein Verzeichnis mit direkter Bestätigung neben ausdrücklicher Verneinung war nicht Teil des Vergleichs. Der nächste Versuch soll auf neuen Kontrastpaaren mit identischem zitiertem Inhalt direkte Zuschreibung gegen bloße Wiedergabe prüfen. Eine enge Regel mit Teilsatzgrenzen lässt sich dort gegen handannotierte Aussageträger testen, bevor ein weiterer Lernarm begründet ist.

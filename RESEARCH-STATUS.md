@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 ## Letztes Ergebnis
 
-Der Klassifikator für Verzeichnisnotizen gewann gegenüber der strengen Regel 1.024 belegte Endauswahlen, verursachte zugleich 192 unbelegte Bindungen und 768 unbelegte Endauswahlen. Er verfehlte damit das Erfolgskriterium. Bestätigung und Verneinung erhielten bei beiden Negationspaaren identische Merkmalsvektoren. [Quellenbindung aus Verzeichnisnotizen](reports/rw-10-verzeichnisnotizen.md)
+Die lexikalische Regel gewann gegenüber der strengen Zuschreibungsregel 384 belegte Endauswahlen bei null unbelegten Bindungen und Auswahlen. Das satzlokale Negationsmerkmal trennte drei von vier Kontrastpaaren. Kein Lernarm löste beide Rollen eines Paars. Der satzlokale Lernarm gewann 640 belegte Endauswahlen und erzeugte 256 unbelegte aus zwei eingebetteten Zitaten. Zwei Läufe lieferten identische Ergebnisse. Alle 37 Regressionstests bestanden. [Kontrastversuch und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-bezug-der-negation)
 
-## Laufender Versuch und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Kontrastversuch ist [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-bezug-der-negation). Er vergleicht globale und satzlokale Negationsmerkmale mit der bisherigen Textklassifikation und zwei Regeln. Der nächste Schritt ist die Prüfung auf neuen Satzrahmen und Szenarien mit vorgegebenen Schwellenkandidaten. Erfolg erfordert zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Auswahlen. Eine menschliche Entscheidung ist dafür nicht erforderlich.
+Offen ist, ob eine Zuordnung zum Aussageträger direkte Bestätigung von der Wiedergabe einer gleichlautenden Bestätigung trennt. Für den nächsten Versuch neue Kontrastpaare mit identischem Zitat und Geltungswort vorab festlegen. Eine enge Regel mit Teilsatzgrenzen gegen die strenge Regel und handannotierte Aussageträger vergleichen. Zitierte Aussagen, Vorschläge und gemischte Bedingungen als Kontrollen beibehalten. Erfolg erfordert zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Auswahlen. Eine menschliche Entscheidung ist dafür nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
