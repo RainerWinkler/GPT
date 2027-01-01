@@ -3257,3 +3257,33 @@ PYTHONHASHSEED=0 timeout -k 2s 100s .venv/bin/python -Bu \
 printf '29ea177166d5a88413588ab02188afabc5642e6c8ca157bbd9e0b0e6ee8238a6  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Negationsvergleichs
+
+Kein Textarm erfüllte das vorab festgelegte Erfolgskriterium. Das Teilsatzmodell bewertete die Variante mit bejahtem Datum in allen acht Bezugspaaren höher. Bei seiner festgelegten Schwelle trennte es beide Teilsatzreihenfolgen der Bestandsblattfamilie korrekt. Das ergab 4 von 16 exakten Datumsentscheidungen bei vorhandenem Bezug und 192 belegte Endauswahlen, 192 weniger als beim eingefrorenen Selektor. Alle 24 Profile ohne Bezug blieben korrekt offen. Gegenüber dem auf denselben Daten trainierten Modell ohne Teilsatzmerkmale gewann es 192 belegte Endauswahlen bei gleicher Enthaltung.
+
+| Arm | Datum mit Bezug / 16 | Enthaltung bei verneintem Bezug / 16 | Enthaltung bei Nebendatum / 8 | Korrekte Folgezustände / 10.240 | Belegte / unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorener Selektor | 8 | 8 | 8 | 9.216 | 384 / 384 |
+| Neu trainiert ohne Teilsatzmerkmale | 0 | 16 | 8 | 9.216 | 0 / 0 |
+| Neu trainiert mit Teilsatzmerkmalen | 4 | 16 | 8 | 9.472 | 192 / 0 |
+| Satzregel | 8 | 16 | 4 | 9.216 | 384 / 384 |
+| Strukturierte Referenz | 16 | 16 | 8 | 10.240 | 768 / 0 |
+
+Die beiden Modelle ohne Teilsatzmerkmale lieferten in allen zwölf Wortpaaren identische Scores auf beiden Seiten, unabhängig von der Position des Datums. Der eingefrorene Selektor nahm beide Lesarten der Bestandsblatt- und Sitzungsstandfamilie an. In acht verneinten Profilen akzeptierte er deshalb einen unzulässigen Datumswert. Bei aktiver Frist führte das zu insgesamt 384 unbelegten Endauswahlen. Die Satzregel sperrte alle verneinten Bezugsdaten und trennte vier der acht Bezugspaare, prüfte aber die Rolle des bejahten Datums nur über einzelne Wörter. In beiden Nebendatumfamilien akzeptierte sie dadurch je zwei falsche Datumswerte. Auch das führte zu 384 unbelegten Endauswahlen.
+
+| Lernarm | Parameter | Richtig im Training / 24 | Schwelle | Angenommene positive Kalibrierung | Getrennte Bezugspaare / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorener Selektor | 1.494 | 24 | 0,999640226 | 0 / 4 | 0 |
+| Neu trainiert ohne Teilsatzmerkmale | 882 | 16 | 0,5 | 0 / 6 | 0 |
+| Neu trainiert mit Teilsatzmerkmalen | 918 | 24 | 0,5 | 0 / 6 | 2 |
+
+In der Kalibrierung lagen alle sechs positiven Scores des Teilsatzmodells über allen 14 negativen Scores. Der höchste Negativscore betrug 0,067253336, der niedrigste Positivscore 0,158614308. Die vorab festgelegte Untergrenze von 0,5 verhinderte jede positive Annahme. Der Test zeigt eine zusätzliche Grenze der gemeinsamen Schwelle. Der höchste negative Testscore (0,126459062, verneintes Bestandsblatt) liegt über dem höchsten positiven Score aus den drei übrigen Bezugsfamilien (0,062035814, Prüfbogen). Eine globale Schwelle kann auf diesen Testdaten die Forderung nach zwei vollständig gelösten Familien und null Fehlannahmen daher nicht gleichzeitig erfüllen. Die Paarstruktur erklärt, warum korrektes Ranking allein hier wenig hilft. Innerhalb des Paars ändert sich beim linearen Teilsatzmodell nur das Merkmal für „nicht“ im datierten Teilsatz. Es liefert einen konstanten Beitrag zum Logit, während der Score für den jeweiligen bejahten Satz stark schwankt.
+
+Die strukturierte Referenz, die 40 Abrufe am vorgesehenen Anker je Arm und die geerbten Rollen- und Belegprüfungen bestanden in beiden Läufen. Vorabfestlegung samt Daten und Auswerter liegt in `46379b802e187396e3ef1f4a58e7729dc5d11358`. Die Läufe unter Python 3.12.3 und PyTorch 2.16.0+cpu dauerten 34,34 und 34,65 Sekunden bei 324.356 und 324.088 KiB Spitzen-RSS. Die Standardausgaben waren bytegleich mit SHA-256 `5edd6c8a2b079084c60590cc304d6f3bbc3675b3853bb625ad4ddb7ee377df09`. Der Korpus hat die SHA-256 `c9676c0d5f7fed5e80dadb148286d3719c6bfe50ecddf52acd6f5580201b4df1`. Der Vorgänger reproduzierte seine historische Standardausgabe nach der Wiederverwendung seiner Fit-Funktion. [Daten](2027-01-01-rw-10-glossardatumsnegation.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_negation.py) · [Reproduktion](#festlegung-vor-dem-negationsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Die Aussage gilt für konstruierte Sätze mit genau einem Datum, einem Komma und einem eindeutigen „nicht“. Von den beiden Nebenfeldfamilien nutzt jede nur einen Kalenderwert. Die Sortierbahnvarianten messen Folgen derselben Textentscheidung, und die Übertragbarkeit auf freiere Treffer, komplexe Teilsätze oder mehrere Datumswerte bleibt offen.
+
+Als Nächstes auf vorab getrennten Familien prüfen, ob eine eng definierte Negationssperre und ein eigener positiver Nachweis der Datumsrolle zusammen mehr belegte Treffer liefern. Für den Kontrast bei bejahten Aussagen dieselben Geltungsverben mit echtem Zeitbezug und mit Nebenfeldern verwenden. Der Vergleich mit und ohne Sperre soll zeigen, welcher Teil Fehlannahmen verhindert. Die bekannte Satzregel und das Teilsatzmodell bleiben Vergleichsarme. Kandidaten erst bei null Fehlannahmen und einem nachweisbaren Gewinn weiterverfolgen.

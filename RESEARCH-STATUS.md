@@ -8,11 +8,11 @@ In RW‑10 geht es um die Geltung konkurrierender Glossarverweise vor dem Rollen
 
 ## Letztes Ergebnis
 
-Der lineare Selektor verfehlte das Hauptkriterium. Ein negativer Satz mit ausdrücklich ausgeschlossener Geltung erhielt einen höheren Score als alle vier positiven Kalibrierungssätze. Auf vier neuen Testfamilien traf der Selektor 8 von 16 positiven Datumsprofilen, gewann 384 belegte Auswahlen gegenüber der Feldwortregel und enthielt sich bei allen zwölf Treffern ohne Bezugsdatum korrekt. Die Ausschlussregel traf ebenfalls 8 von 16 positiven Datumsprofilen, erzeugte ohne Bezug aber 768 unbelegte Endauswahlen. Die zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine historische Ausgabe und alle 37 Tests bestanden. [Befund, Grenzen und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-selektorvergleichs)
+Der Vergleich auf wortgleichen Sätzen mit wechselndem Geltungsbereich von „nicht“ verfehlte das Hauptkriterium. Beide wortbasierten Lernarme gaben identische Scores je Paar aus. Der Teilsatzarm trennte eine von vier Familien bei der festgelegten Schwelle, löste 4 von 16 positiven Datumsprofilen und ließ alle 24 Profile ohne Bezug korrekt offen. Die Satzregel verwarf alle verneinten Bezugsdaten und akzeptierte vier Nebendaten mit Geltungswörtern. Beide Läufe waren bytegleich, die historische Ausgabe des Vorgängers stimmte überein und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-negationsvergleichs)
 
-## Laufender Versuch und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Vergleich an wortgleichen Satzpaaren mit wanderndem „nicht“ ist vorab festgelegt. Der neue Korpus trennt Trainings-, Kalibrierungs- und Testfamilien. Ausstehen die zwei seriellen CPU-Läufe, der Vergleich von Fehlannahmen und belegten Auswahlen sowie die Überprüfung des Vorgängers und der Testsuites. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-negationsvergleich)
+Prüfen, ob eine separate Negationssperre und ein positiver Nachweis der Datumsrolle zusammen mehr sichere Treffer liefern. Dazu neue Familien mit denselben Geltungsverben für echte Bezugsdaten und Nebenfelder vorab auf die Splits verteilen. Mit und ohne Sperre gegen Satzregel und Teilsatzarm vergleichen. [Grenzen und Anschlussversuch](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-negationsvergleichs)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
