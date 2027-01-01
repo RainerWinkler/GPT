@@ -36,7 +36,19 @@ def check_reply(key, quote, replies, *, expected_row=None):
     return status, outcome
 
 
-def evaluate(doc, data, descriptions, quoted_words, evidence_text, totals, by_profile):
+def reply_fixtures(key, quote, swapped_quote, payload, evidence_text, spec, row_ids):
+    return tuple(
+        (reply_key, cited, body, row_ids.get(spec["reply_row"]) if reply_key == key else row_ids["current"])
+        for reply_key, cited, body in make_evidence(key, quote, payload, evidence_text)
+    )
+
+
+def row_checks(expected_row):
+    return dict(zip(ARMS, (check_reply, partial(check_reply, expected_row=expected_row))))
+
+
+def evaluate(doc, data, descriptions, quoted_words, evidence_text, totals, by_profile, *,
+             make_checks=row_checks, make_replies=reply_fixtures, read_profiles=READ_PROFILES):
     templates = make_templates(doc)
     templates["short"] = templates["duration"]
     source, revision = doc["source"], doc["revision"]
@@ -50,7 +62,7 @@ def evaluate(doc, data, descriptions, quoted_words, evidence_text, totals, by_pr
     expected_row = row_ids["current"]
     assert expected_row != row_ids["foreign"]
     assert set(row_ids.values()).isdisjoint((*doc["anchors"].values(), doc["note"], doc["other_note"]))
-    checks = (check_reply, partial(check_reply, expected_row=expected_row))
+    checks = make_checks(expected_row)
 
     for (label, quote), same in product(quotes.items(), (True, False)):
         texts = {form: text.format(quote=quote) for form, text in templates.items()}
@@ -75,26 +87,25 @@ def evaluate(doc, data, descriptions, quoted_words, evidence_text, totals, by_pr
             evidence_store = {}
             for slot, _, _, payload in links:
                 evidence_key = (*key, doc["anchors"][slot])
-                evidence_store[evidence_key] = tuple(
-                    (reply_key, cited, body, reply_row if reply_key == evidence_key else expected_row)
-                    for reply_key, cited, body in make_evidence(evidence_key, quote, payload, evidence_text)
+                evidence_store[evidence_key] = make_replies(
+                    evidence_key, quote, swapped_quote, payload, evidence_text, spec, row_ids
                 )
             target_read = [(*key, target)] if target is not None else []
-            frozen_read = [(*key, doc["anchors"]["b"])] if profile in READ_PROFILES else []
+            frozen_read = [(*key, doc["anchors"]["b"])] if profile in read_profiles else []
             expected_status = spec["expected_status"]
             expected = expected_outcome(expected_status, label, same)
 
             args = (texts[description["form"]], quote, key, full_replies, selector, evidence_store)
-            legacy_trace = None
-            for arm, check in zip(ARMS, checks):
+            reference_trace = None
+            for arm, check in checks.items():
                 result = observe(*args, check_evidence=check)
                 assert result == observe(*args, reverse=True, check_evidence=check)
                 (status, full, evidence), full_reads, evidence_reads = result
                 assert evidence_reads == frozen_read, (source, profile, label, same)
                 trace = full, full_reads, evidence_reads
-                if legacy_trace is None:
-                    legacy_trace = trace
-                assert trace == legacy_trace
+                if reference_trace is None:
+                    reference_trace = trace
+                assert trace == reference_trace
 
                 role = label if status == "adopted" else "unknown"
                 claims = (name, (role, alias))

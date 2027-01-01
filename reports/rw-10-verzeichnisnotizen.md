@@ -1717,3 +1717,32 @@ Zwei serielle Läufe unter Python 3.12.3 dauerten 1,68 s und 1,75 s bei 234.532 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Versuch zeigt an drei konstruierten Familien, was ein separat geliefertes und im Szenario korrekt befülltes Feld nach einem Abruf leisten kann. Es bleibt offen, wie sich dieses Feld aus einem tatsächlich gelieferten Belegtext gewinnen lässt. Als nächster Schritt bieten sich neue Kontrastpaare an, in denen dieselbe Zeilenkennung einmal im Geltungssatz der Freigabe und einmal nur in einem Zitat oder Nebensatz steht. Die Gleichheitsprüfung und Auswahl lassen sich einfrieren. Verglichen werden eine reine Kennungssuche, eine Bindung der Kennung an die Statusaussage und die vorgegebenen Geltungsfelder. So wird messbar, welche Fehler bei der Erzeugung des Felds entstehen und ob die Zusatzprüfung sie weitergibt.
+
+## Zeilenbezug aus dem Text der Belegantwort
+
+### Festlegung vor dem Belegtextvergleich
+
+Die Gleichheitsprüfung schützt nur, wenn das extrahierte Feld den Bezug der Statusaussage wiedergibt. Wir erwarten, dass die Suche nach genau einer verschiedenen Zeilenkennung im Antworttext eine passende Kennung auch aus einer Wiedergabe oder aus einem sachfremden Nebensatz übernimmt. Eine Regel für eine direkt an die Freigabe gebundene Kennung soll diese Zuschreibungen vermeiden und eine fremde beiläufige Erwähnung übergehen. Die enge Regel soll beim gültigen Rückbezug in einem Folgesatz Reichweite verlieren.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegtextbindung.json) verwendet die drei Archivfamilien, Zeilenkennungen und Verweisbeschreibungen des Belegvergleichs mit neu formulierten Antworten. Direktaussage, Wiedergabe und Nebensatz enthalten dieselbe gesuchte Kennung. In der Wiedergabe steht der gesamte direkte Geltungssatz wörtlich im Zitat. Ein zusätzlicher uneingeschränkter Statussatz nennt dort keine Zeile. Im Nebensatzprofil steht die Kennung in einem sachfremden Nebensatz eines benachbarten Satzes. Beim gültigen Rückbezug benennt ein separater Folgesatz den ausschließlichen Geltungsbereich mit drei verschiedenen Formulierungen. Je eine Antwort verbindet eine passende oder fremde direkte Geltung mit einer beiläufigen Erwähnung der anderen Kennung. Zwei Profile verwenden den bekannten falschen Verweis aus selbstständigen Teilsätzen. In zwei weiteren Kontrollen fehlt entweder jeder Zeilenbezug oder die direkte Statusaussage außerhalb des Zitats. Eine Antwort mit richtigem Text und vertauschtem Zitatfeld prüft die bestehende Zitatzuordnung. Punktfassung, klärende Vollfassung und lokal erkannter ausstehender Status bleiben Abrufkontrollen. Die Annotationen der Geltung und das Entscheidungssoll stehen getrennt im Korpus. Beim fehlenden Bezug mit sachlich passender Antwort bleibt das gesonderte Sachverhaltssoll des Vorgängers erhalten.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_text.py) vergleicht drei Feldquellen bei derselben Einschubregel für die Verweisauswahl. Alle Arme verwenden dieselbe Erkennung des Statussatzes. Sie maskiert die beiden im Korpus verwendeten Zitatarten und erkennt genau einen ganzen, mit Punkt abgeschlossenen Statussatz in den vorgesehenen Formen. Sie gibt ihn in der bisherigen kanonischen Fassung an die unveränderte Schlüssel-, Zitat-, Status- und Zeilenprüfung weiter. Die Kennungssuche sucht im vollständigen Rohtext einschließlich Zitaten und übernimmt den Treffer nur bei genau einer verschiedenen Kennung. Die Bindungsregel übernimmt ausschließlich die Position im erkannten Statussatz, entweder „Für Zeile … gilt die Freigabe“ oder „Die Freigabe zu Zeile … gilt“. Der dritte Arm erhält das annotierte Feld. Die frühere Revision enthält weiterhin die passende Zeile und den entgegengesetzten Status. Geändert werden am [gemeinsamen Auswerter](../rw10_sorter_attribution_link_evidence_row.py) nur die Einspeisepunkte für Antworten, Prüfvarianten und die erwartete Zweitabrufspur. Der alte Aufruf behält seine Standardwerte.
+
+13 Profile, drei Familien, zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele ergeben 156 Zustände je Arm. Primäres Kriterium ist mindestens eine falsche Statusklärung bei der Kennungssuche, null falsche Statusklärungen oder unbelegte Endauswahlen bei der Bindungsregel und vollständige Klärung ihrer 24 direkt gebundenen positiven Zustände. Erwartet sind in der Reihenfolge Kennungssuche, Bindungsregel, Annotation 108, 144 und 156 vollständige Zustände, 27, 27 und 36 belegte Endauswahlen sowie 27, null und null unbelegte Endauswahlen. Die 36 falschen Statusklärungen der Kennungssuche sollen auf die Wiedergabe mit gültigem Verweis, den sachfremden Nebensatz und die Wiedergabe nach Fehlabruf entfallen. Gegenüber der Annotation soll die Bindungsregel zwölf Klärungen mit gültigem Bezug im Folgesatz verlieren. Für alle Arme erwarten wir 144 Vollfassungsabrufe mit zwölf Klärungen und 120 zweite Abrufe mit 96 Ziel- und 24 Fehlabrufen. Das vertauschte Zitatfeld und das alleinige Zitat sollen je zwölf zweite Antworten in allen Armen sperren.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet sind pro Lauf weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, eine falsche annotierte Referenz, abweichende Abrufspuren, mehr als ein Zweitabruf je Zustand, Reihenfolgeabhängigkeit oder abweichende Wiederholungsausgaben brechen den Vergleich ab. Die Ausgabesumme des Belegvergleichs muss erhalten bleiben. Training und externe Ressourcen sind nicht erforderlich. Ein verfehltes Erfolgskriterium wird als Ergebnis berichtet.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-text.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_text.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegtextbindung.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_row.py | sha256sum
+```

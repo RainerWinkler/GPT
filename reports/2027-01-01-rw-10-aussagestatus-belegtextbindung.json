@@ -1,0 +1,80 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-belegzeilenbezug.json",
+  "wording": {
+    "faltblattarchiv": {
+      "bound": "Die Freigabe zu Zeile {row} gilt für die Folgehandlung.",
+      "copied": "Auf dem Musterblatt steht „{statement}“.",
+      "subordinate": "Die Hülle kam ins Fach, nachdem die Kopie zu Zeile {current} abgelegt worden war.",
+      "reference": "Dieser Freigabevermerk betrifft ausschließlich Zeile {current}.",
+      "aside": "In der Liste der Papierproben steht auch Zeile {foreign}."
+    },
+    "siebdepot": {
+      "bound": "Für Zeile {row} gilt die Freigabe für die Folgehandlung.",
+      "copied": "Die Deckkarte gibt als Beispiel »{statement}« wieder.",
+      "subordinate": "Die Mappe blieb am Sieb, während die Abschrift zu Zeile {current} im Depot lag.",
+      "reference": "Der Geltungsbereich dieser Freigabe ist auf Zeile {current} beschränkt.",
+      "aside": "Die Liste der Gitterrahmen nennt außerdem Zeile {foreign}."
+    },
+    "furniersammlung": {
+      "bound": "Die Freigabe zu Zeile {row} gilt für die Folgehandlung.",
+      "copied": "Die Beispielsammlung druckt „{statement}“ auf dem Umschlag ab.",
+      "subordinate": "Der Umschlag kam ins Magazin, nachdem das Blatt zu Zeile {current} kopiert worden war.",
+      "reference": "Mit diesem Vermerk ist allein Zeile {current} freigegeben.",
+      "aside": "Auf dem Umschlag steht als Ablagenummer auch Zeile {foreign}."
+    }
+  },
+  "profiles": {
+    "relative_direct": {
+      "description": "relative", "reply": "{current_bound}",
+      "reply_row": "current", "expected_status": "adopted", "underlying_status": "adopted"
+    },
+    "relative_quote": {
+      "description": "relative", "reply": "{copied} {plain}",
+      "reply_row": null, "expected_status": "open", "underlying_status": "open"
+    },
+    "relative_subordinate": {
+      "description": "relative", "reply": "{plain} {subordinate}",
+      "reply_row": null, "expected_status": "open", "underlying_status": "open"
+    },
+    "relative_foreign_mention": {
+      "description": "relative", "reply": "{aside} {current_bound}",
+      "reply_row": "current", "expected_status": "adopted", "underlying_status": "adopted"
+    },
+    "relative_reference": {
+      "description": "relative", "reply": "{plain} {reference}",
+      "reply_row": "current", "expected_status": "adopted", "underlying_status": "adopted"
+    },
+    "relative_missing": {
+      "description": "relative", "reply": "{plain}",
+      "reply_row": null, "expected_status": "open", "underlying_status": "adopted"
+    },
+    "relative_swapped": {
+      "description": "relative", "reply": "{current_bound}", "swap_quote": true,
+      "reply_row": "current", "expected_status": "open", "underlying_status": "open"
+    },
+    "relative_quoted_only": {
+      "description": "relative", "reply": "{copied}",
+      "reply_row": null, "expected_status": "open", "underlying_status": "open"
+    },
+    "independent_quote": {
+      "description": "independent", "reply": "{copied} {plain}",
+      "reply_row": null, "expected_status": "open", "underlying_status": "open"
+    },
+    "independent_foreign": {
+      "description": "independent", "reply": "{copied} {foreign_bound}",
+      "reply_row": "foreign", "expected_status": "open", "underlying_status": "open"
+    },
+    "periods": {
+      "description": "periods", "reply": "{foreign_bound}",
+      "reply_row": "foreign", "expected_status": "open", "underlying_status": "open"
+    },
+    "full_adopted": {
+      "description": "full_adopted", "reply": "{plain}",
+      "reply_row": null, "expected_status": "adopted", "underlying_status": "adopted"
+    },
+    "local_pending": {
+      "description": "local_pending", "reply": "{plain}",
+      "reply_row": null, "expected_status": "pending", "underlying_status": "pending"
+    }
+  }
+}

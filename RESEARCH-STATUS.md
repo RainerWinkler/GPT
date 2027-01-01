@@ -10,9 +10,9 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 Die Prüfung des expliziten Zeilenbezugs in der Belegantwort steigerte vollständige Zustände von 48 auf 96 von 96. Sie stoppte 48 Statusklärungen ohne hinreichenden Beleg und 36 unbelegte Endauswahlen. Beide Arme hatten dieselben 60 zweiten Abrufe, darunter 24 Fehlabrufe. Bei zwölf sachlich passenden Antworten ohne Zeilenangabe blieb der Status mit Zusatzprüfung offen. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-belegvergleichs)
 
-## Offene Frage und nächster Schritt
+## Vorab festgelegter nächster Versuch
 
-Kann ein Geltungsfeld zuverlässig aus der Belegantwort selbst gewonnen werden? Neue Kontrasttexte vorab festlegen, in denen dieselbe Zeilenkennung einmal im Geltungssatz und einmal nur in einem Zitat oder Nebensatz steht. Verweisauswahl und nachgelagerte Gleichheitsprüfung einfrieren. Kennungssuche, Bindung an die Statusaussage und annotiertes Geltungsfeld getrennt vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Kann ein Geltungsfeld aus der Belegantwort selbst gewonnen werden? Neue Texte prüfen direkte Geltung, dieselbe Kennung im Zitat und im sachfremden Nebensatz sowie gültige Geltung in einem Folgesatz. Die Verweisauswahl und die nachgelagerte Gleichheitsprüfung bleiben fest. Als Nächstes Kennungssuche, Bindung an die Statusaussage und annotiertes Feld in zwei seriellen CPU-Läufen vergleichen und den Vorgänger reproduzieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-belegtextvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 
