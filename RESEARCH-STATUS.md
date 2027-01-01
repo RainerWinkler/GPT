@@ -12,7 +12,7 @@ Die automatische Grenzregel löste 8/8 Kernpaare und 112/112 Kernzustände ohne 
 
 ## Offene Frage und nächster Schritt
 
-Lässt sich ein erweitertes explizites Subjekt an einer Handlungsgrenze erkennen, ohne unklare Anschlüsse freizugeben? Auf neuen Familien eine begrenzte Nominalgruppenerkennung mit unverändertem Verbinventar gegen die aktuelle und die annotierte Grenze prüfen. Ähnlich beginnende Einschübe und mehrdeutige Anschlüsse als Kontrollen vorsehen. Neue finite Verben getrennt untersuchen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Vergleich erweiterter Folgesubjekte ist [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-subjektvergleich). Korpus und Auswerter liegen vor. Als Nächstes die zwei seriellen CPU-Läufe starten und den Vorgängervergleich reproduzieren. Primär wird die Erkennung von bis zu zwei vorangestellten Adjektiven bei gleicher Sicherheit geprüft. Genitivattribute sind ein separater Transferfall. Neue finite Verben bleiben eine eigene offene Frage. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

@@ -1,0 +1,108 @@
+{
+  "documents": [
+    {
+      "id": "blattwerkstatt",
+      "revision": 389,
+      "requested": "dem Inventar der Kupferblätter",
+      "alias": "der Liste der Rahmenhölzer",
+      "other": "dem Heft der Druckzeichen",
+      "confirmation": "Das Depot bestätigt „dem Inventar der Kupferblätter“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Liste der Rahmenhölzer“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile liegt der Umschlag aus",
+      "approval": "erst nach Rücklauf der noch fehlenden Gegenzeichnung",
+      "subject": "die zuständige Blattstelle",
+      "bare_subject": "die Blattstelle",
+      "genitive_subject": "die Blattstelle der Werkstatt",
+      "frames": {
+        "adopted": "Für diese Zeile übernimmt die Fachstelle nach Einsicht, und zwar anhand des Fundzettels, {quote} als eigene Einordnung, und |die zuständige Blattstelle prüft {approval} den Bogen",
+        "unclear": "Für diese Zeile übernimmt die Fachstelle {approval} nach Einsicht, und zwar anhand des Fundzettels, {quote} als eigene Einordnung, und |die zuständige Blattstelle prüft den Bogen",
+        "insertion_adopted": "Für diese Zeile übernimmt die Fachstelle nach Einsicht, und zwar im Beisein der zuständigen Blattstelle, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt die Fachstelle nach Einsicht, und zwar {approval} im Beisein der zuständigen Blattstelle, {quote} als eigene Einordnung",
+        "ambiguous_shared": "Für diese Zeile prüft die Fachstelle {approval} den Bogen, und übernimmt {quote} als eigene Einordnung",
+        "ambiguous_ellipsis": "Für diese Zeile übernimmt die Fachstelle {approval} {quote} als eigene Einordnung, und die zuständige Blattstelle ebenfalls",
+        "bare_adopted": "Für diese Zeile übernimmt die Fachstelle nach Einsicht, und zwar anhand des Fundzettels, {quote} als eigene Einordnung, und |die Blattstelle prüft {approval} den Bogen",
+        "genitive_adopted": "Für diese Zeile übernimmt die Fachstelle nach Einsicht, und zwar anhand des Fundzettels, {quote} als eigene Einordnung, und |die Blattstelle der Werkstatt prüft {approval} den Bogen"
+      }
+    },
+    {
+      "id": "peilkartenlager",
+      "revision": 397,
+      "requested": "dem Verzeichnis der Peilkarten",
+      "alias": "der Kartei der Kursbücher",
+      "other": "der Mappe der Skalen",
+      "confirmation": "Das Magazin führt „dem Verzeichnis der Peilkarten“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Kartei der Kursbücher“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile steht der Begleitzettel noch aus",
+      "approval": "nur bei Eingang der noch ausstehenden Erlaubnis",
+      "subject": "das örtliche Kartenbüro",
+      "bare_subject": "das Kartenbüro",
+      "genitive_subject": "das Kartenbüro des Depots",
+      "frames": {
+        "adopted": "Für diese Zeile registriert das Lager {approval} die Peilkarte, und |das örtliche Kartenbüro übernimmt {quote} als eigene Einordnung",
+        "unclear": "Für diese Zeile registriert das Lager die Peilkarte, und |das örtliche Kartenbüro übernimmt {approval} {quote} als eigene Einordnung",
+        "insertion_adopted": "Für diese Zeile übernimmt das Lager nach Prüfung, und zwar auf Anraten des örtlichen Kartenbüros, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt das Lager nach Prüfung, und zwar {approval} auf Anraten des örtlichen Kartenbüros, {quote} als eigene Einordnung",
+        "ambiguous_shared": "Für diese Zeile registriert das Lager {approval} die Peilkarte, und übernimmt {quote} als eigene Einordnung",
+        "ambiguous_ellipsis": "Für diese Zeile übernimmt das Lager {approval} {quote} als eigene Einordnung, und das örtliche Kartenbüro ebenfalls",
+        "bare_adopted": "Für diese Zeile registriert das Lager {approval} die Peilkarte, und |das Kartenbüro übernimmt {quote} als eigene Einordnung",
+        "genitive_adopted": "Für diese Zeile registriert das Lager {approval} die Peilkarte, und |das Kartenbüro des Depots übernimmt {quote} als eigene Einordnung"
+      }
+    },
+    {
+      "id": "aufriessarchiv",
+      "revision": 401,
+      "requested": "dem Buch der Brückenaufrisse",
+      "alias": "der Liste der Schnittbögen",
+      "other": "dem Inventar der Signaturstempel",
+      "confirmation": "Das Archiv bestätigt „dem Buch der Brückenaufrisse“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Liste der Schnittbögen“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile fehlt das Kürzel",
+      "approval": "erst nach Vorlage der noch ausstehenden Erlaubnis",
+      "subject": "der zentrale technische Zeichensaal",
+      "bare_subject": "der Zeichensaal",
+      "genitive_subject": "der Zeichensaal der Sammlung",
+      "frames": {
+        "adopted": "Für diese Zeile sichtet die Sammlung {approval} den Aufriss, und |der zentrale technische Zeichensaal übernimmt nach Abgleich, und zwar anhand der Kontrollskizze, {quote} als eigene Einordnung",
+        "unclear": "Für diese Zeile sichtet die Sammlung den Aufriss, und |der zentrale technische Zeichensaal übernimmt {approval} nach Abgleich, und zwar anhand der Kontrollskizze, {quote} als eigene Einordnung",
+        "insertion_adopted": "Für diese Zeile übernimmt die Sammlung nach Abgleich, und zwar mit Hilfe des zentralen technischen Zeichensaals, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt die Sammlung nach Abgleich, und zwar {approval} mit Hilfe des zentralen technischen Zeichensaals, {quote} als eigene Einordnung",
+        "ambiguous_shared": "Für diese Zeile sichtet die Sammlung {approval} den Aufriss, und übernimmt {quote} als eigene Einordnung",
+        "ambiguous_ellipsis": "Für diese Zeile übernimmt die Sammlung {approval} {quote} als eigene Einordnung, und der zentrale technische Zeichensaal ebenfalls",
+        "bare_adopted": "Für diese Zeile sichtet die Sammlung {approval} den Aufriss, und |der Zeichensaal übernimmt nach Abgleich, und zwar anhand der Kontrollskizze, {quote} als eigene Einordnung",
+        "genitive_adopted": "Für diese Zeile sichtet die Sammlung {approval} den Aufriss, und |der Zeichensaal der Sammlung übernimmt nach Abgleich, und zwar anhand der Kontrollskizze, {quote} als eigene Einordnung"
+      }
+    },
+    {
+      "id": "siegelablagestelle",
+      "revision": 409,
+      "requested": "dem Katalog der Wachssiegel",
+      "alias": "der Tafel der Petschafte",
+      "other": "dem Verzeichnis der Siegelbänder",
+      "confirmation": "Die Sammlung führt „dem Katalog der Wachssiegel“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tafel der Petschafte“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile fehlt die Randnummer",
+      "approval": "nur bei Vorliegen der noch fehlenden Gegenzeichnung",
+      "subject": "die kleine städtische Stempelstelle",
+      "bare_subject": "die Stempelstelle",
+      "genitive_subject": "die Stempelstelle der Verwaltung",
+      "frames": {
+        "adopted": "Für diese Zeile übernimmt das Betriebsbüro {quote} als eigene Einordnung, und |die kleine städtische Stempelstelle versiegelt {approval} das Kuvert",
+        "unclear": "Für diese Zeile übernimmt das Betriebsbüro {approval} {quote} als eigene Einordnung, und |die kleine städtische Stempelstelle versiegelt das Kuvert",
+        "insertion_adopted": "Für diese Zeile übernimmt das Betriebsbüro nach Rückfrage, und zwar gemäß der Randnotiz der kleinen städtischen Stempelstelle, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt das Betriebsbüro nach Rückfrage, und zwar {approval} gemäß der Randnotiz der kleinen städtischen Stempelstelle, {quote} als eigene Einordnung",
+        "ambiguous_shared": "Für diese Zeile versiegelt das Betriebsbüro {approval} das Kuvert, und übernimmt {quote} als eigene Einordnung",
+        "ambiguous_ellipsis": "Für diese Zeile übernimmt das Betriebsbüro {approval} {quote} als eigene Einordnung, und die kleine städtische Stempelstelle ebenfalls",
+        "bare_adopted": "Für diese Zeile übernimmt das Betriebsbüro {quote} als eigene Einordnung, und |die Stempelstelle versiegelt {approval} das Kuvert",
+        "genitive_adopted": "Für diese Zeile übernimmt das Betriebsbüro {quote} als eigene Einordnung, und |die Stempelstelle der Verwaltung versiegelt {approval} das Kuvert"
+      }
+    }
+  ]
+}

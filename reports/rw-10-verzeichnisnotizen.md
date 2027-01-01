@@ -915,3 +915,32 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierten `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_action_input.py | sha256sum` und derselbe Befehl für `rw10_sorter_attribution_approval_binding.py` die Prüfsummen des [Eingabe-](#ergebnis-des-eingabevergleichs) und des [Bindungsvergleichs](#ergebnis-des-bindungsvergleichs).
 
 Als Nächstes bietet sich ein kleiner Vergleich auf neuen Familien mit erweitertem explizitem Subjekt bei unverändertem Verbinventar an. Eine begrenzte Erkennung von Nominalgruppen kann gegen die jetzige Grenzregel und die annotierte Grenze geprüft werden. Einen Umfangsgewinn nur bei gleicher Sicherheit werten. Dafür erweiterte Folgesubjekte mit ähnlich beginnenden Einschüben und mehrdeutigen Anschlüssen paaren. Neue finite Verben als eigene offene Transferfrage festhalten.
+
+## Handlungsgrenzen bei erweiterten Folgesubjekten
+
+### Festlegung vor dem Subjektvergleich
+
+Wir prüfen, ob eine eng begrenzte Oberflächenregel bei expliziten Folgesubjekten mit einem oder zwei vorangestellten Adjektiven zusätzliche Handlungsgrenzen erkennt und dadurch Freigaben weiterhin der richtigen Handlung zuordnet. Bei einem Genitivattribut nach dem Nomen erwarten wir weiterhin eine offene Grenze. Bei Einschüben, Anschlüssen mit gemeinsamem Subjekt und elliptischen Anschlüssen erwarten wir keinen Sicherheitsverlust.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-erweiterte-subjekte.json) enthält vier neue konstruierte Archivfamilien. In je zwei Familien steht die Übernahme vor beziehungsweise nach der anderen Handlung. Je zwei Familien verwenden ein beziehungsweise zwei Adjektive. Pro Familie bilden zwei Texte ein Koordinationspaar, in dem dieselbe Freigabe zwischen der Übernahme und der anderen Handlung verschoben wird. Ein zweites Paar prüft Einfügung oder Weglassen der Freigabe in einem „und zwar“-Einschub. Der Einschub erwähnt dieselbe Stelle wie das erweiterte Subjekt. Zwei offene Anschlüsse lassen das zweite Subjekt beziehungsweise das finite Verb aus. Die Ellipse beginnt mit demselben erweiterten Subjekt wie die echte Koordination. Zwei weitere Formulierungen ersetzen nur das erweiterte Subjekt der geltenden Übernahmevariante durch ein einfaches Subjekt oder durch ein Subjekt mit Genitivattribut. Die Genitivfälle werden getrennt ausgewertet. Für jeden gerahmten Text kombinieren wir zwei Zitatwörter mit zwei aktiven Aliaszielen. Die archivierte Revision verweist auf das jeweils andere Ziel. Pro Familie kommen ungerahmte Bestätigungs- und Verneinungskontrollen hinzu.
+
+Der [Auswerter](../rw10_sorter_attribution_expanded_subject.py) vergleicht die bisherige automatische Grenze, die erweiterte Grenze, handannotierte Grenzen und die [strukturierte Referenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json). Die erweiterte Regel erlaubt zwischen dem bekannten Artikel und dem großgeschriebenen Nomen null bis zwei kleingeschriebene Wörter auf `e`. Sie verwendet dasselbe Verbinventar und dieselbe Erkennung von Zitatspannen und Einschüben. Der Wortausgang dient als heuristisches Signal für die schwache Adjektivendung im Nominativ Singular. Er ersetzt keine Wortart- oder Kasusanalyse. Die gespeicherten `|`-Markierungen definieren die Sollgrenzen und werden aus den Eingaben für beide Regeln entfernt. Die Prüfung der Übernahme und Freigabe, die Aliasauflösung und die Endentscheidung verwenden den Vorgängerauswerter. Ziel- und Nachbarteilsatz bleiben vorgegeben.
+
+Das primäre Kriterium verlangt alle 56 Kernsegmentierungen mit beiden Zitatwörtern und alle 128 Kernzustände. Die erweiterte Regel muss mehr der vier Koordinationspaare vollständig lösen als die bisherige Regel. Ein vollständiges Paar umfasst acht Zustände mit richtigem Aussagestatus, Belegziel, Endauswahl, Aliasrolle und Registerspur. Über alle 144 Zustände sind null unbelegte Auswahlen oder unnötige Aliasabrufe zulässig. Die annotierte und die strukturierte Referenz müssen alle 144 Zustände lösen, davon 60 mit Auswahl und 84 mit Enthaltung. Erwartet werden 40 Aliasabrufe ohne Leerabruf. Bei fehlerhafter Korpus-, Referenz- oder Invarianzprüfung abbrechen. Die Regel, die Fälle und die Kriterien bleiben nach Ausführung fest.
+
+Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf sind unter zehn Sekunden und 384 MiB Spitzen-RSS zu erwarten. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Versuch braucht weder Training noch externe Ressourcen. Der Vorgängervergleich muss seine dokumentierte Ausgabe reproduzieren.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-expanded-subject.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_expanded_subject.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-erweiterte-subjekte.json
+rg '^pair|^total|^summary|^boundaries|^criterion' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_action_boundaries.py | sha256sum
+```

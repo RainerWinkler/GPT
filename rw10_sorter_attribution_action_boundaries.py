@@ -21,7 +21,10 @@ from rw10_sorter_source_directory_audit import words
 
 CORPUS = PREVIOUS.with_name("2027-01-01-rw-10-aussagestatus-handlungsgrenzen.json")
 CONNECTORS = re.compile(rf"{QUOTE_SPAN.pattern}|(?P<connector>{re.escape(DELIMITER)})")
-ACTION_START = re.compile(r"(?:der|die|das) [A-ZÄÖÜ]\w* (?:übernimmt|prüft|sichtet|registriert|versiegelt)\b")
+ARTICLE = r"(?:der|die|das)"
+NOUN = r"[A-ZÄÖÜ]\w*"
+FINITE_VERB = r"(?:übernimmt|prüft|sichtet|registriert|versiegelt)\b"
+ACTION_START = re.compile(rf"{ARTICLE} {NOUN} {FINITE_VERB}")
 INSERTION = re.compile(r"zwar [^,]+,")
 ANNOTATED_BOUNDARY = DELIMITER + "|"
 PAIRS = {"coordinated": ("adopted", "unclear"), "insertion": ("insertion_adopted", "insertion_pending")}
@@ -37,13 +40,13 @@ PROFILES = {
 ARMS = ("connector_split", "automatic_boundary", "annotated_boundary")
 
 
-def automatic_actions(target):
+def automatic_actions(target, *, action_start=ACTION_START):
     actions = []
     start = 0
     for match in CONNECTORS.finditer(target):
         if match.group("connector") is None:
             continue
-        if ACTION_START.match(target, match.end()):
+        if action_start.match(target, match.end()):
             actions.append(target[start:match.start()])
             start = match.end()
         elif not INSERTION.match(target, match.end()):
