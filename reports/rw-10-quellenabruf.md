@@ -10,7 +10,7 @@ Ein vollständiger Schlüssel aus Quelle und Revision verhindert, dass ein Archi
 
 Autorität, tatsächliche Vollständigkeit einer lokalen Ablage und sinngemäße Belegstellen sind an eigenständigen Dokumentfällen zu prüfen. Die Versuche mit vorgegebenen Revisionen und synthetischen Ablagen erlauben Aussagen über die geprüften Kontraste.
 
-Bei höchstens zwei Zugriffen klärte die adaptive Erstwahl sieben von zehn Fällen, gegenüber vier bei festem Textbeginn und fünf bei fester erster Auflistung. Als Nächstes prüfen, ob der Nachweis der Vollständigkeit aus Verzeichnisnotizen an den zuständigen Geltungsbereich und die aktive Revision gebunden werden kann. [Reihenfolgevergleich](#ergebnis-des-reihenfolgevergleichs)
+Bei höchstens zwei Zugriffen klärte die adaptive Erstwahl sieben von zehn Fällen, gegenüber vier bei festem Textbeginn und fünf bei fester erster Auflistung. Die anschließende Bindungsregel erreichte mit kompakter Prüfzeile auch bei einem irreführenden Kopf die strukturierte Referenz. Beim umgestellten Satzbau kostete die enge Regel vier zusätzliche Auflistungen und ließ zwei erreichbare Klärungen offen. [Reihenfolgevergleich](#ergebnis-des-reihenfolgevergleichs) · [Bindungsvergleich](#ergebnis-des-bindungsvergleichs)
 
 ## Versuche
 
@@ -134,3 +134,23 @@ cmp "$outputs/0.json" "$outputs/1.json"
 sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-vollstaendigkeitsnotizen.json \
   reports/2027-01-01-rw-10-abrufreihenfolge.json
 ```
+
+### Ergebnis des Bindungsvergleichs
+
+Die Bindungsregel erfüllte das Hauptkriterium. Sie reproduzierte in beiden Layouts mit kompakter Prüfzeile jede Anfangsentscheidung, Endentscheidung und Zugriffsspur der Handreferenz. Alle Arme erreichten die Zahlen der Vorhersagetabelle. Über alle drei Layouts ergaben sich folgende Summen für je 30 Durchläufe. Darin wiederholen sich zehn Archivlagen.
+
+| Arm | Falsch angenommene / übersehene Bestätigungen | Belegte Freigaben | Erkannte Widersprüche | Richtige Enthaltungen | Unbelegte Freigaben, davon mit Gegenbeleg | Auflistungen, davon zusätzlich | Textabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz | 0 / 0 | 9 | 12 | 9 | 0 / 0 | 18 / 0 | 33 |
+| Wortregel | 18 / 0 | 6 | 3 | 3 | 18 / 9 | 0 / 0 | 36 |
+| Bindungsregel | 0 / 4 | 8 | 11 | 9 | 0 / 0 | 22 / 4 | 30 |
+
+Die Wortregel vertraute je Layout vier Selbstauskünften, einer alten Revision und einem fremden Geltungsbereich. Nach dem Abruf des neutralen Direktverweises gab sie in diesen sechs Fällen frei. In A2, C1 und C2 lag ein aktiver Gegenbeleg im Archiv. Die Bindungsregel wählte dort zuerst die Auflistung und las danach den neu sichtbaren Gegenbeleg. Der aktive Kopf änderte keinen dieser Pfade.
+
+Im umgestellten Layout listete die Bindungsregel in B1, B2 und B3 zuerst auf. Das Budget reichte dann für einen Textabruf. In B1 ging eine belegbare Freigabe verloren, in B2 blieb ein erreichbarer Widerspruch ungelesen und in B3 blieb die Enthaltung richtig. In D1 reichte eine zusätzliche Auflistung, weil der einzige Text bereits gelesen war. Vier zusätzliche Auflistungen gingen dadurch mit drei eingesparten Textabrufen und einem zusätzlichen Zugriff einher.
+
+Die Fälle prüfen die lokale Zuordnung in einer synthetischen Ablage mit je einer Bestätigungsformel. Prüfstelle und Textbefunde sind vorgegeben. Mehrere konkurrierende Prüfzeilen, Negation, Zitate und die tatsächliche Autorität des Ausstellers bleiben offen. Die drei Layouts liefern kontrollierte Gegenproben und erlauben keine Schätzung für freie Dokumentbestände. Als nächster kleiner Vergleich bietet sich eine Extraktion der Schlüsselfelder unabhängig von ihrer Reihenfolge innerhalb der Prüfzeile an. Neue Kontrollen mit Kopfzeilen und benachbarten Prüfzeilen sollten zeigen, ob sie gültige Umstellungen zurückgewinnt und dabei versehentliche Bindungen über Zeilengrenzen vermeidet.
+
+Beide Läufe zur Vorabfestlegung `5ebe5f1eb43a26833446c07fd7e2ff4765036225` verwendeten Python 3.12.3 und dauerten je 0,04 Sekunden bei je 15.616 KiB Spitzen-RSS. Die vollständigen Ausgaben mit Zugriffsspuren waren bytegleich, SHA-256 `da6ebb5ea7b56e635c6eb94f7df4232d5d8a5b8948c3f730ab21c407c926f64f`. Die Prüfsumme der Notizen lautet `c885b6cd9d8143da77e90e95537aa11e2e158b964017c0f3590f3009683e3b04`. [Notizen](2027-01-01-rw-10-vollstaendigkeitsnotizen.json) · [Auswerter](../rw10_retrieval_attestation_audit.py) · [Reproduktion](#festlegung-vor-dem-bindungsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Der Vorgängerauswerter lieferte bei `PYTHONHASHSEED=0` erneut seine dokumentierte Ausgabe. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Prüfsumme des Vorgängers](#ergebnis-des-reihenfolgevergleichs)
