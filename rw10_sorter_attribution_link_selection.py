@@ -31,7 +31,7 @@ def select_word_match(links):
     return matches[0] if len(matches) == 1 else None
 
 
-def resolve(text, quote, key, read_full, select_link, read_evidence):
+def resolve(text, quote, key, read_full, select_link, read_evidence, *, check_evidence=clarify_evidence):
     status = note_status(text)
     if status != "open":
         return status, "skipped", "skipped"
@@ -48,11 +48,12 @@ def resolve(text, quote, key, read_full, select_link, read_evidence):
 
     assert anchor in dict(links)
     evidence_key = (*key, anchor)
-    status, outcome = clarify_evidence(evidence_key, quote, read_evidence(evidence_key))
+    status, outcome = check_evidence(evidence_key, quote, read_evidence(evidence_key))
     return status, full, outcome
 
 
-def observe(text, quote, key, full_replies, select_link, evidence_store, reverse=False):
+def observe(text, quote, key, full_replies, select_link, evidence_store, reverse=False, *,
+            check_evidence=clarify_evidence):
     full_reads, evidence_reads = [], []
 
     def read_full(query):
@@ -66,7 +67,7 @@ def observe(text, quote, key, full_replies, select_link, evidence_store, reverse
         replies = evidence_store[query]
         return replies[::-1] if reverse else replies
 
-    result = resolve(text, quote, key, read_full, select_link, read_evidence)
+    result = resolve(text, quote, key, read_full, select_link, read_evidence, check_evidence=check_evidence)
     assert full_reads in ([], [key])
     assert len(evidence_reads) <= 1
     return result, full_reads, evidence_reads

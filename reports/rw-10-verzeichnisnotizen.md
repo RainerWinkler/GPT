@@ -1671,3 +1671,32 @@ Zwei serielle Läufe unter Python 3.12.3 dauerten 1,70 s und 1,89 s bei 234.312 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Vergleich belegt den Fehlermechanismus an drei konstruierten Formulierungen. Je Formulierung variieren die vier Zustände die nachgelagerte Entscheidung. Sie liefern keine Schätzung der Fehlerhäufigkeit in Archivtexten. Als nächster Schritt lässt sich der Beitrag der Belegprüfung isolieren. Dazu die Verweisauswahl einfrieren und vorab Belegantworten mit passendem, fremdem und fehlendem explizitem Zeilenbezug festlegen. Verglichen werden die bisherige Prüfung und eine Prüfung, die zusätzlich einen unabhängig aus der Belegantwort stammenden Zeilenbezug verlangt. Zielabrufe, Statusklärung und Endauswahl getrennt messen.
+
+## Expliziter Zeilenbezug in der Belegantwort
+
+### Festlegung vor dem Belegvergleich
+
+Wir prüfen, ob eine vom Abrufschlüssel getrennte Zeilenangabe in der abgerufenen Belegantwort falsche Statusübernahmen verhindert. Die Einschubregel für die Verweisauswahl, der Abrufschlüssel aus Quelle, Revision, Notiz und Anker, das Zitat und der Statussatz bleiben fest. Ein passender Zeilenbezug soll die Statusklärung erhalten. Eine fremde oder fehlende Zeilenangabe soll sie sperren. Bei sachlich passendem Inhalt ohne Zeilenangabe erwarten wir dadurch verlorene Klärungen, gemessen an einem zweiten Sollwert für den im Szenario festgelegten Sachverhalt.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegzeilenbezug.json) ergänzt die drei Archivfamilien aus dem Kommagrenzenvergleich. Beim gültigen Relativsatz enthält die aktuelle Antwort einen passenden, fremden oder fehlenden Zeilenbezug. In der fehlenden Variante gilt der Beleg laut Szenario weiterhin für die gesuchte Zeile. Bei selbstständigen Teilsätzen gilt der Beleg weiterhin für die fremde Zeile. Die aktuelle Antwort nennt diese Zeile ausdrücklich oder lässt die Angabe aus. Die Angaben stehen als eigenes Feld in der Antwortfixture. Die gesuchte Zeile ist im Fall vorgegeben. Zeilenkennungen unterscheiden sich auch wörtlich von den Notiz- und Ankerkennungen. Die archivierte Antwort behält die richtige Zeilenangabe und bleibt wegen der älteren Revision unzulässig. Punktfassung, durch die Vollfassung geklärte Übernahme und lokal erkannter ausstehender Status sind Kontrollen. Acht Profile, drei Familien, zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele ergeben 96 Zustände je Arm. Es gibt je zwölf Zustände je Profil und nur drei sprachliche Ausgangsfamilien.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_row.py) vergleicht die bisherige Schlüssel-, Revisions-, Zitat- und Statusprüfung mit derselben Prüfung, ergänzt um die Gleichheit der expliziten Zeilenkennung der aktuellen Antwort mit der gesuchten Zeile. Eine fehlende Kennung wird gesondert gezählt. Beide Arme laufen mit der eingefrorenen Einschubregel über denselben Abrufpfad. Die Einfügung eines Prüfparameters im [gemeinsamen Abrufpfad](../rw10_sorter_attribution_link_selection.py) behält dessen bisherige Prüfung als Standard. Der Sollabruf beurteilt die Bindung in der Verweisbeschreibung unabhängig vom danach gelieferten Antwortfeld. Das primäre Entscheidungssoll verlangt einen gültigen expliziten Bezug für die Übernahme aus der zweiten Antwort. Das zweite Soll erfasst den im Szenario festgelegten Sachverhalt, soweit er für die gesuchte Zeile bestimmt ist. In der Variante mit sachlich passendem Inhalt ohne Angabe unterscheiden sich beide Sollwerte. Die Endauswahl, die Zitatrolle und die Aliasabrufe folgen aus der [bisherigen Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json).
+
+Das primäre Kriterium verlangt alle zwölf Statusklärungen mit passender Zeile, mindestens eine falsche Statusklärung bei der bisherigen Prüfung, keine falsche Statusübernahme und keine unbelegte Endauswahl bei zusätzlicher Prüfung sowie alle 96 vollständigen Zustände gemessen am Entscheidungssoll. Ein vollständiger Zustand umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur. Beide Arme sollen exakt dieselben 60 zweiten Abrufe ausführen, davon 36 Zielabrufe gemäß Verweisbeschreibung und 24 Fehlabrufe. Beide sollen bei 84 Vollfassungsabrufen zwölf Zustände über diese Vollfassung klären. Erwartet sind 48 gegenüber 96 vollständigen Zuständen, 48 gegenüber null falsche Statusklärungen und 36 gegenüber null unbelegte Endauswahlen. Die Zusatzprüfung soll 24 fremde und 24 fehlende Angaben zurückweisen. Bei sachlich passender Antwort ohne Angabe erwarten wir zwölf verlorene Statusklärungen. Das über alle Profile aggregierte zweite Soll soll 60 gegenüber 84 Statusübereinstimmungen ergeben.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, unter zehn Sekunden und 384 MiB Spitzen-RSS je Lauf, mit einer Zeitgrenze von 30 Sekunden und zwei Sekunden Nachfrist. Korpusfehler, abweichende Abrufpfade, mehr als ein zweiter Abruf je Zustand, Reihenfolgeabhängigkeit oder nicht bytegleiche Wiederholungen brechen den Vergleich ab. Die Ausgabesumme des Kommagrenzenvergleichs muss nach der Änderung des gemeinsamen Abrufpfads unverändert reproduzierbar sein. Ein verfehltes Erfolgskriterium wird als Ergebnis berichtet.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-row.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_row.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegzeilenbezug.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_comma_scope.py | sha256sum
+```

@@ -4,15 +4,15 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um die Auswahl und Geltung konkurrierender Verweise in konstruierten lokalen Archivdokumenten.
+RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um Auswahl und Geltung konkurrierender Archivverweise.
 
 ## Letztes Ergebnis
 
-In drei neuen Archivfamilien gewann die Einschubregel gegenüber der Rückbezugsregel zwölf vollständige Zustände bei echten Relativsätzen und verlor zwölf bei selbstständigen Teilsätzen. Dort führten zwölf Fehlabrufe zu zwölf falschen Statusklärungen und neun unbelegten Endauswahlen. Bei unveränderter Wortfolge mit Punkten enthielten sich alle Arme korrekt. Einschub- und Rückbezugsregel erreichten jeweils 72 von 120 vollständigen Zuständen, die annotierte Bindung 96 und der Sollanker 120. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-kommagrenzenvergleichs)
+Die Einschubregel löste zwölf gültige Relativsatzfälle zusätzlich, erzeugte bei selbstständigen Teilsätzen aber zwölf Fehlabrufe mit zwölf falschen Statusklärungen und neun unbelegten Endauswahlen. [Kommagrenzenvergleich](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-kommagrenzenvergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufender Vergleich und nächster Schritt
 
-Kann eine eigenständige Prüfung des Zeilenbezugs in der abgerufenen Belegantwort die falsche Statusübernahme stoppen? Verweisauswahl einfrieren, Antworten mit passendem, fremdem und fehlendem explizitem Zeilenbezug vorab festlegen und die bisherige Prüfung mit einer Prüfung dieses Bezugs vergleichen. Zielabrufe, Statusklärung und Endauswahl getrennt messen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Vergleich mit eingefrorener Auswahl und passendem, fremdem oder fehlendem Zeilenbezug in der zweiten Belegantwort ist vorab festgelegt. Die zwei seriellen CPU-Läufe und die Reproduktion des Vorgängers stehen an. Danach Abrufe, Statusklärung, Endauswahl und den Verlust bei sachlich passender Antwort ohne Zeilenangabe getrennt auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-belegvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

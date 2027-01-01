@@ -1,0 +1,42 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-verweiskommagrenze.json",
+  "row_ids": {
+    "faltblattarchiv": {"current": "blatt-21", "foreign": "blatt-20"},
+    "siebdepot": {"current": "vorgang-82", "foreign": "vorgang-81"},
+    "furniersammlung": {"current": "eintrag-13", "foreign": "eintrag-12"}
+  },
+  "profiles": {
+    "relative_match": {
+      "description": "relative", "reply_row": "current",
+      "expected_status": "adopted", "underlying_status": "adopted"
+    },
+    "relative_foreign": {
+      "description": "relative", "reply_row": "foreign",
+      "expected_status": "open", "underlying_status": "open"
+    },
+    "relative_missing": {
+      "description": "relative", "reply_row": null,
+      "expected_status": "open", "underlying_status": "adopted"
+    },
+    "independent_foreign": {
+      "description": "independent", "reply_row": "foreign",
+      "expected_status": "open", "underlying_status": "open"
+    },
+    "independent_missing": {
+      "description": "independent", "reply_row": null,
+      "expected_status": "open", "underlying_status": "open"
+    },
+    "periods": {
+      "description": "periods", "reply_row": "foreign",
+      "expected_status": "open", "underlying_status": "open"
+    },
+    "full_adopted": {
+      "description": "full_adopted", "reply_row": null,
+      "expected_status": "adopted", "underlying_status": "adopted"
+    },
+    "local_pending": {
+      "description": "local_pending", "reply_row": null,
+      "expected_status": "pending", "underlying_status": "pending"
+    }
+  }
+}
