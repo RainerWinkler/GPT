@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn und in konstruierten Archivdokum
 
 ## Letztes Ergebnis
 
-Die Trennung mit Zitatgrenzen fand alle 16 annotierten Segmentierungen und löste alle 48 Zustände vollständig, darunter 24 belegte Auswahlen, 24 Enthaltungen und 16 nötige Aliasabrufe. Die eingefrorene Regel löste 32 Zustände vollständig, ließ acht belegte Auswahlen aus und erzeugte vier unbelegte Auswahlen. Die zwei CPU-Läufe lieferten dieselbe Ausgabe, alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatgrenzenvergleichs)
+Bei festen Teilsatzgrenzen löste die Statussuche außerhalb einfacher Zitate alle 48 Zustände vollständig, darunter 24 belegte Auswahlen, 24 Enthaltungen und 16 nötige Aliasabrufe. Die eingefrorene Suche löste 32 Zustände vollständig. Sie erzeugte sechs unbelegte Auswahlen, ließ sechs belegte Auswahlen und vier erforderliche Abrufe aus und machte vier unnötige Abrufe. Zwei CPU-Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatwortvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Vergleich zur Geltung zitierter Statuswörter ist vorab festgelegt und noch nicht ausgeführt. Er hält die Teilsatzgrenzen fest und vergleicht die eingefrorene Statussuche, eine Suche außerhalb einfacher Zitate und die handannotierte Referenz. Die vier neuen Familien prüfen zwei Statusrollen, Konflikte und beide aktiven Aliasziele. Als Nächstes den festgelegten Auswerter mit zwei Python-Hash-Seeds ausführen und die Registerspuren getrennt von den Entscheidungen auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#statuswörter-innerhalb-einfacher-zitate)
+Offen ist, wann ein zitiertes Statuswort durch ausdrückliche Übernahme für die Notiz gilt. Als Nächstes mit festen Teilsatzgrenzen neue Kontraste mit identischem zitiertem Wortlaut und drei Rahmungen vorab festlegen: ausdrückliche Übernahme, bloße Erwähnung und unklare Geltung. Die eingefrorene Suche außerhalb von Zitaten, eine feste Übernahmeregel und die handannotierte Referenz vergleichen. Beide aktiven Aliasziele beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatwortvergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 

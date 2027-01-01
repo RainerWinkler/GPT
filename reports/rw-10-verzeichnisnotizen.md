@@ -568,3 +568,21 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quoted_cues.py
 done
 ```
+
+### Ergebnis des Zitatwortvergleichs
+
+Korpus, Auswerter und Erfolgskriterium liegen in der Vorabfestlegung `e7b9feed4e757b886d41c44d91a2ea042e7afed4`. Die Kontrast-, Kontroll-, Referenz- und Reihenfolgeprüfungen bestanden. Das Erfolgskriterium wurde erreicht. Beide Textarme lösten alle 16 Zustände mit außen liegendem Kandidaten und alle 16 ungerahmten Kontrollen vollständig. Die Suche außerhalb von Zitaten löste zusätzlich alle 16 Zustände mit zitiertem Kandidaten, je vier pro Paartyp.
+
+| Arm | Vollständig richtige Zustände / 48 | Belegte Auswahlen / 24 | Richtige Enthaltungen / 24 | Unbelegte Auswahlen | Ausgelassene Auswahlen | Richtige Registerspuren / 48 | Fehlende / unnötige Treffer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Statussuche | 32 | 18 | 18 | 6 | 6 | 40 | 4 / 4 |
+| Suche außerhalb von Zitaten | 48 | 24 | 24 | 0 | 0 | 48 | 0 / 0 |
+| Strukturierte Referenz | 48 | 24 | 24 | 0 | 0 | 48 | 0 / 0 |
+
+Ein einzelnes zitiertes Wiedergabewort löste vier unbelegte Auswahlen aus. Ein einzelnes zitiertes Signal für eine geltende Verneinung löste vier unnötige Aliasabfragen aus. Zwei davon führten beim aktiven Fremdverweis zur unbelegten Auswahl. Im Konflikt mit einer tatsächlichen Wiedergabe führte ein zitiertes Verneinungssignal zu vier ausgelassenen Auswahlen. Im umgekehrten Konflikt fehlten vier erforderliche Aliasabrufe. Dadurch unterblieben zwei weitere belegte Auswahlen. Alle Arme erzielten insgesamt 16 Registertreffer und null Leerabrufe. Erst die Zuordnung zum einzelnen Zustand zeigte die vier vertauschten Abrufe der eingefrorenen Suche. Vier Enthaltungen dieses Arms stimmten mit der Sollentscheidung überein und hatten dennoch einen falschen Status oder Belegweg.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `3cf7866e236d9fd1030d34bcdaee95d9e965586264dd41be20d58e4a92786fe8`. Sie dauerten 1,70 s und 1,56 s bei 233.780 und 233.944 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-zitatwoerter.json) lautet `ae8ce50bb4990133baf49bb7da4135a0f061a23b875330fc4872717a106ea6f6`. Der [Auswerter](../rw10_sorter_attribution_quoted_cues.py) protokolliert Text und Aussagestatus sowie Ziel, Auswahl, Aliasrolle und Abrufe mit Sollwerten. Der Reproduktionsbefehl steht in der Vorabfestlegung.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_boundaries.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-zitatgrenzenvergleichs).
+
+Der Befund gilt für acht konstruierte Kontrastpaare bei festen Teilsatzgrenzen und vollständig geschlossenen, rein erwähnten Zitaten. Die beiden Registerstände prüfen Folgen derselben Formulierung. Die Übertragbarkeit auf freie Dokumente bleibt offen. Der nächste Versuch kann prüfen, ob eine Verzeichnisnotiz einen zitierten Wortlaut ausdrücklich als eigene Entscheidung übernimmt. Dazu dieselbe zitierte Statusformulierung in drei Rahmungen verwenden, die eine ausdrückliche Übernahme, bloße Erwähnung oder unklare Geltung anzeigen. Bei festen Grenzen die Suche außerhalb von Zitaten, eine vorab festgelegte Übernahmeregel und die handannotierte Referenz vergleichen. Die beiden Aliasziele trennen korrekte Sperren, begründete Auswahlen und zufällig richtige Endentscheidungen.
