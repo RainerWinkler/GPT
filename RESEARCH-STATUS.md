@@ -4,15 +4,15 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um die Geltung konkurrierender Archivverweise.
+RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um die Geltung konkurrierender Glossarverweise.
 
 ## Letztes Ergebnis
 
-Bei zwei Glossarrevisionen mit vertauschten Prädikatrollen ergab der Abruf per Revisionskennung 128 richtige Bindungen, 256 nötige Enthaltungen und alle 1.536 Folgezustände. Der feste Vorrang für G1 band 256 Fälle falsch oder unbegründet. Die Suche über beide Stände ließ 192 belegte Auswahlen aus. Beide Läufe waren bytegleich, der vorige Glossarvergleich ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-revisionsvergleichs)
+Der Abruf per Revisionskopf löste mit zwei gegensätzlichen Glossarständen alle 128 belegbaren Bindungen, 256 nötigen Enthaltungen und 1.536 Folgezustände. Ein fester Vorrang für G1 band 256 Fälle falsch oder unbegründet. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-revisionsvergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufender Vergleich und nächster Schritt
 
-Als Nächstes gepaarte Notizen mit denselben zwei Revisionskennungen im Fließtext vorab annotieren. Nur der sprachliche Bezug soll wechseln und damit bestimmen, welche Revision für die Korrektur und welche für eine Vergleichsnotiz gilt. Eine einfache Geltungsregel gegen die Handannotation prüfen und Formulierungen für einen getrennten Transfervergleich zurückhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Geltungsversuch](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-geltungsversuch) ist mit acht gepaarten Notizen und vier Kontrollen vorab festgelegt. Die Kennungsreihenfolge bleibt in den Paaren gleich, der sprachliche Geltungsbezug wechselt. Als Nächstes die zwei seriellen Läufe nach Reproduktionsbefehl durchführen, Entwicklungs- und Transferergebnis getrennt auswerten und die Übergabe aktualisieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

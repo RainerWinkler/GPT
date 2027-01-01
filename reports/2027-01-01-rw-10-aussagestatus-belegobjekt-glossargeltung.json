@@ -1,0 +1,66 @@
+{
+  "base_revisions": "2027-01-01-rw-10-aussagestatus-belegobjekt-glossarrevisionen.json",
+  "scenarios": {
+    "direct_g1": {
+      "group": "development", "pair": "direct",
+      "notice": "Für die Korrektur gilt G1; Für die Vergleichsnotiz gilt G2",
+      "revision": "G1", "expected": "original"
+    },
+    "direct_g2": {
+      "group": "development", "pair": "direct",
+      "notice": "Für die Vergleichsnotiz gilt G1; Für die Korrektur gilt G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "new_comparison_g1": {
+      "group": "transfer", "pair": "new_comparison",
+      "notice": "Für die Korrektur gilt G1; Als Lesehilfe dient der Stand G2",
+      "revision": "G1", "expected": "original"
+    },
+    "new_comparison_g2": {
+      "group": "transfer", "pair": "new_comparison",
+      "notice": "Als Lesehilfe dient der Stand G1; Für die Korrektur gilt G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "paraphrase_g1": {
+      "group": "transfer", "pair": "paraphrase",
+      "notice": "Maßgeblich für die Berichtigung ist G1; Zum Gegenlesen dient G2",
+      "revision": "G1", "expected": "original"
+    },
+    "paraphrase_g2": {
+      "group": "transfer", "pair": "paraphrase",
+      "notice": "Zum Gegenlesen dient G1; Maßgeblich für die Berichtigung ist G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "quoted_g1": {
+      "group": "transfer", "pair": "quoted",
+      "notice": "Verbindlich für die Berichtigung ist G1; Die Vergleichsnotiz zitiert „Für die Korrektur gilt G2“",
+      "revision": "G1", "expected": "original"
+    },
+    "quoted_g2": {
+      "group": "transfer", "pair": "quoted",
+      "notice": "Die Vergleichsnotiz zitiert „Für die Korrektur gilt G1“; Verbindlich für die Berichtigung ist G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "missing_scope": {
+      "group": "control",
+      "notice": "Für die Vergleichsnotiz gilt G1; Für die Abschrift gilt G2",
+      "revision": null, "expected": "open"
+    },
+    "conflicting_scope": {
+      "group": "control",
+      "notice": "Für die Korrektur gilt G1; Für die Korrektur gilt G2",
+      "revision": null, "expected": "open"
+    },
+    "unknown_revision": {
+      "group": "control",
+      "notice": "Für die Vergleichsnotiz gilt G1; Für die Korrektur gilt G3",
+      "revision": null, "expected": "open"
+    },
+    "ambiguous_list": {
+      "group": "control",
+      "notice": "Für die Korrektur gilt G1; Für die Vergleichsnotiz gilt G2",
+      "text_variant": "unassigned_revision",
+      "revision": "G1", "expected": "open"
+    }
+  }
+}

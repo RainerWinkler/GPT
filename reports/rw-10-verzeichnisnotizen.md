@@ -2827,3 +2827,36 @@ Vorabfestlegung, Daten und Auswerter liegen in `63a517da54acc1f12ec6438b8e0e5652
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund setzt eine fest platzierte Revisionskennung, einen lokalen strukturierten Katalog und eindeutige Rollen im referenzierten Stand voraus. Unter diesen Bedingungen genügt die strukturierte Verknüpfung. Offen bleibt, wie ein System den geltenden Bezug erkennt, wenn zwei Revisionen im Fließtext vorkommen. Ein nächster Versuch kann beide Kennungen an denselben Positionen stehen lassen und paarweise tauschen, welcher Hinweis für die Korrektur und welcher für eine Vergleichsnotiz gilt. Eine einfache Geltungsregel und die Handannotation sind die ersten Referenzen. Zurückgehaltene Formulierungen und Fälle ohne eindeutigen Bezug zeigen, wo sich ein zusätzlicher Lernarm begründen lässt.
+
+## Geltungsbezug konkurrierender Glossarstände im Fließtext
+
+### Festlegung vor dem Geltungsversuch
+
+Kann eine einfache Textregel aus zwei Revisionskennungen den für die Korrektur maßgeblichen Stand ermitteln? Die Hypothese ist, dass die Zuordnung zum Korrekturhinweis beide Entwicklungsfassungen löst, während der Abruf der ersten sichtbaren Kennung nur eine davon löst. Bei unverändertem Korrekturhinweis sollte die Regel auf eine neue Beschreibung der Vergleichsrevision übertragbar sein. Bei umformulierter Geltung und bei einer nur zitierten bekannten Formel erwarten wir Enthaltung. Der Transfer wird getrennt ausgewertet.
+
+Der [annotierte Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-glossargeltung.json) enthält vier Paare und vier Kontrollen. In jedem Paar kommen dieselben Wörter und die beiden Kennungen in der Reihenfolge G1 und G2 vor. Nur die Zuordnung der Wendungen zur Kennung wechselt. Beide Seiten nutzen dieselbe Korrektur und denselben Katalog mit vertauschten Prädikatrollen. Im Entwicklungspaar wechselt „Für die Korrektur gilt“ mit „Für die Vergleichsnotiz gilt“. Die drei zurückgehaltenen Paare prüfen eine neue Vergleichsumschreibung bei bekannter Korrekturformel, eine umformulierte Korrekturformel und eine umformulierte Korrekturformel neben einem Zitat der bekannten Formel. Die Annotation gibt die geltende Revision sowie die ursprüngliche, gegenteilige oder offene Zeilenbindung vor. Die offenen Kontrollen decken fehlende Geltung, widersprüchliche Geltung, einen unbekannten Stand und eine fehlerhafte Listenform trotz bekannter Revision ab. Die zwölf Profile ergeben je 64 Notizfassungen und 256 nachgelagerte Entscheidungen. Die 768 Fassungen variieren dieselben bestehenden Listen-, Prädikat- und Richtungskontraste. Die unabhängige Variation der Geltung liegt in den zwölf Hinweisen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_scope.py) vergleicht drei Arme. Die Geltungsregel verlangt im abgegrenzten Hinweisblock genau einen vollständigen Teilsatz der Form „Für die Korrektur gilt G…“ und einen bekannten Stand. Der Vergleichsarm übernimmt die erste sichtbare Kennung. Beide erhalten die vorhandene Zitatmaskierung, die im Zitatpaar jeweils die für die Vergleichsnotiz genannte Kennung ausblendet. Die Handannotation gibt die Zielzeile oder die nötige Enthaltung vor. Der Hinweisblock steht innerhalb des Korrektursatzes vor der unveränderten Liste und hat feste Randmarken sowie Teilsatztrenner. Die beiden Textarme reichen einen gefundenen Stand als Schlüssel an den eingefrorenen Revisionsabruf weiter. Listen-, Beleg- und Aliasprüfungen folgen dem [Revisionsvergleich](#ergebnis-des-revisionsvergleichs).
+
+Das primäre Kriterium verlangt 128 richtige Entwicklungsbindungen und 256 richtige Kontrollenthaltungen samt allen 1.536 Folgezuständen dieser beiden Gruppen. Die Geltungsregel soll im Entwicklungspaar mindestens 64 Bindungen mehr lösen als die erste sichtbare Kennung. In sämtlichen Gruppen sind null unbegründete Bindungen, Fehlklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe zulässig. Der vollständige Transfer verlangt zusätzlich 384 richtige Bindungen und alle 1.536 Folgezustände der drei zurückgehaltenen Paare. Wir erwarten 128 richtige Transferbindungen bei unveränderter Formel und 256 ausgelassene Bindungen in den zwei anderen Paaren. Die Handannotation muss alle 3.072 Folgezustände lösen. Je Teillauf und Arm müssen auch die 144 geerbten Kontrollzustände bestehen. Ein abgerufener Stand soll je Profil 288 Rollenabfragen pro Kunstwort auslösen. Ohne eindeutige bekannte Kennung oder bei fehlerhafter Liste darf kein Rollenabruf erfolgen. Für den Vergleichsarm gilt dieselbe Abrufprüfung bezogen auf dessen tatsächlich gewählten Stand.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir unter 20 Sekunden und 384 MiB Spitzen-RSS. Im zweiten Lauf ändern sich Revisionsreihenfolge und Python-Hash-Startwert. Ein Zeitabbruch, eine fehlerhafte Korpus-, Referenz-, Abruf- oder Kontrollprüfung oder unterschiedliche Ausgaben stoppen die Auswertung. Abweichungen von der Hypothese werden ausgewertet. Anschließend folgen die beiden [Testsuites](#reproduktion-und-grenzen) und eine Prüfung der Ausgabe des [eingefrorenen Vorgängers](#ergebnis-des-revisionsvergleichs).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-scope.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_scope.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_scope.py \
+  --reverse-catalog > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-glossargeltung.json
+rg '^scope /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary_revisions.py > "$outputs/previous.txt"
+printf '1f475f29ce44b1ad5f5683ccb2bb9c09c14ff05f62dcb4a1dfeded0b006f9e12  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```
