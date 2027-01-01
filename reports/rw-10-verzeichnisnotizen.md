@@ -1700,3 +1700,20 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegzeilenbez
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_comma_scope.py | sha256sum
 ```
+
+### Ergebnis des Belegvergleichs
+
+Vorabfestlegung, Daten und Auswerter liegen in `e2c765ba4b94c25f261787c00657db33ebc2efc3`. Das Erfolgskriterium und alle vorab festgehaltenen Vorhersagen wurden erfüllt. Die Zähler für vollständige Zustände und Endentscheidungen beziehen sich auf das Entscheidungssoll mit explizitem Bezug. Die letzte Spalte verwendet das gesonderte Soll für den Sachverhalt.
+
+| Prüfung | Vollständige Zustände / 96 | Belegte Auswahl / 18 | Richtige Enthaltung / 78 | Unbelegte Auswahl | Falsche Statusklärung aus Zweitabruf | Sachverhaltsstatus / 96 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bisherige Prüfung | 48 | 18 | 42 | 36 | 48 | 60 |
+| Zusätzlich mit Zeilenbezug | 96 | 18 | 78 | 0 | 0 | 84 |
+
+Beide Arme führten in jedem Fall dieselben Abrufe aus. Zwölf von 84 Vollfassungsabrufen klärten den Status. Von 60 zweiten Abrufen führten 36 zum laut Verweisbeschreibung richtigen Zielanker und 24 durch die Einschubregel zum falschen Anker. Die Zusatzprüfung hielt alle zwölf Statusklärungen mit passendem Feld aufrecht. Sie wies je 24 fremde und fehlende Zeilenangaben zurück und verhinderte damit auch 24 unnötige Aliasabrufe. Bei zwölf richtigen Zielabrufen mit fehlendem Feld traf die bisherige Prüfung den sachlichen Status, darunter neun sachlich passende Endauswahlen ohne hinreichenden Beleg. Die Zusatzprüfung enthielt sich dort. Die Punktfassung und die lokal oder durch die Vollfassung geklärten Kontrollen lösten zusammen in 36 Zuständen keinen zweiten Abruf aus.
+
+Zwei serielle Läufe unter Python 3.12.3 dauerten 1,68 s und 1,75 s bei 234.532 und 234.608 KiB Spitzen-RSS. Die Standardausgaben waren bytegleich, SHA-256 `afcac221a94ab2e625c437d923d0b9334944463591468523030b91111eb97021`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-belegzeilenbezug.json) lautet `41e1724c41bba6a32897cc9cb686c32f6fce4702ad50d7f9fed6a11d6c7a1133`. Der Kommagrenzenvergleich reproduzierte `9d3d3d74b460556457988d56c0df8fbc2ed4dc3322774f9efa5a0ee1cc59fa18`. Die Prüfungen der Abrufspuren und der Reihenfolgeinvarianz bestanden. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-belegvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Versuch zeigt an drei konstruierten Familien, was ein separat geliefertes und im Szenario korrekt befülltes Feld nach einem Abruf leisten kann. Es bleibt offen, wie sich dieses Feld aus einem tatsächlich gelieferten Belegtext gewinnen lässt. Als nächster Schritt bieten sich neue Kontrastpaare an, in denen dieselbe Zeilenkennung einmal im Geltungssatz der Freigabe und einmal nur in einem Zitat oder Nebensatz steht. Die Gleichheitsprüfung und Auswahl lassen sich einfrieren. Verglichen werden eine reine Kennungssuche, eine Bindung der Kennung an die Statusaussage und die vorgegebenen Geltungsfelder. So wird messbar, welche Fehler bei der Erzeugung des Felds entstehen und ob die Zusatzprüfung sie weitergibt.
