@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die Nachbarsatzregel gewann 36 gültige Klärungen zurück. Bei widersprüchlichen Geltungsangaben mit passender erster Zeile erzeugte sie zwölf falsche Klärungen, neun unbelegte Auswahlen und sechs unnötige Aliasabrufe. Sie verfehlte das primäre Kriterium. Direkte Bindung, Rückbezugsregel und Annotation erreichten 132, 156 und 192 von 192 vollständigen Zuständen. In allen Armen blieben zwölf von 156 zweiten Abrufen Fehlabrufe. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-rückbezugsvergleichs)
+Die differenzierende Konfliktprüfung erfüllte das Kriterium mit 204 von 216 vollständigen Zuständen. Die Nachbarsatzregel erreichte 144, die pauschale Sperre 180 und die Annotation 216. Beide Sperren verhinderten alle 48 falschen Klärungen der Nachbarsatzregel. Die differenzierende Prüfung gewann 24 gültige Klärungen gegenüber der pauschalen Sperre und ließ zwölf neu formulierte Berichtigungen offen. Zwölf von 180 zweiten Abrufen führten in jedem Arm zum falschen Anker. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-konfliktvergleichs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Konfliktvergleich ist vorbereitet. 216 Zustände je Arm prüfen ungelösten Widerspruch, ausdrückliche Berichtigung und getrennte Freigaben bei festen Abrufen. Nachbarsatzregel, pauschale Sperre, differenzierende Prüfung und annotiertes Geltungsfeld stehen zur Ausführung bereit. Nächster Schritt sind die zwei seriellen CPU-Läufe, der Vergleich ihrer Standardausgaben und die Reproduktion des Vorgängers. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-konfliktvergleich)
+Kann eine unbekannt formulierte Berichtigung auf die fremde Zeile eine falsche Freigabe bestehen lassen? Im nächsten Kontrast den Berichtigungshinweis und den Wortlaut der zweiten Zeilenangabe getrennt und in beiden Korrekturrichtungen variieren. Die eingefrorene Regel und eine unabhängige Annotation des Bezugs vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

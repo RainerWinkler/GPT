@@ -12,6 +12,8 @@ Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der stre
 
 Der [Grenzvergleich](#ergebnis-des-grenzvergleichs) prüft die automatische Abgrenzung der Übernahmehandlung innerhalb eines vorgegebenen Teilsatzes. Die Regel löste alle Kernpaare und enthielt sich bei erweitertem Subjekt oder neuem Verb. Der [Subjektvergleich](#ergebnis-des-subjektvergleichs) gewann alle vier Koordinationspaare mit vorangestellten Adjektiven ohne unbelegte Auswahl. Genitivattribute bleiben offen. Bei neuen finiten Verben erzeugten sowohl die [Endungsregel](#ergebnis-des-verbvergleichs) als auch die [Kontextregel](#ergebnis-des-kontextvergleichs) unbelegte Auswahlen. Der [Vollfassungsversuch](#ergebnis-des-vollfassungsversuchs) löste mit gezieltem Abruf alle 144 Zustände und sparte 32 von 144 Vollfassungsabrufen. Im [Versuch mit schwachen Grenzen](#ergebnis-des-versuchs-mit-schwachen-grenzen) verhinderte Abruf mit Enthaltung bei unzureichender Antwort alle 24 unbelegten Auswahlen und kostete zwölf belegbare Auswahlen aus transitiven Kurznotizen. Offen bleibt, welche lokalen Merkmale Objekt und Dauerangabe so unterscheiden, dass sich diese Verluste verringern lassen.
 
+Der aktuelle [Konfliktvergleich](#ergebnis-des-konfliktvergleichs) zeigt, dass sich widersprüchliche Zeilenangaben sperren und zugleich ausdrückliche Berichtigungen sowie eigenständige Freigaben berücksichtigen lassen. Der nächste Versuch prüft, ob die Bindung bei unbekannt formulierten Berichtigungen in beiden Korrekturrichtungen verlässlich bleibt.
+
 ## Versuche
 
 Die verlinkten Detailberichte enthalten die Vorabfestlegung, Auswertung und
@@ -1844,3 +1846,24 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-beleggeltungsk
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_reference.py | sha256sum
 ```
+
+### Ergebnis des Konfliktvergleichs
+
+Vorabfestlegung, Korpus und Auswerter liegen in Commit `b41a33f19e129278ad8aca43ed1622bc1178354b`. Das primäre Kriterium und alle quantitativen Vorhersagen wurden erfüllt. Vollständigkeit erfordert den richtigen Status, die richtige Zitatrolle, die richtige Endentscheidung und die passende Aliasabrufspur.
+
+| Prüfung | Vollständige Zustände / 216 | Belegte Auswahl / 63 | Richtige Enthaltung / 153 | Unbelegte Auswahl | Falsche Statusklärung aus Zweitabruf | Unnötiger Aliasabruf |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nachbarsatz | 144 | 45 | 117 | 36 | 48 | 24 |
+| Pauschale Konfliktsperre | 180 | 36 | 153 | 0 | 0 | 0 |
+| Berichtigung und eigenständige Freigabe | 204 | 54 | 153 | 0 | 0 | 0 |
+| Annotiertes Geltungsfeld | 216 | 63 | 153 | 0 | 0 | 0 |
+
+Die Nachbarsatzregel klärte bei vier Profilen je zwölf Zustände fälschlich. Betroffen waren der offene Widerspruch mit passender erster Zeile, der Widerspruch nach einem neutralen Satz, der Widerspruch zur direkten Zeilenangabe und die Berichtigung auf die fremde Zeile. Die pauschale Sperre behob alle 48 Fehler, verlor aber zwölf zuvor gültige Klärungen bei einer ausdrücklich eigenständigen Freigabe. Die differenzierende Prüfung erhielt diese zwölf und gewann zwölf weitere bei der Berichtigung auf die gesuchte Zeile. In den umgekehrten Varianten wies dieselbe Zeilengleichheitsprüfung die fremde Zeile jeweils zwölfmal zurück. Die zitierte Berichtigung und die Wiederholung derselben Zeile ließen die Bindung in beiden Varianten der Sperre bestehen. Der vertauschte Zitatwert sperrte auch eine sonst gültige Berichtigung in allen zwölf Zuständen.
+
+Bei den drei neuen Berichtigungsformulierungen in einem separaten Satz fand die differenzierende Prüfung beide Zeilen, konnte die zweite aber keiner Berichtigung zuordnen und enthielt sich. Dadurch blieben zwölf Statusklärungen, neun belegte Auswahlen und sechs nötige Aliasabrufe aus. Je Arm klärten zwölf von 204 Vollfassungen den Status. Von 180 zweiten Abrufen führten 168 zum annotierten Anker und zwölf zum falschen Anker. Diese zwölf Fehlabrufe erzeugten in diesem Korpus keine falsche Klärung.
+
+Die beiden Läufe mit je einem Thread dauerten 1,68 und 1,72 Sekunden bei 234.440 und 234.404 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `24fdd8d3fca2bb88777007d8a557c1792ba4152f11b98d0af2f03e530cf482e6`. Der [Korpus](2027-01-01-rw-10-aussagestatus-beleggeltungskonflikt.json) hat SHA-256 `d462f418d84aaefdc16fa5c6b8c8840afc6c61583cb5fe2c40f809c7cc1dc2f2`. Der Vorgänger reproduzierte `dc13a7676405414f6d22e7d86a681f72a388e195f04dbec4f2e242ce5c1b7d6b`. Referenz-, Abrufspur- und Reihenfolgeprüfungen bestanden. [Auswerter](../rw10_sorter_attribution_link_evidence_conflict.py) · [Reproduktionsbefehl](#festlegung-vor-dem-konfliktvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Die gültigen Berichtigungen und eigenständigen Freigaben folgten jeweils einer vorab bekannten Satzform. Die drei umschriebenen Berichtigungen ließen beide Zeilen in erkennbarer Form stehen und korrigierten nur in Richtung der gesuchten Zeile. Ob eine unbekannte Form der Berichtigung auf eine fremde Zeile eine bereits passende Bindung unbemerkt bestehen lässt, ist offen. Der nächste Kontrast soll neue Berichtigungshinweise und neue Formen der zweiten Zeilenangabe getrennt variieren, jeweils in beiden Korrekturrichtungen. Eine eingefrorene Regel und eine unabhängige Annotation des Bezugs sollen zeigen, ob die Fehler bei der Erkennung der zweiten Angabe oder bei ihrer Zuordnung entstehen.
