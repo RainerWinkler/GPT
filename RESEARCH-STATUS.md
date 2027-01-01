@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei festem Geltungsfeld lösten die Regel über die ganze Beschreibung, die Satzregel, die Themenannotation und der vorgegebene Sollanker 112, 128, 176 und 208 von 208 Zuständen vollständig. Die Satzregel vermied 32 Fehlabrufe, behielt 16 satzinterne Fehlabrufe mit zwölf unbelegten Auswahlen und verlor alle 16 gültigen satzübergreifenden Abrufe. Sie verfehlte das Erfolgskriterium. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-satzvergleichs)
+Bei festem Geltungsfeld lösten Satzregel, Teilsatzregel, Teilsatzregel mit Rückbezug, annotierte Bindung und Sollanker 120, 120, 144, 168 und 192 von 192 Zuständen vollständig. Die Rückbezugsregel traf beide Wortstellungen in allen 24 Zuständen und vermied die zwölf Fehlabrufe der Satzregel mit neun unbelegten Auswahlen. Zwölf vorher gültige Abrufe beim Relativsatz gingen verloren. Damit verfehlte sie das vorab festgelegte Erfolgskriterium. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-teilsatz--und-rückbezugsvergleichs)
 
-## Laufender Versuch und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Vergleich von Teilsatzbindung und explizitem Rückbezug ist [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-teilsatz-und-rückbezugsvergleich). Thema, Zeilenbezug und mögliche Antezedenten werden getrennt annotiert. Als Nächstes folgen die zwei seriellen CPU-Läufe und die Prüfung des Vorgängers. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Auf neuen Kontrastpaaren prüfen, ob eine eng begrenzte Erkennung von Relativsatzeinschüben die Hauptsatzbindung zurückgewinnt. Thema und Zeilenbezug, die jeweils nur im Einschub stehen, als Gegenfälle annotieren. Die gültigen und mehrdeutigen Rückbezüge, das Geltungsfeld und das Abrufbudget als Kontrollen beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

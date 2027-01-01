@@ -1543,3 +1543,25 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisteilsat
 rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_sentence_scope.py | sha256sum
 ```
+
+### Ergebnis des Teilsatz- und Rückbezugsvergleichs
+
+Vorabfestlegung, Korpus und Auswerter wurden in `d82a58339848d595693607da1b2f6eb4241c9af2` gesichert. Die Rückbezugsregel gewann netto 24 vollständige Zustände gegenüber der Satzregel. Sie traf alle 24 eindeutigen Rückbezüge, vermied alle Fehlabrufe und ließ die mehrdeutigen Rückbezüge in allen zwölf Zuständen korrekt offen. Sie verfehlte das primäre Kriterium, weil sie zwölf vorher gültige Abrufe beim Relativsatz verlor. Die vorab erwarteten Summen traten ein.
+
+| Arm | Vollständige Zustände / 192 | Belegte Auswahl / 72 | Richtige Enthaltung / 120 | Unbelegte Auswahl | Zweite Abrufe (Ziel / anderer oder kein Sollanker) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Satzregel | 120 | 27 | 111 | 9 | 48 (36 / 12) | 30 / 6 |
+| Teilsatzregel | 120 | 18 | 120 | 0 | 24 (24 / 0) | 36 / 0 |
+| Teilsatzregel mit Rückbezug | 144 | 36 | 120 | 0 | 48 (48 / 0) | 24 / 0 |
+| Annotierte Bindung | 168 | 54 | 120 | 0 | 72 (72 / 0) | 12 / 0 |
+| Vorgegebener Sollanker | 192 | 72 | 120 | 0 | 96 (96 / 0) | 0 / 0 |
+
+Die Teilsatzregel ersetzte zwölf Fehlabrufe bei der gleichsatzigen Ablenkung durch richtige Enthaltungen und verlor zwölf klärende Abrufe beim Relativsatz. Die Rückbezugsregel gewann gegenüber der Teilsatzregel in beiden Wortstellungen jeweils zwölf klärende Abrufe. Wenn der Bezug auf eine Nebenangabe zeigte, blieben beide Regeln bei allen zwölf Zuständen offen. In drei Formulierungen pro Profil reichten die vorhandenen Themenwörter und die Suche nach einem gleichlautenden Nomen im vorherigen Satz für die eindeutigen Rückbezüge aus.
+
+Die Handannotation gewann gegenüber der Rückbezugsregel zwölf Zielabrufe bei neuer Umschreibung und zwölf beim Relativsatz. In den zwei Welten mit identisch sichtbaren Verweisen und vertauschtem Sollanker ließen alle vier Auswahlregeln insgesamt 24 Zielabrufe aus. In der sichtgleichen Konfliktwelt war die Enthaltung bei zwölf Zuständen richtig. Je Arm klärten zwölf von 180 Vollfassungen den Status. Die 24 schon lokal oder durch die Vollfassung geklärten Zustände lösten keinen zweiten Abruf aus. Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+Die zwei CPU-Läufe unter Python 3.12.3 dauerten 1,72 s und 1,84 s bei 234.572 und 234.640 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `3e9353889b754dfb184874a5eb6a4d5050e61bbc060e6f0ce330d02cef27f7b3`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-verweisteilsatzbezug.json) lautet `fe50d031b0db22a88a537840a5fe3f85545606bea728d1fe54ba3a4b7105f29b`. Der Vorgänger reproduzierte `219e2bd914974351d54a207fc65ec4fb45953332e773f0b8e77d85cf5b23a10e`. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-teilsatz--und-rückbezugsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+Die 192 Zustände prüfen auch die Weitergabe von Abruffehlern an Status, Aliasabruf und Endentscheidung. Für die Textregel beruht der Vergleich auf drei konstruierten Formulierungen je Profil. Geprüft wurde der exakte Nomenrückbezug im unmittelbar vorherigen Satz. Ob die Regeln auf tatsächlich verfasste Notizen, Flexionswechsel oder anders formulierte Rückbezüge übertragbar sind, bleibt offen. Nächster Schritt ist ein Kontrastversuch zu Relativsätzen. Eine Regel, die Hauptsatzteile über einen erkennbaren Einschub hinweg verbindet, soll die gültige Bindung wiederherstellen und bei einem nur im Einschub vorkommenden Thema oder Zeilenbezug eine falsche Bindung vermeiden.
