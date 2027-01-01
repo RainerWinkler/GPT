@@ -1,0 +1,41 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-beleggeltungskonflikt.json",
+  "forms": {
+    "initial_scope": "Ausschließlich Zeile {row} fällt unter diese Freigabe.",
+    "known_hint": "Berichtigung: ",
+    "known_scope": "Diese Freigabe gilt ausschließlich für Zeile {row}."
+  },
+  "wording": {
+    "faltblattarchiv": {
+      "new_hint": "Richtigstellung der ersten Zeilenangabe: ",
+      "new_scope": "Maßgeblich für diese Freigabe ist ausschließlich Zeile {row}."
+    },
+    "siebdepot": {
+      "new_hint": "Die erste Zeilenangabe wird hiermit ersetzt: ",
+      "new_scope": "Diese Freigabe erstreckt sich allein auf Zeile {row}."
+    },
+    "furniersammlung": {
+      "new_hint": "An die Stelle der zuvor genannten Geltungszeile tritt folgende Angabe: ",
+      "new_scope": "Zeile {row} ist die einzige Zeile im Geltungsbereich dieser Freigabe."
+    }
+  },
+  "directions": {
+    "to_current": {
+      "first": "foreign", "second": "current",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "to_foreign": {
+      "first": "current", "second": "foreign",
+      "reply_row": "foreign", "expected_status": "open"
+    }
+  },
+  "inherited_controls": [
+    "paraphrased_correction", "quoted_correction", "swapped_quote",
+    "independent_foreign", "periods", "full_adopted", "local_pending"
+  ],
+  "separate_note_to_foreign": {
+    "description": "relative",
+    "reply": "{plain} {fronted} {revision_note} {foreign_scope}",
+    "reply_row": "foreign", "expected_status": "open"
+  }
+}

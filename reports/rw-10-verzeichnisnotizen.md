@@ -1867,3 +1867,32 @@ Die beiden Läufe mit je einem Thread dauerten 1,68 und 1,72 Sekunden bei 234.44
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Die gültigen Berichtigungen und eigenständigen Freigaben folgten jeweils einer vorab bekannten Satzform. Die drei umschriebenen Berichtigungen ließen beide Zeilen in erkennbarer Form stehen und korrigierten nur in Richtung der gesuchten Zeile. Ob eine unbekannte Form der Berichtigung auf eine fremde Zeile eine bereits passende Bindung unbemerkt bestehen lässt, ist offen. Der nächste Kontrast soll neue Berichtigungshinweise und neue Formen der zweiten Zeilenangabe getrennt variieren, jeweils in beiden Korrekturrichtungen. Eine eingefrorene Regel und eine unabhängige Annotation des Bezugs sollen zeigen, ob die Fehler bei der Erkennung der zweiten Angabe oder bei ihrer Zuordnung entstehen.
+
+## Übertragbarkeit der Berichtigung auf neue Formulierungen
+
+### Festlegung vor dem Formulierungsvergleich
+
+Wir prüfen, ob eine Berichtigung auf die fremde Zeile eine fälschliche Klärung auslöst, sobald die differenzierende Prüfung aus dem Konfliktvergleich den zweiten Geltungssatz übersieht. Wir erwarten das bereits bei Änderung einer der beiden Komponenten. Umgekehrt soll dieselbe Änderung eine gültige Klärung verhindern, wenn die Berichtigung auf die gesuchte Zeile führt.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegberichtigung.json) kreuzt den bekannten und einen neuen Hinweis vor dem Doppelpunkt mit dem bekannten und einem neuen Wortlaut der zweiten Geltungsangabe. Die Position der Bestandteile bleibt gleich. Die beiden Richtungen tauschen nur die Zeilenkennungen. Drei Archivfamilien liefern je einen neuen Hinweis und eine neue Geltungsform. Zwei Vergleichsprofile setzen den unbekannten Hinweis als eigenen Satz vor die bekannte zweite Geltungsangabe. Die Richtung zur gesuchten Zeile übernimmt dafür das Vorgängerprofil. Die Gegenrichtung ist neu. Aus demselben Korpus übernehmen wir die zitierte Berichtigung, das vertauschte Zitatfeld, den fremden Bezug nach Fehlabruf sowie die Punktfassung, klärende Vollfassung und lokal festgestellte ausstehende Freigabe. Die Sollzeile und der erwartete Status stehen als Annotation im Korpus. Sie folgen aus dem Szenario und der intendierten Bedeutung der Sätze.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_correction.py) ruft die differenzierende Prüfung des Vorgängers unverändert auf und vergleicht sie mit dem annotierten Geltungsfeld. Abrufpfad, Revision, Zitatprüfung und Zeilengleichheit bleiben fest. Die Ausgabe hält den Antworttext und beide ermittelten Felder je Familie und Profil sowie die Spuren der Einzelzustände fest. 16 Profile, drei Familien, zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele ergeben 192 Zustände je Arm. Je Arm erwarten wir 180 Vollfassungsabrufe mit zwölf Klärungen und 156 zweite Abrufe mit 144 Ziel- und zwölf Fehlabrufen.
+
+Das primäre Kriterium für den Nachweis der Schwäche verlangt je mindestens eine falsche Statusklärung bei isoliert geändertem Hinweis und bei isoliert geändertem Geltungssatz, jeweils bei Berichtigung auf die fremde Zeile. Beide ursprünglichen Fassungen und die annotierte Referenz müssen vollständig sein. Erwartet sind in jeder der drei abgewandelten Fassungen je zwölf falsche Klärungen in Richtung der fremden Zeile und je zwölf verlorene gültige Klärungen in Richtung der gesuchten Zeile. Bei separatem Hinweissatz erwarten wir beidseitig Enthaltung, weil beide Zeilen erkannt werden. Insgesamt prognostizieren wir 108 gegenüber 192 vollständige Zustände, 27 gegenüber 63 belegte Auswahlen, 27 gegenüber null unbelegte Auswahlen sowie 18 gegenüber null unnötige Aliasabrufe. Die Zustandszahl gewichtet die drei Formulierungsfamilien und ihre nachgelagerten Varianten, sie zählt keine unabhängigen Sprachbeispiele.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread und Hash-Seeds 0 und 1. Erwartet sind je weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, eine falsche annotierte Referenz, abweichende Abrufspuren oder Wiederholungsausgaben und eine geänderte Prüfsumme des Vorgängers stoppen die Auswertung. Abweichungen von den Vorhersagen werden als Befund berichtet. Der Versuch erfordert kein Training.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-correction.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_correction.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegberichtigung.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_conflict.py | sha256sum
+```
