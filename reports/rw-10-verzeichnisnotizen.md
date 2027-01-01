@@ -2806,3 +2806,24 @@ PYTHONHASHSEED=0 timeout -k 2s 40s .venv/bin/python -Bu \
 printf '88bc8f45bfee84174e767dc679c08faa39c099b88eda27d8bdd39875648e6943  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Revisionsvergleichs
+
+Der Abruf per Revisionskennung erfüllte das vorab festgelegte Kriterium. Er band alle 64 Notizen unter G1 und alle 64 unter G2 richtig. In den gepaarten Fassungen führte der Wechsel der Revisionskennung jeweils zur anderen Zeile. Bei fehlender, unbekannter oder mehrdeutiger Referenz sowie bei unklarer Listengrenze hielt die Regel je 64 Bindungen offen. Die Handannotation und der Revisionsabruf lösten alle 1.536 Folgezustände.
+
+| Arm | Richtige Bindungen / 128 | Richtige Enthaltungen / 256 | Falsche oder unbegründete Bindungen | Vollständige Zustände / 1.536 | Fehlklärungen | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Abruf per Revisionskennung | 128 | 256 | 0 | 1.536 | 0 | 192 / 0 | 0 / 0 |
+| Zusammengeführte Rollen | 0 | 256 | 0 | 1.280 | 0 | 0 / 0 | 128 / 0 |
+| Fester Vorrang für G1 | 64 | 64 | 256 | 896 | 512 | 96 / 384 | 64 / 256 |
+| Handannotation | 128 | 256 | 0 | 1.536 | 0 | 192 / 0 | 0 / 0 |
+
+Der feste Vorrang band alle 64 Fassungen mit G2 an die falsche Zeile. In den drei Szenarien mit fehlender, unbekannter oder mehrdeutiger Referenz band er insgesamt 192 Fassungen unbegründet. Die Listenform war in diesen vier Szenarien vollständig. Die zusammengeführten Rollen führten in allen Szenarien zur Enthaltung und ließen dadurch 192 belegte Endauswahlen aus. Bei unklarer Listengrenze enthielten sich alle Arme.
+
+Der Revisionsabruf prüfte in den beiden gültigen Szenarien jedes der vier Prädikate genau 288-mal im jeweils angegebenen Stand. In den vier offenen Szenarien erfolgte keine Rollenabfrage. Die Suche über beide Stände fragte bei jeder erkennbaren Listenform 288-mal in jedem Stand und je Prädikat. Der feste Vorrang fragte bei denselben Listen stets G1 ab. Je Teillauf und Arm waren 144 von 144 geerbten Kontrollzuständen vollständig. Alle 1.536 Testabrufe pro Arm führten zum vorgesehenen Beleganker. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden.
+
+Vorabfestlegung, Daten und Auswerter liegen in `63a517da54acc1f12ec6438b8e0e5652b4e7d00c`. Die seriellen Läufe unter Python 3.12.3 dauerten 4,96 und 4,89 Sekunden bei 234.804 und 234.748 KiB Spitzen-RSS. Die Ausgaben mit umgekehrter Katalogreihenfolge und verändertem Hash-Startwert waren bytegleich, SHA-256 `1f475f29ce44b1ad5f5683ccb2bb9c09c14ff05f62dcb4a1dfeded0b006f9e12`. Die Revisionsdaten haben SHA-256 `81b01bca2de6adc3f6d6c87518898809ba40e2bf09b2313589b9a5b0c5433613`. Der vorige Glossarvergleich reproduzierte `88bc8f45bfee84174e767dc679c08faa39c099b88eda27d8bdd39875648e6943`. [Daten und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-glossarrevisionen.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_revisions.py) · [Reproduktion](#festlegung-vor-dem-revisionsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund setzt eine fest platzierte Revisionskennung, einen lokalen strukturierten Katalog und eindeutige Rollen im referenzierten Stand voraus. Unter diesen Bedingungen genügt die strukturierte Verknüpfung. Offen bleibt, wie ein System den geltenden Bezug erkennt, wenn zwei Revisionen im Fließtext vorkommen. Ein nächster Versuch kann beide Kennungen an denselben Positionen stehen lassen und paarweise tauschen, welcher Hinweis für die Korrektur und welcher für eine Vergleichsnotiz gilt. Eine einfache Geltungsregel und die Handannotation sind die ersten Referenzen. Zurückgehaltene Formulierungen und Fälle ohne eindeutigen Bezug zeigen, wo sich ein zusätzlicher Lernarm begründen lässt.

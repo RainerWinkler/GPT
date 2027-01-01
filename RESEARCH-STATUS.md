@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei vier neuen Prädikaten löste die Strukturprüfung mit lokalem Glossar 256 belegbare Bindungen, 448 nötige Enthaltungen und alle 2.816 Folgezustände. Dieselbe Regel mit festem Wortschatz enthielt sich immer und ließ dadurch 384 belegbare Endauswahlen aus. Widersprüchliche relevante Rollen blieben offen. Bei unklarer Listengrenze erfolgte kein Glossarabruf. Zwei Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-glossarvergleichs)
+Bei zwei Glossarrevisionen mit vertauschten Prädikatrollen ergab der Abruf per Revisionskennung 128 richtige Bindungen, 256 nötige Enthaltungen und alle 1.536 Folgezustände. Der feste Vorrang für G1 band 256 Fälle falsch oder unbegründet. Die Suche über beide Stände ließ 192 belegte Auswahlen aus. Beide Läufe waren bytegleich, der vorige Glossarvergleich ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-revisionsvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Glossarstand war bisher vorgegeben. Der nächste Vergleich ist vorbereitet. Zwei Glossarrevisionen vertauschen die Rollen derselben Prädikate. Die Prüfung per Revisionskennung tritt gegen Suche über beide Stände, festen Vorrang und Handannotation an. Fehlende, unbekannte und mehrdeutige Referenzen sowie eine unklare Listengrenze dienen als Enthaltungskontrollen. Die beiden seriellen Läufe und die Vorgängerprüfung stehen aus. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-revisionsvergleich)
+Als Nächstes gepaarte Notizen mit denselben zwei Revisionskennungen im Fließtext vorab annotieren. Nur der sprachliche Bezug soll wechseln und damit bestimmen, welche Revision für die Korrektur und welche für eine Vergleichsnotiz gilt. Eine einfache Geltungsregel gegen die Handannotation prüfen und Formulierungen für einen getrennten Transfervergleich zurückhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
