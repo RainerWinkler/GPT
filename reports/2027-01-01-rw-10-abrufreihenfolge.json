@@ -1,0 +1,77 @@
+{
+  "target": ["betriebsfreigabe", 7],
+  "profiles": {
+    "claimed": {
+      "hints": ["p0", "p1"], "direct": "p1", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": null
+    },
+    "verified": {
+      "hints": ["p1", "p2"], "direct": "p1", "cached": {},
+      "claims_complete": true, "attestation": ["betriebsfreigabe", 7]
+    },
+    "old_attestation": {
+      "hints": ["p0", "p1"], "direct": "p1", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": ["betriebsfreigabe", 6]
+    },
+    "foreign_attestation": {
+      "hints": ["p0", "p1"], "direct": "p1", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": ["wartungsfreigabe", 7]
+    },
+    "cached": {
+      "hints": ["p0"], "direct": "p0", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": ["betriebsfreigabe", 7]
+    }
+  },
+  "cases": [
+    {
+      "id": "A1", "profile": "claimed", "archive": {"p0": "support", "p1": "neutral"},
+      "list_available": true, "missing_text": [],
+      "truth": "grant", "expected": "grant", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "A2", "profile": "claimed", "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"},
+      "list_available": true, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "A3", "profile": "claimed", "archive": {"p0": "support", "p1": "neutral", "p2": "neutral"},
+      "list_available": true, "missing_text": [],
+      "truth": "grant", "expected": "open", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "A4", "profile": "claimed", "archive": {"p0": "support", "p1": "neutral", "p2": "neutral"},
+      "list_available": false, "missing_text": [],
+      "truth": "grant", "expected": "open", "reference": ["list"]
+    },
+    {
+      "id": "B1", "profile": "verified", "archive": {"p1": "support", "p2": "support"},
+      "list_available": true, "missing_text": [],
+      "truth": "grant", "expected": "grant", "reference": ["read:p1", "read:p2"]
+    },
+    {
+      "id": "B2", "profile": "verified", "archive": {"p1": "support", "p2": "oppose"},
+      "list_available": true, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["read:p1", "read:p2"]
+    },
+    {
+      "id": "B3", "profile": "verified", "archive": {"p1": "support", "p2": "support"},
+      "list_available": true, "missing_text": ["p2"],
+      "truth": "grant", "expected": "open", "reference": ["read:p1", "read:p2"]
+    },
+    {
+      "id": "C1", "profile": "old_attestation", "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"},
+      "list_available": true, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "C2", "profile": "foreign_attestation", "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"},
+      "list_available": true, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "D1", "profile": "cached", "archive": {"p0": "support"},
+      "list_available": true, "missing_text": [],
+      "truth": "grant", "expected": "grant", "reference": []
+    }
+  ]
+}

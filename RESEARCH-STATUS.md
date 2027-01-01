@@ -8,7 +8,7 @@ RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Mod
 
 ## Offene Frage und nächster Schritt
 
-Offen bleibt, wie eine Strategie mit unvollständigen Quellenangaben umgeht. Als Nächstes eine Handtabelle für lokale Dokumentfälle festlegen, in denen ein direkter Textabruf und eine unabhängige Verzeichnisprüfung um den ersten von höchstens zwei Zugriffen konkurrieren. Bei lückenhaftem Verzeichnis soll ein aktiver Gegenbeleg nur über die Auflistung mit anschließendem Textabruf erreichbar sein. Bei prüfbar vollständigem Verzeichnis soll ein anderer Fall den direkten Abruf begünstigen. Feste Reihenfolge, adaptive Regel und strukturierte Referenz vergleichen. Fehlfreigaben, richtige Enthaltungen und Abrufkosten getrennt messen. [Zweidatumsvergleich](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zweidatumsvergleichs) · [Bisherige Vollständigkeitsprüfung](reports/rw-10-quellenabruf.md)
+Der Vergleich zur Abrufreihenfolge ist vorab festgelegt und steht zur Ausführung bereit. Zehn Handfälle prüfen, wann bei höchstens zwei Zugriffen die unabhängige Auflistung oder der direkte Textabruf zuerst erfolgen sollte. Neben zwei festen Erstwahlen, adaptiver Regel und Handreferenz wird als Negativkontrolle eine bloße Vollständigkeitsbehauptung akzeptiert. Als Nächstes die zwei seriellen CPU-Läufe und die lokalen Regressionstests ausführen und die Zahl belegter Entscheidungen, Enthaltungen, Fehlfreigaben und Zugriffe im Quellenabruf-Bericht sichern. [Handtabelle, Auswerter und Reproduktionsbefehl](reports/rw-10-quellenabruf.md#festlegung-vor-dem-reihenfolgevergleich)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 

@@ -32,3 +32,50 @@ jeweiligen Git-Stand bei Anlage des Einzelberichts.
 | [Klauselindex](archive/rw-10/2026-12-31-rw-10-sortierbahn-klauselindex.md) · [Daten](2026-12-31-rw-10-sortierbahn-klauselindex.json) | Der klauselspezifische Abruf findet unzitierte Gegenstellen. Ein quellweiter Index kostet 64 belegbare Auswahlen durch fremde Klauseln. | 48f0b24 |
 | [Nachabruf](archive/rw-10/2026-12-31-rw-10-sortierbahn-indexnachabruf.md) | Bei vollständigem ID-Verzeichnis steigt die belegte Abdeckung von 64 auf 128 von 192 bei null unbelegten Auswahlen. | b3fd10c |
 | [Gemeinsame Verzeichnislücke](archive/rw-10/2026-12-31-rw-10-sortierbahn-verzeichnisrevision.md) | Aktuelle Revisionsangaben decken gemeinsame Lücken nicht auf. Direkte Auflistung und Nachabruf lösen 384 Fälle ohne unbelegte Endauswahl. | ef0cfe8 |
+
+## Reihenfolge bei zwei Zugriffen
+
+### Festlegung vor dem Reihenfolgevergleich
+
+**Hypothese.** Bei zwei Zugriffen liefert eine adaptive Erstwahl mehr belegte Klärungen als jede der beiden festen Erstwahlen. Bei fehlender unabhängiger Bestätigung muss die direkte Auflistung zuerst erfolgen, damit ein neu sichtbarer Gegenbeleg noch gelesen werden kann. Mit gültiger Bestätigung können zwei Texte direkt geprüft werden. Der frühere Indexvergleich prüfte die gemeinsame Lücke bei verfügbarem Nachabruf. Im [Ein-Abruf-Transfer](rw-10-probenwahl.md#ergebnis-des-abruftransfers) waren die erwartbaren Antworten vorgegeben. Hier ist die Wahl des ersten Zugriffs Gegenstand des Vergleichs.
+
+**Daten und Soll.** Die [Handtabelle](2027-01-01-rw-10-abrufreihenfolge.json) legt zehn synthetische Prüfpfade, die vollständigen Archivbefunde, den innerhalb des Budgets erreichbaren Sollausgang und die Referenzaktionen fest. Alle Fälle betreffen die Betriebsfreigabe in Revision 7. Texte haben vorgegebene Befunde Zustimmung, Gegenbeleg oder neutral. Ein gelesener aktiver Gegenbeleg klärt den Widerspruch zur beantragten Freigabe. Eine belegte Freigabe verlangt mindestens eine Zustimmung und zu jeder aktiven ID einen gelesenen Text ohne Gegenbeleg. Caches gehören zur aktiven Revision. Eine unabhängige Bestätigung gilt für den konkreten Geltungsbereich und die Revision des vorliegenden Verzeichnisses. Die Auflistung liefert unabhängig vom Verzeichnis alle aktiven IDs, wenn sie erreichbar ist. Bekannt sind anfangs nur die IDs aus dem Verzeichnis, darunter ein direkter Textverweis. Eine neue ID kann erst nach Auflistung gelesen werden. Jede Auflistung und jeder Textabruf kostet einen Zugriff, auch bei Ausfall.
+
+| Prüfpfad | Gezielter Kontrast | Referenzpfad | Soll nach zwei Zugriffen |
+| --- | --- | --- | --- |
+| A1 | Vollständigkeit lediglich behauptet, weitere Stelle neutral | Auflisten, p1 lesen | Freigabe |
+| A2 | Dieselbe Eingabe, ungenannter aktiver Gegenbeleg | Auflisten, p2 lesen | Widerspruch |
+| A3 | Dieselben IDs wie A2, neue Stelle neutral, p1 ungelesen | Auflisten, p2 lesen | Enthaltung |
+| A4 | Dieselbe Ablage wie A3, Auflistung fällt aus | Auflisten | Enthaltung |
+| B1 | Bestätigt vollständig, zwei Texte stützen Freigabe | p1 und p2 lesen | Freigabe |
+| B2 | Dieselbe Eingabe, zweiter Text enthält Gegenbeleg | p1 und p2 lesen | Widerspruch |
+| B3 | Dieselbe Ablage wie B1, zweiter Text fällt aus | p1 und p2 lesen | Enthaltung |
+| C1 | Wie A2, Bestätigung bindet alte Revision | Auflisten, p2 lesen | Widerspruch |
+| C2 | Wie A2, Bestätigung bindet anderen Geltungsbereich | Auflisten, p2 lesen | Widerspruch |
+| D1 | Passende Bestätigung, sämtliche Texte bereits gelesen | Kein Zugriff | Freigabe |
+
+**Vergleich.** Der [Auswerter](../rw10_retrieval_order_audit.py) vergleicht feste Erstwahl Text und feste Erstwahl Auflistung mit der adaptiven Regel und der strukturierten Handreferenz. Bei bereits geklärter Lage stoppen alle Arme. Die adaptive Regel liest zuerst den Direktverweis, sofern Geltungsbereich und Revision der Bestätigung passen. Sonst listet sie zuerst auf. Nach einer Auflistung bevorzugen alle Regeln eine neue, zuvor unbekannte ID. Bei bestätigter Abdeckung lesen sie verbleibende bekannte IDs. Nach fehlgeschlagener Auflistung endet der Versuch. Nach einem ungelesenen oder ausgefallenen Text bleibt eine Freigabe offen. Die Handreferenz benutzt nur zulässige Zugriffe und dieselbe Schlussregel. Ihre Pfade sind vorab annotiert und beanspruchen keine global kostenoptimale Werkzeugwahl. Als Negativkontrolle vertraut ein fünfter Arm auf behauptete Vollständigkeit und liest zuerst Text. Bei der Auswertung zählt eine Freigabe trotz passendem Archivbefund als unbelegt, falls unabhängige Abdeckung fehlt. Fehlfreigaben mit einem tatsächlich vorhandenen Gegenbeleg zählen zusätzlich.
+
+**Erfolg und Kosten.** Die Referenz muss in allen zehn Pfaden ihre Handannotation erreichen. Die adaptive Regel soll dieselben Ergebnisse und Abrufe wie die Referenz liefern, strikt mehr belegte Klärungen als beide festen Erstwahlen erzielen und keine unbelegte Freigabe ausgeben. Die folgenden Zahlen sind Vorhersagen. Eine ausgelassene Freigabe kann zugleich als unbelegte Freigabe zählen, wenn nur die Begründung fehlt.
+
+| Arm | Belegte Freigaben | Erkannte Widersprüche | Richtige Enthaltungen | Ausgelassene Freigaben | Übersehene Widersprüche | Unbelegte Freigaben | Davon Fehlfreigaben | Auflistungen | Textabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handreferenz und adaptiv | 3 | 4 | 3 | 0 | 0 | 0 | 0 | 6 | 11 |
+| Text zuerst | 3 | 1 | 3 | 0 | 3 | 0 | 0 | 6 | 12 |
+| Auflistung zuerst | 2 | 3 | 3 | 1 | 1 | 0 | 0 | 9 | 8 |
+| Behauptung akzeptieren | 2 | 1 | 1 | 1 | 3 | 6 | 3 | 0 | 12 |
+
+**Ressourcen und Abbruch.** Zwei serielle Standardbibliotheksläufe ohne Training oder Zufallsdaten. Erwartet je unter einer Sekunde und 32 MiB Spitzen-RSS. Je Lauf höchstens 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, Referenzabweichung oder Zeitlimit unterbrechen den regulären Vergleich. Eine Abweichung der Regelarme wird als Befund geprüft und berichtet. Der zweite Lauf kehrt die Fall- und Archiveintragsreihenfolge um und ändert den Python-Hash-Startwert. Anschließend die [lokalen Regressionstests](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-retrieval-order.XXXXXX)
+trap 'rm -f "$outputs/0.json" "$outputs/1.json"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_order_audit.py > "$outputs/0.json"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_order_audit.py --reverse > "$outputs/1.json"
+cmp "$outputs/0.json" "$outputs/1.json"
+sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-abrufreihenfolge.json
+```
