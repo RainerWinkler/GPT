@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei festen Teilsatzgrenzen lösten gelernte Wortpaare 4/4 Kontrastpaare zur verneinten Übernahme vollständig. Bei ausstehender Freigabe erzeugten sie sechs unbelegte Auswahlen und vier unnötige Aliasabrufe. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-transfervergleichs)
+Der Dreiklassenarm mit eigener Klasse für ausstehende Freigaben erreichte das vorab festgelegte Kriterium. Er löste 3/4 Freigabepaare vollständig, der binäre Arm mit denselben Trainingsbeispielen und die feste Freigabesicherung je 1/4, eingefrorene Wortpaare 0/4. Beide neu trainierten Arme hatten bei Aufschub null unbelegte Auswahlen und null unnötige Aliasabrufe. Der Dreiklassenarm erkannte zwei zusätzliche geltende Übernahmen. Im Fibeldepot blieb eine weitere gültige Übernahme unter dem Schwellenwert. Die zwei CPU-Läufe waren bytegleich, alle 37 Regressionstests bestanden und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-freigabevergleichs)
 
-## Laufende Arbeit und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Vergleich zu ausstehenden Freigaben ist vorab festgelegt. Vier Trainings- und vier Testfamilien paaren geltende und aufgeschobene Freigaben bei gleichem Übernahmewortlaut. Verglichen werden der eingefrorene Wortpaararm, eine feste Freigabesicherung und zwei neu gelernte Arme mit denselben Beispielen für zwei oder drei Klassen. Die Testfamilien bleiben beim Lernen zurückgehalten. Korpus und Auswerter liegen vor. Als Nächstes die zwei seriellen CPU-Läufe ausführen und die Paarergebnisse und Aliasabrufe auswerten. Eine menschliche Entscheidung ist nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-freigabevergleich)
+Kann derselbe Dreiklassenarm eine noch fehlende Freigabe der richtigen Handlung zuordnen? Bei festen Teilsatzgrenzen neue Kontrastpaare mit identischem Wortbestand erstellen. Dieselbe Freigabewendung soll einmal die Zitatübernahme und einmal eine andere Handlung betreffen. Den eingefrorenen Dreiklassenarm, die bisherige Sicherung, eine enge an die Handlung gebundene Regel und die strukturierte Referenz mit beiden Aliaszielen vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Grenzen und Folgefrage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-freigabevergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 

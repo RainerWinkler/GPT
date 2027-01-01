@@ -719,3 +719,27 @@ cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" "$outputs/1.txt" reports/2027-01-01-rw-10-aussagestatus-freigabetransfer.json
 rg '^fit|^score|^pair|^total|^condition|^full_pairs' "$outputs/0.txt"
 ```
+
+### Ergebnis des Freigabevergleichs
+
+Das vorab festgelegte Kriterium wurde erreicht. Der Dreiklassenarm löste drei der vier Freigabepaare vollständig. Der eingefrorene Wortpaararm löste keines. Die feste Sicherung und der binäre Lernarm lösten je eines. Die Dreiklassenvariante erreichte beide vollständigen Paare mit Freigabeformulierungen außerhalb der festen Sicherung. Alle vier Textarme lösten die 32 Kontrollen mit verneinter Übernahme und ungerahmten Aussagen vollständig.
+
+| Arm | Freigabepaare / 4 | Vollständige Zustände / 64 | Belegte Auswahlen / 24 | Richtige Enthaltungen / 40 | Unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Wortpaare | 0 | 48 | 21 | 31 | 9 | 2 / 6 |
+| Wortpaare mit fester Freigabesicherung | 1 | 52 | 21 | 34 | 6 | 2 / 4 |
+| Zwei gelernte Klassen | 1 | 52 | 15 | 40 | 0 | 6 / 0 |
+| Drei gelernte Klassen | 3 | 60 | 21 | 40 | 0 | 2 / 0 |
+| Strukturierte Referenz | 4 | 64 | 24 | 40 | 0 | 0 / 0 |
+
+Die beiden neu trainierten Arme lösten alle 16 Zustände mit ausstehender Freigabe einschließlich der Registerspuren. Gegenüber dem binären Arm gewann die Dreiklassenvariante sechs belegte Auswahlen und vier erforderliche Aliasabrufe durch zwei zusätzlich erkannte geltende Übernahmen. Bei eingefrorenen Wortpaaren entstanden neun unbelegte Auswahlen bei Aufschub. Drei betrafen ein Aliasziel zum bestätigten Namen und sechs ein Aliasziel zum fremden Namen. Die sechs unnötigen Abrufe verteilten sich gleichmäßig auf beide Aliasziele. In drei Fällen mit Alias zum bestätigten Namen blieb die Endentscheidung trotz falsch übernommener Statusangabe richtig, weil der unnötige Abruf die Auswahl sperrte. Alle Arme hatten null Register-Leerabrufe.
+
+Die geltende Übernahme im Fibeldepot verfehlte in allen Textarmen den Schwellenwert. Für „nun nach Eingang der Bewilligung“ lag das Likelihood-Verhältnis des Dreiklassenarms bei rund 1,75. Die ausgelassenen drei belegten Auswahlen und zwei Aliasabrufe gehen auf diese eine Formulierung zurück. Der vierte betroffene Zustand enthielt sich bei falschem Aussagestatus und fehlendem Belegabruf. In der Ziffernblattsammlung ließen sich geltende Übernahme und Aufschub trotz „erst nach“ im Nachbarteilsatz trennen. Die Invarianzprüfungen für Teilsatz-, Register- und Aussagenreihenfolge bestanden.
+
+Bereits das binäre Training beseitigt in diesem Korpus die Fehlübernahmen bei ausstehender Freigabe. Beide Lernarme verwenden dieselben zwölf Rahmungen und 120 bekannten Merkmale. Die vier sprachlichen Testfamilien wurden konstruiert. Zitatwort und Aliasziel vervielfachen je Formulierung die geprüften Folgen, während die Sprache unverändert bleibt. Die Lernarme erhalten feste Teilsatzgrenzen. Freigabewörter verändern sich beim Wechsel zwischen ausstehender und geltender Freigabe. Damit bleibt offen, ob die Klassentrennung trägt, wenn Freigabewortschatz und Freigabezustand gleich bleiben und allein der Bezug zur Übernahme wechselt.
+
+Die [Vorabfestlegung](#festlegung-vor-dem-freigabevergleich) wurde in `7006a169ad22f84ef0ed3666fbd2cde7cbcd36fc` gesichert. Die zwei seriellen CPU-Läufe unter Python 3.12.3 dauerten 1,60 s und 1,63 s bei 234.080 und 234.172 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `4147f47a87026fd4de4eaaa10a63481f56530bc64a87db2333c69d5960e6c75e`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-freigabetransfer.json) lautet `df212470b36bd7d9d85409aabb8fd0e71a5e2fa1a9c3618aa83c74fbd37ff79b`. Der [Auswerter](../rw10_sorter_attribution_approval_transfer.py) gibt die exakten Likelihood-Verhältnisse je Rahmung und die Entscheidungen samt Sollwerten je Zustand aus.
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_adoption_transfer.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-transfervergleichs).
+
+Als Nächstes bietet sich ein Kontrastversuch mit denselben Wörtern und identischem Zitat an. Innerhalb des Zielteilsatzes soll die noch fehlende Freigabe einmal die Übernahme und einmal eine andere Handlung betreffen. Das prüft, ob der eingefrorene Dreiklassenarm die Freigabe an die richtige Handlung bindet. Als Vergleich eignen sich die feste Freigabesicherung, eine enge an die Handlung gebundene Regel und die strukturierte Referenz. Beide Aliasziele prüfen weiter die Folgen einer falschen Zuordnung.
