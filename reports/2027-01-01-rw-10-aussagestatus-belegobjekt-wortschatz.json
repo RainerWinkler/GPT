@@ -1,0 +1,18 @@
+{
+  "families": {
+    "registratur": {
+      "row_first": false,
+      "front": "Berichtigung: Die Registratur verbindet {early} {late} ab morgen Zeile {second}",
+      "change": "mit der {object}",
+      "familiar": "nach dem Abgleich der {other}",
+      "novel": "seit dem Gegenlesen der {other}"
+    },
+    "erfassung": {
+      "row_first": true,
+      "front": "Berichtigung: Die neue Erfassung verknüpft Zeile {second} {early} {late} für den nächsten Lauf",
+      "change": "mit der {object}",
+      "familiar": "nach der Sichtung der {other}",
+      "novel": "seit der Durchsicht der {other}"
+    }
+  }
+}

@@ -12,7 +12,7 @@ Die lokale Wortmenge und der geordnete Kontext banden alle 16 Testpaare und lös
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob der Transfer auf vertrauten Wörtern unmittelbar vor dem Objekt beruht. Als Nächstes neue Testpaare mit ausgetauschten Kopf- und Präpositionswörtern in der beiläufigen Phrase und sprachlich gleich aufgebauten Kontrollen mit vertrauten Wörtern vorab festlegen. Die eingefrorenen lokalen Arme gegen die Objektannotation prüfen. Paarbindungen, Fehlklärungen und Aliasabrufe getrennt nach Wortschatzgruppe zählen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob der Transfer auf vertrauten Wörtern unmittelbar vor dem Objekt beruht. Für den Wortschatzvergleich sind zwei neue Satzrahmen mit gepaarten Varianten, der Auswerter und die Kriterien vorbereitet. Als Nächstes den dokumentierten Vergleich mit zwei Hash-Seeds ausführen und Paarbindungen, Fehlklärungen und Aliasabrufe nach Wortschatzgruppe auswerten. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-wortschatzvergleich). Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

@@ -2206,3 +2206,32 @@ Die globale Wortmenge ließ die Zeilenbindung in allen 384 Kontrastzuständen of
 Aus 32 Kandidatenbeispielen entstanden 25 Likelihood-Verhältnisse für die globale Wortmenge, 16 für die lokale Wortmenge und 25 für den geordneten Kontext. Die zwei seriellen Läufe unter Python 3.12.3 dauerten 2,22 und 2,03 Sekunden bei 235.224 und 235.100 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `475a4010a9c63ac090eb83521091662a234a3f5a879e88157129077115cb603a`. Die Prüfsumme des [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json) blieb `ee8fc79af0161f8bfa6b010124538f41ed031f223b83b4ba333e9ea4896e6d16`. Der Rollentauschvergleich reproduzierte `4db65da4346851ccc98f2138775eef52a94df6318446a5dde6b508674a570a20`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Auswerter](../rw10_sorter_attribution_link_evidence_role_pilot.py) · [Reproduktionsbefehl](#festlegung-vor-dem-lernlauf) · [Testbefehle](#reproduktion-und-grenzen)
 
 Der Transfer bezieht sich auf zwei konstruierte Satzrahmen mit wiederkehrenden Phrasen, in einem zugleich zurückgehaltenen Archiv. Die Position der Objektkandidaten und die Logik für Abruf und Endentscheidung waren vorgegeben. Die 128 Testzustände wiederholen sprachliche Kontraste über unterschiedliche Kennungen, Zitatrollen und Aliasziele. Für den nächsten Versuch vorab neue Kontrastpaare mit ausgetauschten Kopf- und Präpositionswörtern in der beiläufigen Phrase festlegen. Dazu sprachlich gleich aufgebaute Kontrollen mit vertrauten Wörtern aufnehmen und die eingefrorenen lokalen Arme sowie die Objektannotation vergleichen. So lässt sich prüfen, wie stark der Gewinn vom bekannten Wortschatz im Kandidatenfenster abhängt.
+
+## Neuer Wortschatz in der beiläufigen Phrase
+
+### Festlegung vor dem Wortschatzvergleich
+
+Wir prüfen, ob der Transfer der beiden lokalen Lernarme auf vertrauten Wörtern vor dem beiläufig erwähnten Objekt beruht. Die Hypothese sagt weniger vollständige Paarbindungen voraus, wenn Präposition und Kopfwort dieser Phrase gemeinsam durch Wörter außerhalb des Lernvokabulars ersetzt werden. Die Paarung mit vertrauten Wörtern prüft zuerst, ob der Transfer in den neuen Satzrahmen grundsätzlich gelingt.
+
+Im [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json) hat jeder Testrahmen eine vertraute und eine neue Fassung derselben Phrase. Je Rahmen bleiben Artikel, Satzgerüst, Objektpositionen und Zeilenkennungen beim Worttausch gleich. Die geänderte Angabe trägt immer `mit der`. Die beiden Rahmen haben die neue Zeile einmal vor und einmal nach den Kandidaten. Pro Wortschatzgruppe kreuzen wir beide Rahmen, zwei Nähepositionen und zwei Berichtigungsrichtungen. Das ergibt je Gruppe acht Minimalpaare und 64 Entscheidungszustände in der Furniersammlung. Die identischen zwölf Kontrollprofile einschließlich der bisherigen zitierten Berichtigung werden in beiden Gruppen separat geprüft. Die 144 Kontrollzustände pro Laufgruppe gehen nicht in die Modellanpassung ein.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_vocabulary.py) rekonstruiert die 16 Trainingssätze des Vorgängers ausschließlich aus den Entwicklungsarchiven. Er übernimmt Tokenisierung, Fenster, Gewichte, Auswertung und Abruflogik des Vorgängers. Der Vergleich umfasst die lokale Wortmenge, den geordneten Kontext, die Abstandsregel, die Regel für `mit der` und das handannotierte Änderungsobjekt. Der Auswerter prüft die exakt gepaarten Textersetzungen, die Lage des Objekts zur Kennung, die Vokabularzugehörigkeit der Ersatzwörter und die Abrufspuren. Er protokolliert je Sprachform den Anteil bekannter Merkmale und beide Kandidatenwerte. Je Gruppe berichtet er vollständige Paarbindungen, vollständige Zustände, Fehlklärungen, ausgebliebene gültige Klärungen, unbelegte und fehlende Auswahlen sowie fehlende und unnötige Aliasabrufe.
+
+Die Wortschatzhypothese gilt je Lernarm als gestützt, wenn er mit vertrauten Wörtern mindestens sieben von acht Paaren bindet, dabei keine Fehlklärung oder unnötigen Aliasabrufe erzeugt und mit neuen Wörtern mindestens drei Paarbindungen verliert. Bei verfehlter vertrauter Kontrolle bleibt der Effekt für den Arm offen. Als Zusatzbefund berichten wir, ob sich die Lernarme bei unbekannten Wörtern unterscheiden und ob Bindungsverluste zu Enthaltungen oder falschen Entscheidungen führen. Die strukturierte Referenz muss in beiden Gruppen alle 64 Testzustände und alle Paarbindungen lösen. Alle Arme müssen die 144 Kontrollzustände je Gruppe erhalten. Erwartet werden vier vollständige Paare für die Abstandsregel und null für die Regel für `mit der`, jeweils in beiden Gruppen. Abweichungen der Lernarme bleiben als Befund stehen.
+
+Geplant sind zwei serielle CPU-Läufe mit je einem Thread und einer Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Fehlerhafte Korpus-, Referenz-, Kontroll- oder Abrufprüfungen, Abweichungen der beiden eingefrorenen Regeln von den erwarteten Bindungen, unterschiedliche Wiederholungsausgaben, eine veränderte Ausgabe des Vorgängers oder ein Zeitabbruch stoppen die Auswertung. Die Testsuiten verwenden die [dokumentierten Befehle](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-role-vocabulary.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_vocabulary.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json
+rg '^vocabulary /|^criterion_' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_pilot.py | sha256sum
+```
