@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Der beidseitige Kandidatenkontext löste in neuen Satzrahmen mit vertrauten Prädikaten 16/16 Tauschpaare und 128/128 Zustände. Mit ungesehenen Prädikatpaaren löste er 0/16 und enthielt sich durchgehend. Der linke Arm löste in beiden Gruppen 0/16. Nur die beiden gelernten Prädikate direkt rechts vom Objekt hatten im beidseitigen Arm Gewichte ungleich eins. Die enge Prädikatregel und die Handannotation lösten beide Gruppen vollständig. Beide CPU-Läufe waren bytegleich, der Vorgänger wurde reproduziert und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-fenstervergleichs)
+Beim Polaritätstausch mit vertrauten Prädikaten enthielten sich der linke und der beidseitige Kontext in 256/256 Zuständen und lösten 0/32 Paare. Bei beiden Objekten folgte dasselbe vertraute Prädikat. Die lokalen Markierungen `ja` und `nein` waren im Lernen unbekannt. Die enge Polaritätsregel und die Handannotation lösten 32/32 Paare und 256/256 Zustände. Beide CPU-Läufe waren bytegleich, die Positivkontrolle reproduzierte 16/16 vertraute Paare und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-polaritätstauschs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Polaritätstausch mit vertrauten Prädikaten ist vorab festgelegt. In 32 Paaren wechseln nur die lokalen Markierungen `ja` und `nein`. Die eingefrorenen Modelle werden mit einer engen Polaritätsregel und der Handannotation verglichen. Korpus und Auswerter liegen vor. Als Nächstes den begrenzten CPU-Vergleich samt Vorgängerkontrolle ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-polaritätstausch)
+Offen ist, ob der Lerner mit beschrifteten Polaritätsbeispielen überträgt. Als Nächstes dieselben balancierten Entwicklungsnotizen zum Lernen mit Einzelmerkmalen und mit einem gemeinsamen Merkmal aus Prädikat und lokaler Markierung verwenden. Auf den feststehenden Polaritätspaaren gegen die enge Regel und die Handannotation prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

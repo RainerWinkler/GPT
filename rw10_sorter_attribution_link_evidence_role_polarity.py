@@ -97,10 +97,13 @@ def pairs(data, fronts, predicates):
     for (_, (first, second), _), pair in groups.items():
         (split_a, name_a, spec_a, sentence_a, left_a), (split_b, name_b, spec_b, sentence_b, left_b) = pair
         assert {split_a, split_b} == set(TEST_SPLITS.values()) and left_a == left_b
-        assert object_distances(sentence_a.partition(",")[0]) == object_distances(sentence_b.partition(",")[0])
+        front_a, comma_a, tail_a = sentence_a.partition(",")
+        front_b, comma_b, tail_b = sentence_b.partition(",")
+        assert comma_a == comma_b == "," and tail_a == tail_b
+        assert object_distances(front_a) == object_distances(front_b)
         expected = tuple(row_ids[spec["reply_row"]] for spec in (spec_a, spec_b))
         assert set(expected) == {first, second}
-        swaps = Counter((a, b) for a, b in zip(sentence_a.split(), sentence_b.split(), strict=True) if a != b)
+        swaps = Counter((a, b) for a, b in zip(front_a.split(), front_b.split(), strict=True) if a != b)
         assert swaps == {("(ja)", "(nein)"): 2, ("(nein)", "(ja)"): 2}
         yield first, expected, (name_a, name_b), (spec_a, spec_b), (sentence_a, sentence_b)
 

@@ -2536,3 +2536,27 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-po
 rg '^polarity /' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_predicate_transfer.py | sha256sum
 ```
+
+### Abbruch und Korrektur der Textprüfung
+
+Die Vorabfestlegung samt Korpus und Auswerter liegt in `a474cb258b5abea1cbc0df5a6dc84ef05aaa9ba5`. Der erste Lauf brach nach 1,74 Sekunden bei der Prüfung der vier vertauschten Markierungen ab. Der Wortvergleich erfasste das Komma direkt hinter der letzten Markierung als Teil des Wortes. Die korrigierte Prüfung vergleicht die Stücke vor dem Komma und prüft den unveränderten Satzrest separat. Korpus, Modelle, Referenzen und Erfolgskriterien gelten wie vorab festgelegt.
+
+### Ergebnis des Polaritätstauschs
+
+Die Hypothese traf für beide eingefrorenen Positionsarme zu. Beide enthielten sich in sämtlichen Zuständen. Die enge Polaritätsregel und die Handannotation banden beide Seiten aller 32 Paare. Die Abstandsregel wählte stets die frühere Objektphrase. Damit lag sie in jedem Paar auf genau einer Seite falsch. Die Zeilenzähler messen pro Paar zwei Textfassungen, die Zustandszähler je vier Abruf- und Auswahlprofile pro Textfassung.
+
+| Arm | Richtige Paare / 32 | Richtige / falsche Zeilen | Vollständige Zustände / 256 | Offene Bindungen | Falsche / fehlende gültige Klärungen | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linker Kontext, beidseitiger Kontext und Regel für `mit der`, je Arm | 0 | 0 / 0 | 128 | 256 | 0 / 128 | 0 / 0 | 64 / 0 |
+| Abstandsregel | 0 | 32 / 32 | 128 | 0 | 64 / 64 | 48 / 48 | 32 / 32 |
+| Polaritätsregel und Handannotation, je Arm | 32 | 64 / 0 | 256 | 0 | 0 / 0 | 96 / 0 | 0 / 0 |
+
+Die 128 vollständigen Zustände bei durchgehender Enthaltung sind Fälle, in denen der Beleg aus Sicht der angefragten Zeile ohnehin keine Klärung ergeben sollte. Über alle 256 Zustände fehlten bei den sich enthaltenden Armen 96 belegte Auswahlen. Je Teillauf und Arm waren alle 144 Kontrollzustände vollständig. Zwölf von je 196 Vollfassungsabrufen klärten den Status. 160 von je 172 Belegabrufen führten zum Sollanker, darunter alle 64 Testabrufe. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden. Die enge Regel enthielt sich bei den sechs isolierten Kontrollfällen.
+
+In der Positivkontrolle erkannte der beidseitige Arm das Änderungsprädikat direkt rechts vom Objekt. Im neuen Kontrast steht direkt rechts von beiden Objekten dasselbe Prädikat. Je nach Handlungsreihenfolge trägt es für beide Kandidaten Gewicht `17` oder `1/17` bei. Das zweite Prädikat steht ebenfalls im Modellfenster, erhält an dieser Position aber Standardgewicht eins. Die unbekannten Markierungen `ja` und `nein` erhalten ebenfalls Gewicht eins. Der Versuch zeigt daher, dass die eingefrorene Wertung für diese Notation gleich bleibt, obwohl alle vier Wörter im Fenster liegen. Er lässt offen, was dasselbe Modell aus beschrifteten Polaritätsbeispielen lernen kann. Die 32 Paare kombinieren zwei Prädikatfamilien und zwei konstruierte Archivrahmen. Die Regel deckt nur die geprüfte Notation ab.
+
+Die seriellen CPU-Läufe unter Python 3.12.3 dauerten 2,52 und 2,61 Sekunden bei 235.196 und 235.056 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `6f3d769a4b5de5fac0f5c55e2afe8b6a9a2726567a8807b1986ef01463944227`. Der Korpus hat SHA-256 `893f05608c8cac850ead6c984ee3c0fc33d831392238963dbb475e1a566cad07`. Der Fenstervergleich reproduzierte `ccfabaa18bf7e54e0b8dc8cdf5df2ef2f65b735abaa586a37da331091292179e` mit 16 von 16 vertrauten Paaren im beidseitigen Arm. [Notizrahmen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaet.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_polarity.py) · [Reproduktion](#festlegung-vor-dem-polaritätstausch)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Als Nächstes lohnt ein Vergleich mit beschrifteten Polaritätsbeispielen in neuen Entwicklungsrahmen. Beide Handlungs- und Objektreihenfolgen im Lernen gleich häufig verwenden. Mit denselben Trainingssätzen Einzelmerkmale gegen ein gemeinsames Merkmal aus Prädikat und lokaler Markierung vergleichen. Die heutigen Testschablonen, die enge Regel und die Handannotation als feste Referenzen verwenden. Damit lassen sich der Beitrag der Aufsicht und der Beitrag der Merkmalsdarstellung getrennt messen.
