@@ -42,8 +42,12 @@ def dated_clause(text):
 
 
 def role_features(text):
-    clause = DATE.sub(" kalenderwert ", dated_clause(text))
-    words = [word for word in TOKENS.findall(clause) if word != "nicht"]
+    return clause_role_features(dated_clause(text))
+
+
+def clause_role_features(clause):
+    masked = DATE.sub(" kalenderwert ", clause)
+    words = [word for word in TOKENS.findall(masked) if word != "nicht"]
     return sentence_features(" ".join(words)) | {
         ("role_bigram", left, right) for left, right in zip(words, words[1:])
     }

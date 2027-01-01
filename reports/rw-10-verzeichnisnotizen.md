@@ -3346,3 +3346,32 @@ Die Vorabfestlegung samt Daten und Auswerter liegt in `8a4de20199887f64ff9e53d65
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Als Nächstes sollen neue Paare mit zwei datierten Teilsätzen im selben Treffertext prüfen, ob der positive Rollennachweis an den richtigen Datumswert gebunden bleibt. Den Rollenfit und seine Schwelle einfrieren. Nur den einzelnen zu prüfenden Datumswert und seinen Teilsatz an die jeweilige Rollenprüfung geben. Bezugs- und Nebendatum über die Glossarfrist tauschen, die Teilsatzreihenfolge variieren und Kontrollen mit zwei Nebendaten sowie zwei widersprüchlichen gültigen Bezugsdaten vorsehen. So lässt sich prüfen, ob der Gewinn aus dem Einzeldatumsversuch bei konkurrierenden Treffern erhalten bleibt und die vorhandene Konfliktprüfung wie vorgesehen greift.
+
+## Konkurrierende Datumswerte in zwei Teilsätzen
+
+### Festlegung vor dem Zweidatumsvergleich
+
+Wir prüfen, ob der eingefrorene Rollenfit mit lokaler Negationssperre bei zwei Daten den Kalenderwert an den passenden Teilsatz bindet. In gemischten Treffern erwarten wir, dass der Selektor die beiden bisher gelösten Familien weiterhin löst und Nebendaten verwirft. Bei zwei bejahten Bezügen kann die Konfliktprüfung nur dann offenlassen, wenn ihr beide Werte übergeben werden. Ein selektiv erkannter Bezug kann darum trotz korrekter Zuordnung im einzelnen Teilsatz zur Fehlfreigabe führen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_pair.py) bildet aus den vier bisherigen Testfamilien des [Rollenkorpus](2027-01-01-rw-10-glossardatumsrolle.json) je vier Kontraste. Jede Familie wird mit der nächsten Familie im Zyklus Sachstandsblatt, Abgleichsbogen, Sachvermerk, Zwischenstand gepaart. Die Teilsätze bleiben sprachlich unverändert, abgesehen von Großschreibung, Anschluss und der vorgesehenen Verneinung. Der Zyklus liefert für die Konfliktdiagnose auch Paare mit unterschiedlich gut erkannten Bezügen. Die Gruppen sind bejahter Bezug mit Nebendatum, zwei Nebendaten, zwei bejahte widersprüchliche Bezüge sowie bejahter Bezug mit verneintem Gegenbezug. In jeder Gruppe werden beide Daten den Teilsätzen in beiden Zuordnungen zugewiesen und beide Teilsatzreihenfolgen gewählt. So entstehen 16 Treffer je Gruppe. Alle verwenden dieselbe G1-Frage. Die Sollwerte für einen einzelnen Bezug sind M02 oder M03, für zwei Nebendaten M08 und für widersprüchliche Bezüge M09 aus den [strukturierten Profilen](2027-01-01-rw-10-glossardatumsabruf.json) und dem [Metadatenspeicher](2027-01-01-rw-10-glossardatumsspeicher.json). Die Rollen der Vorlagen legen unabhängig vom Selektor fest, welche Kalenderwerte an die Konfliktprüfung gehören.
+
+Die Baseline nimmt den ersten Kalenderwert. Regel und Lernarm zerlegen denselben Rohtext am einzigen Komma, entfernen die einleitende Konjunktion des zweiten Teilsatzes und verlangen genau ein Datum je Teilsatz. Beide verwerfen Kandidaten mit lokalem „nicht“. Die Rollenregel verwendet ihre bisherigen Wortmerkmale. Der Lernarm stellt den Vorgängerfit aus denselben acht Trainings- und sechs Kalibrierungsteilsätzen, Merkmalen, Parametern, Startwerten und 100 AdamW-Schritten wieder her. Die gerundete Schwelle 0,995493412 und zwei angenommene positive Kalibrierungsteilsätze dienen als Reproduktionsprüfung. Weder Testdaten noch die Paarung beeinflussen Fit oder Schwelle. Alle Arme verwenden denselben gezielten Metadatenabruf und dieselbe Kalender- und Konfliktprüfung.
+
+Das Hauptkriterium für die Rollenarme verlangt in jeder Gruppe mit eindeutigem Bezug mindestens zwei vollständig gelöste Familien, mindestens acht exakte Datumsentscheidungen und acht vollständige Folgeprofile. Bei zwei Nebendaten muss die Kandidatenliste stets leer sein. Bei zwei bejahten Bezügen müssen stets beide Werte die Konfliktprüfung erreichen, die dann stets „conflict“ liefern muss. Über alle Gruppen sind null unberechtigte Datumskandidaten, falsche Kalenderwerte, unbelegte Bindungen, Fehlklärungen, unbelegte Endauswahlen und unnötige Aliasabrufe zulässig. Die strukturierte Referenz muss in allen 64 Profilen und deren 16.384 Folgezuständen mit dem Soll übereinstimmen. Jeder Arm muss genau einmal je Profil den vorgesehenen Metadatenanker lesen. Wir berichten Kandidatenfehler, Statusfehler und Endauswahlen getrennt, weil bei Konflikt oder Fristablauf eine offene Endentscheidung allein die Datumsauswahl nicht bestätigt.
+
+Zwei serielle CPU-Läufe mit je einem Rechenthread. Wir erwarten höchstens 90 Sekunden und 512 MiB Spitzen-RSS pro Lauf. Je Lauf gilt ein Zeitlimit von 120 Sekunden mit zwei Sekunden Nachfrist. Korpus-, Referenz- oder Reproduktionsfehler und Zeitabbruch unterbrechen den regulären Vergleich. Im zweiten Lauf ändern sich Datensatzreihenfolge in der strukturierten Referenz, Glossarreihenfolge und Python-Hash-Startwert. Ein verfehltes Erfolgskriterium wird ohne Anpassung an die Testergebnisse berichtet. Anschließend die Sortierbahn- und Wordform-Tests aus [Reproduktion und Grenzen](#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-date-pair.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 120s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_pair.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 120s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_pair.py \
+  --reverse-records > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-glossardatumsrolle.json
+rg '^date_pair_(fit|summary) /' "$outputs/0.txt"
+```
