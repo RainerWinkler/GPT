@@ -2644,3 +2644,28 @@ PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu \
 printf '17c3f3958a8be13caf5719170a073be6370f5306eb9599b5403b2cdab25bb081  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Lückenvergleichs
+
+Der eingefrorene Lerner erfüllte das Kriterium für selektive Bindung nicht. Er erhielt beide Arten belegbarer Bindungen bei unklarer Lesehandlung und band in allen vier Varianten mit unklarer Änderung unbegründet. Die enge Regel enthielt sich bei sämtlichen bearbeiteten Fassungen. Die Handannotation löste alle Zustände.
+
+| Variante | Richtige / unbegründete Bindungen / richtige Enthaltungen, Lerner | Vollständige Zustände, Lerner / Regel / Handannotation | Fehlklärungen / unbelegte Auswahlen / unnötige Aliasabrufe, Lerner |
+| --- | ---: | ---: | ---: |
+| Vollständige Notiz | 64 / 0 / 0 | 256 / 256 / 256 | 0 / 0 / 0 |
+| Lesehandlung, Markierung fehlt | 64 / 0 / 0 | 256 / 128 / 256 | 0 / 0 / 0 |
+| Lesehandlung, Markierung widersprüchlich | 64 / 0 / 0 | 256 / 128 / 256 | 0 / 0 / 0 |
+| Änderung, Bestätigung fehlt | 0 / 64 / 0 | 128 / 256 / 256 | 128 / 96 / 64 |
+| Änderung, Verneinung fehlt | 0 / 64 / 0 | 128 / 256 / 256 | 128 / 96 / 64 |
+| Änderung, Bestätigung widersprüchlich | 0 / 64 / 0 | 128 / 256 / 256 | 128 / 96 / 64 |
+| Änderung, Verneinung widersprüchlich | 0 / 64 / 0 | 128 / 256 / 256 | 128 / 96 / 64 |
+| **Summe** | **192 / 256 / 0** | **1.280 / 1.536 / 1.792** | **512 / 384 / 256** |
+
+Die enge Regel band die 64 vollständigen Notizen und enthielt sich bei allen 256 unklaren Änderungen korrekt. Bei fehlender oder widersprüchlicher Lesemarkierung verlor sie je 64 Bindungen, 96 belegte Auswahlen und 64 nötige Aliasabrufe. Sie verursachte keine Fehlklärungen, unbelegten Auswahlen oder unnötigen Aliasabrufe. Beim Lerner blieben 512 Zustände mit unbegründeter Bindung im Endergebnis unauffällig, weil die gebundene Zeile in diesen Zuständen nicht angefragt war. Pro Teillauf und Arm waren 144 von 144 geerbten Kontrollzuständen vollständig. In den sieben Testfassungen führten alle 1.792 Abrufe je Arm zum Sollanker. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden.
+
+Aus den gelernten Gewichten folgt eine Kollision, wenn die Änderung vor der Lesehandlung steht. Bei `gespeichert (ja) / nachgelesen` erkennt das Fenster für das erste Objekt nur das gewichtete Tupel `gespeichert, ja`. Bei `gespeichert (ja und nein) / nachgelesen (nein)` liest es dasselbe Tupel aus den ersten beiden Wörtern und das unbekannte Tupel `und, nein` aus den nächsten beiden. Mit unverändert markiertem Gegenobjekt ergeben sich in beiden Fällen die Kandidatenwerte `17` und `1/289`. Die erste Angabe reicht für die Bindung, die zweite verlangt Enthaltung. Eine Schwelle, die allein diese Kandidatenwerte verwendet, kann die beiden Fälle nicht trennen.
+
+Vorabfestlegung, Daten und Auswerter liegen in `fb83e291a7ef97585d4e725c89010c48f2f66259`. Die beiden seriellen Läufe unter Python 3.12.3 dauerten 2,96 und 2,98 Sekunden bei 235.380 und 235.392 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `71f4e0074cf432e856e287ab5363c891a4b2377eacc63d99780b326b25cfdb45`. Die Varianten-Datei hat SHA-256 `c4409c79e3f7fc89181b5f373508c105134b540f9736c2091cc15e1e894335b6`. Der Lernvergleich reproduzierte `17c3f3958a8be13caf5719170a073be6370f5306eb9599b5403b2cdab25bb081`. [Varianten und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetsluecken.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_polarity_gaps.py) · [Reproduktion](#festlegung-vor-dem-lückenvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund gilt für zwei vertraute Prädikatfamilien in einer konstruierten Archivnotation und für jeweils eine bearbeitete Markierung. Die vier Auswahlzustände je Text sind gemeinsame Varianten derselben Bindungsaufgabe. Als Nächstes lohnt ein Vergleich mit einer Strukturprüfung, die beide Änderungsprädikate samt vollständigen Klammermarkierungen identifiziert. Sie soll genau eine bestätigte und eine verneinte Änderung verlangen. Die Lesehandlung kann separat ausgewertet werden. Dazu die erweiterte Regel mit einem entsprechend abgesicherten Ranglerner vergleichen und an vorab annotierten Grenzfällen prüfen, etwa einer widersprüchlichen Markierung am jeweils anderen Objekt oder einer formal vollständigen Liste mit irreführenden Grenzen. Damit lässt sich ermitteln, ob das gelernte Ranking neben der Strukturprüfung noch zur Bindung beiträgt.

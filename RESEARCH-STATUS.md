@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Aus je 16 balancierten Entwicklungsnotizen pro Prädikatfamilie lernte der Arm mit gemeinsamen Merkmalen aus Prädikat und Markierung 32/32 Polaritätspaare und 256/256 Zustände in neuen Satzrahmen korrekt zu lösen. Die enge Regel und die Handannotation erreichten dieselben Werte. Der mit denselben Notizen gelernte Einzelwortarm enthielt sich weiterhin in allen 256 Bindungen. Beide CPU-Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-lernvergleichs)
+Der eingefrorene Ranglerner band in allen 128 Notizen mit unklarer Lesemarkierung korrekt. Bei allen 256 unklaren Änderungen band er unbegründet. Das führte zu 512 Fehlklärungen und 384 unbelegten Auswahlen. Die enge Regel enthielt sich bei allen unklaren Änderungen und ließ auch die 128 belegbaren Bindungen bei unklarer Lesemarkierung offen. Eine belegbare und eine mehrdeutige Variante können exakt dieselben Rangwerte erhalten. Zwei Läufe waren bytegleich, der Vorgängerlauf ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-lückenvergleichs)
 
-## Vorbereiteter Lückenvergleich
+## Offene Frage und nächster Schritt
 
-Der nächste Versuch ist mit 448 Textfassungen, Sollreaktionen sowie Zeit- und Abbruchgrenzen vorbereitet. Fehlende und widersprüchliche Markierungen an Lesehandlung und Änderung prüfen, ob der eingefrorene Lerner begründet bindet oder sich enthält. Als Nächstes die zwei seriellen CPU-Läufe ausführen und auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-lückenvergleich)
+Prüfen, ob eine Strukturprüfung für vollständig und komplementär markierte Änderungsprädikate die belegbaren Bindungen erhält und Fehlbindungen verhindert. Die erweiterte Regel gegen den abgesicherten Ranglerner vergleichen, mit neu annotierten Fällen für Markierungen am anderen Objekt und irreführende Listengrenzen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
