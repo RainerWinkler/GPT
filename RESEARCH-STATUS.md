@@ -4,11 +4,11 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Nach Auflistungsausfall belegten Direktabruf und klauselspezifischer Hinweis je fünf Widersprüche in zwölf Fällen. Der Hinweis gewann D4 und verlor D3. Die Handreferenz mit Archivkenntnis belegte zehn Widersprüche. Alle Arme nutzten dieselbe Zahl Zugriffe und gaben null Freigaben aus. [Letzter Befund](reports/rw-10-quellenabruf.md#ergebnis-des-hinweisvergleichs)
+RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Im Registervergleich nach Auflistungsausfall belegten alle vier Regeln je fünf Widersprüche in 20 Durchläufen. Die Handreferenz belegte zehn. Alle Arme verwendeten je 40 Zugriffe und gaben null Freigaben aus. Gegenüber dem Abgleich gleichlautender Einträge unterband die Herkunftsprüfung bei einer Kopie vier Abrufwechsel. Mit beiden Regeln hielten sich Gewinne und Verluste gegenüber Direktabruf die Waage. Beide Läufe waren bytegleich, 37 Tests bestanden und zwei Vorgängerauswerter reproduzierten ihre Ausgaben. [Ergebnis, Daten und Reproduktion](reports/rw-10-quellenabruf.md#ergebnis-des-registervergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Registervergleich ist vorab festgelegt und noch nicht gelaufen. Vier vorhandene, vor der Registervariation annotierte Archivlagen werden mit fünf Registerständen gekreuzt. Je Fall bleiben zwei Zugriffe. Neben dem Direktabruf und der Handreferenz werden Hinweisabruf, Übereinstimmung und Übereinstimmung mit Herkunftsprüfung verglichen. Als Nächstes die zwei festgelegten Läufe ausführen, Zugriffsspuren und Prüfsummen vergleichen und Gewinne und Verluste gegenüber dem Direktabruf auswerten. [Festlegung, Daten und Reproduktionsbefehle](reports/rw-10-quellenabruf.md#festlegung-vor-dem-registervergleich)
+Herkunft war verlässlich vorgegeben. Als Nächstes freie lokale Notizen mit derselben Klausel, Revision und Ziel-ID, aber eigener Prüfung, bloßer Übernahme oder unklarer Herkunft paaren und Herkunft und Abrufpfad handannotieren. Eine enge Textregel auf getrennten Formulierungsfamilien mit der strukturierten Handreferenz vergleichen. Falsche und übersehene Abrufwechsel bei zwei Zugriffen zählen. [Versuchsgrenze und nächster Versuch](reports/rw-10-quellenabruf.md#ergebnis-des-registervergleichs)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 

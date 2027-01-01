@@ -376,3 +376,23 @@ cmp "$outputs/0.json" "$outputs/1.json"
 sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-registerabgleich.json \
   reports/2027-01-01-rw-10-letzter-textabruf.json
 ```
+
+### Ergebnis des Registervergleichs
+
+Alle fünf Arme erreichten die Vorhersage. Jeder Regelarm belegte fünf Widersprüche, die Handreferenz zehn. Die Regeln ließen je fünf erreichbare Widersprüche offen. In allen Armen blieben zusätzlich die fünf Läufe mit Textausfall in D12 offen. Die Regeln enthielten sich je 15-mal, davon zehnmal richtig. Die Handreferenz enthielt sich zehnmal, jeweils richtig. Bei je 20 Auflistungen und 20 Textabrufen gab es in keinem Arm eine Freigabe.
+
+| Arm | Wechsel gegenüber Direktabruf | D4 zusätzlich geklärt | D3 verloren | Wechsel ohne Entscheidungsänderung |
+| --- | ---: | ---: | ---: | ---: |
+| Hinweisabruf | 20 | 5 | 5 | 10 |
+| Abgleich | 8 | 2 | 2 | 4 |
+| Abgleich mit Herkunftsprüfung | 4 | 1 | 1 | 2 |
+
+Die Herkunftsprüfung unterband gegenüber dem Abgleich vier Wechsel im Stand mit kopiertem Eintrag. Sie behielt damit den Widerspruch in D3 und ließ den in D4 offen. Bei altem Eintrag, abweichender Ziel-ID und fehlendem Eintrag entsprachen die Zugriffsspuren beider Abgleicharme dem Direktabruf. Bei passendem Eintrag aus getrenntem Register wechselten beide Regeln zu `p2`. Das half in D4 und kostete D3. Beide Archivlagen zeigen vor dem Abruf denselben Hinweis und denselben Registereintrag. Die erwarteten Kontrollbefunde traten ebenfalls ein. Das Lesen von `p2` lieferte in D11 eine Zustimmung und scheiterte in D12. In beiden Fällen blieb die Entscheidung offen.
+
+Die Herkunftsprüfung kontrolliert bei vorgegebener Herkunft, ob zwei gleichlautende Angaben dieselbe Quelle haben. Getrennte Pflege garantiert allein keine sachlich richtige Zuordnung. Der Registerabgleich lenkte Zugriffe, mit denen bei gleichbleibendem Budget andere Einzelfälle geklärt wurden. Die 20 Durchläufe beruhen auf vier konstruierten Archivlagen. Der symmetrische Tausch misst den Mechanismus. Für eine Schätzung des Nutzens in realen Ablagen fehlen Häufigkeiten und Fehlerabhängigkeiten. Die Herkunft war vor Abruf verfügbar und verlässlich markiert. Herkunftsermittlung aus freiem Text und Kosten ihrer Beschaffung waren nicht Teil des Versuchs.
+
+Beide Läufe zur Vorabfestlegung `00474c9aeeac4a4974ab409d70b91fd589ae8dae` nutzten Python 3.12.3 und dauerten 0,05 und 0,04 Sekunden bei 15.360 und 15.488 KiB Spitzen-RSS. Die vollständigen Ausgaben mit Zugriffsspuren waren bytegleich, SHA-256 `55544b8ae6731580f3fdb828de30ce4322affc9250634f409421ca98534a6b12`. Die Registerdaten haben SHA-256 `2a9f9a3319b481b47ac942c454fad14f62751e9fc435970d3b81807a7da33665`. Die Handtabelle hat weiterhin SHA-256 `07205cb4ffd2b93588cb4078d13f887e0c70adee2797083c6872f305f2fae1ed`. [Festlegung und Reproduktion](#festlegung-vor-dem-registervergleich) · [Registerdaten](2027-01-01-rw-10-registerabgleich.json) · [Handtabelle](2027-01-01-rw-10-letzter-textabruf.json) · [Auswerter](../rw10_retrieval_register_audit.py)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Die Auswerter für Hinweisvergleich und Auflistungsausfall reproduzierten ihre dokumentierten Prüfsummen bei `PYTHONHASHSEED=0`. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Hinweisvergleich](#ergebnis-des-hinweisvergleichs) · [Auflistungsausfall](#ergebnis-des-ausfallvergleichs)
+
+**Nächster Versuch.** Prüfen, ob sich die Herkunft aus lokalen Freitextnotizen zuverlässig genug ableiten lässt, um denselben Abgleich zu steuern. Notizen paaren, die Klausel, Revision, Ziel-ID und genannte Stellen teilen und sich bei eigener Prüfung, bloßer Übernahme oder unklarer Herkunft unterscheiden. Vorab Herkunft und Zugriffspfad annotieren. Die bestehende strukturierte Regel mit Handeingaben als Referenz verwenden und eine enge Textregel auf getrennten Formulierungsfamilien auf falsche Abrufwechsel und übersehene Wechsel prüfen. Einen Lernarm erst bei einer klar benannten Transferlücke begründen.
