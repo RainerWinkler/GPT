@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Offen ist, ob der Hybrid über eine einfache Wortregel hinaus beiträgt und auf neue Umschreibungen überträgt.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Im [Wortregelvergleich](#ergebnis-des-wortregelvergleichs) traf der Lernarm dieselben Entscheidungen wie die Wortregel. Beide verfehlten die Wiedergaben ohne Signalwörter und gaben in drei Konflikten die Auswahl frei.
 
 ## Versuche
 
@@ -396,3 +396,24 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_word_rule.py
 done
 ```
+
+### Ergebnis des Wortregelvergleichs
+
+Versuchsplan, Korpus und Auswerter liegen in der Vorabfestlegung `9905026cc3f4282ec7084a76a4978147c0c7cd94`. Die Fall-, Reihenfolge- und Referenzprüfungen bestanden. Das Kriterium für einen Vorteil des Lernarms wurde verfehlt. Wortregel und Lernarm lieferten in allen 60 Zuständen dieselben Entscheidungen, Rollen und Registerabfragen.
+
+| Arm | Richtige Endauswahlen / 36 | Richtige Enthaltungen / 24 | Ausgelassene Auswahlen | Unbelegte Auswahlen | Falsche Wiedergaben | Richtige Aussagen und Ziele / 60 | Richtige Registerspuren / 60 | Treffer / Leerabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Textregel | 18 | 24 | 18 | 0 | 0 | 24 | 48 | 12 / 0 |
+| Wortregel | 27 | 21 | 9 | 3 | 6 | 42 | 48 | 12 / 0 |
+| Gelernter Rahmen | 27 | 21 | 9 | 3 | 6 | 42 | 48 | 12 / 0 |
+| Strukturierte Referenz | 36 | 24 | 0 | 0 | 0 | 60 | 60 | 24 / 0 |
+
+Die neun Wörter der Wortregel waren `abgeschrieben`, `alte`, `anhang`, `entwurf`, `mustertext`, `verworfenen`, `wiedergabe`, `wiedergegeben` und `zitiert`. Wortregel und Lernarm erkannten in beiden Registerständen dieselben drei Wiedergaben mit Signalwörtern. In den drei zugehörigen geltenden Rahmen lasen sie die Verneinung jeweils ebenfalls als Wiedergabe. Bei aktivem Verweis auf den bestätigten Namen führte das zu drei unbelegten Auswahlen. Bei aktivem Fremdverweis stimmte die Endauswahl in diesen drei Fällen mit dem Soll überein. Beide Arme übersprangen die dafür nötige Registerabfrage. Alle drei übrigen geltenden Rahmen blieben offen. Keiner der Textarme löste eine der sechs geltenden Verneinungen im Fremdverweiszustand mit dem nötigen Registerabruf. Alle zwölf direkten Verneinungen führten in jedem Arm zum richtigen Registerabruf und zur richtigen Endentscheidung.
+
+Die drei Wiedergaben ohne Signalwörter blieben bei beiden Armen offen. Das Modell speichert 57 Wortgewichte. Seine Likelihood-Verhältnisse betrugen für die drei Wiedergaben ohne Signalwort 0,99 bis 2,45. Für geltende Rahmen mit Signalwörtern lagen sie zwischen 4,21 und 276,03. Die Wiedergaben mit Signalwörtern erreichten 14,58 bis 500,20. Ein einziger höherer Schwellenwert könnte auf diesen Beispielen den stärksten Fehlalarm nur auf Kosten schwächer bewerteter korrekter Wiedergaben unterdrücken. Die Schwelle wurde beibehalten.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `cadcb83601613782a52a52e93e102014e82a4c63f62854bd5bdd95d6b6c68639`. Sie dauerten 1,72 s und 1,56 s bei 234.008 und 233.704 KiB Spitzen-RSS. Die SHA-256 des [Testkorpus](2027-01-01-rw-10-aussagestatus-wortregel.json) lautet `94c04db9afa97fed1291a9c1039d345a179a40c16ba31d73918a535319a07f40`. Der [Auswerter](../rw10_sorter_attribution_word_rule.py) gibt je Profil die erkannte und erwartete Rolle, Endauswahl, Registerspur und Modellbewertung aus. Der Reproduktionsbefehl steht in der Vorabfestlegung.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_transfer_pilot.py | sha256sum` die Prüfsumme des [Vorgängerpiloten](#ergebnis-des-lernpiloten).
+
+Die sechs eigens konstruierten Familien prüfen vertraute Wörter in verschiedenen Geltungsbereichen. Ein Zugewinn bei den Wiedergaben war nur in der Gruppe ohne Signalwörter möglich. Die vertrauten Rahmen prüften vor allem Fehlfreigaben. Die 60 Profile beruhen auf 30 Textprofilen in sechs Familien und erlauben keine allgemeine Fehlerrate für Archivtexte. Als nächster Schritt bietet sich ein kleiner Vergleich zur Bindung der Verneinung an den jeweils geltenden Teilsatz an. Dazu vorab neue Kontrastpaare mit gleicher Signalwortmenge und vertauschter Teilsatzfunktion festlegen. Eine Teilsatzregel soll mit vorgegebenen Teilsatzgrenzen zuerst den Beitrag der Zuordnung messen. Danach lässt sich getrennt prüfen, ob der Textarm diese Grenzen und Zuordnungen selbst erschließen kann. Die Kontrolle mit wechselndem aktiven Aliasziel bleibt erhalten.
