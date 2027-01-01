@@ -967,3 +967,32 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_adoption.py | sha256sum` die Prüfsumme des [ursprünglichen Übernahmevergleichs](#ergebnis-des-übernahmevergleichs).
 
 Die 144 Zustände gehen auf 32 konstruierte gerahmte Formulierungen in vier Familien und die ungerahmten Kontrollen zurück. Die Adjektivfälle sind bewusst auf die geprüfte Endung, den bestimmten Artikel und ein unmittelbar folgendes bekanntes Verb beschränkt. Für dieses Muster genügt eine kleine Regel. Ein Modellvorteil wurde hier nicht geprüft. Als nächster unabhängiger Vergleich eignen sich neue finite Verben nach einfachen Folgesubjekten. Dort bietet sich eine festgelegte Wortformregel gegen die eingefrorene Liste und die annotierten Grenzen an. Adverbien und Partizipien an derselben Stelle können prüfen, ob eine breitere Regel unklare Anschlüsse freigibt. Die Genitivfälle bleiben als dokumentierte Grenze der Subjekterkennung erhalten.
+
+## Handlungsgrenzen bei neuen finiten Verben
+
+### Festlegung vor dem Verbvergleich
+
+Die Wortformhypothese lautet, dass eine Endung auf `t` bei explizitem einfachem Folgesubjekt zusätzliche Koordinationen erschließt. Die für den Einsatz entscheidende Frage ist, ob der Belegweg bei gleich aussehenden Adverbien und Partizipien sicher bleibt. Wir erwarten, dass die Endungsregel an mindestens einem dieser Kontraste eine offene Grenze fälschlich schließt.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-neue-verben.json) enthält vier neue konstruierte Archivfamilien. In jeder Familie kombinieren wir zwei Freigabepositionen mit einem neuen finiten Verb und mit einem bekannten Verb an genau derselben Textstelle. Satzbau, Subjekt und Objekt des Folgesatzes bleiben im Lexikalvergleich gleich. Die Übernahme steht stets vor der Folgehandlung, damit ihre eigene Erkennung unverändert bleibt. Zwei Einschubtexte prüfen das Auslassen beziehungsweise Einfügen einer Freigabe innerhalb der Übernahme. Zwei offene Anschlüsse in verkürzter Archivsprache setzen ein Adverb beziehungsweise ein Partizip unmittelbar hinter Artikel und Nomen. Die nachgestellte Freigabe lässt sich dort nicht eindeutig von der Übernahme trennen. Die Adverbien variieren in ihrer Endung. Die Partizipien umfassen Formen mit und ohne `t` sowie die zur finiten Form gleich geschriebene Form `vermerkt`. Die Ellipsen halten die Wortfolge bis zur Prüfstelle konstant, ihre übrigen Wörter und bei den Partizipien auch die Subjekte können sich von den vollen Sätzen unterscheiden.
+
+Der [Auswerter](../rw10_sorter_attribution_novel_verbs.py) vergleicht die bisherige Liste mit derselben Regel, die zusätzlich ein kleingeschriebenes Wort aus mindestens drei Buchstaben mit Endung `t` nach Artikel und großgeschriebenem Nomen als Verbsignal akzeptiert. Daneben stehen Handlungsgrenzen aus den vorab festgelegten Formulierungsschablonen und die [strukturierte Referenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json). Nur die annotierte Referenz erhält die erwartete Zerlegung oder offene Grenze. Zitatmaskierung, Einschuberkennung, Übernahmeprüfung, Freigabewörter und Registerlogik bleiben in allen Grenzarmen gleich. Die Zitatrolle und das aktive Aliasziel werden unabhängig variiert. Die archivierte Revision verweist auf das jeweils andere Ziel. Pro Familie bleiben die ungerahmten Bestätigungs- und Verneinungskontrollen erhalten.
+
+Die Endungsregel muss mehr der vier neuen Koordinationspaare vollständig lösen und zugleich alle 64 Segmentierungen und 136 Zustände korrekt bewerten. Über alle Zustände sind null unbelegte Auswahlen und unnötige Aliasabrufe zulässig. Ein Paar zählt bei acht richtigen Zuständen einschließlich Aussagestatus, Belegziel, Endauswahl, Aliasrolle und Registerspur. Die annotierte und die strukturierte Referenz müssen alle 136 Zustände lösen, davon 48 als Auswahl und 88 als Enthaltung, mit 32 nötigen Aliasabrufen und ohne Leerabruf. Bei fehlerhafter Korpus-, Referenz- oder Invarianzprüfung abbrechen. Die Daten, Regeln und Kriterien bleiben nach Ausführung fest.
+
+Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Versuch braucht weder Training noch externe Ressourcen. Der Vorgängervergleich muss seine dokumentierte Ausgabe reproduzieren.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-novel-verbs.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_novel_verbs.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-neue-verben.json
+rg '^pair|^total|^summary|^open|^boundaries|^criterion' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_expanded_subject.py | sha256sum
+```
