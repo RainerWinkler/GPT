@@ -1,0 +1,87 @@
+{
+  "target": ["betriebsfreigabe", 7],
+  "profiles": {
+    "claimed": {
+      "hints": ["p0", "p1"], "direct": "p1", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": null
+    },
+    "cached_direct": {
+      "hints": ["p0", "p1"], "direct": "p0", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": null
+    },
+    "no_candidate": {
+      "hints": ["p0"], "direct": "p0", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": null
+    },
+    "verified": {
+      "hints": ["p0", "p1"], "direct": "p1", "cached": {"p0": "support"},
+      "claims_complete": true, "attestation": ["betriebsfreigabe", 7]
+    },
+    "cached_conflict": {
+      "hints": ["p0"], "direct": "p0", "cached": {"p0": "oppose"},
+      "claims_complete": true, "attestation": null
+    }
+  },
+  "cases": [
+    {
+      "id": "F1", "profile": "claimed",
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"},
+      "list_available": false, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "F2", "profile": "claimed",
+      "archive": {"p0": "support", "p1": "support", "p2": "neutral"},
+      "list_available": false, "missing_text": [],
+      "truth": "grant", "expected": "open", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "F3", "profile": "claimed",
+      "archive": {"p0": "support", "p1": "neutral", "p2": "neutral"},
+      "list_available": false, "missing_text": [],
+      "truth": "grant", "expected": "open", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "F4", "profile": "claimed",
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"},
+      "list_available": false, "missing_text": ["p1"],
+      "truth": "conflict", "expected": "open", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "F5", "profile": "claimed",
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"},
+      "list_available": false, "missing_text": [],
+      "truth": "conflict", "expected": "open", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "F6", "profile": "no_candidate",
+      "archive": {"p0": "support", "p2": "oppose"},
+      "list_available": false, "missing_text": [],
+      "truth": "conflict", "expected": "open", "reference": ["list"]
+    },
+    {
+      "id": "F7", "profile": "cached_direct",
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"},
+      "list_available": false, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "F8", "profile": "claimed",
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"},
+      "list_available": true, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "F9", "profile": "verified",
+      "archive": {"p0": "support", "p1": "support"},
+      "list_available": false, "missing_text": [],
+      "truth": "grant", "expected": "grant", "reference": ["read:p1"]
+    },
+    {
+      "id": "F10", "profile": "cached_conflict",
+      "archive": {"p0": "oppose", "p2": "support"},
+      "list_available": false, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": []
+    }
+  ]
+}

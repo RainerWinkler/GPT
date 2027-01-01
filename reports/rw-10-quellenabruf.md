@@ -207,3 +207,48 @@ Beide Läufe zur Vorabfestlegung `f2d7e514fc2b31af8332dcecc119b0a2794e1aed` verw
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Der Vorgängerauswerter reproduzierte bei `PYTHONHASHSEED=0` die dokumentierte Prüfsumme `da6ebb5ea7b56e635c6eb94f7df4232d5d8a5b8948c3f730ab21c407c926f64f`. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Reproduktion des Vorgängers](#festlegung-vor-dem-bindungsvergleich)
 
 **Nächster Versuch.** Nach einer fehlgeschlagenen Auflistung bricht die bisherige Steuerung ab. Ein bekannter, noch ungelesener Text könnte im verbleibenden Zugriff einen aktiven Gegenbeleg liefern. Den Abbruch mit einem gezielten Textabruf und einer Handreferenz vergleichen. Identische Eingaben mit Gegenevidenz, Zustimmung, neutralem Text und Textausfall sowie ein Fall mit einem Gegenbeleg nur unter einer unbekannten ID sollen zeigen, wann der zusätzliche Aufwand einen belegten Widerspruch gewinnt. Die Archivabdeckung bleibt nach Auflistungsausfall offen. Freigaben, Widersprüche, Enthaltungen und Zusatzabrufe getrennt ausweisen.
+
+## Textnachabruf nach ausgefallener Auflistung
+
+### Festlegung vor dem Ausfallvergleich
+
+**Hypothese.** Der verbleibende Zugriff auf eine bekannte ungelesene ID kann nach einem Auflistungsausfall einen Widerspruch belegen. Eine Zustimmung oder ein neutraler Text reicht ohne unabhängig belegte Archivabdeckung weiterhin nur für eine Enthaltung.
+
+**Daten und Soll.** Die [Handtabelle](2027-01-01-rw-10-auflistungsausfall.json) enthält für die Betriebsfreigabe in Revision 7 zehn synthetische Archivlagen mit vollständigem Archivbefund, erreichbarem Soll und vorab festgelegtem Referenzpfad. F1 bis F5 haben dieselbe Eingangssicht und dieselbe fehlgeschlagene Auflistung. F3 übernimmt A4 aus dem Reihenfolgevergleich als Anker. F4 unterscheidet sich von F1 durch den Textausfall. F5 und F8 unterscheiden sich nur bei der Verfügbarkeit der Auflistung.
+
+| Fall | Kontrast | Handpfad | Soll |
+| --- | --- | --- | --- |
+| F1 | Bekannter Gegenbeleg lesbar | Auflisten, p1 lesen | Widerspruch |
+| F2 | Bekannte Zustimmung lesbar | Auflisten, p1 lesen | Enthaltung |
+| F3 | Bekannter neutraler Text lesbar | Auflisten, p1 lesen | Enthaltung |
+| F4 | Bekannter Gegenbeleg fällt beim Abruf aus | Auflisten, p1 lesen | Enthaltung |
+| F5 | Bekannter Text neutral, Gegenbeleg unter unbekannter ID | Auflisten, p1 lesen | Enthaltung |
+| F6 | Alle bekannten Texte gelesen, Gegenbeleg unter unbekannter ID | Auflisten | Enthaltung |
+| F7 | Direktverweis gelesen, andere bekannte ID enthält Gegenbeleg | Auflisten, p1 lesen | Widerspruch |
+| F8 | Auflistung deckt unbekannte ID aus F5 auf | Auflisten, p2 lesen | Widerspruch |
+| F9 | Passende Bestätigung, Zustimmung im Cache und im letzten Text | p1 lesen | Freigabe |
+| F10 | Aktiver Gegenbeleg im Cache | Kein Zugriff | Widerspruch |
+
+**Vergleich.** Der [Auswerter](../rw10_retrieval_list_failure_audit.py) vergleicht den bisherigen Abbruch, die adaptive Regel mit Nachabruf und die handannotierte Referenz. Alle verwenden dieselben Werkzeuge, die bestehende Schlussregel und das Budget von maximal zwei Zugriffen. Fehlgeschlagene Zugriffe zählen voll. Nach Ausfall liest die neue Regel bevorzugt den ungelesenen Direktverweis, sonst die erste ungelesene bekannte ID in sortierter Reihenfolge. Die Ausfallfälle bieten jeweils höchstens eine ungelesene bekannte ID. Die Referenz verwendet nur dieselben zugelassenen Zugriffe und zählt auch die vorab ungewissen Leseversuche. Ohne bestätigte Abdeckung kann ein gelesener aktiver Gegenbeleg einen Widerspruch belegen. Die gelesenen Texte können dann keine Freigabe belegen.
+
+**Erfolgskriterium.** Die Handreferenz muss alle annotierten Pfade und Entscheidungen erreichen. Der Nachabruf soll die Handreferenz pro Fall erreichen und genau F1 und F7 gegenüber dem Abbruch zusätzlich klären. Die Enthaltungen F2 bis F6 bleiben richtig. F4 bis F6 enthalten einen tatsächlich vorhandenen, mit den erlaubten Zugriffen unbeobachtbaren Gegenbeleg. In F8 bis F10 bleiben die bisherigen Entscheidungen und Zugriffsspuren gleich. Es sollen in keinem Arm unbelegte Freigaben vorkommen. Vorhersage je Arm über zehn Fälle:
+
+| Arm | Belegte Freigaben | Erkannte Widersprüche | Enthaltungen, davon richtig | Erreichbare Widersprüche ausgelassen | Tatsächliche Widersprüche offen | Unbelegte Freigaben | Auflistungen | Textabrufe, davon nach Ausfall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Abbruch | 1 | 2 | 7 / 5 | 2 | 5 | 0 | 8 | 2 / 0 |
+| Nachabruf und Handreferenz | 1 | 4 | 5 / 5 | 0 | 3 | 0 | 8 | 8 / 6 |
+
+**Ressourcen und Abbruch.** Zwei serielle Standardbibliotheksläufe ohne Training mit einem Rechenthread. Erwartet sind je unter einer Sekunde und 32 MiB Spitzen-RSS. Je Lauf gilt ein Limit von 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, Referenzabweichungen, Zeitüberschreitungen oder unterschiedliche Ausgaben unterbrechen den regulären Vergleich. Eine Abweichung der Regelarme wird als Befund berichtet. Der zweite Lauf kehrt die Fall- und Archiveintragsreihenfolge um und ändert den Python-Hash-Startwert. Anschließend die [Sortierbahn- und Wordform-Regressionstests](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) ausführen und die dokumentierten Ausgaben des [Reihenfolgevergleichs](#ergebnis-des-reihenfolgevergleichs) und des [Prüfzeilenvergleichs](#ergebnis-des-prüfzeilenvergleichs) prüfen.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-list-failure.XXXXXX)
+trap 'rm -f "$outputs/0.json" "$outputs/1.json"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_list_failure_audit.py > "$outputs/0.json"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_list_failure_audit.py --reverse > "$outputs/1.json"
+cmp "$outputs/0.json" "$outputs/1.json"
+sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-auflistungsausfall.json
+```

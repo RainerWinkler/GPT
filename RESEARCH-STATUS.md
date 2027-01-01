@@ -8,7 +8,7 @@ RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Mod
 
 ## Offene Frage und nächster Schritt
 
-Prüfen, wann ein Textnachabruf nach gescheiterter Auflistung einen Widerspruch noch klären kann. Beim bisherigen Abbruch bleibt nach dem ersten Zugriff ein Zugriff frei. Abbruch, Abruf einer bekannten ungelesenen ID und Handreferenz bei gleicher Ausgangslage vergleichen. Die Kontrollen sollen Zustimmung, neutralen Text, Textausfall und einen nur unter unbekannter ID erreichbaren Gegenbeleg umfassen. Gewonnene Widersprüche, Enthaltungen, Zusatzabrufe und unbelegte Freigaben getrennt zählen.
+Der Vergleich nach einem Auflistungsausfall ist vorab festgelegt und der Auswerter liegt vor. Zehn Fälle vergleichen Abbruch, Abruf einer bekannten ungelesenen ID und Handreferenz bei zwei Zugriffen. Zu prüfen sind zwei zusätzlich belegte Widersprüche bei sechs zusätzlichen Textabrufen und null unbelegten Freigaben. Als Nächstes die zwei seriellen Läufe und lokalen Regressionstests ausführen und die gemessenen Befunde hier eintragen. [Hypothese, Handtabelle und Reproduktion](reports/rw-10-quellenabruf.md#festlegung-vor-dem-ausfallvergleich)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 

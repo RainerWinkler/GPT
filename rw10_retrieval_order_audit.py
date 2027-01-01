@@ -75,12 +75,13 @@ def choose(arm, view, inventory, attempted, step):
     return None
 
 
-def run(arm, view, perform, reference_actions=()):
+def run(arm, view, perform, reference_actions=(), *, recover_list_failure=False):
     certified = view.verified
     complete = certified or (arm == "trust_claim" and view.claims_complete)
     inventory = view.hints if complete else None
     readings = dict(view.cached)
     attempted = set(readings)
+    list_failed = False
     for step in range(BUDGET + 1):
         if "oppose" in readings.values():
             return "conflict", True
@@ -90,6 +91,9 @@ def run(arm, view, perform, reference_actions=()):
             break
         if arm == "reference":
             action = reference_actions[step] if step < len(reference_actions) else None
+        elif list_failed:
+            # Use known IDs for the next lookup without certifying coverage.
+            action = choose(arm, view, view.hints, attempted, step)
         else:
             action = choose(arm, view, inventory, attempted, step)
         if action is None:
@@ -97,7 +101,10 @@ def run(arm, view, perform, reference_actions=()):
         reply = perform(action)
         if action == "list":
             if reply is None:
-                break
+                if not recover_list_failure:
+                    break
+                list_failed = True
+                continue
             inventory = frozenset(reply)
             certified = True
         else:
