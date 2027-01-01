@@ -44,7 +44,6 @@ def action_input(target, action_index):
         return target
     assert len(actions) == 2
     action = actions[action_index]
-    assert QUOTE_SPAN.search(action) and not QUOTE_SPAN.search(actions[1 - action_index])
     return action if action_index == 0 else TARGET_PREFIX + action
 
 

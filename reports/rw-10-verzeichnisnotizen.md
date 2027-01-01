@@ -828,3 +828,7 @@ cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-handlungseingabe.json
 rg '^fit|^score|^family|^total|^condition|^full_pairs' "$outputs/0.txt"
 ```
+
+### Abbruch beim ersten Start
+
+Der erste Lauf der Vorabfestlegung `230d6502e9a0a55e87c22200cd2f7751a7ebcffc` brach nach 1,80 s bei der Erzeugung der ersten unbedingten Kontrolle ab. Die Projektion suchte im Formatstring mit `{quote}` bereits nach einem fertigen Zitat. Die Prüfung erfolgt bei der Tokenisierung der gerenderten Eingaben. Sie verlangt je genau ein Zitat im ganzen Zielteilsatz und in der projizierten Handlung. Der erste Lauf lieferte keine Testwerte. Mit dieser Korrektur werden beide Läufe ausgeführt. Korpus, Eingabetransformation und Kriterien bleiben wie vorab festgelegt.

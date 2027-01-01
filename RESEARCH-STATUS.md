@@ -12,7 +12,7 @@ Bei gleichen Wörtern und wechselndem Bezug der Freigabe löste die handlungsgeb
 
 ## Laufender Vergleich und nächster Schritt
 
-Der Vergleich des ganzen Zielteilsatzes mit der handannotierten Übernahmehandlung ist auf vier neuen Familien vorab festgelegt. Eine unbedingte Übernahme ohne zweite Handlung prüft, ob das Modell die Formulierung allein erkennt. Schwellenwert und Registerbedingungen bleiben konstant. Nächster Schritt ist die Ausführung der zwei seriellen CPU-Läufe und die Auswertung der Unterschiede je Familie. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-eingabevergleich)
+Der Vergleich des ganzen Zielteilsatzes mit der handannotierten Übernahmehandlung ist auf vier neuen Familien vorab festgelegt. Der erste Start brach vor den Testwerten ab, weil eine Prüfung bereits im Formatstring ein fertiges Zitat erwartete. Die gerenderten Eingaben werden bei der Tokenisierung geprüft. Nächster Schritt sind zwei serielle CPU-Läufe und die Auswertung je Familie. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-eingabevergleich)
 
 ## Fortgeschriebene Forschungsberichte
 
