@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Wird der Faktor für `mit` im Kandidatenwert neutralisiert, bleiben mit vertrautem Wortschatz alle acht Paare je Modell korrekt gebunden. Mit neuem Wortschatz sinkt die lokale Wortmenge von acht auf sechs und der geordnete Kontext auf vier Paarbindungen. Gleichstände lassen 16 beziehungsweise 32 Belegbindungen offen. Falsche Klärungen und unnötige Aliasabrufe bleiben aus. Beide Läufe waren bytegleich. Die Vollfassungs- und Belegabrufe sowie die 144 Kontrollzustände je Gruppe blieben erhalten. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-mit-neutralisiertem-merkmal)
+Bei zwei tatsächlichen Paraphrasen ohne `mit` lösen beide Modelle mit vertrauter Erwähnung acht von acht Paaren. Bei neuem Wortschatz löst die lokale Wortmenge acht, der geordnete Kontext vier. Dessen vier Gleichstände betreffen beide Nähepositionen der Registratur und lassen 32 Belegbindungen offen. Falsche Klärungen und unnötige Aliasabrufe bleiben bei beiden Modellen aus. Die Handannotation löst alle Gruppen vollständig. Beide CPU-Läufe waren bytegleich. Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-paraphrasenvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob beide eingefrorenen Modelle die Änderungsrolle in tatsächlich umformulierten Belegantworten erkennen. Zwei Paraphrasen ohne `mit` sind mit beiden Nähepositionen und Wortschatzgruppen vorab festgelegt. Zwei serielle Läufe ausführen, Objektbindungen und Enthaltungen gegen die Handannotation prüfen und den Ausgang dokumentieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-paraphrasenvergleich)
+Offen ist, ob die lokale Wortmenge in der Registratur von Satzdetails abhängt, die keine Änderungsrolle ausdrücken. Als Nächstes paarweise Varianten festlegen, die den Subjektartikel oder die Maske des vorher erwähnten Objekts aus dem Vierwortfenster entfernen. Beide Nähepositionen und Wortschatzgruppen, die Handannotation und den Erfassungssatz mit `für die` als Kontrolle erhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

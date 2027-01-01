@@ -2336,3 +2336,24 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-{p
 rg '^vocabulary /|^criterion /' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_without_mit.py | sha256sum
 ```
+
+### Ergebnis des Paraphrasenvergleichs
+
+Plan, Korpus und Auswerter lagen vor der Ausführung in `7192426f1a72fa72f5988f0f3ddaa780730a3f3b`. Beide Modelle lösten in den Originalgruppen und in der Paraphrasengruppe mit vertrautem Wortschatz alle acht Paare. Bei neuem Wortschatz erfüllte nur die lokale Wortmenge das Transferkriterium. Der geordnete Kontext verlor vier Paare und stützt damit für diesen Arm die vorab formulierte Verlusthypothese. Für die lokale Wortmenge fand sich der vorhergesagte Verlust von mindestens zwei Paaren nicht.
+
+| Arm in der Paraphrase | Wortschatz der Erwähnung | Richtige Paare / 8 | Vollständige Zustände / 64 | Offene Bindungen | Falsche Klärungen | Fehlende gültige Klärungen | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lokale Wortmenge | Vertraut und neu, je Gruppe | 8 | 64 | 0 | 0 | 0 | 24 / 0 | 0 / 0 |
+| Geordneter Kontext | Vertraut | 8 | 64 | 0 | 0 | 0 | 24 / 0 | 0 / 0 |
+| Geordneter Kontext | Neu | 4 | 48 | 32 | 0 | 16 | 12 / 0 | 8 / 0 |
+| Abstandsregel | Vertraut und neu, je Gruppe | 4 | 32 | 0 | 16 | 16 | 12 / 12 | 8 / 8 |
+| Regel für `mit der` | Vertraut und neu, je Gruppe | 0 | 32 | 64 | 0 | 32 | 0 / 0 | 16 / 0 |
+| Handannotation | Vertraut und neu, je Gruppe | 8 | 64 | 0 | 0 | 0 | 24 / 0 | 0 / 0 |
+
+Die vier verlorenen Paare betreffen die Registratur bei beiden Nähepositionen und beiden Korrekturrichtungen. Dort erkannte der geordnete Kontext mit neuem Wortschatz bei beiden Objekten als einziges bekanntes Merkmal das unmittelbar vorangestellte `der`. Beide Kandidaten erhielten jeweils `1157/1411`. Die lokale Wortmenge hatte für das geänderte Objekt in diesem Satzrahmen ein zusätzliches positives Merkmal, je nach Reihe den Subjektartikel `die` oder die Maske des vorher erwähnten Objekts. Der Quotient aus Änderungs- und Erwähnungswert betrug `50/9` bei näherer Erwähnung und `50/27` bei näherer Änderung. In der Erfassung reichte der aus der Entwicklung bekannte Anschluss `für die` in beiden Armen. Gegenüber der früheren Ablation gewann die lokale Wortmenge bei neuem Wortschatz zwei Paarbindungen. Der geordnete Kontext löste weiterhin vier Paare. Er band jetzt beide Lagen der Erfassung und enthielt sich bei beiden Lagen der Registratur. Die Übereinstimmung der Gesamtzahl verdeckt den Wechsel der gelösten Lagen.
+
+Je Gruppe und Arm waren alle 144 Kontrollzustände vollständig, zwölf von 196 Vollfassungsabrufen klärten den Status und 160 von 172 Belegabrufen führten zum Sollanker, darunter alle 64 Testabrufe. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden. Die zwei seriellen Läufe unter Python 3.12.3 dauerten 2,31 und 2,29 Sekunden bei 234.524 und 234.720 KiB Spitzen-RSS. Die Ausgaben waren bytegleich, SHA-256 `35f95b67e8051a4f36023f2e7ada3bf88882b8aa2613de63ca5b2e3efcbb1c77`. Der [Paraphrasenkorpus](2027-01-01-rw-10-aussagestatus-belegobjekt-paraphrasen.json) hat SHA-256 `ea41e4bc0b0fdeeddefb7f4cfe3ee05f788652a58468a9434c3db75b6f5ecb15`. Der Wortschatzkorpus reproduzierte `ea7e7dec4236ed00c44025ef072e91eb12d80d4bb149380e31b9ca9c64e938e4`, der vorherige Ablationsvergleich `809b23bbe08a6d416f5c7ac74e04f6a444bfa11a46fef594995ce23f04c787c1`. [Auswerter](../rw10_sorter_attribution_link_evidence_role_paraphrases.py) · [Reproduktion](#festlegung-vor-dem-paraphrasenvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Die Ergebnisse gelten für zwei konstruierte Paraphrasen in einem zurückgehaltenen Archiv. Die vielen Zustände wiederholen diese Sprachformen über Kennungen, Zitatrollen und Aliasziele. Der Modellvorsprung der lokalen Wortmenge in der Registratur kann an zwei Merkmalen hängen, die selbst keine Änderung ausdrücken. Als Nächstes sollen paarweise natürliche, bedeutungserhaltende Varianten den Subjektartikel beziehungsweise die vorherige Objektmaske aus dem Vierwortfenster entfernen. Beide Wortschatzgruppen, beide Nähepositionen, die Handannotation und die Erfassung mit `für die` als Kontrolle erhalten. So lässt sich unterscheiden, ob die erfolgreiche Bindung auf der Änderungsformulierung oder auf sprachlichem Begleitkontext beruht.
