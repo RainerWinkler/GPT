@@ -2062,3 +2062,34 @@ Die Läufe mit je einem Thread dauerten 1,74 und 1,84 Sekunden bei 234.744 und 2
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
 
 Die zwei Testrahmen zeigen, wie stark die Position der Erwähnung das Ergebnis bei unveränderter grammatischer Rolle beeinflusst. Das beiläufige Objekt steht in allen neuen Kontrasten nach `mit der`. Die drei Archivfamilien ändern die Kennungen und die späteren Entscheidungspfade. Offen bleibt, wie gut sich die Rolle bei neuen Konstruktionen aus dem Satz ableiten lässt. Als Nächstes eine einfache Regel für die grammatische Zuordnung am Entwicklungsrahmen festlegen und an getrennten Rahmen prüfen, in denen auch das geänderte Objekt in einer Präpositionalgruppe steht. Distanzregel und annotiertes Objekt bleiben als Vergleich erhalten.
+
+## Zuordnung bei zwei Präpositionalgruppen
+
+### Festlegung vor dem Rollenvergleich
+
+Eine aus dem Entwicklungsrahmen abgeleitete Regel soll eine Nachbarangabe anhand von `mit der` als beiläufig erkennen. Wir erwarten, dass damit auch ein geändertes Objekt in einer Präpositionalgruppe erkannt wird, solange der bekannte Hinweis auf die beiläufige Erwähnung stehen bleibt. Bei unbekanntem Hinweis erwarten wir eine fehlende Bindung mit konservativer Enthaltung.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegobjektrolle.json) ergänzt zum bekannten Entwicklungsrahmen zwei neue Satzrahmen. Das geänderte Objekt steht nach `bei der` oder `für die`. In beiden Rahmen kreuzen wir unabhängig den Abstand zur neuen Zeile mit der Formulierung der beiläufigen Erwähnung, `im Abgleich mit der` bzw. `nach einem Hinweis zur`. Je Nähepaar bleibt der Wortbestand gleich. Je Rollenpaar werden nur Freigabe und Registerangabe vertauscht. Je Austausch des Hinweises bleiben Verb, Objektpositionen und Kennungsfolge gleich. Beide Korrekturrichtungen, drei Archivfamilien und zwei Nähepositionen ergeben zwölf Entwicklungspaare und 48 Testpaare. Die zwölf Kontrollprofile stammen aus dem Abstandsvergleich, wobei die Zitatkontrolle einen neuen Testrahmen zitiert. Die drei Familien variieren die Kennungen und die späteren Entscheidungspfade. Im Test gibt es 16 Kombinationen aus Rahmen, Nähe, Hinweis und Richtung.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role.py) vergleicht die eingefrorene Abstandsregel, die Rollenregel und das annotierte Änderungsobjekt. Die Rollenregel entfernt im ersten Teilsatz aus mehreren Objektkandidaten die von `mit der` eingeleiteten Erwähnungen. Bleibt genau eine übrig, entscheidet deren Objektart über die Berichtigung. Andernfalls lässt sie die Bindung offen. Bei weniger als zwei Vorkommen gilt die bisherige Wortprüfung, wie beim Rückfall der Abstandsregel. Die Regel erhält weder Satzrahmen noch Nähe oder Sollwerte. Kennungserkennung, Abruf, Zitatprüfung und Aliaslogik sind gemeinsam. Sollzeile und Sollstatus stammen aus den vorgegebenen Berichtigungsszenarien in den [Richtungsannotationen](2027-01-01-rw-10-aussagestatus-beleggeltungsobjekt.json).
+
+Das primäre Kriterium verlangt im Test mit bekanntem Hinweis in jeder Näheposition alle 96 Zustände und beide Sollzeilen aller zwölf Paare, vollständige Kontrollen sowie insgesamt null falsche Klärungen, unbelegte Auswahlen oder unnötige Aliasabrufe durch die Rollenregel. Transfer auf unbekannte Hinweise verlangt dieselben vollständigen Lösungen auch in den beiden Testlagen mit neuer Erwähnungsform. Erwartet sind für die Rollenregel 96 von 96 je Testlage mit bekanntem Hinweis und 48 von 96 je Testlage mit neuem Hinweis. In beiden neuen Lagen erwarten wir bei allen Zuständen eine fehlende Zeilenbindung. Die Hälfte der Zustände soll am Ende aufgrund korrekter Enthaltung vollständig sein. Bei der Abstandsregel erwarten wir je 96 von 96 mit näherem Änderungsobjekt und null von 96 mit näherer Erwähnung. Insgesamt erwarten wir für Abstandsregel, Rollenregel und Annotation 384, 528 und 624 vollständige Zustände, 144, 162 und 234 belegte Auswahlen sowie 120, null und null falsche Klärungen. Die vier Zustände für Zitatrolle und Aliasziel pro Sprachbeispiel zählen als Entscheidungspfade.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, Hash-Seeds 0 und 1 und einer Zeitgrenze von jeweils 30 Sekunden mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Pro Arm erwarten wir 612 Vollfassungsabrufe mit zwölf Klärungen sowie 588 zweite Abrufe mit 576 Ziel- und zwölf Fehlabrufen. Korpusfehler, unvollständige Referenz, abweichende Abrufspuren oder Wiederholungsausgaben oder veränderte Prüfsummen der beiden Vorgänger stoppen die Auswertung. Abweichungen von den Vorhersagen werden als Befund berichtet. Der Versuch erfordert kein Training.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-role.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjektrolle.json
+rg '^total|^split|^pairs|^criterion|^predictions' "$outputs/0.txt"
+for arm in distance object; do
+  PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu "rw10_sorter_attribution_link_evidence_${arm}.py" | sha256sum
+done
+```

@@ -1,0 +1,20 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-beleggeltungsobjekt.json",
+  "development_corpus": "2027-01-01-rw-10-aussagestatus-belegobjektabstand.json",
+  "adjuncts": {
+    "known": "im Abgleich mit der {other}",
+    "unseen": "nach einem Hinweis zur {other}"
+  },
+  "frames": {
+    "bei": {
+      "change_near": "Berichtigung: Der Bezug wechselt {mention} bei der {object} für den nächsten Lauf auf Zeile {second}",
+      "mention_near": "Berichtigung: Für den nächsten Lauf wechselt der Bezug bei der {object} {mention} auf Zeile {second}"
+    },
+    "fuer": {
+      "change_near": "Berichtigung: Auf Zeile {second} wird für die {object} der Bezug {mention} neu festgelegt",
+      "mention_near": "Berichtigung: Auf Zeile {second} wird {mention} der Bezug für die {object} neu festgelegt"
+    }
+  },
+  "tail": ", beim unveränderten Eintrag bleibt Zeile {first} vermerkt.",
+  "quoted_frame": "bei_known_mention_near"
+}

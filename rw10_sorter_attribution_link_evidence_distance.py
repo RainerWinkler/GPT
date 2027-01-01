@@ -72,7 +72,7 @@ def checks(expected_row):
     }
 
 
-def check_contrasts(source, pairs, bodies, objects, row_ids, fields):
+def check_contrasts(source, pairs, bodies, objects, row_ids, fields, *, arms=ARMS):
     word_bags, paired = {}, Counter()
     for split, (first, second), names, profiles in pairs:
         pair_bodies = [bodies[name] for name in names]
@@ -92,7 +92,7 @@ def check_contrasts(source, pairs, bodies, objects, row_ids, fields):
             assert change_is_nearer == split.endswith("change_near")
             print(f"distance / {source} / {name}: {distances}")
         expected = tuple(row_ids[spec["reply_row"]] for spec in profiles.values())
-        for arm, actual in zip(ARMS, zip(*(fields[name] for name in names))):
+        for arm, actual in zip(arms, zip(*(fields[name] for name in names))):
             paired[arm, split, "both"] += actual == expected
             paired[arm, split, "rows"] += sum(row == goal for row, goal in zip(actual, expected))
     assert 2 * len(word_bags) == len(pairs)
@@ -186,8 +186,7 @@ def summarize(totals, by_profile, paired, splits):
     print(f"predictions_met={predictions}")
 
 
-def main():
-    data = load(CORPUS)
+def run_comparison(data, audit):
     assert CORPUS.with_name(data["base_corpus"]) == OBJECT_CORPUS
     previous, guard, conflict, reference, row_data = map(
         load, (OBJECT_CORPUS, GUARD_CORPUS, CONFLICT_CORPUS, REFERENCE_CORPUS, ROW_CORPUS))
@@ -213,9 +212,13 @@ def main():
             first=row_ids["current"], second=row_ids["foreign"])
         wording = {**reference["forms"], **reference["wording"][source],
                    **conflict["forms"], **conflict["wording"][source], "quoted_change": quote}
-        audit_document(doc, data, controls, wording, row_ids, base, followup, descriptions,
-                       quoted_words, totals, by_profile, paired, splits)
-    summarize(totals, by_profile, paired, splits)
+        audit(doc, data, controls, wording, row_ids, base, followup, descriptions,
+              quoted_words, totals, by_profile, paired, splits)
+    return totals, by_profile, paired, splits
+
+
+def main():
+    summarize(*run_comparison(load(CORPUS), audit_document))
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ Die Abstandsregel löste 96 von 96 Testzuständen mit näherem Änderungsobjekt 
 
 ## Offene Frage und nächster Schritt
 
-Trägt eine einfache Regel für die grammatische Zuordnung über neue Satzrahmen hinweg? Als Nächstes eine solche Regel am Entwicklungsrahmen festlegen und an neuen Rahmen prüfen, in denen auch das geänderte Objekt in einer Präpositionalgruppe steht. Mit Abstandsregel und Objektannotation vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Rollenvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-rollenvergleich) ist vorab festgelegt. Zwei neue Satzrahmen kreuzen den Abstand des geänderten Objekts mit bekannter und unbekannter Formulierung der beiläufigen Erwähnung. Nächster Schritt ist der serielle Lauf mit Abstandsregel, Rollenregel und Objektannotation einschließlich Vorgänger- und Reproduktionsprüfung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

@@ -39,7 +39,10 @@ def object_scope(row, following, *, changes_release):
         new_rows, old_rows = ROW_TOKEN.findall(front), ROW_TOKEN.findall(back)
         if (sentence.startswith(CORRECTION) and comma and len(new_rows) == len(old_rows) == 1
                 and new_rows != old_rows):
-            if changes_release(front):
+            change = changes_release(front)
+            if change is None:
+                return None
+            if change:
                 scopes.append(f"{CORRECTION}Diese Freigabe gilt ausschließlich für Zeile {new_rows[0]}")
         else:
             scopes.append(sentence)
@@ -47,7 +50,7 @@ def object_scope(row, following, *, changes_release):
 
 
 def word_scope(row, following):
-    return object_scope(row, following, changes_release=RELEASE.search)
+    return object_scope(row, following, changes_release=lambda front: bool(RELEASE.search(front)))
 
 
 def annotated_scope(scope_object):
