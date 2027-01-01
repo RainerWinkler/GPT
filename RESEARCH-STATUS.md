@@ -12,7 +12,7 @@ Eine Sperre bei einer weiteren Zeilenkennung im unzugeordneten Folgesatz verhind
 
 ## Offene Frage und nächster Schritt
 
-Kann ein System erkennen, was berichtigt wird, wenn beide Sätze denselben Berichtigungshinweis und dieselben Kennungen enthalten? Als Nächstes neue Paare konstruieren, bei denen die Berichtigung einmal die Freigabe und einmal nur einen Registerverweis betrifft. Satzrahmen getrennt halten und die Wortregel mit einer Prüfung anhand des annotierten Geltungsobjekts vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Versuch zum Geltungsobjekt](reports/rw-10-verzeichnisnotizen.md#geltungsobjekt-bei-gleichem-berichtigungshinweis) ist vorab festgelegt. Er vergleicht die bisherige Prüfung, eine Wortregel und die Bereitstellung des annotierten Berichtigungsobjekts. Je Paar bleiben Hinweis, Wortmenge und Zeilenfolge gleich. Nächster Schritt sind zwei serielle CPU-Läufe nach Sicherung von Korpus und Auswerter. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

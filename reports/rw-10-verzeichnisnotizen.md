@@ -1964,3 +1964,32 @@ Die zwei Läufe mit je einem Thread dauerten 1,74 und 1,77 Sekunden bei 234.568 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund umfasst drei konstruierte Archivfamilien mit jeweils einem konkurrierenden Nachsatz. Er belegt den Zielkonflikt für eine Sperre allein anhand einer fremden Kennung. Offene Punkte sind mehrere unzugeordnete Sätze und die Häufigkeit des Zielkonflikts in freien Archivtexten. Als kleiner nächster Schritt lassen sich neue Kontraste bilden, in denen derselbe Berichtigungshinweis einmal die Freigabe und einmal nur einen Registerverweis betrifft. Bei nach Satzrahmen getrennten Beispielen soll eine Wortregel gegen die annotierte Zuordnung des jeweiligen Geltungsobjekts geprüft werden. Der Vergleich kann zeigen, welchen Beitrag die Bestimmung des Geltungsobjekts leistet, bevor ein weiterer Lernarm begründet wird.
+
+## Geltungsobjekt bei gleichem Berichtigungshinweis
+
+### Festlegung vor dem Objektvergleich
+
+Wir prüfen, ob eine satzlokale Wortregel erkennt, ob eine Berichtigung die gesuchte Freigabe oder einen Registerverweis ändert. Wir erwarten, dass die Regel auf einen neuen Satzrahmen überträgt, solange das Wort `Freigabe` im ersten Teilsatz nur die dort berichtigte Sache bezeichnet. Wird die Freigabe dort auch beiläufig genannt, erwarten wir Fehlklärungen und verlorene gültige Klärungen. Die Bereitstellung des annotierten Änderungsobjekts soll beide Fehler im selben Abrufpfad beheben.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-beleggeltungsobjekt.json) kreuzt drei Satzrahmen mit drei vorhandenen Archivfamilien und zwei Richtungen der Zeilenänderung. Je Paar bleiben der Statussatz, der erste Geltungssatz, `Berichtigung:`, die Folge der Zeilenkennungen und die Häufigkeit jedes Worts gleich. Beide Teilsätze bezeichnen jeweils, welche Zeile sich ändert oder bestehen bleibt. Getauscht werden die Objektbezeichnungen an diesen Stellen. Die Regel wird anhand des Entwicklungsrahmens festgelegt. Die zwei separat ausgewerteten Testrahmen stellen die neue Kennung vor das zugehörige Objekt bzw. nennen beide Objekte bereits in einer gemeinsamen Einleitung vor der eigentlichen Änderung. Zwölf Kontrollprofile decken bekannte Berichtigungen, eigenständige Freigaben, doppelte und direkte Geltung, ein vertauschtes Zitat, einen Fehlabruf, drei Fälle ohne Zweitabruf und eine neue zitierte Berichtigung ab.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_object.py) vergleicht die eingefrorene Geltungsprüfung, dieselbe Prüfung mit Wortregel und dieselbe Prüfung mit übergebenem Änderungsobjekt. Beide Zusätze betrachten nur markierte Berichtigungssätze mit je einer verschiedenen Zeilenkennung vor und nach dem ersten Komma. Die Wortregel erkennt eine Freigabeberichtigung an `Freigabe` vor dem Komma. Der strukturierte Arm erhält dafür die Objektannotation und ermittelt weiterhin beide Kennungen aus dem Satz. Die bestehende Prüfung behandelt zitierte Sätze und ältere Formate. Sollzeile und Sollstatus sind separat im Korpus festgehalten. Der Auswerter prüft zusätzlich die tatsächliche Bindung, weil zwei unterschiedliche Zeilenentscheidungen dieselbe Enthaltung auslösen können. Abrufpfad, Revision, Zitatprüfung und Aliaslogik bleiben fest.
+
+Die Wortregel besteht den Transfervergleich bei vollständiger Testlösung, erhaltenen Kontrollen und null falschen Klärungen, unbelegten Auswahlen oder unnötigen Aliasabrufen. Der Nutzen der Objektannotation ist belegt, wenn sie alle Kontraste löst und gegenüber der Wortregel im Testrahmen mit gemeinsamem Vorkontext sowohl mindestens eine Fehlklärung verhindert als auch mindestens eine gültige Klärung wiederherstellt. Wir erwarten, dass die Wortregel am Transferkriterium scheitert und die Annotation ihr Kriterium erfüllt. Die beiden entgegengesetzten Fehler sollen je zwölf Zustände betreffen. Erwartet sind 216, 264 und 288 vollständige Zustände, darunter 48, 72 und 96 von 96 auf den beiden Testrahmen. Für die drei Arme erwarten wir 81, 99 und 108 belegte Auswahlen sowie 27, neun und null unbelegte Auswahlen. Die 18 Sprachpaare und die daraus erzeugten Zustände werden getrennt gezählt. Zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele je Antwort erhöhen die Zahl der geprüften Entscheidungspfade.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, Hash-Seeds 0 und 1 und einer Zeitgrenze von jeweils 30 Sekunden mit zwei Sekunden Nachfrist. Erwartet sind je weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Je Arm erwarten wir 276 Vollfassungsabrufe mit zwölf Klärungen sowie 252 zweite Abrufe mit 240 Ziel- und zwölf Fehlabrufen. Bei Korpusfehlern, unvollständiger annotierter Referenz, abweichenden Abrufspuren oder Wiederholungsausgaben oder einer geänderten Prüfsumme des Vorgängers wird die Auswertung abgebrochen. Abweichungen von den Vorhersagen werden als Befund festgehalten. Der Versuch erfordert kein Training.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-object.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_object.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-beleggeltungsobjekt.json
+rg '^total|^split|^pairs|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_row_guard.py | sha256sum
+```

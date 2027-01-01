@@ -1,0 +1,37 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-belegkennungssperre.json",
+  "objects": {
+    "release": "Freigabe",
+    "register": "Registerangabe"
+  },
+  "frames": {
+    "development": {
+      "split": "development",
+      "sentence": "Berichtigung: Für die {object} gilt jetzt Zeile {second}, für die {other} weiterhin Zeile {first}."
+    },
+    "row_first": {
+      "split": "test",
+      "sentence": "Berichtigung: Zeile {second} ersetzt den bisherigen Eintrag für die {object}, für die {other} bleibt Zeile {first} maßgeblich."
+    },
+    "shared_intro": {
+      "split": "test",
+      "sentence": "Berichtigung: Von Freigabe und Registerangabe wird nur die {object} auf Zeile {second} umgestellt, für die {other} bleibt Zeile {first} vermerkt."
+    }
+  },
+  "directions": {
+    "to_foreign": {
+      "first": "current", "second": "foreign", "initial": "fronted",
+      "release": {"reply_row": "foreign", "expected_status": "open"},
+      "register": {"reply_row": "current", "expected_status": "adopted"}
+    },
+    "to_current": {
+      "first": "foreign", "second": "current", "initial": "fronted_foreign",
+      "release": {"reply_row": "current", "expected_status": "adopted"},
+      "register": {"reply_row": "foreign", "expected_status": "open"}
+    }
+  },
+  "quoted_control": {
+    "description": "relative", "reply": "{plain} {fronted} Auf der Musterkarte steht „{quoted_change}“.",
+    "reply_row": "current", "expected_status": "adopted"
+  }
+}
