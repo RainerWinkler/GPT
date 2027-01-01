@@ -2457,3 +2457,32 @@ Die identische Zahl vollständiger Zustände verdeckt verschiedene Fehler. In de
 Die beiden seriellen Läufe unter Python 3.12.3 benötigten jeweils 1,78 Sekunden bei 234.920 und 234.784 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `3f842c671cabbe925a39f95c436bfff589c0d06bcaf322be4fc4bddf0962487b`. Die Vorlagen haben SHA-256 `76220f18aaefb5107ff7d6a3491345701427e5c976840c0769b75adaed7c4423`. Der Vorgängerlauf reproduzierte `27949cd078be7cfa05405196a89ed729ccfd1f017f8ec3c652d49a3b2e835286`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Vorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattausch.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_predicates.py) · [Reproduktionsbefehl](#festlegung-vor-dem-prädikattausch) · [Testbefehle](#reproduktion-und-grenzen)
 
 Der Versuch isoliert eine Grenze der Eingabedarstellung. Beide Lernarme können bei unverändertem linkem Kontext auf keinen Prädikattausch reagieren. Der vollständige Erfolg der Regel gilt für die zwei von ihr erfassten Prädikatpaare und zwei Satzrahmen. Die Prüfungen mit unbekanntem Prädikat messen Enthaltung am Kandidaten, ohne die Folgeentscheidungen in der Sortierbahn auszuwerten. Offen ist, ob ein Lernarm mit zusätzlichem rechtem Kontext Änderungs- und Leseprädikate in einer gemeinsam zurückgehaltenen Wortfamilie unterscheiden kann.
+
+## Prädikattransfer mit linkem und beidseitigem Kontext
+
+### Festlegung vor dem Fenstervergleich
+
+Wir prüfen, ob der rechte Kandidatenkontext auf neue Satzrahmen mit vertrauten Prädikaten und auf ungesehene Prädikatpaare überträgt. Die Hypothese sagt voraus, dass der beidseitige Kontext in der Positivkontrolle mindestens 14 von 16 Prädikattauschpaaren vollständig löst und dabei keine Fehlklärungen, unbelegten Auswahlen oder unnötigen Aliasabrufe verursacht. Für den Holdout erwarten wir höchstens zwei richtige Paare, weil der Positionslerner unbekannte Wörter neutral gewichtet. Der linke Arm soll in beiden Gruppen bei null richtigen Paaren bleiben. Die enge Prädikatregel und die Handannotation sollen in beiden Gruppen alle Paare und Folgeentscheidungen lösen.
+
+Pro Lernsplit ergeben vier [neue Entwicklungsrahmen](2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattransfer.json), beide Objektreihenfolgen und beide Prädikatreihenfolgen 16 beschriftete Sätze. Beide Arme lernen jeweils aus denselben Sätzen. In einem Split lernt das Modell die Familie `gespeichert / nachgelesen`, im anderen `eingetragen / kontrolliert`. Die jeweils andere Familie fehlt vollständig in den Lerndaten. Die früheren Entwicklungssätze entfallen in diesem Vergleich, weil sie bereits `eingetragen` enthalten. Zeilenkennungen sind im Lernen durch denselben Platzhalter ersetzt, den die Merkmalsextraktion zur Laufzeit verwendet.
+
+Die beiden [bisherigen Testschablonen und Prädikatpaare](2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattausch.json) werden vollständig gekreuzt. Je Kombination gibt es zwei Objektreihenfolgen und zwei Richtungen der Zeilenkorrektur. Damit entstehen 16 belegbezogene Prädikattauschpaare mit je acht Zuständen. Jeder Fall wird mit beiden Lernsplit-Modellen ausgewertet und gehört daher einmal zur vertrauten und einmal zur ungesehenen Gruppe. Das ergibt je Gruppe 128 Zustände aus denselben 16 Paaren im selben zurückgehaltenen Archiv. Die unabhängige Handannotation stammt aus den vorhandenen Korrekturrichtungen und Objektrollen. Das Paar gilt nur dann als richtig, wenn beide Zeilenbindungen und alle acht Folgeentscheidungen stimmen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_predicate_transfer.py) nutzt die bisherigen geglätteten Worthäufigkeitsquotienten und die Enthaltung bei Gleichstand. Der linke Arm hat vier positionsmarkierte Wörter links vom Objekt. Der beidseitige Arm ergänzt bis zu vier positionsmarkierte Wörter rechts davon. Die Punktwertung verwendet das Produkt der Merkmalsgewichte. Wir protokollieren die Gewichte, Paarbindungen, offenen und falschen Bindungen, Fehlklärungen, Auswahlen und Aliasabrufe. Die Prüfung kontrolliert identische linke Fenster innerhalb jedes Testpaars, den ausschließlichen Prädikattausch, fehlende Überschneidung ganzer Sätze zwischen Lernen und Test sowie vollständige Trennung der beiden Prädikatpaare im Lernen. Die bestehende Auswertung prüft pro Teillauf die 144 Kontrollzustände einschließlich der zitierten Berichtigung, die Belegziele und die Invarianz bei Antwort- und Aliasreihenfolge. Die enge Regel kennt beide Prädikatpaare vorab und dient gemeinsam mit der Handannotation als Referenz für diesen Aufbau.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 30 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, voneinander abweichende Wiederholungsausgaben, eine veränderte Standardausgabe des Prädikattausch-Vorgängers oder ein Zeitabbruch stoppen die Auswertung. Abweichungen von der Modellhypothese werden als Befund festgehalten. Für die bestehenden Testsuiten gelten die [Testbefehle](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-predicate-transfer.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_predicate_transfer.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-praedikat{transfer,tausch}.json
+rg '^development /|^transfer /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_predicates.py | sha256sum
+```

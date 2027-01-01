@@ -1,0 +1,8 @@
+{
+  "development_fronts": [
+    "Berichtigung: Zeile {second} wurde zur {early} {early_predicate} und zur erneuten Prüfung bei der {late} {late_predicate}",
+    "Berichtigung: Die Angabe zu Zeile {second} wurde bei der {early} {early_predicate} sowie im Anschluss bei der {late} {late_predicate}",
+    "Berichtigung: Das Team hat den Verweis auf Zeile {second} für die {early} {early_predicate} und danach im Eintrag für die {late} {late_predicate}",
+    "Berichtigung: Den Hinweis auf Zeile {second} hat die Ablage zur {early} {early_predicate} und daraufhin im Dossier zur {late} {late_predicate}"
+  ]
+}

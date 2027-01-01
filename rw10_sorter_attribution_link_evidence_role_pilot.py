@@ -46,7 +46,11 @@ def features(front, candidate, arm):
     window = words(front[:candidate.start()])[-WINDOW:]
     if arm == "local_words":
         return set(window)
-    return set(enumerate(reversed(window), start=1))
+    left = set(enumerate(reversed(window), start=1))
+    if arm == "bilateral_context":
+        right = words(front[candidate.end():])[:WINDOW]
+        left.update((-offset, token) for offset, token in enumerate(right, start=1))
+    return left
 
 
 def development_fronts(data):

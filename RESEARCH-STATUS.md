@@ -12,7 +12,7 @@ Bei identischen linken Vierwortfenstern lösten beide eingefrorenen Lernarme 0/8
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob der rechte Kontext auch bei neuen Prädikaten hilft. Als Nächstes auf denselben kleinen Lerndaten einen linken und einen beidseitigen Kandidatenkontext vergleichen. Im Test vertraute Prädikate in neuen Rahmen als Positivkontrolle verwenden und ganze Prädikatfamilien gemeinsam zurückhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob der rechte Kontext auch bei neuen Prädikaten hilft. Der [Fenstervergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-fenstervergleich) ist vorab festgelegt und implementiert. Jeder Lernsplit enthält 16 Beispiele aus vier Entwicklungsrahmen und genau einem Prädikatpaar. Dieselben 16 Testpaare kommen einmal mit vertrauten und einmal mit ungesehenen Prädikaten zur Auswertung. Als Nächstes die beiden seriellen Läufe und die vorgesehenen Kontrollprüfungen ausführen, anschließend die Ergebnisse im verlinkten Bericht eintragen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
