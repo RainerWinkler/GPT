@@ -1485,3 +1485,7 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweissatzbez
 rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_relevance.py | sha256sum
 ```
+
+### Abbruch und Korrektur der Korpusprüfung
+
+Vorabfestlegung, Korpus und Auswerter wurden in `66b52b85aa29fecba05b20498b4f9a5e84f382f8` gesichert. Der erste Lauf endete vor der Auswertung in der Korpusprüfung. Sie verlangte Token-Gleichheit der satzinternen und der getrennten Ablenkung, obwohl `words` das absichtlich verschiedene Satzzeichen als Token enthält. Die korrigierte Prüfung verlangt die Gleichheit der Beschreibungen bei genau diesem Wechsel von Komma zu Punkt und ignoriert die Großschreibung. Korpus, Regeln und Kriterien bleiben gleich.

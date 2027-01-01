@@ -12,7 +12,7 @@ Bei festem Geltungsfeld lösten Wortregel, zusätzliche Wortpaare, Zeilenbezug u
 
 ## Offene Frage und nächster Schritt
 
-Der Satzvergleich ist vorab festgelegt. Er prüft auf vier neuen Archivfamilien satzinterne Ablenkungen und gültige satzübergreifende Rückbezüge bei festem Geltungsfeld. Als Nächstes die zwei seriellen CPU-Läufe und die Vorgängerprüfung ausführen und die Ergebnisse im selben Bericht ergänzen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Konfiguration und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-satzvergleich)
+Der Satzvergleich prüft satzinterne Ablenkungen und gültige satzübergreifende Rückbezüge bei festem Geltungsfeld. Der erste Lauf brach vor der Auswertung ab, weil die Korpusprüfung die beabsichtigte Änderung von Komma zu Punkt fälschlich zurückwies. Die Prüfung kontrolliert jetzt genau diesen Zeichenwechsel. Als Nächstes die zwei seriellen CPU-Läufe und die Vorgängerprüfung ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Konfiguration und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-satzvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

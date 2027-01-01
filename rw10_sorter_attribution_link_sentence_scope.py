@@ -65,7 +65,9 @@ def validate_corpus(data, previous, quoted_words):
             "direct", "same_sentence_decoy", "covered",
         }
         assert Counter(words(topics["direct"])) == Counter(words(topics["same_sentence_decoy"]))
-        assert words(topics["same_sentence_decoy"]) == words(topics["separate_decoy"])
+        assert topics["same_sentence_decoy"].replace(",", ".", 1).casefold() == (
+            topics["separate_decoy"].casefold()
+        )
         assert topics["backref"].partition(".")[0] == topics["unrelated"].partition(".")[0]
 
 
