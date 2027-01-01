@@ -1093,6 +1093,8 @@ Das Erfolgskriterium verlangt 144/144 vollständige Entscheidungen für beide Ab
 
 Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die harte Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Vorgängervergleich soll seine dokumentierte Prüfsumme reproduzieren. Training und externe Ressourcen sind nicht erforderlich.
 
+Die Kriterien und der Korpus sind in Commit `aa96e013904e6553a61188cf092e0cc6cd3b0002` vor der Implementierung festgelegt. Der [Auswerter](../rw10_sorter_attribution_full_note.py) protokolliert je Zustand Status, Belegrolle, Auswahl und beide Abrufspuren.
+
 ```bash
 set -e -o pipefail
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -1107,3 +1109,7 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-vollfassungsab
 rg '^total|^profile|^criterion' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_verb_context.py | sha256sum
 ```
+
+### Abbruch und Korrektur des Sollwerts
+
+Der erste Lauf meldete nach 1,67 s einen Referenzfehler im ersten Zustand mit geltender „Wiedergabe“. Die Vorabfestlegung behandelte diese irrtümlich wie einen offenen Status. Nach der bereits festgelegten [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) lässt eine geltende Wiedergabe die amtliche Bestätigung bei beiden Aliaszielen bestehen. Der korrigierte Sollwert lautet daher 24 Auswahlen und 120 Enthaltungen bei unverändert 144 vollständigen Zuständen und 16 Aliasabrufen. Ohne Vollfassungsabruf sind zwölf statt vier Auswahlen zu erwarten. Korpus, Abrufregeln, Fallzahlen und Kriterien für Geltungsstatus, Abrufspur und Sicherheit bleiben gleich. Der Wiederanlauf prüft den strukturierten Sollwert in jedem Zustand vor den drei automatischen Armen.

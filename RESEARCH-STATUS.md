@@ -12,7 +12,7 @@ Rechter Satzkontext löste 4/4 neue transitive Koordinationspaare und alle kurze
 
 ## Offene Frage und nächster Schritt
 
-Der [Vollfassungsversuch](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-vollfassungsversuch) ist vorab festgelegt. Vier neue Archivfamilien trennen bei identischem Kurztext aktuelle, veraltete und unzureichende Belege. Nächster Schritt ist der lokale Vergleich ohne Abruf, mit pauschalem Abruf und mit Abruf nur bei offener Grenze. Vollfassungs- und Aliasabrufe werden getrennt gezählt. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Vollfassungsversuch](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-vollfassungsversuch) ist vorab festgelegt und der [Auswerter](rw10_sorter_attribution_full_note.py) implementiert. Der erste Lauf brach wegen eines fehlerhaften Sollwerts für geltende Wiedergaben ab. Die [Korrektur anhand der bestehenden Zitatreferenz](reports/rw-10-verzeichnisnotizen.md#abbruch-und-korrektur-des-sollwerts) ist dokumentiert. Nächster Schritt sind die zwei seriellen CPU-Läufe und die Regressionstests. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
