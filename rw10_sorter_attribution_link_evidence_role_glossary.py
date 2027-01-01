@@ -57,8 +57,11 @@ def main():
     aliases, original_entries = corpus["aliases"], corpus["entries"]
     variants = {**load(GAP_CORPUS)["variants"], **load(STRUCTURE_CORPUS)["variants"]}
     frames = load(TEST_CORPUS)["frames"]
-    families = load(PREDICATE_CORPUS)["families"]
-    assert aliases.keys() == {term for predicates in families.values() for term in predicates.values()}
+    families = [
+        {role: family[role] for role in ("change", "mention")}
+        for family in load(PREDICATE_CORPUS)["families"].values()
+    ]
+    assert aliases.keys() == {term for predicates in families for term in predicates.values()}
     assert set(aliases.values()) == original_entries.keys() and aliases.keys().isdisjoint(original_entries)
     base = experiment_data()
     criterion = True
@@ -69,7 +72,7 @@ def main():
         # Reverse record order for the second action order in each predicate family.
         lookups, fields, states = Counter(), defaultdict(Counter), defaultdict(Counter)
         edit = partial(edit_reply, text_variant=variants[scenario.get("text_variant", "complete")], aliases=aliases)
-        for predicates, change_first in product(families.values(), (True, False)):
+        for predicates, change_first in product(families, (True, False)):
             glossary = entries if change_first else {key: values[::-1] for key, values in entries.items()}
 
             def lookup(term):

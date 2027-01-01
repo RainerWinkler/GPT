@@ -2751,3 +2751,23 @@ PYTHONHASHSEED=0 timeout -k 2s 40s .venv/bin/python -Bu \
 printf '34230cf5073b35618b2fa62f62a365d1bea69753f86e00fb575a0fc86c3b489b  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Abbruch der ersten Eingabeprüfung
+
+Der erste Lauf am Stand `d655fb80b1394077267239824e24b944e19bef8c` stoppte nach 1,55 Sekunden vor der Auswertung. Das geerbte Korpus speichert pro Prädikatpaar neben den zwei Prädikaten einen Satzrahmen. Die Aliasprüfung berücksichtigte versehentlich den Rahmen als Prädikat. Der Glossarauswerter übernimmt nun ausdrücklich die zwei Rollenfelder. Korpus, Sollreaktionen und Erfolgskriterien gelten unverändert.
+
+### Ergebnis des Glossarvergleichs
+
+Der Abruf erfüllte das vorab festgelegte Kriterium. Er gewann 256 belegte Bindungen, 384 belegte Endauswahlen und 256 nötige Aliasabrufe gegenüber derselben Strukturprüfung mit festem Wortschatz. Die Strukturprüfung mit Glossar und die Handannotation lösten alle 2.816 Folgezustände. Je Teillauf und Arm waren alle 144 geerbten Kontrollzustände vollständig. Die Testabrufe führten in allen Armen zum vorgesehenen Beleganker. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden.
+
+| Arm | Richtige Bindungen / 256 | Richtige Enthaltungen / 448 | Vollständige Zustände / 2.816 | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Strukturregel mit festem Wortschatz | 0 | 448 | 2.304 | 0 / 0 | 256 / 0 |
+| Strukturregel mit Glossar | 256 | 448 | 2.816 | 384 / 0 | 0 / 0 |
+| Handannotation | 256 | 448 | 2.816 | 384 / 0 | 0 / 0 |
+
+Die drei vollständigen Szenarien mit eindeutigen relevanten Rollen und die Fassung mit getauschten Lesemarkierungen ergaben je 64 Bindungen und 96 belegte Endauswahlen. Bei fehlender oder widersprüchlicher Rolle hielt die Regel je 64 Notizen offen. Das galt auch bei zwei auf Änderung lautenden Einträgen, einer fehlenden Änderungsmarkierung und der unklaren Listengrenze. In allen Armen gab es null unbegründete Bindungen und null Fehlklärungen. Je Szenario mit erkennbaren Grenzen zählte der Auswerter 288 Abfragen je verwendetem Kunstwort über die direkte Prüfung und die Folgezustände. Er fragte weder das unbeteiligte Kunstwort noch irgendeinen Schlüssel bei unklarer Listengrenze ab.
+
+Die beiden seriellen Läufe unter Python 3.12.3 dauerten 5,78 und 5,99 Sekunden bei 234.888 und 234.960 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `88bc8f45bfee84174e767dc679c08faa39c099b88eda27d8bdd39875648e6943`. Die Glossardaten haben SHA-256 `e4a5931f71929e49b364c6e01367506d19b3752f135b059ea7fe7277853e8b50`. Der Strukturvergleich reproduzierte `34230cf5073b35618b2fa62f62a365d1bea69753f86e00fb575a0fc86c3b489b`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Glossardaten und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-rollenglossar.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary.py) · [Reproduktion](#festlegung-vor-dem-glossarvergleich) · [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund trennt im konstruierten Archiv den Beitrag der gespeicherten Rollen vom Beitrag der Listenstruktur. Die Rollen liegen als strukturierte Einträge in einem lokalen, einmal geladenen Glossar vor. Der Auswerter bekommt jeweils den passenden Verzeichnisstand. Wenn ein unpassender Stand beide Rollen eindeutig vertauscht, kann die Prüfung der Listenform diesen Geltungsfehler allein nicht erkennen. Als Nächstes sollen identische Notizen mit zwei widersprechenden, jeweils eindeutigen Glossarrevisionen prüfen, wann der zur Notiz passende Stand ermittelbar ist. Eine Auswahl nach expliziter Revisionskennung lässt sich mit einer Suche allein nach Prädikat und der Handannotation vergleichen. Eine fehlende gültige und eine mehrdeutige Revisionsreferenz dienen als Enthaltungskontrollen.

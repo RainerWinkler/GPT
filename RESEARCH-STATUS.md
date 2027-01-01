@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die Strukturregel löste 448 belegbare Bindungen, 384 nötige Enthaltungen und alle 3.328 Folgezustände. Die Strukturprüfung verhinderte alle 384 unbegründeten Bindungen des eingefrorenen Ranglerners. Der abgesicherte Lerner ließ bei getauschten Lesemarkierungen 64 belegbare Bindungen und 96 belegte Auswahlen aus. Zwei Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-strukturvergleichs)
+Bei vier neuen Prädikaten löste die Strukturprüfung mit lokalem Glossar 256 belegbare Bindungen, 448 nötige Enthaltungen und alle 2.816 Folgezustände. Dieselbe Regel mit festem Wortschatz enthielt sich immer und ließ dadurch 384 belegbare Endauswahlen aus. Widersprüchliche relevante Rollen blieben offen. Bei unklarer Listengrenze erfolgte kein Glossarabruf. Zwei Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-glossarvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Glossarvergleich ist vorab festgelegt und implementiert. Er prüft dieselbe Strukturregel mit vier neuen Prädikaten in elf Szenarien mit und ohne Glossarabruf gegen die Handannotation. Vor der Auswertung stehen zwei serielle CPU-Läufe, der Vergleich mit der Vorgängerausgabe und die bestehenden Tests an. [Festlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-glossarvergleich) Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Glossarstand war vorgegeben. Als Nächstes identische Notizen mit zwei Glossarrevisionen prüfen, die die Rollen derselben Prädikate vertauschen. Die Auflösung über eine explizite Revisionskennung gegen die Suche allein nach Prädikat und gegen die Handannotation vergleichen. Fehlende und mehrdeutige Revisionsreferenzen vorab als Enthaltungskontrollen festlegen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
