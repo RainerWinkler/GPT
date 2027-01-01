@@ -2140,3 +2140,21 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-ro
 rg '^total|^split / .* / test|^pairs / .* / test|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role.py | sha256sum
 ```
+
+### Ergebnis des Rollentauschvergleichs
+
+Vorabfestlegung, Daten und Auswerter liegen in Commit `104690c9346eef53bad38143a360c860e2dbc7a5`. Der Korpus erfüllte alle Kriterien. Beide Regeln folgten den Vorhersagen in jeder der acht Lagen. Die vier Testspalten zeigen jeweils vollständige Zustände von 32.
+
+| Prüfung | Vollständig / 528 | Hinweis an Änderung, Änderung näher | Hinweis an Änderung, Erwähnung näher | Hinweis an Erwähnung, Änderung näher | Hinweis an Erwähnung, Erwähnung näher | Falsche Klärung | Ausgebliebene gültige Klärung |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nächstgelegenes Objekt | 336 | 32 | 0 | 32 | 0 | 96 | 96 |
+| Ausschluss von `mit der` | 336 | 0 | 0 | 32 | 32 | 96 | 96 |
+| Annotiertes Berichtigungsobjekt | 528 | 32 | 32 | 32 | 32 | 0 | 0 |
+
+Die Annotation band beide Sollzeilen aller 48 Paare, darunter alle 16 Testpaare. Jede Regel löste acht Testpaare vollständig. Nur vier Testpaare lösten beide Regeln. Weitere vier scheiterten bei beiden, weil `mit der` am geänderten Objekt stand und die Erwähnung näher lag. Über alle Zustände erzeugte jede Regel 72 unbelegte Auswahlen und je 48 nötige, aber fehlende sowie 48 unnötige Aliasabrufe. Die Regeln fanden je 126 belegte Auswahlen, die Annotation 198. Alle 144 Kontrollzustände blieben vollständig. Je Arm führten 480 der 492 Belegabrufe zum Sollanker. Alle 96 Fehlklärungen der jeweiligen Regel folgten auf Abrufe am Sollanker.
+
+Die zwei Läufe mit je einem Thread dauerten 1,82 und 1,79 Sekunden bei 234.712 und 234.892 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `4db65da4346851ccc98f2138775eef52a94df6318446a5dde6b508674a570a20`. Der [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json) hat SHA-256 `ee8fc79af0161f8bfa6b010124538f41ed031f223b83b4ba333e9ea4896e6d16`. Der Vorgänger reproduzierte `30051cfb6e6a81615c963ad622192c5f03c7acaf8b598ff80ab079c2148168e0`. Der Auswerter protokolliert Belegtext, Zeilenbindung und Entscheidungsspur je Zustand. [Auswerter](../rw10_sorter_attribution_link_evidence_role_swap.py) · [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-rollentauschvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
+
+Der Transfer variiert Satzrahmen und Archiv gemeinsam. Zwei Testrahmen in einem Archiv erlauben keine Aussage über freie Archivsprache. Prädikate und Phrasenformen liefern zudem weitere Hinweise, die ein Lernmodell ausnutzen könnte. Der nächste Pilot sollte bei vorgegebenen Objektkandidaten geordneten Kontext mit einer Wortmengenreferenz und beiden eingefrorenen Regeln vergleichen. Eine korrekte Zeilenbindung auf beiden Seiten jedes Paars bleibt dabei ein separates Maß neben dem Endergebnis.

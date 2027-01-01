@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die Rollenregel löste mit dem bekannten Hinweis `mit der` alle 192 Testzustände über zwei neue Satzrahmen und beide Nähepositionen. Bei unbekanntem Hinweis blieb die Bindung in allen 192 Zuständen offen. 96 Enthaltungen waren richtig und 96 gültige Klärungen blieben aus. Die Regel erzeugte keine falsche Klärung. Die Abstandsregel klärte insgesamt 120 Zustände fälschlich, die Objektannotation löste alle 624. Beide Läufe waren bytegleich und beide Vorgänger reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-rollenvergleichs)
+Der neue Kontrastkorpus kreuzt die Rolle von `mit der` mit der Nähe zur neuen Zeile. Die eingefrorenen Regeln lösten je 64 von 128 Testzuständen in unterschiedlichen Lagen und erzeugten je 96 falsche Klärungen insgesamt. Die Objektannotation löste alle 528 Zustände und band beide Sollzeilen aller 48 Paare. Abrufspuren stimmten überein, beide Läufe waren bytegleich und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-rollentauschvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob ein kleines Lernmodell die Rolle erkennt, wenn `mit der` auch beim geänderten Objekt stehen kann. Der neue Korpus kreuzt Hinweisrolle und Nähe und hält zwei Satzrahmen sowie eine Archivfamilie für den Test zurück. Als Nächstes die Sollzeilen, Abrufspuren und eingefrorenen Regeln gemäß [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-rollentauschvergleich) prüfen. Der Versuch hat noch keine Resultate. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob ein kleines Lernmodell die Änderungsrolle auf die zwei zurückgehaltenen Satzrahmen und die Furniersammlung überträgt. Als Nächstes einen kleinen CPU-Lernpilot mit Objektkandidaten und geordnetem Textkontext vorab festlegen. Vergleich mit globaler Wortmenge, beiden eingefrorenen Regeln und der Objektannotation. Nur die beiden Entwicklungsrahmen und deren Archive zum Lernen verwenden, Kontrollen aussparen und im Test richtige Paarbindungen, Fehlklärungen und Aliasabrufe messen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
