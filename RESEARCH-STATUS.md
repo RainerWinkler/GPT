@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Rechter Satzkontext löste 4/4 neue transitive Koordinationspaare und alle kurzen Partizipialfragmente. Die Regel verfehlte das Erfolgskriterium. Fragmente mit artikeleröffneter Zeitangabe erzeugten zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe. Objektlose Folgesätze kosteten zwölf belegte Auswahlen und acht notwendige Aliasabrufe. Alle drei automatischen Arme lösten je 144/176 vollständige Zustände, beide Referenzen je 176/176. Zwei serielle CPU-Läufe waren bytegleich, der Vorgängervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-kontextvergleichs)
+Gezielter und pauschaler Vollfassungsabruf lösten je 144/144 vollständige Zustände, die strenge Regel ohne Abruf 112/144. Gezielter Abruf sparte 32 von 144 Vollfassungsabrufen und gewann zwölf belegte Auswahlen gegenüber dem Arm ohne Abruf. Bei 80 unzureichenden Antworten blieb der Status offen. Alle Arme hatten null unbelegte Auswahlen. Zwei CPU-Läufe waren bytegleich, der Vorgängervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. Die [Sollwertkorrektur](reports/rw-10-verzeichnisnotizen.md#abbruch-und-korrektur-des-sollwerts) richtete die Bewertung geltender Wiedergaben an der bestehenden Zitatreferenz aus. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-vollfassungsversuchs)
 
 ## Offene Frage und nächster Schritt
 
-Der [Vollfassungsversuch](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-vollfassungsversuch) ist vorab festgelegt und der [Auswerter](rw10_sorter_attribution_full_note.py) implementiert. Der erste Lauf brach wegen eines fehlerhaften Sollwerts für geltende Wiedergaben ab. Die [Korrektur anhand der bestehenden Zitatreferenz](reports/rw-10-verzeichnisnotizen.md#abbruch-und-korrektur-des-sollwerts) ist dokumentiert. Nächster Schritt sind die zwei seriellen CPU-Läufe und die Regressionstests. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Prüfen, ob schon eine schwach belegte Grenze einen Abruf auslösen sollte. Die [Kontextregel](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-kontextvergleichs) verwechselte artikeleröffnete Zeitangaben mit Objekten. Neue transitive Folgesätze und solche Fragmente mit verfügbaren und unzureichenden Vollfassungen vergleichen. Abruf erst bei offener und Abruf schon bei schwach belegter Grenze getrennt messen. Genitivattribute bleiben eine Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
