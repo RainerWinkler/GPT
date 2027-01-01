@@ -526,3 +526,22 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_boundaries.py
 done
 ```
+
+### Ergebnis des Zitatgrenzenvergleichs
+
+Die Vorabfestlegung samt Korpus und Auswerter liegt in `0a66c7a0fc8c550354f5222d0ca1916103994bbd`. Die Kontrast-, Referenz- und Reihenfolgeprüfungen bestanden. Das Erfolgskriterium wurde erreicht. Beide automatischen Arme segmentierten alle acht Texte mit echter Kandidatengrenze korrekt und lösten deren 16 Zustände und die 16 ungerahmten Kontrollen vollständig. Bei zitierter Kandidatengrenze löste die eingefrorene Regel keinen der 16 Zustände vollständig. Die Regel mit Zitatgrenzen löste alle 16.
+
+| Arm | Exakte Segmentierungen / 16 | Vollständig richtige Zustände / 48 | Belegte Auswahlen / 24 | Richtige Enthaltungen / 24 | Unbelegte Auswahlen | Ausgelassene Auswahlen | Richtige Registerspuren / 48 | Treffer / Leerabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Trennung | 8 | 32 | 16 | 20 | 4 | 8 | 40 | 8 / 0 |
+| Trennung mit Zitatgrenzen | 16 | 48 | 24 | 24 | 0 | 0 | 48 | 16 / 0 |
+| Handannotierte Grenzen | 16 | 48 | 24 | 24 | 0 | 0 | 48 | 16 / 0 |
+| Strukturierte Referenz | – | 48 | 24 | 24 | 0 | 0 | 48 | 16 / 0 |
+
+Im Flugblattdepot und Kanalbauarchiv täuschte der zitierte Zielbezug einen zweiten Zielteilsatz vor. Dadurch ließ die eingefrorene Regel sechs belegte Auswahlen aus. In Holzsammlung und Kartenwerkstatt trennte der zitierte Nachbarbezug das bindende Statuswort vom Zielteilsatz. Stand dort noch ein Wiedergabesignal, gab die eingefrorene Regel die Auswahl in beiden Registerständen unbelegt frei. Ohne Wiedergabesignal unterblieben zwei weitere belegte Auswahlen. Alle acht erforderlichen Aliasabfragen in den Zuständen mit zitierter Kandidatengrenze unterblieben in der eingefrorenen Regel. Vier ihrer Enthaltungen in dieser Gruppe waren als Endentscheidung richtig und hatten den falschen Aussagestatus oder Belegweg.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `038a75976beae7f1cce7d99ff846104cb67ea90a478aa79817cd2ede6e7de2b0`. Sie dauerten 1,67 s und 1,69 s bei 233.824 und 233.964 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-zitatgrenzen.json) lautet `8ed1e8788cc4cb7283da1ece1466fdc20801c9f45d627ad35c8d675783c43cd3`. Der [Auswerter](../rw10_sorter_attribution_quote_boundaries.py) protokolliert je gerahmtem Text Segmentierung und je Zustand Aussagestatus, Ziel, Endauswahl, Aliasrolle und Registerspur samt Sollwerten. Der Reproduktionsbefehl steht in der Vorabfestlegung.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_segmentation.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-segmentierungsvergleichs).
+
+Die acht konstruierten Kontrastpaare isolieren die Wirkung der Zitatspannen auf die Segmentierung. Die Statuswörter kamen ausschließlich außerhalb der Zitate vor. Die Grenzregel erhält den zitierten Wortlaut im Teilsatz, sodass die unveränderte Statussuche weiterhin auf Wörter in Zitaten reagieren kann. Ein Folgeschritt kann bei festen Teilsatzgrenzen dieselben Statuswörter innerhalb und außerhalb der Anführungszeichen platzieren. Zu vergleichen sind die unveränderte Statussuche, die Suche außerhalb einfacher Zitatspannen und handannotierte Aussagestatus. Die Registerstände und die vier möglichen Folgen für Auswahl und Enthaltung können wie im vorliegenden Versuch kontrolliert werden.

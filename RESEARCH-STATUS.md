@@ -4,15 +4,15 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht an einer lokalen Sortierbahn und in konstruierten Archivdokumenten, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um die Segmentierung von Zuschreibungsrahmen in Verzeichnisnotizen.
+RW‑10 untersucht an einer lokalen Sortierbahn und in konstruierten Archivdokumenten, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um den Aussagestatus von Verzeichnisnotizen.
 
 ## Letztes Ergebnis
 
-Die Trennung nach Satzzeichen mit anschließendem Zeilenbezug löste 144 von 144 Zuständen vollständig. Sie fand alle 64 annotierten Segmentierungen. Die reine Kommatrennung löste 92 Zustände vollständig und erzeugte drei unbelegte Auswahlen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-segmentierungsvergleichs)
+Die Trennung mit Zitatgrenzen fand alle 16 annotierten Segmentierungen und löste alle 48 Zustände vollständig, darunter 24 belegte Auswahlen, 24 Enthaltungen und 16 nötige Aliasabrufe. Die eingefrorene Regel löste 32 Zustände vollständig, ließ acht belegte Auswahlen aus und erzeugte vier unbelegte Auswahlen. Die zwei CPU-Läufe lieferten dieselbe Ausgabe, alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatgrenzenvergleichs)
 
-## Vorbereiteter Versuch und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Kontrastkorpus zu zitierten Zeilenbezügen, der Auswerter und das Erfolgskriterium sind festgelegt. Die acht Textpaare ändern nur die Position eines schließenden Anführungszeichens. Verglichen werden die eingefrorene Segmentierung, eine Variante mit Zitatgrenzen und die handannotierten Referenzen bei fester Status- und Aliaslogik. Als Nächstes zwei serielle CPU-Läufe ausführen, Prüfungen und Kriterien auswerten und das Ergebnis sichern. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#zitierte-zeilenbezüge-und-teilsatzgrenzen)
+Die Zitatregel lässt den zitierten Wortlaut im Teilsatz stehen. Prüfen, ob ein Statuswort innerhalb eines Zitats bei korrekten Teilsatzgrenzen als geltendes Signal ausgewertet wird. Dazu neue Paare mit identischem Wortlaut und innen oder außen liegendem Statuswort vorab festlegen. Bei festen Grenzen die alte Statussuche, eine Variante mit Ausschluss einfacher Zitatspannen und die handannotierte Referenz vergleichen. Beide aktiven Aliasziele und Fälle mit unzureichendem Statusbeleg in den Kontrollen behalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatgrenzenvergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 
