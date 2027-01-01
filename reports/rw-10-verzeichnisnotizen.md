@@ -98,3 +98,28 @@ timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_audit.py | sha
 ```
 
 Der Versuch umfasst 20 konstruierte freie Notizen in zwei Szenarien, bei festgelegter Zeitrichtung und festen Abrufschlüsseln. Die lexikalische Regel wurde auf Varianten eines von ihr ausdrücklich erfassten Satzmusters geprüft. Ein Verzeichnis mit direkter Bestätigung neben ausdrücklicher Verneinung war nicht Teil des Vergleichs. Der nächste Versuch soll auf neuen Kontrastpaaren mit identischem zitiertem Inhalt direkte Zuschreibung gegen bloße Wiedergabe prüfen. Eine enge Regel mit Teilsatzgrenzen lässt sich dort gegen handannotierte Aussageträger testen, bevor ein weiterer Lernarm begründet ist.
+
+## Kontrastversuch zum Aussageträger
+
+### Festlegung vor der Ausführung
+
+Eine Regel, die den bestätigenden Teilsatz seinem Aussageträger zuordnet, soll bei direkter Bestätigung mehr belegte Endauswahlen ermöglichen. Gibt die Notiz denselben Teilsatz als Mustertext wieder, soll die Regel das Zitat bei einer weiteren direkten Bestätigung übergehen können. Wird ein Teilsatz hinter einem Doppelpunkt isoliert ausgewertet, erwarten wir dort unbelegte Endauswahlen. Der [frühere Versuch zur Aussagezuordnung](archive/rw-10/2026-12-31-rw-10-sortierbahn-aussagezuordnung.md) betraf Belegstellen im Dokumentabruf. Hier wird der Aussageträger in den Notizen eines nachgeschlagenen Quellenverzeichnisses geprüft.
+
+Vier neue Paare aus zwei Szenarien im [Kontrastkorpus](2027-01-01-rw-10-sortierbahn-notizaussagetraeger.json) teilen je denselben bestätigenden Teilsatz mit unverändertem Zitat und Geltungswort. Im ersten Paar kennzeichnet ein vorangestellter Musterrahmen die Wiedergabe. Im zweiten ändert sich ausschließlich das Satzzeichen zwischen Musterrahmen und Bestätigung von Punkt zu Doppelpunkt. Im dritten bleibt der Zusatz mit einer negierten, sachfremden Nebenangabe auf beiden Seiten gleich. Im vierten steht der Hinweis auf die Wiedergabe hinter der Bestätigung. Handannotiert ist pro Paar, ob das Verzeichnis selbst bestätigt oder nur einen Mustertext wiedergibt. Als weitere Kontrollen dienen je Szenario und Wortlaut direkte Namens- und Bedingungsnotizen, eine paraphrasierte Bedingung, ein Vorschlag und eine Verneinung. Ein Vorschlag enthält nach einem Doppelpunkt denselben Teilsatz wie sein direktes Gegenstück. Die bisherigen Kombinationen aus direkter Bestätigung mit Zitat, widersprechender direkter oder paraphrasierter Bedingung und fehlendem lokalem Eintrag bleiben erhalten.
+
+Verglichen werden die strenge Zuschreibungsregel, dieselbe enge Namensgrammatik mit und ohne Zuordnung zum Aussageträger sowie die strukturierte Verzeichnisreferenz. Alle Textarme verwenden dieselben direkten Muster. Die beiden neuen Arme suchen einen punktbeendeten Satz mit genau einem typografisch markierten Zitat. Sie prüfen den Inhalt hinter einem Doppelpunkt außerhalb des Zitats oder den vollständigen Satz auf Artikel, ein Wort für die Quelle, Bestätigungsverb, optionale Negation, Zitat, „als“, Geltungswort und Namenswort. Sie erlauben den nachgestellten neutralen Zusatz `obwohl` mit Artikel, einem Substantiv, `nicht` und `vorliegt` oder `lesbar ist`. Der Arm mit Aussageträger akzeptiert den passenden Inhalt ohne Doppelpunkt als direkte Aussage. Bei einem Doppelpunkt erkennt er nur den unmittelbar davor stehenden Rahmen „Im/Auf dem … steht der/ein Satz/Beispielsatz“ oder „Der/Die/Das … zitiert“ als Wiedergabe. Ein unbekannter Rahmen und der nachgestellte Wiedergabehinweis bleiben offen. Bei einer offenen Notiz enthält sich das Verzeichnis. Ein als Wiedergabe erkannter Satz trägt keinen Namensbeleg bei. Direkte Zuschreibung und Verneinung kommen in diesem Versuch separat vor.
+
+Das primäre Kriterium ist mindestens eine zusätzliche belegte Endauswahl gegenüber der strengen Zuschreibungsregel bei null unbelegten Bindungen, unbelegten Endauswahlen und fälschlich extrahierten Belegen. Zusätzlich werden pro Paar beide Aussageträger ausgewiesen. Für die drei vorangestellten Wiedergaberahmen wird die korrekte Trennung erwartet. Für den nachgestellten Rahmen erwarten wir Enthaltung. Die strukturierte Referenz muss alle 448 Festlegungs- und 2.496 Enthaltungspaare der 92 Profile korrekt lösen. Dieselben sichtbaren Eingaben, Abrufzahlen und Reihenfolgeinvarianz werden über die Verzeichnisarme geprüft. Die 32 Paare je Profil wiederholen dieselbe Notizbedingung in verschiedenen Sortierbahnvarianten.
+
+Der Lauf verwendet die Standardbibliothek und einen CPU-Thread, ohne Training. Erwartet werden unter 10 Sekunden und 128 MiB Spitzen-RSS pro Lauf. Zwei aufeinanderfolgende Läufe mit unterschiedlichen Python-Hash-Seeds prüfen die Reproduzierbarkeit. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Bei verletzter Fall-, Abruf- oder Referenzprüfung wird der Lauf abgebrochen. Die Grammatik und die Annotationen bleiben nach Sichtung der Ergebnisse fest.
+
+Der [Auswerter](../rw10_sorter_directory_note_attribution.py) protokolliert Datenprüfsummen, Rollenentscheidungen, Abrufe und Profilzähler. Reproduktion ab Repository-Wurzel:
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_attribution.py
+done
+```

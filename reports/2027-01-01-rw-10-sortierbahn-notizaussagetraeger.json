@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Treibhauseintrag",
+    "context": ["Pflanzhaus", "Beetdienst"],
+    "events": [["ventilprobe", "revoked"], ["sprühversuch", "asserted"]],
+    "prefix": "Ungeklärt bleibt, ob die Seitentür offen ist, und",
+    "subject": "der Eintrag zum Sprühversuch",
+    "auxiliary": "wurde",
+    "predicate": "nach dem Eintrag zur Ventilprobe erfasst",
+    "question": "Ist die Seitentür offen, und wurde der Eintrag zum Sprühversuch nach dem Eintrag zur Ventilprobe erfasst?",
+    "revoked": "Nach dem Sprühversuch wurde die Ventilprobe abgeschlossen.",
+    "contrasts": {
+      "bare": {
+        "contrast": "vorangestellter Musterrahmen",
+        "aside": "laut dem Beetbuch bei trockener Mulde",
+        "short_name": "dem Beetbuch",
+        "condition": "bei trockener Mulde",
+        "claim": "Die Beetkartei bestätigt „dem Beetbuch bei trockener Mulde“ als verbindlichen Titel",
+        "pair": {
+          "name_paraphrase": {"carrier": "Verzeichnis", "text": "{claim}."},
+          "quote": {"carrier": "Mustertext", "text": "Im Musterheft steht der Satz: {claim}."}
+        },
+        "notes": {
+          "name_direct": "Als Quellenname ist „dem Beetbuch bei trockener Mulde“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „dem Beetbuch“. Für die Zeitangabe gilt der Zusatz „bei trockener Mulde“.",
+          "condition_paraphrase": "Die Herkunft ist „dem Beetbuch“, während die Reihenfolge „bei trockener Mulde“ voraussetzt.",
+          "proposal": "Für die nächste Fassung könnte die Beetkartei „dem Beetbuch bei trockener Mulde“ als verbindlichen Titel bestätigen.",
+          "negation": "Die Beetkartei bestätigt keineswegs „dem Beetbuch bei trockener Mulde“ als verbindlichen Titel."
+        }
+      },
+      "cue": {
+        "contrast": "Punkt oder Doppelpunkt",
+        "aside": "laut der Glashausliste nur bei offenem First",
+        "short_name": "der Glashausliste",
+        "condition": "nur bei offenem First",
+        "claim": "Das Pflanzenregister führt „der Glashausliste nur bei offenem First“ als gültigen Quellennamen",
+        "pair": {
+          "name_paraphrase": {"carrier": "Verzeichnis", "text": "Auf dem Übungsbogen steht ein Beispielsatz. {claim}."},
+          "quote": {"carrier": "Mustertext", "text": "Auf dem Übungsbogen steht ein Beispielsatz: {claim}."}
+        },
+        "notes": {
+          "name_direct": "Als Quellenname ist „der Glashausliste nur bei offenem First“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „der Glashausliste“. Für die Zeitangabe gilt der Zusatz „nur bei offenem First“.",
+          "condition_paraphrase": "Der Nachweis stammt aus „der Glashausliste“, für die Abfolge ist jedoch „nur bei offenem First“ vermerkt.",
+          "proposal": "Zur Abstimmung vorgeschlagen: Das Pflanzenregister führt „der Glashausliste nur bei offenem First“ als gültigen Quellennamen.",
+          "negation": "Das Pflanzenregister führt nicht „der Glashausliste nur bei offenem First“ als gültigen Quellennamen."
+        }
+      }
+    }
+  },
+  {
+    "name": "Glockenakte",
+    "context": ["Glockenstube", "Läutedienst"],
+    "events": [["klangprüfung", "asserted"], ["seilwechsel", "revoked"]],
+    "prefix": "Offen ist, ob der Turmraum frei ist, und",
+    "subject": "der Beleg zur Klangprüfung",
+    "auxiliary": "war",
+    "predicate": "nach dem Beleg zum Seilwechsel abgelegt",
+    "question": "Ist der Turmraum frei, und war der Beleg zur Klangprüfung nach dem Beleg zum Seilwechsel abgelegt?",
+    "revoked": "Nach der Klangprüfung war der Seilwechsel beendet.",
+    "contrasts": {
+      "bare": {
+        "contrast": "gemeinsamer Nebensatz",
+        "aside": "laut der Glockenkarte bei ruhigem Turm",
+        "short_name": "der Glockenkarte",
+        "condition": "bei ruhigem Turm",
+        "claim": "Die Turmmappe führt „der Glockenkarte bei ruhigem Turm“ als amtlichen Namen",
+        "pair": {
+          "name_paraphrase": {"carrier": "Verzeichnis", "text": "{claim}, obwohl das Deckblatt nicht vorliegt."},
+          "quote": {"carrier": "Mustertext", "text": "Das Leseheft zitiert: {claim}, obwohl das Deckblatt nicht vorliegt."}
+        },
+        "notes": {
+          "name_direct": "Als Quellenname ist „der Glockenkarte bei ruhigem Turm“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „der Glockenkarte“. Für die Zeitangabe gilt der Zusatz „bei ruhigem Turm“.",
+          "condition_paraphrase": "Unter „der Glockenkarte“ findet sich die Herkunft. Der Zeitvergleich ist auf „bei ruhigem Turm“ beschränkt.",
+          "proposal": "Für die nächste Liste ist „der Glockenkarte bei ruhigem Turm“ als amtlicher Name im Gespräch.",
+          "negation": "Die Turmmappe führt keinesfalls „der Glockenkarte bei ruhigem Turm“ als amtlichen Namen, obwohl das Deckblatt nicht vorliegt."
+        }
+      },
+      "cue": {
+        "contrast": "nachgestellter Musterrahmen",
+        "aside": "laut dem Läutebuch ausschließlich bei freier Treppe",
+        "short_name": "dem Läutebuch",
+        "condition": "ausschließlich bei freier Treppe",
+        "claim": "Der Werkstattindex bestätigt „dem Läutebuch ausschließlich bei freier Treppe“ als gültigen Quellennamen",
+        "pair": {
+          "name_paraphrase": {"carrier": "Verzeichnis", "text": "{claim}."},
+          "quote": {"carrier": "Mustertext", "text": "{claim}, heißt es im Lesemuster."}
+        },
+        "notes": {
+          "name_direct": "Als Quellenname ist „dem Läutebuch ausschließlich bei freier Treppe“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „dem Läutebuch“. Für die Zeitangabe gilt der Zusatz „ausschließlich bei freier Treppe“.",
+          "condition_paraphrase": "Als Ursprung dient „dem Läutebuch“. Zur zeitlichen Aussage gehört die Einschränkung „ausschließlich bei freier Treppe“.",
+          "proposal": "Die Werkstatt hat angeregt, „dem Läutebuch ausschließlich bei freier Treppe“ als Quellennamen zu übernehmen.",
+          "negation": "Der Werkstattindex bestätigt nie „dem Läutebuch ausschließlich bei freier Treppe“ als gültigen Quellennamen."
+        }
+      }
+    }
+  }
+]

@@ -10,9 +10,9 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 Die lexikalische Regel gewann gegenüber der strengen Zuschreibungsregel 384 belegte Endauswahlen bei null unbelegten Bindungen und Auswahlen. Das satzlokale Negationsmerkmal trennte drei von vier Kontrastpaaren. Kein Lernarm löste beide Rollen eines Paars. Der satzlokale Lernarm gewann 640 belegte Endauswahlen und erzeugte 256 unbelegte aus zwei eingebetteten Zitaten. Zwei Läufe lieferten identische Ergebnisse. Alle 37 Regressionstests bestanden. [Kontrastversuch und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-bezug-der-negation)
 
-## Offene Frage und nächster Schritt
+## Laufender Versuch und nächster Schritt
 
-Offen ist, ob eine Zuordnung zum Aussageträger direkte Bestätigung von der Wiedergabe einer gleichlautenden Bestätigung trennt. Für den nächsten Versuch neue Kontrastpaare mit identischem Zitat und Geltungswort vorab festlegen. Eine enge Regel mit Teilsatzgrenzen gegen die strenge Regel und handannotierte Aussageträger vergleichen. Zitierte Aussagen, Vorschläge und gemischte Bedingungen als Kontrollen beibehalten. Erfolg erfordert zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Auswahlen. Eine menschliche Entscheidung ist dafür nicht erforderlich.
+Die Hypothese und Kriterien für den Vergleich der Aussageträger sind vorab dokumentiert. Vier neue Kontrastpaare halten den bestätigenden Teilsatz konstant. Der Versuch vergleicht die strenge Zuschreibungsregel, eine Teilsatzregel mit und ohne Zuordnung zum Aussageträger und die handannotierte Referenz. Als Nächstes Korpus und Auswerter mit der Vorabfestlegung sichern und den CPU-Versuch ausführen. Eine menschliche Entscheidung ist dafür nicht erforderlich. [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-aussageträger)
 
 ## Fortgeschriebene Forschungsberichte
 
