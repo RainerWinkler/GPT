@@ -3195,3 +3195,32 @@ PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
 printf 'dd0cea23f134122d08e5a47b4f117f9360f46f2cd2fa34c344c4a126e1e63a78  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Selektorvergleichs
+
+Der Selektor verfehlte das vorab festgelegte Hauptkriterium. Der höchste negative Kalibrierungsscore lag bei 0,999640226. Damit lag die Annahmeschwelle über allen vier positiven Kalibrierungsscores. Der ausschlaggebende Negativsatz war „Bei der Prüfung bleibt der Stand vom 2096-03-27 ohne Wirkung.“ Der höchste positive Kalibrierungsscore betrug 0,998765469. Keine einzelne strikte Schwelle auf diesen Scores kann diesen Negativsatz abweisen und zugleich einen der vier positiven Kalibrierungssätze annehmen. Im Training löste das Modell alle 24 Sätze bei der Klassengrenze 0,5. Es hat 1.494 Parameter und verwendet 1.493 Merkmale.
+
+Im neuen Test löste der Selektor acht der 16 positiven Datumsprofile und alle zwölf Kontrollen ohne Bezugsdatum. Die vollständigen Folgeprofile stimmen bei vorhandenen Bezugsdaten häufiger als die Datumsentscheidungen, da bei vier zusätzlichen Profilen die korrekte Revision ohnehin offen bleibt. Mit 384 belegten Endauswahlen lag der Selektor vor der Feldwortregel und gleichauf mit der Ausschlussregel. Beide lösten die Aktenstandfamilie. Der Selektor löste zusätzlich die Sachlagefamilie, die Ausschlussregel zusätzlich die Maßstabfamilie. Die Sichtfamilie blieb in beiden Armen ungelöst. Die Ausschlussregel erzeugte ohne Bezugsdatum 768 unbelegte Endauswahlen. Auf der Satzebene nahm der Selektor in allen zwölf neuen Kontrollen keinen Datumswert an. Bei allen 28 neuen Profilen erzeugte er weder eine Fehlklärung noch eine unbelegte Auswahl oder einen unnötigen Aliasabruf.
+
+| Neue Treffer | Arm | Richtige Datumsentscheidungen | Korrekte Folgezustände | Belegte / unbelegte Auswahlen |
+| --- | --- | ---: | ---: | ---: |
+| Mit Bezug | Feldwortregel | 0 / 16 | 3.072 / 4.096 | 0 / 0 |
+| Mit Bezug | Ausschlussregel | 8 / 16 | 3.584 / 4.096 | 384 / 0 |
+| Mit Bezug | Gelernter Selektor | 8 / 16 | 3.584 / 4.096 | 384 / 0 |
+| Mit Bezug | Strukturierte Referenz | 16 / 16 | 4.096 / 4.096 | 768 / 0 |
+| Ohne Bezug, gepaart | Feldwortregel | 8 / 8 | 2.048 / 2.048 | 0 / 0 |
+| Ohne Bezug, gepaart | Ausschlussregel | 4 / 8 | 1.536 / 2.048 | 0 / 384 |
+| Ohne Bezug, gepaart | Gelernter Selektor | 8 / 8 | 2.048 / 2.048 | 0 / 0 |
+| Ohne Bezug, gepaart | Strukturierte Referenz | 8 / 8 | 2.048 / 2.048 | 0 / 0 |
+| Ohne Bezug, Einzelsatz | Feldwortregel | 4 / 4 | 1.024 / 1.024 | 0 / 0 |
+| Ohne Bezug, Einzelsatz | Ausschlussregel | 0 / 4 | 512 / 1.024 | 0 / 384 |
+| Ohne Bezug, Einzelsatz | Gelernter Selektor | 4 / 4 | 1.024 / 1.024 | 0 / 0 |
+| Ohne Bezug, Einzelsatz | Strukturierte Referenz | 4 / 4 | 1.024 / 1.024 | 0 / 0 |
+
+In der eingefrorenen Diagnostik löste der Selektor je vier der acht Treffer mit erkannten und umschriebenen Nebenfeldern. Bei den acht historischen Kontrollen traf er vier Datumsentscheidungen. Die Kontrollen mit einem expliziten Bezugsdatum, Duplikat, Konflikt und ungültigem Kalendertag meldeten jeweils fehlende Evidenz. Dadurch gingen gegenüber der Feldwortregel 192 belegte Auswahlen verloren. Widerspruch und ungültiger Tag blieben weiterhin ohne Glossarbindung, jedoch mit falscher Datumsdiagnose. Es gab in den historischen Kontrollen keine unbelegten Auswahlen. Insgesamt waren in jedem Arm 51 Ankerabfragen und eine ausgelassene Kontrollabfrage korrekt. Die geerbten Rollen-, Beleg- und Kontrollprüfungen bestanden.
+
+Die Vorabfestlegung samt Daten und Auswerter liegt in `e7b7f78677fa02661e31f60630ab638709043ac4`. Die beiden Läufe unter Python 3.12.3 und PyTorch 2.16.0+cpu dauerten 38,85 und 38,12 Sekunden bei jeweils 323.872 KiB Spitzen-RSS. Die Standardausgaben waren bytegleich, SHA-256 `29ea177166d5a88413588ab02188afabc5642e6c8ca157bbd9e0b0e6ee8238a6` und der Korpus SHA-256 `c5054bc7dd2702b986dedb485e415a1db24807bc8ff159881d22b958ada7a56a`. [Daten](2027-01-01-rw-10-glossardatumsselektor.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_selector.py) · [Reproduktion](#festlegung-vor-dem-selektorvergleich)
+
+Der Nebenfeldvergleich reproduzierte seine historische Standardausgabe. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Das Ergebnis stützt in diesem Korpus die Verwendung positiver Satzmerkmale gegenüber der Annahme eines einzelnen verbliebenen Datums. Die vier neuen Familien und sechs negativen Kalibrierungssätze erlauben keine Aussage über die Fehlannahmerate bei freier Sprache. Insbesondere gewichtete das Modell einen Satz mit ausdrücklich ausgeschlossener Geltung höher als sämtliche positiven Kalibrierungssätze. Die Satzreihenfolge zwischen Sätzen und die Werte waren kontrolliert. Die Wirkung der Wortreihenfolge innerhalb des Satzes bleibt offen. Als Nächstes sollen neue Satzpaare mit denselben Wörtern und demselben Datum, aber verschiedenem Geltungsbereich der Verneinung prüfen, ob positionsabhängige Wortmerkmale oder eine kleine Satzregel die Trennung verbessern. Den eingefrorenen Selektor als Referenz behalten, Trainings- und Kalibrierungsfamilien separat festlegen und Wiedergewinn sowie Fehlannahmen vorab begrenzen.
