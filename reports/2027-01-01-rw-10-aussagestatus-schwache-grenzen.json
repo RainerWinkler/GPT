@@ -1,0 +1,89 @@
+{
+  "quoted_words": {
+    "reported": "Wiedergabe",
+    "denied": "Beschluss"
+  },
+  "profiles": {
+    "transitive_adopted_current": ["transitive_adopted", ["archived_pending", "current_adopted"], "adopted"],
+    "transitive_adopted_insufficient": ["transitive_adopted", ["current_short", "archived_pending"], "adopted"],
+    "transitive_pending_current": ["transitive_pending", ["current_pending", "archived_adopted"], "pending"],
+    "transitive_pending_insufficient": ["transitive_pending", ["archived_adopted", "current_short"], "pending"],
+    "duration_current_adopted": ["duration", ["archived_pending", "current_adopted"], "adopted"],
+    "duration_current_pending": ["duration", ["current_pending", "archived_adopted"], "pending"],
+    "duration_insufficient": ["duration", ["archived_adopted", "current_short"], "open"],
+    "open_current_pending": ["short", ["current_pending", "archived_adopted"], "pending"],
+    "open_insufficient": ["short", ["archived_adopted", "current_short"], "open"],
+    "clear_adopted": ["adopted", ["current_adopted"], "adopted"],
+    "clear_pending": ["pending", ["current_pending"], "pending"]
+  },
+  "documents": [
+    {
+      "source": "polsterarchiv",
+      "revision": 631,
+      "note": "karte-18",
+      "other_note": "karte-19",
+      "requested": "Inventar der Filzauflagen",
+      "alias": "Liste der Unterlagen",
+      "other": "Register der Federpakete",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Filzauflagen“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt die Fachstelle{gate} {quote} als eigene Einordnung",
+      "subject": "der Einsatz",
+      "verb": "dämpft",
+      "object": "die Stöße",
+      "duration": "den Vormittag über",
+      "approval": "erst nach Öffnung des Prüfraums"
+    },
+    {
+      "source": "klammerdepot",
+      "revision": 647,
+      "note": "streifen-31",
+      "other_note": "streifen-32",
+      "requested": "Verzeichnis der Halteklammern",
+      "alias": "Liste der Spannstücke",
+      "other": "Buch der Zugfedern",
+      "confirmation": "Die Sammlung bestätigt „Verzeichnis der Halteklammern“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Depot{gate} {quote} als eigene Einordnung",
+      "subject": "die Klemme",
+      "verb": "lockert",
+      "object": "den Draht",
+      "duration": "eine Schicht lang",
+      "approval": "nur bei vorliegendem Arbeitszettel"
+    },
+    {
+      "source": "nietablage",
+      "revision": 673,
+      "note": "fahne-9",
+      "other_note": "fahne-10",
+      "requested": "Bestandsbuch der Nietproben",
+      "alias": "Kartei der Blechmuster",
+      "other": "Liste der Steckbolzen",
+      "confirmation": "Die Sammlung bestätigt „Bestandsbuch der Nietproben“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt die Sammlung{gate} {quote} als eigene Einordnung",
+      "subject": "das Gesenk",
+      "verb": "vernietet",
+      "object": "die Beschläge",
+      "duration": "die Nacht hindurch",
+      "approval": "erst nach Freigabe des Werkzeugblatts"
+    },
+    {
+      "source": "walzenkartei",
+      "revision": 691,
+      "note": "bogen-5",
+      "other_note": "bogen-6",
+      "requested": "Buch der Andruckwalzen",
+      "alias": "Verzeichnis der Glättrollen",
+      "other": "Liste der Pressleisten",
+      "confirmation": "Die Sammlung bestätigt „Buch der Andruckwalzen“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "die Walze",
+      "verb": "glättet",
+      "object": "das Band",
+      "duration": "ein Quartal lang",
+      "approval": "nur bei vorhandenem Wartungsvermerk"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ Gezielter und pauschaler Vollfassungsabruf lösten je 144/144 vollständige Zust
 
 ## Offene Frage und nächster Schritt
 
-Prüfen, ob schon eine schwach belegte Grenze einen Abruf auslösen sollte. Die [Kontextregel](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-kontextvergleichs) verwechselte artikeleröffnete Zeitangaben mit Objekten. Neue transitive Folgesätze und solche Fragmente mit verfügbaren und unzureichenden Vollfassungen vergleichen. Abruf erst bei offener und Abruf schon bei schwach belegter Grenze getrennt messen. Genitivattribute bleiben eine Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Versuch mit schwachen Grenzen](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-versuch-mit-schwachen-grenzen) ist vorab festgelegt. Er kreuzt echte transitive Folgesätze und mehrdeutige Dauerfragmente mit klärenden und unzureichenden Vollfassungen. Als Nächstes die vier Abrufarme auswerten, die Vorgänger-Prüfsumme kontrollieren und den möglichen Tausch zwischen unbelegter Auswahl und verlorener Abdeckung berichten. Genitivattribute bleiben eine Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
