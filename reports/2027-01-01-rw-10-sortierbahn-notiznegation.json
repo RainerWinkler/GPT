@@ -1,0 +1,103 @@
+{
+  "train_pairs": [
+    {"frame": "Die Stelle führt {neg}„{full}“ als gültigen Quellennamen.", "negator": "nicht"},
+    {"frame": "Im Register gilt {neg}„{full}“ als verbindlicher Titel.", "negator": "nie"},
+    {"frame": "Die Karte bestätigt {neg}„{full}“ als amtlichen Namen. Der Stempel ist nicht lesbar.", "negator": "nicht"},
+    {"frame": "Die Nummer steht nicht fest. Die Liste führt {neg}„{full}“ als verbindlichen Titel.", "negator": "nicht"},
+    {"frame": "Den vollständigen Namen „{full}“ erkennt die Ablage {neg}an.", "negator": "nicht"},
+    {"frame": "Der Name „{full}“ ist {neg}amtlich. Das Datum war nie vermerkt.", "negator": "nicht"}
+  ],
+  "calibration_pairs": [
+    {"frame": "Der Bogen führt {neg}„{full}“ als amtlichen Quellennamen.", "negator": "nie"},
+    {"frame": "„{full}“ ist {neg}als maßgeblicher Titel hinterlegt. Die Nummer ist nicht erfasst.", "negator": "nicht"},
+    {"frame": "Das Papier ist nicht datiert. Im Hauptbuch steht {neg}„{full}“ als gültiger Name.", "negator": "nicht"}
+  ],
+  "test": [
+    {
+      "name": "Fährakte",
+      "context": ["Fährhaus", "Überfahrt"],
+      "events": [["ankerprobe", "revoked"], ["rampenhub", "asserted"]],
+      "prefix": "Ungeklärt bleibt, ob die Fähre am Anleger liegt, und",
+      "subject": "der Eintrag zum Rampenhub",
+      "auxiliary": "wurde",
+      "predicate": "nach dem Eintrag zur Ankerprobe abgelegt",
+      "question": "Liegt die Fähre am Anleger, und wurde der Eintrag zum Rampenhub nach dem Eintrag zur Ankerprobe abgelegt?",
+      "revoked": "Nach dem Rampenhub wurde die Ankerprobe abgeschlossen.",
+      "contrasts": {
+        "bare": {
+          "control": "clean",
+          "aside": "laut der Fährkarte bei ruhigem Wasser",
+          "short_name": "der Fährkarte",
+          "condition": "bei ruhigem Wasser",
+          "notes": {
+            "name_direct": "Als Quellenname ist „der Fährkarte bei ruhigem Wasser“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „der Fährkarte“. Für die Zeitangabe gilt der Zusatz „bei ruhigem Wasser“.",
+            "name_paraphrase": "Die Hafenkartei bestätigt „der Fährkarte bei ruhigem Wasser“ als verbindlichen Quellennamen.",
+            "condition_paraphrase": "„Der Fährkarte“ benennt die Quelle; die Reihenfolge setzt „bei ruhigem Wasser“ voraus.",
+            "quote": "Im Muster steht der Satz: Die Hafenkartei bestätigt „der Fährkarte bei ruhigem Wasser“ als verbindlichen Quellennamen.",
+            "proposal": "Die Hafenkartei könnte „der Fährkarte bei ruhigem Wasser“ als verbindlichen Quellennamen bestätigen.",
+            "negation": "Die Hafenkartei bestätigt keineswegs „der Fährkarte bei ruhigem Wasser“ als verbindlichen Quellennamen."
+          }
+        },
+        "cue": {
+          "control": "other_sentence",
+          "aside": "laut dem Anlegerbuch ausschließlich bei freier Zufahrt",
+          "short_name": "dem Anlegerbuch",
+          "condition": "ausschließlich bei freier Zufahrt",
+          "notes": {
+            "name_direct": "Als Quellenname ist „dem Anlegerbuch ausschließlich bei freier Zufahrt“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „dem Anlegerbuch“. Für die Zeitangabe gilt der Zusatz „ausschließlich bei freier Zufahrt“.",
+            "name_paraphrase": "Das Siegel ist nicht lesbar. Die Hafenliste führt „dem Anlegerbuch ausschließlich bei freier Zufahrt“ als amtlichen Titel.",
+            "condition_paraphrase": "Das Siegel ist nicht lesbar. „Dem Anlegerbuch“ nennt die Herkunft. Die Aussage zur Abfolge gilt ausschließlich mit dem Zusatz „ausschließlich bei freier Zufahrt“.",
+            "quote": "Der Auszug druckt „dem Anlegerbuch“ neben „ausschließlich bei freier Zufahrt“ als Leseprobe ab.",
+            "proposal": "Auf Wunsch der Hafenwache soll die Hafenliste „dem Anlegerbuch ausschließlich bei freier Zufahrt“ als amtlichen Titel führen.",
+            "negation": "Das Siegel ist nicht lesbar. Die Hafenliste führt keinesfalls „dem Anlegerbuch ausschließlich bei freier Zufahrt“ als amtlichen Titel."
+          }
+        }
+      }
+    },
+    {
+      "name": "Sternwartenakte",
+      "context": ["Sternwarte", "Kuppeldienst"],
+      "events": [["spiegelabgleich", "asserted"], ["okularwechsel", "revoked"]],
+      "prefix": "Offen ist, ob der Kuppelspalt frei ist, und",
+      "subject": "der Beleg zum Spiegelabgleich",
+      "auxiliary": "war",
+      "predicate": "nach dem Beleg zum Okularwechsel erfasst",
+      "question": "Ist der Kuppelspalt frei, und war der Beleg zum Spiegelabgleich nach dem Beleg zum Okularwechsel erfasst?",
+      "revoked": "Nach dem Spiegelabgleich war der Okularwechsel beendet.",
+      "contrasts": {
+        "bare": {
+          "control": "inside_quote",
+          "aside": "laut der Kuppeltafel bei nicht belegtem Steg",
+          "short_name": "der Kuppeltafel",
+          "condition": "bei nicht belegtem Steg",
+          "notes": {
+            "name_direct": "Als Quellenname ist „der Kuppeltafel bei nicht belegtem Steg“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „der Kuppeltafel“. Für die Zeitangabe gilt der Zusatz „bei nicht belegtem Steg“.",
+            "name_paraphrase": "Das Kuppelarchiv führt „der Kuppeltafel bei nicht belegtem Steg“ als gültigen Namen.",
+            "condition_paraphrase": "Aus „der Kuppeltafel“ stammt der Beleg; als Vorbehalt zur Reihung ist „bei nicht belegtem Steg“ angefügt.",
+            "quote": "Als Schriftprobe erscheint der Satz: Das Kuppelarchiv führt „der Kuppeltafel bei nicht belegtem Steg“ als gültigen Namen.",
+            "proposal": "Als gültiger Name ist „der Kuppeltafel bei nicht belegtem Steg“ für die nächste Sitzung vorgeschlagen.",
+            "negation": "Das Kuppelarchiv führt keineswegs „der Kuppeltafel bei nicht belegtem Steg“ als gültigen Namen."
+          }
+        },
+        "cue": {
+          "control": "same_sentence",
+          "aside": "laut dem Kuppelregister nur bei klarem Himmel",
+          "short_name": "dem Kuppelregister",
+          "condition": "nur bei klarem Himmel",
+          "notes": {
+            "name_direct": "Als Quellenname ist „dem Kuppelregister nur bei klarem Himmel“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „dem Kuppelregister“. Für die Zeitangabe gilt der Zusatz „nur bei klarem Himmel“.",
+            "name_paraphrase": "Der Sternatlas bestätigt „dem Kuppelregister nur bei klarem Himmel“ als amtlichen Namen, obwohl das Deckblatt nicht vorliegt.",
+            "condition_paraphrase": "„Dem Kuppelregister“ liefert den Nachweis, doch „nur bei klarem Himmel“ schränkt die zeitliche Aussage ein.",
+            "quote": "Der Musterabsatz stellt „dem Kuppelregister“ und „nur bei klarem Himmel“ als zwei Beispiele nebeneinander.",
+            "proposal": "Der Sternatlas könnte den Ausdruck „dem Kuppelregister nur bei klarem Himmel“ als amtlichen Namen aufnehmen.",
+            "negation": "Der Sternatlas bestätigt keinesfalls „dem Kuppelregister nur bei klarem Himmel“ als amtlichen Namen, obwohl das Deckblatt nicht vorliegt."
+          }
+        }
+      }
+    }
+  ]
+}

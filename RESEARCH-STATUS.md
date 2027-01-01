@@ -10,9 +10,9 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 Der Klassifikator für Verzeichnisnotizen gewann gegenüber der strengen Regel 1.024 belegte Endauswahlen, verursachte zugleich 192 unbelegte Bindungen und 768 unbelegte Endauswahlen. Er verfehlte damit das Erfolgskriterium. Bestätigung und Verneinung erhielten bei beiden Negationspaaren identische Merkmalsvektoren. [Quellenbindung aus Verzeichnisnotizen](reports/rw-10-verzeichnisnotizen.md)
 
-## Nächster konkreter Schritt
+## Laufender Versuch und nächster Schritt
 
-Ein kleines Kontrastset mit Bestätigung und Verneinung bei identischen Zitaten vorab festlegen. Prüfen, ob ein explizites Negationsmerkmal innerhalb der Zuschreibung beide Rollen zuverlässig trennt. Eine einfache lexikalische Regel dient als Kontrolle. Negation außerhalb der Zuschreibung, bloße Zitate, Vorschläge und gemischte Bedingungen dienen als Gegenfälle. Den Lerndatensatz und die Schwellen vor der Auswertung neuer Satzrahmen und Szenarien einfrieren. Weiterhin mehr belegte Endauswahlen gegenüber der strengen Regel bei null unbelegten Bindungen und Auswahlen verlangen. Eine menschliche Entscheidung ist dafür nicht erforderlich.
+Der Kontrastversuch ist [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-bezug-der-negation). Er vergleicht globale und satzlokale Negationsmerkmale mit der bisherigen Textklassifikation und zwei Regeln. Der nächste Schritt ist die Prüfung auf neuen Satzrahmen und Szenarien mit vorgegebenen Schwellenkandidaten. Erfolg erfordert zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Auswahlen. Eine menschliche Entscheidung ist dafür nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
