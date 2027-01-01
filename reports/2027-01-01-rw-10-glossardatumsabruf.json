@@ -1,0 +1,72 @@
+{
+  "profiles": {
+    "g1_before": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M01", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-14", "revision": "G1", "expected": "original"
+    },
+    "g1_on": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M02", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-15", "revision": "G1", "expected": "original"
+    },
+    "g1_after": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M03", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-16", "revision": null, "expected": "open"
+    },
+    "g2_on": {
+      "notice": "deadline_g2", "note_id": "N02", "anchor": "M04", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-15", "revision": "G2", "expected": "opposite"
+    },
+    "g2_after": {
+      "notice": "deadline_g2", "note_id": "N02", "anchor": "M05", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-16", "revision": null, "expected": "open"
+    },
+    "competing_before": {
+      "notice": "competing", "note_id": "N03", "anchor": "M06", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-14", "revision": null, "expected": "open"
+    },
+    "competing_after": {
+      "notice": "competing", "note_id": "N03", "anchor": "M07", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-16", "revision": "G2", "expected": "opposite"
+    },
+    "missing": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M08", "needs_date": true,
+      "date_status": "missing", "date": null, "revision": null, "expected": "open"
+    },
+    "conflict": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M09", "needs_date": true,
+      "date_status": "conflict", "date": null, "revision": null, "expected": "open"
+    },
+    "foreign_note": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M10", "needs_date": true,
+      "date_status": "missing", "date": null, "revision": null, "expected": "open"
+    },
+    "wrong_field": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M11", "needs_date": true,
+      "date_status": "missing", "date": null, "revision": null, "expected": "open"
+    },
+    "duplicate": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M12", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-15", "revision": "G1", "expected": "original"
+    },
+    "mixed_notes": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M13", "needs_date": true,
+      "date_status": "resolved", "date": "2027-01-16", "revision": null, "expected": "open"
+    },
+    "invalid": {
+      "notice": "deadline_g1", "note_id": "N01", "anchor": "M14", "needs_date": true,
+      "date_status": "invalid", "date": null, "revision": null, "expected": "open"
+    },
+    "comparison_valid": {
+      "notice": "comparison_deadline", "note_id": "N04", "anchor": "M15", "needs_date": false,
+      "date_status": "resolved", "date": "2027-01-16", "revision": "G2", "expected": "opposite"
+    },
+    "comparison_conflict": {
+      "notice": "comparison_deadline", "note_id": "N04", "anchor": "M16", "needs_date": false,
+      "date_status": "conflict", "date": null, "revision": "G2", "expected": "opposite"
+    },
+    "comparison_missing": {
+      "notice": "comparison_deadline", "note_id": "N04", "anchor": "M17", "needs_date": false,
+      "date_status": "missing", "date": null, "revision": "G2", "expected": "opposite"
+    }
+  }
+}

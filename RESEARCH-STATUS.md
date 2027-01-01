@@ -12,7 +12,7 @@ Bei vier festen Glossarhinweisen mit absoluter Frist stimmte die Zeitregel in al
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob sich das Bezugsdatum gezielt aus einer lokalen Quelle beschaffen und dem richtigen Hinweis zuordnen lässt. Als Nächstes das Datum aus dem vorgegebenen Kontext in einen separaten Metadatensatz verlegen. Gezielten Abruf nur bei einer Frist eines Korrekturstandes gegen ständigen Abruf, Enthaltung ohne Abruf und Handannotation vergleichen. Fehlende, widersprüchliche und fremde Datumsbelege als Kontrollen vorsehen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob sich das Bezugsdatum gezielt aus einer lokalen Quelle beschaffen und dem richtigen Hinweis zuordnen lässt. Die Vorabfestlegung des Datumsabrufvergleichs umfasst 17 handannotierte Profile und einen getrennten lokalen Datumsspeicher. Die vier Arme und der Reproduktionsbefehl sind dokumentiert. Als Nächstes beide seriellen Läufe ausführen, Abrufe und Folgeentscheidungen auswerten und die Ausgabe des Stichtagsvergleichs prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsabrufvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

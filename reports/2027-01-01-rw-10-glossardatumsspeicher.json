@@ -1,0 +1,32 @@
+{
+  "M01": [{"note_id": "N01", "field": "reference_date", "value": "2027-01-14"}],
+  "M02": [{"note_id": "N01", "field": "reference_date", "value": "2027-01-15"}],
+  "M03": [{"note_id": "N01", "field": "reference_date", "value": "2027-01-16"}],
+  "M04": [{"note_id": "N02", "field": "reference_date", "value": "2027-01-15"}],
+  "M05": [{"note_id": "N02", "field": "reference_date", "value": "2027-01-16"}],
+  "M06": [{"note_id": "N03", "field": "reference_date", "value": "2027-01-14"}],
+  "M07": [{"note_id": "N03", "field": "reference_date", "value": "2027-01-16"}],
+  "M09": [
+    {"note_id": "N01", "field": "reference_date", "value": "2027-01-15"},
+    {"note_id": "N01", "field": "reference_date", "value": "2027-01-16"}
+  ],
+  "M10": [{"note_id": "N02", "field": "reference_date", "value": "2027-01-15"}],
+  "M11": [{"note_id": "N01", "field": "publication_date", "value": "2027-01-15"}],
+  "M12": [
+    {"note_id": "N01", "field": "reference_date", "value": "2027-01-15"},
+    {"note_id": "N01", "field": "reference_date", "value": "2027-01-15"}
+  ],
+  "M13": [
+    {"note_id": "N02", "field": "reference_date", "value": "2027-01-15"},
+    {"note_id": "N01", "field": "reference_date", "value": "2027-01-16"}
+  ],
+  "M14": [
+    {"note_id": "N01", "field": "reference_date", "value": "2027-01-15"},
+    {"note_id": "N01", "field": "reference_date", "value": "2027-02-31"}
+  ],
+  "M15": [{"note_id": "N04", "field": "reference_date", "value": "2027-01-16"}],
+  "M16": [
+    {"note_id": "N04", "field": "reference_date", "value": "2027-01-15"},
+    {"note_id": "N04", "field": "reference_date", "value": "2027-01-16"}
+  ]
+}

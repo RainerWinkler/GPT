@@ -3000,3 +3000,34 @@ Vorabfestlegung, Daten und Auswerter sind in `9393673b6c846d9a2fcd0ef5122b796bc3
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund beruht auf vier Hinweisen mit vorgegebenen Teilsatzgrenzen, einer expliziten absoluten Fristform und einem vorbereiteten Datumsfeld. Relative Fristen und freier Sprachtransfer bleiben offen. Für die geprüfte Zeitentscheidung genügt eine Regel. Der nächste Vergleich kann prüfen, ob der Datumsabruf gezielt aus einer lokalen Quelle erfolgt. Dafür das Bezugsdatum in einen separaten Metadatensatz verlegen und gezielten Abruf gegen ständigen Abruf und Enthaltung ohne Abruf prüfen. Gültige, fehlende und widersprüchliche Zeitbelege sowie ein Datum aus einer anderen Notiz liefern Kontrollen für die Zuordnung zum Korrekturhinweis.
+
+### Festlegung vor dem Datumsabrufvergleich
+
+Erkennt eine Regel, wann sie das Bezugsdatum eines Glossarhinweises aus einer lokalen Quelle beschaffen muss? Die Hypothese sagt voraus, dass gezielter Abruf dieselben Geltungs- und Endentscheidungen wie ständiger Abruf erzielt. Eine Frist im Teilsatz der Vergleichsnotiz sollte keinen Datumsabruf auslösen. Bei einer tatsächlich gültigen befristeten Bindung oder einem abgelaufenen Konkurrenten sollte der Abruf richtige Bindungen ermöglichen, die ohne Bezugsdatum offen bleiben.
+
+Der [handannotierte Korpus](2027-01-01-rw-10-glossardatumsabruf.json) hält die erwartete Abrufpflicht, Datumsauflösung und Sollbindung getrennt von den Zeilen des [lokalen Datumsspeichers](2027-01-01-rw-10-glossardatumsspeicher.json) fest. Wir verwenden die vier Hinweistexte des [Stichtagsvergleichs](#festlegung-vor-dem-stichtagsvergleich), damit der Abrufweg die untersuchte Änderung ist. Sieben Profile liefern gültige Daten vor, am oder nach dem Stichtag, darunter zwei mit konkurrierenden Korrekturständen. Sieben weitere prüfen den fehlenden Anker, zwei widersprüchliche Daten, eine fremde Notiz, das Publikationsdatum anstelle des Bezugsdatums, ein doppeltes gleiches Datum, fremde und eigene Zeilen am selben Anker sowie einen gültigen neben einem ungültigen Kalendertag. Drei Kontrollen mit befristeter Vergleichsnotiz haben einen gültigen, widersprüchlichen oder fehlenden Datumsbeleg. Jedes der 17 Profile wird einmal pro Arm auf Datumsebene geprüft und danach in 64 geerbten Bindungsfällen und 256 Folgezuständen ausgewertet.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_retrieval.py) vergleicht gezielten Abruf, ständigen Abruf, die Zeitregel ohne Abruf und die Handannotation. Beide Abrufarme öffnen beim Aufruf dieselbe kleine JSON-Datei und holen den Trefferblock am vorgegebenen Anker. Nur Zeilen mit der zur Notiz passenden Kennung und dem Feld für das Bezugsdatum zählen. Übereinstimmende ISO-Kalendertage dürfen mehrfach vorkommen. Ein einschlägiger ungültiger Tag sperrt die Auflösung, ebenso ein Widerspruch zwischen gültigen Tagen. Der gezielte Arm ruft nur ab, wenn die bisherige Teilsatzregel in einem Korrekturkandidaten einen Fristausdruck findet. Alle drei Regelarme verwenden anschließend dieselbe Zeitregel und denselben Rollen- und Aktionsvergleich wie im vorigen Versuch. Gemessen werden tatsächliche Aufrufe des Datumsspeichers pro Profil mit ihrem Anker, Auflösung und beobachtetem Datum. Die jeweilige Abrufantwort wird in allen Folgezuständen des Profils wiederverwendet.
+
+Das Kriterium verlangt in beiden Abrufarmen je 512 richtige Bindungen, 576 richtige Enthaltungen und in jedem Profil Übereinstimmung mit der Handannotation über alle 4.352 Folgezustände. Beide Abrufarme müssen für jeden angefragten Anker die annotierte Datumsauflösung treffen. Gezielter Abruf muss genau 14 Lesungen auslösen, ständiger 17 und der Arm ohne Abruf keine. Gezielter Abruf soll gegenüber dem Arm ohne Abruf genau 320 richtige Bindungen und 480 Endauswahlen gewinnen. In allen Armen sind null unbegründete Bindungen, Fehlklärungen, unbelegte Endauswahlen und unnötige Aliasabrufe zulässig. Die geerbte Rollenprüfung verlangt je gebundenem Stand und Kunstwort 288 Rollenabfragen sowie null bei offener Bindung. Alle Belegabrufe müssen den Sollanker treffen und die geerbten Kontrollen in jedem Teillauf bestehen.
+
+Zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 25 Sekunden und 384 MiB Spitzen-RSS. Im zweiten Lauf ändern sich Zeilenreihenfolge im Speicher, Glossarreihenfolge und Python-Hash-Startwert. Zeitabbruch, fehlerhafte Korpus-, Referenz- oder Kontrollprüfung oder unterschiedliche Ausgaben stoppen die reguläre Auswertung. Ein verfehltes Erfolgskriterium wird als Befund berichtet. Anschließend den Stichtagsvergleich auf seine dokumentierte Ausgabe prüfen und die [Testsuites](#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-date-retrieval.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_retrieval.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_retrieval.py \
+  --reverse-records > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-glossardatums{abruf,speicher}.json
+rg '^date_summary /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary_deadlines.py > "$outputs/previous.txt"
+printf '7d12fc5fdc00265e6596642532f36c0baf282ab243f2c731e7b279f546311868  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```
