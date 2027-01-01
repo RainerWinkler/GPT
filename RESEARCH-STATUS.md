@@ -12,7 +12,7 @@ Bei festen Teilsatzgrenzen löste die feste Übernahmeregel 56/64 Zustände voll
 
 ## Offene Frage und nächster Schritt
 
-Offen ist die Übertragbarkeit der Statuszuordnung auf neue Formulierungen. Als Nächstes bei festen Teilsatzgrenzen wortgleiche Geltungskontraste mit neuen Übernahmekonstruktionen festlegen. Konstruktionen familienweise im Test zurückhalten. Eine kleine gelernte Statuszuordnung mit Wortfolge gegen Wortzählung, die eingefrorene Übernahmeregel und Handannotation prüfen. Auswahl, Enthaltung und beide Aliasziele getrennt auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-übernahmevergleichs)
+Der Transfervergleich ist vorab festgelegt. Acht wortgleiche Trainingsrahmen und vier getrennte Testfamilien prüfen, ob lokale Wortfolgen die Geltung eines Zitats anzeigen. Vier Arme und die handannotierte Referenz werden über 64 Zustände verglichen. Als Nächstes die zwei seriellen CPU-Läufe ausführen, beide Aliasziele getrennt auswerten und die Übergabe aktualisieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Korpus, Kriterien und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-transfervergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

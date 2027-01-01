@@ -56,7 +56,7 @@ def cases(document, corpus):
         yield profile, "none", (), annotation
 
 
-def evaluate(document, corpus, totals, groups):
+def evaluate(document, corpus, totals, groups, *, additional_roles=None, by_condition=None):
     source, revision = document["id"], document["revision"]
     requested, alias, other = (words(document[key]) for key in ("requested", "alias", "other"))
     assert all((requested, alias, other)) and len({requested, alias, other}) == 3
@@ -68,7 +68,7 @@ def evaluate(document, corpus, totals, groups):
         role = annotation["claim_role"]
         gold = (name,) if role is None else (name, (role, alias))
         observed = (name, denial) if profile == "direct" else (name,)
-        claims = dict.fromkeys(ARMS, observed)
+        claims = dict.fromkeys(totals, observed)
         if clauses:
             unquoted = tuple(QUOTE_SPAN.sub(" ", clause) for clause in clauses)
             outside_role = scoped_role(unquoted)
@@ -76,6 +76,10 @@ def evaluate(document, corpus, totals, groups):
             assert adopted_role == explicit_role(clauses[::-1], scoped_role(unquoted[::-1]))
             claims["outside_quotes"] = name, (outside_role, alias)
             claims["explicit_adoption"] = name, (adopted_role, alias)
+            if additional_roles is not None:
+                extra = additional_roles(clauses, outside_role)
+                assert extra == additional_roles(clauses[::-1], outside_role)
+                claims.update({arm: (name, (role, alias)) for arm, role in extra.items()})
             print(f"frame / {source} / {profile} / {quoted_role}: {clauses!r}")
         claims["structured"] = gold
 
@@ -111,6 +115,8 @@ def evaluate(document, corpus, totals, groups):
                 }
                 totals[arm].update(counts)
                 groups[document["group"], profile, arm].update(counts)
+                if by_condition is not None:
+                    by_condition[condition, profile, arm].update(counts)
                 print(f"state / {source} / {profile} / {quoted_role} / {condition} / {arm}: "
                       f"selection={selected}/{expected} claims={observed!r}/{gold!r} "
                       f"alias_roles={dict(roles)}/{gold_roles} queries={dict(queries)}/{gold_queries}")

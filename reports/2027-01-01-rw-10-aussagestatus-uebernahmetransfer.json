@@ -1,0 +1,94 @@
+{
+  "training": {
+    "registratur": {
+      "adopted": "Für diese Zeile übernimmt die Registratur {quote} und druckt die Abschrift nicht",
+      "mentioned": "Für diese Zeile druckt die Registratur die Abschrift und übernimmt {quote} nicht"
+    },
+    "kanzlei": {
+      "adopted": "Für diese Zeile prüft die Kanzlei das Blatt nicht und erklärt {quote} zur Einstufung",
+      "mentioned": "Für diese Zeile erklärt die Kanzlei {quote} nicht zur Einstufung und prüft das Blatt"
+    },
+    "dienststelle": {
+      "adopted": "Für diese Zeile nimmt die Dienststelle {quote} an und verschickt die Vorlage nicht",
+      "mentioned": "Für diese Zeile verschickt die Dienststelle die Vorlage und nimmt {quote} nicht an"
+    },
+    "buero": {
+      "adopted": "Für diese Zeile heftet das Büro den Entwurf nicht ab und setzt {quote} als eigene Einordnung fest",
+      "mentioned": "Für diese Zeile setzt das Büro {quote} nicht als eigene Einordnung fest und heftet den Entwurf ab"
+    }
+  },
+  "documents": [
+    {
+      "id": "siegelmappe",
+      "group": "adjacent",
+      "revision": 251,
+      "requested": "dem Handbuch der Siegel",
+      "alias": "der Mappe der Wachstafeln",
+      "other": "dem Buch der Stempel",
+      "confirmation": "Das Depot bestätigt „dem Handbuch der Siegel“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Mappe der Wachstafeln“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile steht noch ein Beschluss aus",
+      "frames": {
+        "adopted": "Für diese Zeile bestimmt der Ausschuss {quote} und scannt das Formular nicht",
+        "mentioned": "Für diese Zeile scannt der Ausschuss das Formular und bestimmt {quote} nicht",
+        "unclear": "Für diese Zeile wird noch beraten ob der Ausschuss {quote} als Bezeichnung festlegt"
+      }
+    },
+    {
+      "id": "kachelarchiv",
+      "group": "adjacent",
+      "revision": 259,
+      "requested": "dem Inventar der Kacheln",
+      "alias": "der Kartei der Glasuren",
+      "other": "dem Register der Muster",
+      "confirmation": "Das Magazin führt „dem Inventar der Kacheln“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Kartei der Glasuren“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile fehlt eine Anlage",
+      "frames": {
+        "adopted": "Für diese Zeile verliest die Gruppe den Begleittext nicht und macht sich {quote} zu eigen",
+        "mentioned": "Für diese Zeile macht sich die Gruppe {quote} nicht zu eigen und verliest den Begleittext",
+        "unclear": "Für diese Zeile bleibt offen ob sich die Gruppe {quote} zu eigen macht"
+      }
+    },
+    {
+      "id": "kompassbestand",
+      "group": "separated",
+      "revision": 267,
+      "requested": "dem Verzeichnis der Kompasse",
+      "alias": "der Liste der Windrosen",
+      "other": "dem Heft der Kursmarken",
+      "confirmation": "Das Archiv bestätigt „dem Verzeichnis der Kompasse“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Liste der Windrosen“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile fehlt die Abschrift der Wiedergabe",
+      "frames": {
+        "adopted": "Für diese Zeile erkennt das Kollegium {quote} als eigene Einordnung an und versendet den Begleitbrief nicht",
+        "mentioned": "Für diese Zeile versendet das Kollegium den Begleitbrief und erkennt {quote} als eigene Einordnung nicht an",
+        "unclear": "Für diese Zeile erkennt das Kollegium {quote} als eigene Einordnung erst nach Freigabe an"
+      }
+    },
+    {
+      "id": "papierdepot",
+      "group": "separated",
+      "revision": 275,
+      "requested": "dem Plan der Papiermühlen",
+      "alias": "der Tabelle der Wasserzeichen",
+      "other": "dem Verzeichnis der Schöpfformen",
+      "confirmation": "Die Sammlung führt „dem Plan der Papiermühlen“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tabelle der Wasserzeichen“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile fehlt das Kürzel",
+      "frames": {
+        "adopted": "Für diese Zeile faltet die Redaktion den Entwurf nicht und weist {quote} dem folgenden Satz als verbindliche Einordnung zu",
+        "mentioned": "Für diese Zeile weist die Redaktion {quote} dem folgenden Satz als verbindliche Einordnung nicht zu und faltet den Entwurf",
+        "unclear": "Für diese Zeile weist die Redaktion {quote} dem folgenden Satz nur bei Zustimmung als verbindliche Einordnung zu"
+      }
+    }
+  ]
+}

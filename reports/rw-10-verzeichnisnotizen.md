@@ -636,3 +636,29 @@ Die Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-25
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quoted_cues.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-zitatwortvergleichs).
 
 Der Vergleich misst vier konstruierte Archivfamilien mit festen Teilsatzgrenzen und zwei zitierten Statuswörtern. Die zwei Registerstände wiederholen je Formulierung den Status und prüfen unterschiedliche Folgen. Die einfache Regel ist für explizite Übernahmen in der festgelegten Form ausreichend. Die Ergebnisse von 0/8 Zuständen bei den Paraphrasen beziffern die Grenze dieser Formabdeckung. Ob sich Übernahme und offener oder verneinter Status auf neue Formulierungen übertragen lassen, bleibt offen. Ein Folgeschritt kann mit festen Teilsatzgrenzen eine kleine gelernte Statuszuordnung mit Wortfolge gegen Wortzählung und die eingefrorene Übernahmeregel prüfen. Neue Konstruktionen familienweise zurückhalten und wortgleiche Kontraste nutzen, bei denen die Reihenfolge oder Stellung der Ausdrücke die Geltung ändert. Die strukturierte Referenz und die getrennte Prüfung der Aliasabrufe bleiben für den Vergleich geeignet.
+
+## Transfer gelernter Wortfolgen bei Zitatübernahmen
+
+### Festlegung vor dem Transfervergleich
+
+Lokale Wortfolgen können anzeigen, ob sich „nicht“ auf die Übernahme eines zitierten Statusworts oder auf eine zweite Handlung bezieht. Geprüft wird, ob ein kleiner gelernter Klassifikator damit bei zurückgehaltenen Formulierungen mehr vollständige Kontrastpaare löst als Wortzählung und die feste Übernahmeregel. Ein Teil der Testfamilien trennt Zitat und Negationswort durch mehrere Wörter. Dort ist ein schwächerer Transfer plausibel.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-uebernahmetransfer.json) enthält vier Trainingsfamilien mit je zwei Rahmungen und vier andere Archivfamilien für den Test. Jede Paarseite hat dieselben Wörter und genau ein „nicht“. Auf einer Seite gilt das Zitat als Einordnung, auf der anderen wird die Übernahme verneint. In beiden Splits steht die Übernahme bei zwei Familien als erste und bei zwei als zweite Handlung. In den verneinten Trainingsrahmen folgt „nicht“ unmittelbar auf das Zitat. Im Test haben zwei Familien dieselbe Nachbarschaft mit anderen Übernahmeverben, bei zwei stehen mindestens drei Wörter dazwischen. Jede Testfamilie enthält eine zusätzliche Rahmung mit offener Freigabe und zwei ungerahmte Kontrollen. Die beiden Statuswörter und die separat vorgegebenen Sollrollen und Sollauswahlen stammen aus dem [vorigen Korpus](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json). Alle gerahmten Varianten werden mit beiden Zitatwörtern, alle Varianten mit beiden aktiven Aliaszielen geprüft. Damit entstehen 64 Zustände, davon 32 für die vier vollständigen Kontrastpaare, 16 bei offener Freigabe und 16 ungerahmt.
+
+Der [Auswerter](../rw10_sorter_attribution_adoption_transfer.py) trainiert zwei multinomiale Naive-Bayes-Arme auf denselben acht Trainingsrahmen mit gleichen Klassenprioren und additiver Glättung von eins. Der erste zählt Einzelwörter, der zweite zusätzlich benachbarte Wortpaare. Beide ersetzen das Zitat durch denselben Platzhalter. Sie sehen nur den vorgegebenen Zielteilsatz. Unbekannte Merkmale gehen nicht in die Bewertung ein. Ab einem Likelihood-Verhältnis von zwei für Übernahme übernimmt der Arm das zitierte Statuswort. Sonst verwendet er das Ergebnis der Suche außerhalb von Zitaten. Beide benutzen dieselbe eingefrorene Register- und Auswahlsteuerung wie die feste Übernahmeregel und die handannotierte Referenz. Die Suche außerhalb von Zitaten wird separat ausgewiesen. Für die Paarwertung müssen beide Rahmungen mit beiden Statuswörtern und beiden Aliaszielen vollständig richtig sein. Ein Zustand ist vollständig richtig, wenn Status, Ziel, Endauswahl, Aliasrolle und Registerspur stimmen.
+
+Erfolg verlangt mindestens ein vollständiges Testpaar, mehr solcher Paare als bei Wortzählung und fester Übernahmeregel, keine unbelegte Auswahl sowie alle 32 Kontrollen vollständig richtig. Die strukturierte Referenz muss 64 Zustände, 24 Auswahlen, 40 Enthaltungen und 16 Aliasabrufe ohne Leerabruf liefern. Auswahl, Enthaltung sowie fehlende und unnötige Abrufe werden für beide Aliasziele und die beiden Abstände getrennt ausgewertet. Abbruch bei verletzten Korpus-, Referenz- oder Invarianzprüfungen. Zwei Läufe mit jeweils einem CPU-Thread und unterschiedlichen Python-Hash-Seeds müssen bytegleiche Ausgaben liefern. Erwartet werden je Lauf unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpus, Regeln und Kriterien bleiben nach Ausführung fest.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-adoption-transfer.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_adoption_transfer.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" "$outputs/1.txt" reports/2027-01-01-rw-10-aussagestatus-uebernahmetransfer.json
+rg '^fit|^score|^pair|^total|^condition|^full_pairs' "$outputs/0.txt"
+```
