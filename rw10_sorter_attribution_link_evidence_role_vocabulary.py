@@ -86,13 +86,13 @@ def describe_windows(data, weights, training_fronts):
                       f"ratio={score} features={sorted(known)}")
 
 
-def summarize(group, totals, by_profile, paired, splits):
+def summarize(group, totals, by_profile, paired, splits, *, learned_arms=LEARNED_ARMS):
     assert {split: len(names) for split, names in splits.items()} == {
         "controls": 12, "quote-fixture": 0, **dict.fromkeys(TEST_SPLITS.values(), 8)
     }
     results = {}
     annotated = totals["annotated_object"]
-    for arm in (*ARMS, *LEARNED_ARMS):
+    for arm in (*ARMS, *learned_arms):
         controls = sum((by_profile[arm, name] for name in splits["controls"]), Counter())
         assert controls["grounded"] == 144
         assert (totals[arm]["full_reads"], totals[arm]["full_clarified"], totals[arm]["evidence_reads"],

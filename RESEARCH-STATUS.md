@@ -12,7 +12,7 @@ Die lokale Wortmenge und der geordnete Kontext banden je acht von acht Paaren un
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, wie stark die Modelle vom beibehaltenen `mit` am geänderten Objekt abhängen. Als nächsten Versuch vorab festlegen, `mit` nur im Kandidatenwert zu neutralisieren. Beide eingefrorenen Arme bei identischen Texten und Abläufen vergleichen. Paarbindungen, Enthaltungen, Fehlklärungen und Aliasabrufe je Wortschatzgruppe und Näheposition messen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der nächste Versuch ist [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-versuch-mit-neutralisiertem-merkmal). In beiden eingefrorenen Modellen den Faktor für `mit` im Kandidatenwert neutralisieren. Texte und Abläufe sind identisch zum Wortschatzversuch. Zwei serielle CPU-Läufe mit den dokumentierten Befehlen ausführen und Paarbindungen, Enthaltungen, Fehlklärungen und Aliasabrufe je Wortschatzgruppe und Näheposition auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

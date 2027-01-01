@@ -2257,3 +2257,30 @@ Der Worttausch schwächte die Trennung der Kandidaten trotz gleicher Entscheidun
 Alle 144 Kontrollzustände waren je Gruppe und Arm vollständig. Je Arm und Gruppe führten 160 von 172 Belegabrufen zum Sollanker, darunter alle 64 Testabrufe. Die Abrufspuren stimmten je Zustand zwischen den Armen überein. Die Prüfungen mit umgekehrter Antwort- und Aliasreihenfolge bestanden.
 
 Die korrigierten Läufe dauerten 2,19 und 2,12 Sekunden bei 235.040 und 235.076 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `43e48b7612b8a15bd9f77482e6750a5cdd5f16c47cfec8ee637f2dfb2b5d1831`. Der [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json) hat SHA-256 `ea7e7dec4236ed00c44025ef072e91eb12d80d4bb149380e31b9ca9c64e938e4`. Der Vorgänger reproduzierte `475a4010a9c63ac090eb83521091662a234a3f5a879e88157129077115cb603a`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Auswerter](../rw10_sorter_attribution_link_evidence_role_vocabulary.py) · [Reproduktionsbefehl](#festlegung-vor-dem-wortschatzvergleich) · [Testbefehle](#reproduktion-und-grenzen)
+
+## Beitrag von `mit` zum Kandidatenwert
+
+### Festlegung vor dem Versuch mit neutralisiertem Merkmal
+
+Wir prüfen, ob `mit` beim neuen Wortschatz für die Übertragung der Änderungsrolle ausschlaggebend ist. Die Hypothese sagt je Lernarm mindestens zwei verlorene vollständige Paarbindungen unter den acht Paaren mit neuem Wortschatz voraus. Als zweites Kriterium prüfen wir, ob der Verlust dort größer ist als bei vertrautem Wortschatz. Aus den veröffentlichten Kandidatenwerten erwarten wir in der Registratur bei näherer Erwähnung und neuem Wortschatz einen Gleichstand in beiden Armen. Für die übrigen Lagen unterscheiden wir verbleibende richtige Bindungen, Gleichstände und falsche Bindungen anhand der protokollierten Kandidatenwerte.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_without_mit.py) rekonstruiert beide eingefrorenen Modelle aus denselben 16 Entwicklungssätzen. Er vergleicht jeden Originalarm mit einer Kopie, in der der Faktor für `mit` an jeder Position und für beide Kandidaten eins beträgt. Die Gewichtung aller übrigen Merkmale folgt dem Originalarm. Das Vierwortfenster und die Textreihenfolge bleiben beim Werten erhalten. Die Annotation dient der Auswertung. Der Eingriff entfernt `mit` aus der Bewertung unabhängig vom zugewiesenen Änderungsobjekt. Der Auswerter prüft, dass der neutralisierte Faktor bei den Testfenstern nur am tatsächlich geänderten Objekt auftritt. Er berichtet für beide Wortschatzgruppen, beide Satzrahmen und beide Nähepositionen den Quotienten aus Änderungs- und Erwähnungswert vor und nach dem Eingriff. Ein Quotient von eins bedeutet Enthaltung bei der Objektbindung.
+
+Der eingefrorene [Wortschatzkorpus](2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json) liefert je Gruppe acht Minimalpaare, 64 Testzustände und 144 Kontrollzustände. Als Referenzen laufen die Abstandsregel, die Regel für `mit der` und die Handannotation mit. Die Auswertung zählt vollständige Paarbindungen und Zustände, offene Bindungen, falsche und ausgebliebene Klärungen, unbelegte und fehlende Auswahlen sowie fehlende und unnötige Aliasabrufe. Die Zustandszähler werden nach Wortschatzgruppe und Näheposition ausgewiesen. Die unveränderten Modelle und die annotierte Referenz müssen je Gruppe alle acht Paare und 64 Testzustände lösen. Alle Arme müssen die 144 Kontrollzustände je Gruppe erhalten und dieselben Vollfassungs- und Belegabrufe je Zustand ausführen. Die Aliasabrufe folgen der jeweiligen Belegentscheidung.
+
+Geplant sind zwei serielle CPU-Läufe mit je einem Thread und einer Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Fehler in der Merkmals-, Referenz-, Kontroll-, Reihenfolge- oder Abrufprüfung, unterschiedliche Wiederholungsausgaben, eine veränderte Standardausgabe des letzten Wortschatzvergleichs oder ein Zeitabbruch stoppen die Auswertung. Verfehlte Hypothesen und Teilkriterien bleiben als Befund stehen. Die Testsuiten verwenden die [dokumentierten Befehle](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-role-without-mit.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_without_mit.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json
+rg '^suppressed /|^margin /|^placement / (familiar|novel) / .*_no_mit /|^vocabulary /|^criterion /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_vocabulary.py | sha256sum
+```
