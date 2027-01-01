@@ -1,0 +1,76 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-beleggeltungsobjekt.json",
+  "tail": ", beim unveränderten Eintrag bleibt Zeile {first} vermerkt.",
+  "quoted_frame": "zuordnung_cue-change_mention_near",
+  "archive_splits": {
+    "faltblattarchiv": "development",
+    "siebdepot": "development",
+    "furniersammlung": "test"
+  },
+  "families": {
+    "archiv": {
+      "split": "development",
+      "row_first": false,
+      "front": "Berichtigung: {early} {verb} das Archiv {late} künftig Zeile {second}{end}",
+      "cue_on_change": {
+        "verb": "verknüpft",
+        "change": "mit der {object}",
+        "mention": "nach Abgleich der {other}",
+        "end": ""
+      },
+      "cue_on_mention": {
+        "verb": "weist",
+        "change": "der {object}",
+        "mention": "im Abgleich mit der {other}",
+        "end": " zu"
+      }
+    },
+    "eintrag": {
+      "split": "development",
+      "row_first": true,
+      "front": "Berichtigung: Zeile {second} wird {early} {late} als neuer Bezug {verb}",
+      "cue_on_change": {
+        "verb": "verbunden",
+        "change": "mit der {object}",
+        "mention": "nach Sichtung der {other}"
+      },
+      "cue_on_mention": {
+        "verb": "eingetragen",
+        "change": "für die {object}",
+        "mention": "im Vergleich mit der {other}"
+      }
+    },
+    "leitung": {
+      "split": "test",
+      "row_first": false,
+      "front": "Berichtigung: Die Leitung {verb} {early} {late} ab dem nächsten Lauf Zeile {second}",
+      "cue_on_change": {
+        "verb": "koppelt",
+        "change": "mit der {object}",
+        "mention": "nach dem Abgleich der {other}"
+      },
+      "cue_on_mention": {
+        "verb": "hinterlegt",
+        "change": "für die {object}",
+        "mention": "nach dem Abgleich mit der {other}"
+      }
+    },
+    "zuordnung": {
+      "split": "test",
+      "row_first": true,
+      "front": "Berichtigung: Die neue Zuordnung {verb} Zeile {second} {early} {late}{end}",
+      "cue_on_change": {
+        "verb": "verbindet",
+        "change": "mit der {object}",
+        "mention": "beim Vergleich der {other}",
+        "end": ""
+      },
+      "cue_on_mention": {
+        "verb": "setzt",
+        "change": "für die {object}",
+        "mention": "beim Vergleich mit der {other}",
+        "end": " als Bezug ein"
+      }
+    }
+  }
+}

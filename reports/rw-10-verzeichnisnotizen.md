@@ -2111,3 +2111,32 @@ Bei je einem Thread dauerten die zwei Läufe 1,88 und 2,08 Sekunden bei 234.912 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
 
 Die Rollenregel zeigt Transfer auf zwei neue Satzrahmen bei bekannter Form der Erwähnung. Alle Treffer in diesen Rahmen lassen sich anhand einer einzelnen Wortfolge erklären. Ob ein kleines Lernmodell die Rolle auch dann erkennt, wenn dieselbe Wortfolge im geänderten Objekt vorkommt, bleibt offen. Der nächste Schritt ist ein Kontrastkorpus, der `mit der` sowohl beim geänderten Objekt als auch bei einer beiläufigen Erwähnung verwendet und ganze Satzrahmen für den Test zurückhält. Die Annotation bleibt Referenz. Ein kleiner Lernpilot ist sinnvoll, sobald dieser Korpus mit Sollzeilen und unveränderter Abrufspur geprüft ist.
+
+## Gleiche Wortfolge bei Änderung und Erwähnung
+
+### Festlegung vor dem Rollentauschvergleich
+
+Wir prüfen, ob der Korpus die Rolle unabhängig von `mit der` und vom Abstand zur neuen Zeile herausfordert. Die eingefrorene Rollenregel soll beim Hinweis am geänderten Objekt die Zuordnung in beiden Korrekturrichtungen umkehren. Die eingefrorene Abstandsregel soll die Zuordnung umkehren, wenn die Erwähnung näher steht. Mit dem annotierten Änderungsobjekt sollen beide Einflüsse verschwinden. Vor dem Modellversuch prüfen wir so, ob ein Gewinn gegenüber den Regeln überhaupt messbar wäre.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json) kreuzt in vier neuen Satzrahmen die Position von `mit der` mit der Näheposition. Je Rollenpaar werden Freigabe und Registerangabe vertauscht. Je Nähepaar werden die beiden Objektphrasen umgestellt. In beiden Fällen bleiben Wortbestand und Kennungsfolge gleich. Beim Wechsel der Hinweisrolle dürfen sich Prädikat und Phrasenform zur grammatischen Einbettung ändern. Die Richtungsannotation gibt Sollzeile und Sollstatus unabhängig von den drei Prüfarmen vor. Wir halten die Satzrahmen `leitung` und `zuordnung` mitsamt der Furniersammlung zurück. Die Rahmen `archiv` und `eintrag` verwenden Faltblattarchiv und Siebdepot. Bei einem späteren Pilot bleiben die zwölf Kontrollprofile einschließlich des zitierten Testrahmens außerhalb der Lerndaten.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_swap.py) erwartet 32 Entwicklungspaare und 16 Testpaare. Vier Entscheidungspfade pro Text entstehen aus zwei Zitatrollen und zwei aktiven Aliaszielen. Das ergibt 256 Entwicklungs-, 128 Test- und 144 Kontrollzustände. Als Kriterium für einen brauchbaren Korpus müssen alle Paare die Rollen-, Abstands- und Wortbestandsprüfungen bestehen. Die Annotation muss beide Sollzeilen aller Paare und alle 528 Zustände vollständig lösen. Beide Regeln müssen alle Kontrollzustände erhalten. Vollfassungs- und Belegabrufe müssen je Zustand zwischen den Armen übereinstimmen, einschließlich Prüfung bei umgekehrter Antwortreihenfolge. Pro Arm erwarten wir 516 Vollfassungsabrufe mit zwölf Klärungen und 492 Belegabrufe, davon 480 am Sollanker.
+
+Wir erwarten je Regel 336 vollständige Zustände, davon 64 im Test und 144 in den Kontrollen. Je Regel erwarten wir 96 falsche und 96 ausgebliebene gültige Klärungen. Im Test sollen in jeder der vier Kombinationen entweder alle vier Paarbindungen und 32 Zustände stimmen oder alle verfehlt werden. Die Rollenregel soll beide Lagen mit Hinweis an der Erwähnung lösen, die Abstandsregel beide Lagen mit näherer Änderung. Der nicht gekreuzte Vergleich der Gesamtzahlen kann diese Unterschiede nicht zeigen.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, Hash-Seeds 0 und 1, je 30 Sekunden Zeitgrenze mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Unvollständige Referenz oder Kontrollen, fehlerhafte Korpusmerkmale, abweichende Abrufspuren oder Wiederholungsausgaben oder eine veränderte Prüfsumme des Rollenvergleichs stoppen die Auswertung. Abweichungen von den Regelvorhersagen werden als Befund berichtet. Der Versuch erfordert kein Training.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-role-swap.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_swap.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json
+rg '^total|^split / .* / test|^pairs / .* / test|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role.py | sha256sum
+```

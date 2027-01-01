@@ -12,7 +12,7 @@ Die Rollenregel löste mit dem bekannten Hinweis `mit der` alle 192 Testzuständ
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob ein kleines Lernmodell die Rolle erkennt, wenn `mit der` auch beim geänderten Objekt stehen kann. Als Nächstes einen kleinen Kontrastkorpus erstellen, der beide Verwendungen derselben Wortfolge enthält und ganze Satzrahmen für den Test zurückhält. Sollzeilen und Abrufspuren mit der Objektannotation prüfen, bevor ein Lernpilot gegen die eingefrorenen Regeln startet. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob ein kleines Lernmodell die Rolle erkennt, wenn `mit der` auch beim geänderten Objekt stehen kann. Der neue Korpus kreuzt Hinweisrolle und Nähe und hält zwei Satzrahmen sowie eine Archivfamilie für den Test zurück. Als Nächstes die Sollzeilen, Abrufspuren und eingefrorenen Regeln gemäß [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-rollentauschvergleich) prüfen. Der Versuch hat noch keine Resultate. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
