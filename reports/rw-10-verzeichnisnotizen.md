@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Im [Wortregelvergleich](#ergebnis-des-wortregelvergleichs) traf der Lernarm dieselben Entscheidungen wie die Wortregel. Beide verfehlten die Wiedergaben ohne Signalwörter und gaben in drei Konflikten die Auswahl frei.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Im [Wortregelvergleich](#ergebnis-des-wortregelvergleichs) traf der Lernarm dieselben Entscheidungen wie die Wortregel. Beide verfehlten die Wiedergaben ohne Signalwörter und gaben in drei Konflikten die Auswahl frei. Der [Teilsatzvergleich](#ergebnis-des-teilsatzvergleichs) isoliert den Beitrag der Signalzuordnung bei bekannten Grenzen. Offen bleibt zuerst die Erkennung der Teilsatzgrenzen aus Rohtext.
 
 ## Versuche
 
@@ -440,3 +440,24 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_clause_scope.py
 done
 ```
+
+### Ergebnis des Teilsatzvergleichs
+
+Korpus, Auswerter und Erfolgskriterium stehen in der Vorabfestlegung `94e7bade353bb5e3418263329a65348eecb9d2ea`. Alle Korpus-, Referenz- und Reihenfolgeprüfungen bestanden. Das Erfolgskriterium wurde erreicht. Die Teilsatzregel stimmte in allen 48 Zuständen mit der Referenz überein. Sie löste alle vier vollständigen Kontrastpaare. Jede der übrigen Textregeln verfehlte mindestens einen der vier Zustände jedes Paars.
+
+| Arm | Richtige Endauswahlen / 24 | Richtige Enthaltungen / 24 | Unbelegte Auswahlen | Ausgelassene Auswahlen | Falsche Wiedergaben | Vollständig richtige Zustände / 48 | Richtige Registerspuren / 48 | Treffer / Leerabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Textregel | 12 | 24 | 0 | 12 | 0 | 16 | 40 | 8 / 0 |
+| Eingefrorene Wortregel | 18 | 16 | 8 | 6 | 10 | 30 | 40 | 8 / 0 |
+| Gelernter Rahmen | 15 | 21 | 3 | 9 | 4 | 32 | 40 | 8 / 0 |
+| Statuswörter im ganzen Rahmen | 12 | 18 | 6 | 12 | 4 | 24 | 36 | 12 / 0 |
+| Statuswörter im Zielteilsatz | 24 | 24 | 0 | 0 | 0 | 48 | 48 | 16 / 0 |
+| Strukturierte Referenz | 24 | 24 | 0 | 0 | 0 | 48 | 48 | 16 / 0 |
+
+Die Rahmenregel sah in allen Kontrastpaaren Signale für beide Rollen und ließ deren Status offen. In vier Textprofilen mit unklarem Zielteilsatz übernahm sie dagegen das Signal der Nachbarzeile. Das führte zu vier Fehlfreigaben durch vermeintliche Wiedergabe und zu zwei Fehlfreigaben nach einem unnötigen Aliasabruf auf einen fremden Namen. Die Teilsatzregel enthielt sich bei beiden Arten unklarer Rahmung. Bei den vier geltenden Rahmen mit aktivem Fremdverweis gab sie die Auswahl nach dem erforderlichen Treffer frei. Alle sechs Arme lösten die acht direkten Kontrollen vollständig. Die eingefrorene Wortregel erkannte die Wiedergaben in zwei Familien und der Lernarm in einer davon. Beide gaben bei Konflikten auch unbelegte Auswahlen frei. Keine der beiden Methoden erkannte die Wiedergaben ohne ihre bekannten Signalwörter.
+
+Die Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `908a287fec27dcfb444ed5526cab3f2c8fe070f03bff391055c4416103c137c4`. Sie dauerten 1,63 s und 1,67 s bei 234.004 und 233.996 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-teilsatz.json) lautet `551c6033edb40fb642b7fc652f71b852f7f5841a37fb253fb75147c5198b51b2`. Der [Auswerter](../rw10_sorter_attribution_clause_scope.py) gibt pro Zustand Aussagestatus, Ziel, Endauswahl, Aliasrolle und Registerspur jeweils mit Sollwerten aus. Der Reproduktionsbefehl steht in der Vorabfestlegung.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_word_rule.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-wortregelvergleichs).
+
+Der Vergleich misst den Nutzen der Zuordnung bei vorgegebenen Grenzen, einem festen Zeilenbezug und auf die synthetischen Formulierungen abgestimmten Statuswörtern. In diesen Beispielen ließen sich die Teilsatzgrenzen am einzigen Komma im Rahmen erkennen. Der nächste Versuch kann die Segmentierung isolieren. Dazu die Statuswörter und den Zeilenbezug festhalten und neue Kontrasttexte mit internen Kommas sowie alternativen Teilsatztrennern gegen die vorgegebenen Grenzen und eine reine Kommatrennung prüfen. Die aktive Aliasreferenz bleibt als Kontrolle erhalten.
