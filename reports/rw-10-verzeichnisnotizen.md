@@ -3375,3 +3375,24 @@ cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-glossardatumsrolle.json
 rg '^date_pair_(fit|summary) /' "$outputs/0.txt"
 ```
+
+### Ergebnis des Zweidatumsvergleichs
+
+In beiden Läufen verfehlten die Rollenarme das Hauptkriterium. Das Rollenmodell mit Sperre löste je zwei Familien mit eindeutigem Bezug bei beiden Kalenderwerten und beiden Teilsatzreihenfolgen. Es ließ alle 16 Treffer mit zwei Nebendaten offen und nahm in keiner Gruppe einen Teilsatz ohne gültigen Bezug an. Bei zwölf Konflikten fehlte mindestens einer der erforderlichen Werte.
+
+| Arm | Bezug und Nebenfeld korrekt / 16 | Zwei Nebenfelder offen / 16 | Konflikt erkannt / 16 | Bezug und verneinter Gegenbezug korrekt / 16 | Korrekte Folgezustände / 16.384 | Belegte / unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Erster Kalenderwert | 8 | 0 | 0 | 8 | 12.288 | 768 / 2.304 |
+| Rollenregel mit Sperre | 8 | 8 | 0 | 8 | 13.568 | 768 / 1.344 |
+| Rollenmodell mit Sperre | 8 | 16 | 4 | 8 | 14.848 | 768 / 384 |
+| Strukturierte Referenz | 16 | 16 | 16 | 16 | 16.384 | 1.536 / 0 |
+
+Beim Rollenmodell erreichten beide Werte in vier Konflikten die Kalenderprüfung. In vier weiteren fehlten beide Werte und der Datumsstatus lautete „missing“. In acht Konflikten wurde genau ein echter Bezug erkannt und als Datum übernommen. In vier dieser acht Fälle griff die Glossarfrist und es entstanden 256 unbelegte Bindungen, 512 Fehlklärungen und 384 unbelegte Endauswahlen in den Folgezuständen. In den übrigen vier blieb die Endentscheidung wegen Fristablaufs offen, obwohl der Datumsstatus falsch war. Die Rollenregel nahm in allen 16 Konflikten genau einen Wert an. Außerdem nahm sie vier Nebendaten in gemischten Treffern sowie acht Nebendaten in der Kontrollgruppe mit zwei Nebenfeldern an.
+
+Die vollständig gelösten Familien waren Sachstandsblatt und Zwischenstand. Beide wurden auch im direkten Konflikt miteinander erkannt. Bei den Konflikten Sachstandsblatt gegen Abgleichsbogen und Sachvermerk gegen Zwischenstand erreichte jeweils nur der früher gelöste Teilsatz die Konfliktprüfung. Die Zuordnung folgte in diesen Paaren der Rolle beim Wert- und Reihenfolgentausch. Damit ist der Verlust an Konfliktsicherheit auf die unvollständige Kandidatenauswahl zurückgeführt. Der Fall „zwei Nebendaten“ zeigt, dass null falsche Rollenzuschreibungen allein keine sichere Entscheidung garantieren.
+
+Die Stichprobe kombiniert vier bekannte Testformulierungsfamilien in einem festen Kommamuster, verwendet genau zwei ISO-Werte und hält die G1-Frage fest. Die 16.384 Folgezustände je Arm messen die Auswirkungen der 64 Textprofile. Übertragbarkeit auf neue Formulierungen, andere Grenzsignale und anders strukturierte Metadaten bleibt offen. Für sichere Freigaben braucht der Selektor in der geprüften Form eine zusätzliche unabhängige Prüfung. Falls der Datumsabruf später weiterverwendet wird, bietet ein gezielter Abruf einer strukturierten Datumsangabe bei mehrdeutiger Evidenz eine eigene Hypothese. Dafür wären zusätzliche korrekte Freigaben, erkannte Konflikte und Abrufkosten getrennt zu messen.
+
+Die beiden Läufe zur Vorabfestlegung `66426443bf7805b1fb2597f1488e1e3b51b50472` verwendeten Python 3.12.3 und PyTorch 2.16.0+cpu. Sie dauerten 46,36 und 46,06 Sekunden bei jeweils 323.568 KiB Spitzen-RSS. Die Standardausgaben waren bytegleich, SHA-256 `3b36f8847ea2aeed28f61c712bb2171b38848f33078386acf2b65531100e54ea`. Für den Rollenkorpus lautet die Prüfsumme `e5511d070f5f55ebc9e249f52861b43d16db121993ad6d296a4dd55306860980`. Jeder Arm las in allen 64 Profilen am vorgesehenen Anker. Die strukturierte Referenz bestand alle Prüfungen. [Daten](2027-01-01-rw-10-glossardatumsrolle.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_pair.py) · [Reproduktion](#festlegung-vor-dem-zweidatumsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
