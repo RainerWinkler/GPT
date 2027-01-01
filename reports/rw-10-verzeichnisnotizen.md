@@ -832,3 +832,31 @@ rg '^fit|^score|^family|^total|^condition|^full_pairs' "$outputs/0.txt"
 ### Abbruch beim ersten Start
 
 Der erste Lauf der Vorabfestlegung `230d6502e9a0a55e87c22200cd2f7751a7ebcffc` brach nach 1,80 s bei der Erzeugung der ersten unbedingten Kontrolle ab. Die Projektion suchte im Formatstring mit `{quote}` bereits nach einem fertigen Zitat. Die Prüfung erfolgt bei der Tokenisierung der gerenderten Eingaben. Sie verlangt je genau ein Zitat im ganzen Zielteilsatz und in der projizierten Handlung. Der erste Lauf lieferte keine Testwerte. Mit dieser Korrektur werden beide Läufe ausgeführt. Korpus, Eingabetransformation und Kriterien bleiben wie vorab festgelegt.
+
+### Ergebnis des Eingabevergleichs
+
+Nach der Korrektur in `a2c0372f49443c3c66cd6153d7e5e5985575272b` bestanden die Korpus-, Referenz- und Invarianzprüfungen. Die handannotierte Eingabe ermöglichte drei zusätzliche vollständige Paare. Das Gesamtkriterium wurde verfehlt. Vier der 48 Kontrollen scheiterten, alle bei der alleinstehenden Übernahme in der Fahnenkammer.
+
+| Arm | Freigabepaare / 4 | Vollständige Zustände / 80 | Kontrollen / 48 | Belegte Auswahlen / 36 | Richtige Enthaltungen / 44 | Fehlende Aliasabrufe / 24 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Modell mit ganzem Zielteilsatz | 0 | 60 | 44 | 21 | 44 | 10 |
+| Modell mit handannotierter Handlung | 3 | 72 | 44 | 30 | 44 | 4 |
+| Regel mit handannotierter Handlung | 4 | 80 | 48 | 36 | 44 | 0 |
+| Strukturierte Referenz | 4 | 80 | 48 | 36 | 44 | 0 |
+
+Alle vier Arme hatten null unbelegte Auswahlen, unnötige Aliasabrufe und Register-Leerabrufe. Die Projektion gewann neun belegte Auswahlen und sechs erforderliche Aliasabrufe. Je drei Abrufe betrafen ein Aliasziel zum bestätigten Namen und zum fremden Namen. Beim bestätigten Namen sperrte der gewonnene Abruf die Auswahl. Die Endentscheidung blieb in diesen drei Fällen eine Enthaltung, jetzt mit der richtigen Begründung aus dem Register. Beim fremden Namen ermöglichte der Abruf eine belegte Auswahl.
+
+| Familie | Geltend / aufgeschoben im ganzen Zielteilsatz | Geltend / aufgeschoben in der annotierten Handlung |
+| --- | ---: | ---: |
+| Stichatelier | 0,09 / 0,09 | 2,08 / 0,09 |
+| Wachswalzenarchiv | 0,39 / 0,42 | 2,23 / 0,37 |
+| Fahnenkammer | 0,08 / 0,08 | 1,86 / 0,08 |
+| Kartenwerkstatt | 0,25 / 0,25 | 2,08 / 0,31 |
+
+Die Tabelle rundet die Likelihood-Verhältnisse. Alle aufgeschobenen und verneinten Übernahmen blieben unter zwei. Bei den drei gewonnenen Paaren überschritt die geltende Übernahme erst durch die Projektion die Schwelle. Die alleinstehende Übernahme in der Fahnenkammer hatte denselben Wert von rund 1,86 wie die projizierte geltende Übernahme. In dieser Familie fehlen jeweils drei belegte Auswahlen und zwei Aliasabrufe in den beiden geltenden Varianten. Die Bindungsinformation genügt dort nicht, um die unbedingte Übernahme zu erkennen.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `2805406792fbf79d0547551713550297bdb8fdff80e59bd7377f72dfe8c2f41d`. Sie benötigten 1,70 s und 1,69 s bei 234.052 und 233.976 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-handlungseingabe.json) lautet `8dc2a60b3558f08fbdd59e974b9ae954d31aa52d4278e71e56192734bbabc052`. Der [Auswerter](../rw10_sorter_attribution_action_input.py) protokolliert die ungerundeten Werte und die Soll- und Istentscheidungen je Zustand. [Reproduktionsbefehl](#festlegung-vor-dem-eingabevergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_approval_binding.py | sha256sum` die [Prüfsumme des Bindungsvergleichs](#ergebnis-des-bindungsvergleichs). Derselbe Befehl für `rw10_sorter_attribution_approval_transfer.py` reproduzierte die [Prüfsumme des Freigabevergleichs](#ergebnis-des-freigabevergleichs).
+
+Der Vergleich misst den Nutzen der vorgegebenen Handlungsgrenze an vier Familien mit einer festen Koordination und einem gemeinsamen Übernahmemuster. Die Projektion verändert auch benachbarte Wortpaare. Die alleinstehende Kontrolle entspricht absichtlich der projizierten geltenden Eingabe und liefert daher keinen zusätzlichen unabhängigen Sprachfall. Der Versuch lässt offen, wie die Grenze ohne Annotation bestimmt werden kann. Als Nächstes lohnt ein Vergleich mit neuen Familien, in denen „, und “ sowohl echte Handlungen als auch Teile derselben Handlung verbindet. Eine einfache automatische Grenzregel kann dort gegen das bloße Trennen am Konnektor und gegen die annotierte Grenze geprüft werden. Unklare Grenzfälle brauchen vorab festgelegte Sollenthaltungen.

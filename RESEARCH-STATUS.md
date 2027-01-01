@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei gleichen Wörtern und wechselndem Bezug der Freigabe löste die handlungsgebundene Regel 4/4 Paare und 64/64 Zustände. Der eingefrorene Dreiklassenarm und beide Sicherungen über den ganzen Zielteilsatz lösten 0/4 Paare und je 48/64 Zustände. Sie ließen zwölf belegte Auswahlen und acht erforderliche Aliasabrufe aus. Drei Paare waren im Lernvokabular identisch. Beim vierten Paar bewertete das Modell die aufgeschobene Übernahme höher. Beide CPU-Ausgaben waren bytegleich, alle 37 Regressionstests bestanden und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-bindungsvergleichs)
+Auf vier neuen Archivfamilien löste das eingefrorene Dreiklassenmodell mit der handannotierten Übernahmehandlung 3/4 Freigabepaare und 72/80 Zustände, mit dem ganzen Zielteilsatz 0/4 und 60/80. Es gewann neun belegte Auswahlen und sechs erforderliche Aliasabrufe. In der Fahnenkammer blieb auch die alleinstehende Übernahme unter der Schwelle. Mit 44/48 Kontrollen verfehlte das Modell das Gesamtkriterium. Die handlungsgebundene Regel und die strukturierte Referenz lösten je 80/80. Zwei CPU-Ausgaben waren bytegleich, alle 37 Regressionstests bestanden und beide Vorgängervergleiche reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-eingabevergleichs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Vergleich des ganzen Zielteilsatzes mit der handannotierten Übernahmehandlung ist auf vier neuen Familien vorab festgelegt. Der erste Start brach vor den Testwerten ab, weil eine Prüfung bereits im Formatstring ein fertiges Zitat erwartete. Die gerenderten Eingaben werden bei der Tokenisierung geprüft. Nächster Schritt sind zwei serielle CPU-Läufe und die Auswertung je Familie. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-eingabevergleich)
+Kann eine einfache Regel die Übernahmehandlung ohne Annotation zuverlässig abgrenzen? Neue Fälle mit „, und “ zwischen Handlungen sowie innerhalb einer Handlung konstruieren. Eine automatische Grenzregel mit der Trennung am Konnektor und der annotierten Grenze vergleichen. Freigabeformeln und Aliasbedingungen konstant halten, unklare Grenzen vorab mit Sollenthaltung versehen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
