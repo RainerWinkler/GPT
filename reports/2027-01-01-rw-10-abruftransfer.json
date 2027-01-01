@@ -1,0 +1,76 @@
+[
+  {
+    "id": "museum",
+    "question": "Erlaubt der gültige Leihvertrag die öffentliche Ausstellung?",
+    "tools": ["ausleihakte", "transportvermerk"],
+    "targets": [1, 1, 0, 0],
+    "readings": ["aabb", "abac"],
+    "expected_tool": "ausleihakte",
+    "expected_solved": [0, 1, 2, 3]
+  },
+  {
+    "id": "museum-gegenprobe",
+    "question": "Erlaubt der gültige Leihvertrag die öffentliche Ausstellung?",
+    "tools": ["ausleihakte", "transportvermerk"],
+    "targets": [1, 0, 1, 0],
+    "readings": ["aabb", "abac"],
+    "expected_tool": "transportvermerk",
+    "expected_solved": [0, 1, 2, 3]
+  },
+  {
+    "id": "herbarium",
+    "question": "Ist der Versand gemäß dem aktuellen Übergabeprotokoll freigegeben?",
+    "tools": ["uebergabeprotokoll", "verpackungsvermerk"],
+    "targets": [1, 1, 1, 0, 0, 0],
+    "readings": ["aaabbb", "abcabc"],
+    "expected_tool": "uebergabeprotokoll",
+    "expected_solved": [0, 1, 2, 3, 4, 5]
+  },
+  {
+    "id": "theater",
+    "question": "War der Seiteneingang bei der Abendprobe zur Nutzung freigegeben?",
+    "tools": ["uebergabe", "laufzettel"],
+    "targets": [1, 1, 1, 0, 0, 0],
+    "readings": ["aabbcc", "cababd"],
+    "expected_tool": "uebergabe",
+    "expected_solved": [0, 1, 4, 5]
+  },
+  {
+    "id": "werkstatt",
+    "question": "Wurde der strittige Reparaturauftrag verbindlich bestätigt?",
+    "tools": ["ablageort", "dienstplan"],
+    "targets": [1, 1, 0, 0],
+    "readings": ["abab", "abba"],
+    "expected_tool": null,
+    "expected_solved": []
+  },
+  {
+    "id": "sternwarte",
+    "question": "Ist der Beobachtungsabend im vorliegenden Beschluss bestätigt?",
+    "tools": ["raumplan", "schichtliste"],
+    "targets": [1, 1, 1, 1],
+    "readings": ["abab", "aabb"],
+    "expected_tool": null,
+    "expected_solved": [0, 1, 2, 3]
+  },
+  {
+    "id": "stadtarchiv",
+    "question": "Darf das Bild laut gültiger Revision veröffentlicht werden?",
+    "tools": ["freigaberegister", "standortliste"],
+    "targets": [1, 1, 0, 0],
+    "readings": ["aabb", "abab"],
+    "unavailable": ["freigaberegister"],
+    "expected_tool": null,
+    "expected_solved": []
+  },
+  {
+    "id": "bibliothek",
+    "question": "Ist die befristete Verlängerung der Leihfrist bestätigt?",
+    "tools": ["leihregister"],
+    "targets": [1, 1, 0, 0],
+    "readings": ["aabb"],
+    "empty_delivery": true,
+    "expected_tool": "leihregister",
+    "expected_solved": []
+  }
+]
