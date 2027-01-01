@@ -1,0 +1,63 @@
+{
+  "base_formulas": "2027-01-01-rw-10-aussagestatus-belegobjekt-glossarformeln.json",
+  "notices": {
+    "deadline_g1": "Für die Korrektur gilt G1 (nur bis einschließlich 2027-01-15); Für die Vergleichsnotiz gilt G2",
+    "deadline_g2": "Für die Vergleichsnotiz gilt G1; Für die Korrektur gilt G2 (nur bis einschließlich 2027-01-15)",
+    "comparison_deadline": "Für die Vergleichsnotiz gilt G1 (nur bis einschließlich 2027-01-15); Für die Korrektur gilt G2",
+    "competing": "Für die Korrektur gilt G1 (nur bis einschließlich 2027-01-15); Für die Korrektur gilt G2"
+  },
+  "scenarios": {
+    "g1_before": {
+      "group": "deadline", "notice": "deadline_g1", "reference_date": "2027-01-14",
+      "revision": "G1", "expected": "original"
+    },
+    "g1_on": {
+      "group": "deadline", "notice": "deadline_g1", "reference_date": "2027-01-15",
+      "revision": "G1", "expected": "original"
+    },
+    "g1_after": {
+      "group": "deadline", "notice": "deadline_g1", "reference_date": "2027-01-16",
+      "revision": null, "expected": "open"
+    },
+    "g2_before": {
+      "group": "deadline", "notice": "deadline_g2", "reference_date": "2027-01-14",
+      "revision": "G2", "expected": "opposite"
+    },
+    "g2_on": {
+      "group": "deadline", "notice": "deadline_g2", "reference_date": "2027-01-15",
+      "revision": "G2", "expected": "opposite"
+    },
+    "g2_after": {
+      "group": "deadline", "notice": "deadline_g2", "reference_date": "2027-01-16",
+      "revision": null, "expected": "open"
+    },
+    "g1_undated": {
+      "group": "control", "notice": "deadline_g1", "reference_date": null,
+      "revision": null, "expected": "open"
+    },
+    "comparison_before": {
+      "group": "control", "notice": "comparison_deadline", "reference_date": "2027-01-14",
+      "revision": "G2", "expected": "opposite"
+    },
+    "comparison_after": {
+      "group": "control", "notice": "comparison_deadline", "reference_date": "2027-01-16",
+      "revision": "G2", "expected": "opposite"
+    },
+    "comparison_undated": {
+      "group": "control", "notice": "comparison_deadline", "reference_date": null,
+      "revision": "G2", "expected": "opposite"
+    },
+    "competing_before": {
+      "group": "control", "notice": "competing", "reference_date": "2027-01-14",
+      "revision": null, "expected": "open"
+    },
+    "competing_after": {
+      "group": "control", "notice": "competing", "reference_date": "2027-01-16",
+      "revision": "G2", "expected": "opposite"
+    },
+    "competing_undated": {
+      "group": "control", "notice": "competing", "reference_date": null,
+      "revision": null, "expected": "open"
+    }
+  }
+}

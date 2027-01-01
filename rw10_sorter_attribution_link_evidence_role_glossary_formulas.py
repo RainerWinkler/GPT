@@ -19,14 +19,17 @@ WITHDRAWAL = re.compile(r"\baufgehoben\b", re.IGNORECASE)
 WORDS, CLAUSE = "word_cues", "clause_scope"
 
 
-def select_formula(notice, *, revisions, scoped):
-    candidates = []
+def formula_candidates(notice, *, scoped):
     for clause in notice.split("; "):
         if scoped and (":" in clause or WITHDRAWAL.search(clause)):
             continue
         ids = REVISION_ID.findall(clause)
         if len(ids) == 1 and TARGET.search(clause) and VALIDITY.search(clause):
-            candidates.append(ids[0])
+            yield clause, ids[0]
+
+
+def select_formula(notice, *, revisions, scoped):
+    candidates = [revision for _, revision in formula_candidates(notice, scoped=scoped)]
     if len(candidates) == 1 and candidates[0] in revisions:
         return candidates[0]
     return None

@@ -10,9 +10,9 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 Bei zwei sichtbaren Kennungen löste die Teilsatzregel 256 von 256 Entwicklungsbindungen und 256 von 384 Transferbindungen. Sie trennte direkte Geltung von Musterwiedergabe und Aufhebung. Der übersehene Fristablauf kostete im Transfer 128 Bindungen und verursachte in einer offenen Kontrolle 64 unbegründete Bindungen mit 96 unbelegten Endauswahlen. Die Handannotation löste alle 3.584 Folgezustände. Beide Läufe waren bytegleich, der Vorgänger ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-formelvergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufender Vergleich und nächster Schritt
 
-Offen ist, ob ein vorgegebenes Bezugsdatum die falschen Abrufe verhindert. Als Nächstes identische Hinweise mit absoluten Fristen vor und nach dem Stichtag annotieren. Die bestehende Teilsatzregel mit einer Zeitregel und der Handannotation vergleichen. Kontrollen für fehlendes Bezugsdatum und eine Frist allein an der Vergleichsnotiz vorsehen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob ein vorgegebenes Bezugsdatum die falschen Abrufe verhindert. Für vier feste Hinweistexte sind Zeitprofile, Sollbindungen und Kontrollen festgelegt. Als Nächstes den [Stichtagsvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-stichtagsvergleich) zweimal seriell ausführen, Bindungen und Abrufe auswerten und die Ausgabe des Vorgängers prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

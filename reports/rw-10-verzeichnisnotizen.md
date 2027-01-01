@@ -2946,3 +2946,36 @@ Vorabfestlegung, Daten und Auswertung sind in `84f6d7759b07de8988188f75f87b9a075
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Die fünf konstruierten Formulierungspaare prüfen bekannte Teilsatzgrenzen. Der Doppelpunkt diente ausschließlich als Markierung für eine Musterwiedergabe. Ausdrückliche Übernahme nach einem Doppelpunkt bleibt ungeprüft. Der Fristbefund zeigt, warum Eindeutigkeit erst nach Prüfung der zeitlichen Geltung genügt. Als Nächstes sollen identische Hinweise mit absoluten Fristen unter verschiedenen bekannten Bezugsdaten geprüft werden. Dasselbe Datum im Text kann je nach Bezugsdatum einen geltenden oder einen abgelaufenen Stand bezeichnen. Eine Zeitregel mit vorgegebenem Datum, die aktuelle Teilsatzregel und die Handannotation sind die ersten Referenzen. Ein fehlendes Bezugsdatum und eine Frist nur für die Vergleichsnotiz prüfen, ob der Zeitkontext gezielt verwendet wird.
+
+## Absolute Glossarfrist bei wechselndem Bezugsdatum
+
+### Festlegung vor dem Stichtagsvergleich
+
+Verhindert ein vorgegebenes Bezugsdatum den Abruf abgelaufener Glossarstände, während ein noch gültiger Stand verfügbar bleibt? Die Hypothese sagt voraus, dass die Zeitregel denselben Korrekturhinweis vor und am einschließlichen Stichtag bindet und danach offen lässt. Die bisherige Teilsatzregel sollte in allen drei Fällen binden. Bei zwei Korrekturständen erwarten wir erst nach Ablauf der befristeten Festlegung eine eindeutige Bindung an den unbefristeten Stand. Ohne Bezugsdatum kann der befristete Stand weiterhin konkurrieren. Eine Frist im Teilsatz zur Vergleichsnotiz darf die Korrekturbindung auch bei fehlendem Bezugsdatum nicht beeinflussen.
+
+Der [handannotierte Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-glossarfristen.json) enthält vier einmal gespeicherte Hinweistexte mit stets sichtbaren Kennungen in der Reihenfolge G1 und G2. Im Hauptvergleich trägt je einmal G1 und G2 die Frist „nur bis einschließlich 2027-01-15“. Die jeweils andere Kennung gehört zur Vergleichsnotiz. Je Text ändert sich nur das separat übergebene Bezugsdatum, vom 14. bis 16. Januar. Sieben Kontrollen prüfen fehlendes Bezugsdatum bei befristeter Korrektur, die befristete Vergleichsnotiz mit Datum vor und nach Fristablauf sowie ohne Datum und zwei Korrekturstände unter denselben drei Datumsbedingungen. G1 und G2 behalten die entgegengesetzten Prädikatrollen des Vorgängers. 13 Zeitprofile mit je 64 bestehenden Notizvarianten ergeben 832 Bindungsfälle und 3.328 Folgezustände. Die vier Texte sind die unabhängigen Textkonstruktionen. Datum und Sollbindung sind pro Profil getrennt angegeben.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_deadlines.py) vergleicht die bisherige Teilsatzregel, eine Teilsatzregel mit Zeitprüfung und die Handannotation. Beide Textarme verwenden dieselbe Kandidatenextraktion mit vorgegebenen Teilsatztrennern und Zitatmaskierung. Die Zeitregel wertet die festgelegte Schreibweise mit ISO-Datum nur bei einem Korrekturkandidaten aus. Sie entfernt abgelaufene Kandidaten vor der Eindeutigkeitsprüfung. Wenn ein Korrekturkandidat eine Frist ankündigt und das Datum fehlt oder die Frist für diese Regel nicht auswertbar ist, bleibt die Wahl offen. Das Bezugsdatum ist vorbereiteter Kontext. Rollenabruf, Listenprüfung, Beleg- und Aliasauflösung folgen dem [Formelvergleich](#ergebnis-des-formelvergleichs). Der Vergleichsarm erhält denselben Hinweistext. Er verwendet das Bezugsdatum nicht.
+
+Das Erfolgskriterium verlangt in der Zeitregel alle 256 richtigen Bindungen und 128 Enthaltungen des Hauptvergleichs sowie alle 256 Bindungen und 192 Enthaltungen der Kontrollen. Alle 3.328 Folgezustände müssen mit der Handannotation übereinstimmen. Null unbegründete Bindungen, Fehlklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe sind zulässig. Gegenüber der Teilsatzregel erwarten wir 192 vermiedene unbegründete Bindungen und 288 vermiedene unbelegte Endauswahlen aus zwei abgelaufenen Profilen und einem fehlenden Datum. Beim abgelaufenen Konkurrenten erwarten wir zusätzlich 64 wiedergewonnene richtige Bindungen und 96 belegte Endauswahlen. Für jedes gewählte Glossar muss der Auswerter je Profil 288 Rollenabfragen je Kunstwort beobachten. Bei offener Revision darf keine Rollenabfrage stattfinden. Alle Belegabrufe müssen den Sollanker treffen und je Teillauf und Arm müssen alle 144 geerbten Kontrollzustände bestehen.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 25 Sekunden und 384 MiB Spitzen-RSS. Im zweiten Lauf ändern sich Revisionsreihenfolge und Python-Hash-Startwert. Zeitabbruch, fehlerhafte Korpus-, Referenz-, Abruf- oder Kontrollprüfung oder unterschiedliche Ausgaben stoppen die reguläre Auswertung. Abweichungen von der Hypothese werden berichtet. Anschließend den Formelvergleich auf bytegleiche Standardausgabe prüfen und beide [Testsuites](#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-deadlines.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_deadlines.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_deadlines.py \
+  --reverse-catalog > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-glossarfristen.json
+rg '^deadlines / (deadline /|control /|criterion_met=)' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary_formulas.py > "$outputs/previous.txt"
+printf 'fafe856f57b0f2e1b5739971a1e90371d4a087fa0e19f2828d405632d8cf1ba8  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```
