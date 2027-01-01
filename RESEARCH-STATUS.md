@@ -12,7 +12,7 @@ Bei zwei tatsächlichen Paraphrasen ohne `mit` lösen beide Modelle mit vertraut
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob die lokale Wortmenge in der Registratur von Satzdetails abhängt, die keine Änderungsrolle ausdrücken. Der [Zeitangabenvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-zeitangabenvergleich) ist vorab definiert. Die Variante setzt `von morgen an` vor das geänderte Objekt und verdrängt je nach Näheposition den Subjektartikel oder die vorherige Objektmaske. Als Nächstes den festgelegten CPU-Vergleich samt Reproduktion und Kontrollen ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob die lokale Wortmenge in der Registratur von Satzdetails abhängt, die keine Änderungsrolle ausdrücken. Der [Zeitangabenvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-zeitangabenvergleich) ist vorab definiert. Die erste Ausführung stoppte an der Fensterprüfung, weil bei vertrautem Wortschatz und näherer Änderung auch `abgleich` verdrängt wird. Die Prüfung ist präzisiert. Als Nächstes den CPU-Vergleich samt Reproduktion und Kontrollen ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

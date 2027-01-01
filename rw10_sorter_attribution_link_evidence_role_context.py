@@ -43,7 +43,7 @@ def forms():
     return {"paraphrase": original, "moved_time": {**original, family: moved}}, family
 
 
-def check_windows(original, moved, family, weights):
+def check_windows(original, moved, family, group, weights):
     row_ids = load(ROW_CORPUS)["row_ids"]["furniersammlung"]
     test_splits = set(TEST_SPLITS.values())
     datasets = [{**data, "frames": {name: form for name, form in data["frames"].items()
@@ -62,7 +62,9 @@ def check_windows(original, moved, family, weights):
                       for spec in (original_spec, moved_spec)]
             candidates = [list(OBJECT_MENTION.finditer(front)) for front in fronts]
             assert [match[0] for match in candidates[0]] == [match[0] for match in candidates[1]]
-            removed = DISPLACED[split]
+            removed = {DISPLACED[split]}
+            if group == "familiar" and split == TEST_SPLITS["change_near"]:
+                removed.add("abgleich")
             for first, second in zip(*candidates, strict=True):
                 for arm, ratios in weights.items():
                     old = features(fronts[0], first, arm)
@@ -70,8 +72,8 @@ def check_windows(original, moved, family, weights):
                     if first[0] != target:
                         assert old == new
                     elif arm == "local_words":
-                        assert old & ratios.keys() == {"der", removed}
-                        assert new & ratios.keys() == {"der"}
+                        assert old & ratios.keys() == {"der"} | removed, (name, old, removed)
+                        assert new & ratios.keys() == {"der"}, (name, new)
                     else:
                         assert new & ratios.keys() <= old & ratios.keys()
 
@@ -97,7 +99,7 @@ def main():
             describe_windows(data[group], weights, fronts)
             results[form] = summarize(label, *comparison, role_rule_abstains=True)
         assert profiles["paraphrase"] == profiles["moved_time"]
-        check_windows(datasets["paraphrase"][group], datasets["moved_time"][group], family, weights)
+        check_windows(datasets["paraphrase"][group], datasets["moved_time"][group], family, group, weights)
         for arm in LEARNED_ARMS:
             before, baseline = results["paraphrase"][arm]
             after, counts = results["moved_time"][arm]

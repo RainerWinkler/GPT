@@ -2386,3 +2386,7 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-{b
 rg '^vocabulary /|^criterion /' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_paraphrases.py | sha256sum
 ```
+
+### Abbruch und Präzisierung der Fensterprüfung
+
+Die erste Ausführung der Vorabfestlegung `78a2178a813277f1900218dbc2f50e64a5224d18` stoppte nach 2,00 Sekunden an der Prüfung der bekannten Wörter im ursprünglichen Fenster. Bei vertrautem Wortschatz und näherer Änderung stand dort `abgleich der objekt der`. `abgleich` kommt in den Entwicklungssätzen vor und wird durch dieselbe Umstellung ebenfalls aus dem Fenster verdrängt. Die Prüfung erwartet daher in genau dieser Kontrolllage den zusätzlichen Verlust von `abgleich`. In der primären Gruppe mit neuem Wortschatz bleibt das Kriterium der einzelnen Merkmalsdifferenz bestehen. Die Sprachvarianten, Modelle und Erfolgskriterien für die Bindung bleiben erhalten. Die vollständige Auswertung beginnt mit einem erneuten Lauf nach der Präzisierung.
