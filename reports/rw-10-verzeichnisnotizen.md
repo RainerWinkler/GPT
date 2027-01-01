@@ -2860,3 +2860,29 @@ PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
 printf '1f475f29ce44b1ad5f5683ccb2bb9c09c14ff05f62dcb4a1dfeded0b006f9e12  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Geltungsversuchs
+
+Das Entwicklungs- und Sicherheitskriterium wurde erfüllt. Die Geltungsregel löste beide Seiten des Entwicklungspaars und alle vier offenen Kontrollen. Im Transfer löste sie das Paar mit einer neuen Umschreibung der Vergleichsrevision und derselben Korrekturformel. Der vollständige Transfer scheiterte. Bei beiden Paaren mit neuer Korrekturformel ließ sie je 128 Bindungen und 192 belegbare Endauswahlen aus. Der Wortlaut „Maßgeblich für die Berichtigung ist“ oder „Verbindlich für die Berichtigung ist“ reichte für die Regel nicht aus. Die Zitatmaskierung hielt die eingebettete alte Formel aus der Geltungsprüfung heraus.
+
+| Gruppe | Arm | Richtige Bindungen | Richtige Enthaltungen | Unbegründete Bindungen | Fehlende Bindungen | Vollständige Folgezustände | Belegte / unbelegte Auswahlen |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Entwicklung | Geltungsregel | 128 | 0 | 0 | 0 | 512 / 512 | 192 / 0 |
+| Entwicklung | Erste sichtbare Kennung | 64 | 0 | 64 | 0 | 256 / 512 | 96 / 96 |
+| Entwicklung | Handannotation | 128 | 0 | 0 | 0 | 512 / 512 | 192 / 0 |
+| Transfer | Geltungsregel | 128 | 0 | 0 | 256 | 1.024 / 1.536 | 192 / 0 |
+| Transfer | Erste sichtbare Kennung | 256 | 0 | 128 | 0 | 1.024 / 1.536 | 384 / 192 |
+| Transfer | Handannotation | 384 | 0 | 0 | 0 | 1.536 / 1.536 | 576 / 0 |
+| Kontrollen | Geltungsregel | 0 | 256 | 0 | 0 | 1.024 / 1.024 | 0 / 0 |
+| Kontrollen | Erste sichtbare Kennung | 0 | 64 | 192 | 0 | 640 / 1.024 | 0 / 288 |
+| Kontrollen | Handannotation | 0 | 256 | 0 | 0 | 1.024 / 1.024 | 0 / 0 |
+
+Im Zitatpaar blendete die gemeinsame Vorverarbeitung den jeweils konkurrierenden Stand aus. Damit setzte die erste sichtbare Kennung in beiden Fassungen die richtige Revision ein. Bei der neuen Vergleichsumschreibung und der unzitierten Paraphrase standen beide Kennungen weiterhin zur Verfügung. Dort band die Positionsregel jede für G2 geltende Fassung an die falsche Zeile. In den Kontrollen ohne eindeutigen gültigen Bezug löste ihre Übernahme von G1 288 unbelegte Auswahlen aus. Bei fehlerhafter Listenform enthielten sich beide Regeln. Gleiche Zahlen vollständiger Folgezustände im Transfer verdecken unterschiedliche Fehler. Die Positionsregel erzeugte dort 256 Fehlklärungen und 128 unnötige Aliasabrufe. Die Geltungsregel ließ 256 nötige Aliasabrufe aus und erzeugte keine Fehlklärungen oder unnötigen Aliasabrufe.
+
+Die Geltungsregel prüfte bei den vier richtig gebundenen Entwicklungs- und Transferprofilen je 288-mal jedes der vier Prädikate im richtigen Stand. Bei allen übrigen Profilen erfolgte keine Rollenabfrage. Alle 3.072 vorgesehenen Belegabrufe je Arm trafen den Sollanker. Pro Teillauf und Arm waren 144 von 144 geerbten Kontrollzuständen vollständig. Die Reihenfolge- und Abrufprüfungen der Beleg- und Aliasauflösung bestanden.
+
+Vorabfestlegung, Daten und Auswertung sind in `bb0e2e90bd84a6daa1178f7cd4b9d9159ec81c81` gesichert. Die seriellen Läufe unter Python 3.12.3 dauerten 6,55 und 6,31 Sekunden bei 235.136 und 235.120 KiB Spitzen-RSS. Die Ausgaben waren bytegleich, SHA-256 `67c98ba47d6e0e46d4f21e8623f4a3d58c3e193e341113aaca959f741f2e249d`. Der Korpus hat SHA-256 `f957416e7e49b197bc877dedd11581c55d25eb686c46148186f9d16e0775d985`. [Daten und Handannotation](2027-01-01-rw-10-aussagestatus-belegobjekt-glossargeltung.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_scope.py) · [Reproduktion](#festlegung-vor-dem-geltungsversuch)
+
+Der Vorgänger reproduzierte die dokumentierte SHA-256-Prüfsumme `1f475f29ce44b1ad5f5683ccb2bb9c09c14ff05f62dcb4a1dfeded0b006f9e12`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Die festen Randmarken, die bekannten Teilsatzgrenzen und die gemeinsame Zitatmaskierung vereinfachen die Textextraktion. Die vier Sprachpaare und vier Kontrollen erlauben eine Fehlerdiagnose für diese Konstruktionen. Die Varianten der Sortierbahn liefern keine unabhängigen Belege für eine Fehlerrate bei frei formulierten Archivnotizen. Für einen nächsten kleinen Vergleich bieten sich getrennte Formulierungsfamilien mit zwei nach der Maskierung sichtbaren Kennungen an. Innerhalb jeder Familie kann dieselbe Geltungsformel einmal direkt gelten und einmal verneint, zurückgenommen oder als Muster erwähnt werden. Die archivierten Rollen und die Reihenfolge der Kennungen sollen dabei gleich bleiben. Eine Regel für den zuständigen Teilsatz und die Handannotation zeigen dann, ob die bisher fehlende Übertragung an neuen Wendungen oder an der Zuordnung zur geltenden Aussage hängt. Das liefert zugleich einen Vergleich für einen späteren kleinen Lernarm mit maskierten Kennungen.

@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Der Abruf per Revisionskopf löste mit zwei gegensätzlichen Glossarständen alle 128 belegbaren Bindungen, 256 nötigen Enthaltungen und 1.536 Folgezustände. Ein fester Vorrang für G1 band 256 Fälle falsch oder unbegründet. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-revisionsvergleichs)
+Bei zwei Kennungen im selben Korrektursatz löste die Geltungsregel 128 von 128 Entwicklungsbindungen und 256 von 256 Kontrollenthaltungen ohne unbelegte Auswahl. Im Transfer löste sie 128 von 384 Bindungen. Die zwei umformulierten Paare kosteten zusammen 384 belegbare Endauswahlen. Die Handannotation löste alle 3.072 Folgezustände. Beide Läufe waren bytegleich, der Vorgänger ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-geltungsversuchs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der [Geltungsversuch](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-geltungsversuch) ist mit acht gepaarten Notizen und vier Kontrollen vorab festgelegt. Die Kennungsreihenfolge bleibt in den Paaren gleich, der sprachliche Geltungsbezug wechselt. Als Nächstes die zwei seriellen Läufe nach Reproduktionsbefehl durchführen, Entwicklungs- und Transferergebnis getrennt auswerten und die Übergabe aktualisieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, welche Merkmale bei neuen Formulierungen eine geltende Revisionsangabe von einer Erwähnung unterscheiden. Als Nächstes getrennte Formulierungsfamilien vorab annotieren, in denen beide Revisionskennungen nach der Zitatmaskierung sichtbar bleiben. Direkte Geltung und bloße Erwähnung oder Aufhebung derselben Formel paaren. Bei festen Glossarständen zuerst eine einfache Teilsatzregel gegen die Handannotation prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
