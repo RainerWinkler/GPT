@@ -12,7 +12,7 @@ Die lexikalische Regel gewann gegenüber der strengen Zuschreibungsregel 384 bel
 
 ## Laufender Versuch und nächster Schritt
 
-Die Hypothese und Kriterien für den Vergleich der Aussageträger sind vorab dokumentiert. Vier neue Kontrastpaare halten den bestätigenden Teilsatz konstant. Der Versuch vergleicht die strenge Zuschreibungsregel, eine Teilsatzregel mit und ohne Zuordnung zum Aussageträger und die handannotierte Referenz. Als Nächstes Korpus und Auswerter mit der Vorabfestlegung sichern und den CPU-Versuch ausführen. Eine menschliche Entscheidung ist dafür nicht erforderlich. [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-aussageträger)
+Vier neue Kontrastpaare zum Aussageträger halten den bestätigenden Teilsatz konstant. Der erste Lauf brach vor der Auswertung ab, da ein Ereignisname bereits im früheren Quellenverzeichnis vorkam. Der Name wurde im neuen Szenario ersetzt. Als Nächstes die Korrektur sichern und den unveränderten Regelvergleich zweimal ausführen. Eine menschliche Entscheidung ist dafür nicht erforderlich. [Vorabfestlegung und Abbruch](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-aussageträger)
 
 ## Fortgeschriebene Forschungsberichte
 

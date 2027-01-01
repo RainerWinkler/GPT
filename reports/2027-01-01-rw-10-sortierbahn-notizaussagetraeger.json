@@ -51,13 +51,13 @@
   {
     "name": "Glockenakte",
     "context": ["Glockenstube", "Läutedienst"],
-    "events": [["klangprüfung", "asserted"], ["seilwechsel", "revoked"]],
+    "events": [["klangprüfung", "asserted"], ["klöppeltausch", "revoked"]],
     "prefix": "Offen ist, ob der Turmraum frei ist, und",
     "subject": "der Beleg zur Klangprüfung",
     "auxiliary": "war",
-    "predicate": "nach dem Beleg zum Seilwechsel abgelegt",
-    "question": "Ist der Turmraum frei, und war der Beleg zur Klangprüfung nach dem Beleg zum Seilwechsel abgelegt?",
-    "revoked": "Nach der Klangprüfung war der Seilwechsel beendet.",
+    "predicate": "nach dem Beleg zum Klöppeltausch abgelegt",
+    "question": "Ist der Turmraum frei, und war der Beleg zur Klangprüfung nach dem Beleg zum Klöppeltausch abgelegt?",
+    "revoked": "Nach der Klangprüfung war der Klöppeltausch beendet.",
     "contrasts": {
       "bare": {
         "contrast": "gemeinsamer Nebensatz",

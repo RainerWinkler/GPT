@@ -123,3 +123,7 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_attribution.py
 done
 ```
+
+### Abbruch und Wiederanlauf
+
+Der erste Lauf mit Vorabfestlegung `e161d58b35555dc64e3c3aa9814865ded3848fc3` brach nach 1,88 s bei der Fallprüfung ab. Das Ereignis `seilwechsel` war bereits im früheren Quellenverzeichnis enthalten. Bis dahin gab es keine Regel- oder Referenzbewertung. Für den Wiederanlauf ersetzt `klöppeltausch` das Ereignis an allen vier Stellen im Szenario. Die Verzeichnisnotizen, Annotationen und Auswahlkriterien bleiben dabei identisch. Bereits beim Abbruch lag der Spitzen-RSS bei 236.116 KiB, da die gemeinsame Auswertung PyTorch und NumPy indirekt importiert. Die Grammatik selbst verwendet die Standardbibliothek und es findet weiterhin kein Training statt. Für den Wiederanlauf erwarten wir unter 384 MiB Spitzen-RSS bei unveränderter Zeitgrenze.
