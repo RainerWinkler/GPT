@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei zwei tatsächlichen Paraphrasen ohne `mit` lösen beide Modelle mit vertrauter Erwähnung acht von acht Paaren. Bei neuem Wortschatz löst die lokale Wortmenge acht, der geordnete Kontext vier. Dessen vier Gleichstände betreffen beide Nähepositionen der Registratur und lassen 32 Belegbindungen offen. Falsche Klärungen und unnötige Aliasabrufe bleiben bei beiden Modellen aus. Die Handannotation löst alle Gruppen vollständig. Beide CPU-Läufe waren bytegleich. Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-paraphrasenvergleichs)
+Die Registraturvariante mit verschobener Zeitangabe verdrängt bei neuem Wortschatz je nach Näheposition `die` oder `OBJEKT` aus dem Vierwortfenster. Die lokale Wortmenge fällt von acht auf vier richtige Paare und lässt 32 Belegbindungen offen. Sie löst noch die Erfassung mit `für die`. Der geordnete Kontext bleibt bei vier Paaren. Mit vertrautem Wortschatz lösen beide Modelle acht, die Handannotation löst in jeder Gruppe acht. Bei den Modellen bleiben Fehlklärungen und unnötige Aliasabrufe aus. Zwei vollständige CPU-Läufe waren bytegleich, der Vorgängervergleich wurde reproduziert und alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zeitangabenvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob die lokale Wortmenge in der Registratur von Satzdetails abhängt, die keine Änderungsrolle ausdrücken. Der [Zeitangabenvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-zeitangabenvergleich) ist vorab definiert. Die erste Ausführung stoppte an der Fensterprüfung, weil bei vertrautem Wortschatz und näherer Änderung auch `abgleich` verdrängt wird. Die Prüfung ist präzisiert. Als Nächstes den CPU-Vergleich samt Reproduktion und Kontrollen ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, wie ein Modell die Rolle erfasst, wenn sie erst nach dem Objekt erkennbar ist. Als Nächstes einen gepaarten Prädikatwechsel rechts vom Objekt bei identischen linken Vierwortfenstern festlegen. Die unveränderten Lernarme gegen eine enge Prädikatregel und die Handannotation prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

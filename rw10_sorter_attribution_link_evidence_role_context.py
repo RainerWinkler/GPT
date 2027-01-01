@@ -24,7 +24,7 @@ from rw10_sorter_attribution_link_evidence_role_vocabulary import (
 
 
 CORPUS = PARAPHRASES.with_name("2027-01-01-rw-10-aussagestatus-belegobjekt-begleitkontext.json")
-DISPLACED = {TEST_SPLITS["mention_near"]: "die", TEST_SPLITS["change_near"]: "objekt"}
+DISPLACED = {TEST_SPLITS["mention_near"]: "die", TEST_SPLITS["change_near"]: "OBJEKT"}
 
 
 def forms():
