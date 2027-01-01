@@ -12,7 +12,7 @@ Bei der [Zeitkoordination](reports/2027-01-01-rw-10-sortierbahn-zeitkoordination
 
 ## Nächster konkreter Schritt
 
-Die zwei langen Nominalphrasen als Entwicklungsfälle verwenden. Frische Kontraste mit und ohne eingeschobenen Relativsatz sollen zeigen, ob die manuell markierte Grenze des ersten Satzglieds die Aussagestatusbestimmung verbessert. Vergleiche die konservative Satzbeginnregel, eine Suche nach dem nächsten Hilfsverb und den Arm mit vorgegebener Satzgliedgrenze. Halte Abruf und Richtung fest. Erfolg sind zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Endauswahlen.
+Der [Versuch zur Satzgliedgrenze](reports/2027-01-01-rw-10-sortierbahn-satzgliedgrenze.md) ist festgelegt. Zwei lange Nominalphrasen bilden den Entwicklungssatz. Zwei neue Szenarien prüfen mit und ohne Relativsatz die Satzbeginnregel, das nächste Hilfsverb und eine vorgegebene Satzgliedgrenze. Dieselbe Grenze gilt auf beiden Seiten jedes Minimalpaars. Abruf und Richtung bleiben fest. Nach Fertigstellung des Auswerters zuerst die Entwicklungs- und Referenzprüfungen, dann den Regelvergleich ausführen und hier das Ergebnis hinterlegen.
 
 ## Vergleichsgrundlage und offene Fragen
 

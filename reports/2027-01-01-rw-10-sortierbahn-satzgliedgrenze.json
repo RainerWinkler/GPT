@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Messjournal",
+    "context": ["Messstation", "Prüfdienst"],
+    "events": [["messrunde", "asserted"], ["prüfrunde", "revoked"]],
+    "revoked": "Die Prüfrunde wurde nach der Messrunde abgeschlossen.",
+    "contrasts": [
+      {
+        "kind": "plain",
+        "subject": "die Freigabe aus der Messrunde",
+        "aside": "Offen bleibt, ob die Ablage im Hauptheft steht, wie die Aufsicht vermutet, und die Freigabe aus der Messrunde wurde nach der Freigabe aus der Prüfrunde erteilt.",
+        "relation": "Offen bleibt, ob die Ablage im Hauptheft steht, wie die Aufsicht vermutet, und die Freigabe aus der Messrunde nach der Freigabe aus der Prüfrunde erteilt wurde."
+      },
+      {
+        "kind": "relative",
+        "subject": "die Freigabe aus der Messrunde, die im Register vermerkt ist,",
+        "aside": "Offen bleibt, ob die Ablage im Hauptheft steht, wie die Aufsicht vermutet, und die Freigabe aus der Messrunde, die im Register vermerkt ist, wurde nach der Freigabe aus der Prüfrunde erteilt.",
+        "relation": "Offen bleibt, ob die Ablage im Hauptheft steht, wie die Aufsicht vermutet, und die Freigabe aus der Messrunde, die im Register vermerkt ist, nach der Freigabe aus der Prüfrunde erteilt wurde."
+      }
+    ],
+    "short": "Offen bleibt, ob die Ablage im Hauptheft steht, und die Messrunde wurde nach der Prüfrunde abgeschlossen.",
+    "shared_condition": "Wenn das Hauptheft vollständig ist, dann ist die Ablage dort vermerkt, und die Freigabe aus der Messrunde wurde unter derselben Voraussetzung nach der Freigabe aus der Prüfrunde erteilt.",
+    "direct_question": "Steht die Ablage im Hauptheft, und wurde die Freigabe aus der Messrunde nach der Freigabe aus der Prüfrunde erteilt?"
+  },
+  {
+    "name": "Schleusenjournal",
+    "context": ["Südschleuse", "Schließdienst"],
+    "events": [["schieberrunde", "revoked"], ["beckenrunde", "asserted"]],
+    "revoked": "Nach der Beckenrunde war die Schieberrunde beendet.",
+    "contrasts": [
+      {
+        "kind": "plain",
+        "subject": "der letzte Eintrag aus der Beckenrunde",
+        "aside": "Ungeklärt ist, ob der Aushang die Fundseite nennt, wie der Schichtdienst vermutet, und der letzte Eintrag aus der Beckenrunde war nach dem letzten Eintrag aus der Schieberrunde abgezeichnet.",
+        "relation": "Ungeklärt ist, ob der Aushang die Fundseite nennt, wie der Schichtdienst vermutet, und der letzte Eintrag aus der Beckenrunde nach dem letzten Eintrag aus der Schieberrunde abgezeichnet war."
+      },
+      {
+        "kind": "relative",
+        "subject": "der letzte Eintrag aus der Beckenrunde, der einen Zusatz erhalten hat,",
+        "aside": "Ungeklärt ist, ob der Aushang die Fundseite nennt, wie der Schichtdienst vermutet, und der letzte Eintrag aus der Beckenrunde, der einen Zusatz erhalten hat, war nach dem letzten Eintrag aus der Schieberrunde abgezeichnet.",
+        "relation": "Ungeklärt ist, ob der Aushang die Fundseite nennt, wie der Schichtdienst vermutet, und der letzte Eintrag aus der Beckenrunde, der einen Zusatz erhalten hat, nach dem letzten Eintrag aus der Schieberrunde abgezeichnet war."
+      }
+    ],
+    "short": "Ungeklärt ist, ob der Aushang die Fundseite nennt, und die Beckenrunde war nach der Schieberrunde beendet.",
+    "shared_condition": "Falls der Aushang vollständig ist, dann nennt er die Fundseite, und der letzte Eintrag aus der Beckenrunde war unter derselben Voraussetzung nach dem letzten Eintrag aus der Schieberrunde abgezeichnet.",
+    "direct_question": "Nennt der Aushang die Fundseite, und war der letzte Eintrag aus der Beckenrunde nach dem letzten Eintrag aus der Schieberrunde abgezeichnet?"
+  }
+]
