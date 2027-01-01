@@ -8,7 +8,7 @@ RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Mod
 
 ## Offene Frage und nächster Schritt
 
-Als Nächstes die Bindung an Prüfstelle, Geltungsbereich und Revision bei freierer Reihenfolge innerhalb einer Prüfzeile prüfen. Die enge Regel, eine zeilenlokale Feldextraktion und die Handreferenz bei gleichem Abrufbudget vergleichen. Kontrollfälle mit aktiven Angaben im Kopf oder in einer benachbarten Prüfzeile sollen falsche Feldkombinationen sichtbar machen. Wiedergewonnene Klärungen, zusätzliche Auflistungen und unbelegte Freigaben getrennt zählen.
+Der Vergleich zur Feldreihenfolge ist vorab festgelegt und die Auswertung vorbereitet. Als Nächstes die zwei seriellen Läufe und lokalen Regressionstests ausführen. Die enge Regel, die zeilenlokale Feldregel und die Handreferenz haben zwei Zugriffe je Pfad. Kontrollfälle mit passenden Angaben im Kopf oder in benachbarten Prüfzeilen prüfen, ob die Feldregel Angaben versehentlich zusammenzieht. Wiedergewonnene Klärungen, zusätzliche Auflistungen und unbelegte Freigaben getrennt zählen. [Festlegung, Daten und Reproduktion](reports/rw-10-quellenabruf.md#festlegung-vor-dem-prüfzeilenvergleich)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 

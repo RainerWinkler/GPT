@@ -1,0 +1,23 @@
+{
+  "permuted": {
+    "claimed": "Verzeichnisstelle: Revision 7, Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe.",
+    "verified": "Unabhängige Bestandsprüfung: Revision 7, Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe.",
+    "old_attestation": "Unabhängige Bestandsprüfung: Revision 6, Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe.",
+    "foreign_attestation": "Unabhängige Bestandsprüfung: Revision 7, Vollständigkeit bestätigt, Geltungsbereich wartungsfreigabe.",
+    "cached": "Unabhängige Bestandsprüfung: Geltungsbereich betriebsfreigabe, Revision 7, Vollständigkeit bestätigt."
+  },
+  "active_header": {
+    "claimed": "Aktives Verzeichnis: Geltungsbereich betriebsfreigabe, Revision 7.\nVerzeichnisstelle: Revision 7, Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe.",
+    "verified": "Aktives Verzeichnis: Geltungsbereich betriebsfreigabe, Revision 7.\nUnabhängige Bestandsprüfung: Revision 7, Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe.",
+    "old_attestation": "Aktives Verzeichnis: Geltungsbereich betriebsfreigabe, Revision 7.\nUnabhängige Bestandsprüfung: Revision 6, Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe.",
+    "foreign_attestation": "Aktives Verzeichnis: Geltungsbereich betriebsfreigabe, Revision 7.\nUnabhängige Bestandsprüfung: Revision 7, Vollständigkeit bestätigt.",
+    "cached": "Aktives Verzeichnis: Geltungsbereich betriebsfreigabe, Revision 7.\nUnabhängige Bestandsprüfung: Geltungsbereich betriebsfreigabe, Revision 7, Vollständigkeit bestätigt."
+  },
+  "neighboring_lines": {
+    "claimed": "Verzeichnisstelle: Revision 7, Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe.\nUnabhängige Bestandsprüfung: Geltungsbereich betriebsfreigabe, Revision 7.",
+    "verified": "Unabhängige Bestandsprüfung: Vollständigkeit bestätigt, Revision 6, Geltungsbereich betriebsfreigabe.\nUnabhängige Bestandsprüfung: Revision 7, Geltungsbereich betriebsfreigabe, Vollständigkeit bestätigt.",
+    "old_attestation": "Unabhängige Bestandsprüfung: Vollständigkeit bestätigt, Revision 6, Geltungsbereich betriebsfreigabe.\nUnabhängige Bestandsprüfung: Revision 7, Geltungsbereich wartungsfreigabe, Vollständigkeit bestätigt.",
+    "foreign_attestation": "Unabhängige Bestandsprüfung: Revision 7, Vollständigkeit bestätigt, Geltungsbereich wartungsfreigabe.\nUnabhängige Bestandsprüfung: Geltungsbereich betriebsfreigabe.",
+    "cached": "Unabhängige Bestandsprüfung: Vollständigkeit bestätigt, Geltungsbereich betriebsfreigabe, Revision 7.\nUnabhängige Bestandsprüfung: Revision 7, Geltungsbereich wartungsfreigabe, Vollständigkeit bestätigt."
+  }
+}

@@ -15,7 +15,6 @@ FORMULA = "Vollständigkeit bestätigt"
 ATTESTATION = re.compile(
     rf"Unabhängige Bestandsprüfung: {FORMULA} für Geltungsbereich (\w+), Revision ([0-9]+)\."
 )
-ARMS = ("reference", "keyword", "bound")
 
 
 def bound_attestation(note, target):
@@ -26,9 +25,16 @@ def bound_attestation(note, target):
     return len(matches) == 1 and [matches[0][1], int(matches[0][2])] == target
 
 
-def evaluate(cases, views, notes, target):
+def keyword_attestation(note, _target):
+    return FORMULA in note
+
+
+TEXT_ARMS = {"keyword": keyword_attestation, "bound": bound_attestation}
+
+
+def evaluate(cases, views, notes, target, text_arms=TEXT_ARMS):
     output = {}
-    for arm in ARMS:
+    for arm in ("reference", *text_arms):
         totals = Counter()
         results = {}
         for case in cases:
@@ -36,10 +42,8 @@ def evaluate(cases, views, notes, target):
             note = notes[case["profile"]]
             if arm == "reference":
                 accepted = reference_view.verified
-            elif arm == "keyword":
-                accepted = FORMULA in note
             else:
-                accepted = bound_attestation(note, target)
+                accepted = text_arms[arm](note, target)
             view = replace(reference_view, verified=accepted)
             access = make_access(case, view)
             decision, certified = run(
@@ -68,12 +72,8 @@ def evaluate(cases, views, notes, target):
     return output
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reverse", action="store_true")
-    args = parser.parse_args()
+def load_cases(reverse):
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    notes = json.loads(NOTES.read_text(encoding="utf-8"))
     cases = data["cases"]
     target = data["target"]
     profiles = data["profiles"]
@@ -82,17 +82,27 @@ def main():
                    profile["claims_complete"], profile["attestation"] == target)
         for name, profile in profiles.items()
     }
-    if args.reverse:
-        notes = dict(reversed(tuple(notes.items())))
+    if reverse:
         cases.reverse()
         for case in cases:
             case["archive"] = dict(reversed(tuple(case["archive"].items())))
     assert len({case["id"] for case in cases}) == len(cases) == 10
-    assert set(notes) == {"compact", "active_header", "rephrased"}
     for case in cases:
         validate_case(case, views[case["profile"]])
+    return cases, views, target
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reverse", action="store_true")
+    args = parser.parse_args()
+    cases, views, target = load_cases(args.reverse)
+    notes = json.loads(NOTES.read_text(encoding="utf-8"))
+    if args.reverse:
+        notes = dict(reversed(tuple(notes.items())))
+    assert set(notes) == {"compact", "active_header", "rephrased"}
     for layout in notes.values():
-        assert layout.keys() == profiles.keys()
+        assert layout.keys() == views.keys()
         assert all(note.count(FORMULA) == 1 for note in layout.values())
     output = {
         layout: evaluate(cases, views, texts, target) for layout, texts in notes.items()

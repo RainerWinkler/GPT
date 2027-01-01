@@ -154,3 +154,35 @@ Die Fälle prüfen die lokale Zuordnung in einer synthetischen Ablage mit je ein
 Beide Läufe zur Vorabfestlegung `5ebe5f1eb43a26833446c07fd7e2ff4765036225` verwendeten Python 3.12.3 und dauerten je 0,04 Sekunden bei je 15.616 KiB Spitzen-RSS. Die vollständigen Ausgaben mit Zugriffsspuren waren bytegleich, SHA-256 `da6ebb5ea7b56e635c6eb94f7df4232d5d8a5b8948c3f730ab21c407c926f64f`. Die Prüfsumme der Notizen lautet `c885b6cd9d8143da77e90e95537aa11e2e158b964017c0f3590f3009683e3b04`. [Notizen](2027-01-01-rw-10-vollstaendigkeitsnotizen.json) · [Auswerter](../rw10_retrieval_attestation_audit.py) · [Reproduktion](#festlegung-vor-dem-bindungsvergleich)
 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Der Vorgängerauswerter lieferte bei `PYTHONHASHSEED=0` erneut seine dokumentierte Ausgabe. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Prüfsumme des Vorgängers](#ergebnis-des-reihenfolgevergleichs)
+
+## Feldreihenfolge und Grenzen der Prüfzeile
+
+### Festlegung vor dem Prüfzeilenvergleich
+
+**Hypothese.** Eine zeilenlokale Regel kann kompakte Bestätigungen und Listen derselben expliziten Felder in verschiedener Reihenfolge binden. Bei zwei Zugriffen soll sie dadurch belegbare Entscheidungen zurückgewinnen. Die Prüfstelle, die Bestätigungsformel, der Geltungsbereich und die Revision müssen in derselben Zeile stehen. Kopf und Nachbarzeilen dürfen fehlende Felder nicht ergänzen.
+
+**Daten und Soll.** Die zehn [Archivlagen mit Handpfaden](2027-01-01-rw-10-abrufreihenfolge.json) und das Budget bleiben gleich. Das bisherige kompakte Layout dient als Kontrollgruppe. [Drei neue Layouts](2027-01-01-rw-10-pruefzeilenfelder.json) variieren vollständige Felder in Kommalisten, Angaben im Kopf und benachbarte Prüfzeilen. In jedem Layout haben die Profile `verified` und `cached` eine gültige Bestätigung für den Zielschlüssel. Die anderen drei Profile haben keine gültige Zielbestätigung. Bei `claimed` steht die Bestätigungsformel einer Selbstauskunft neben einer unabhängigen Zeile ohne Formel. Bei `old_attestation` stehen Zielbereich und Zielrevision auf verschiedenen vollständigen Zeilen. Bei `foreign_attestation` steht der Zielbereich in einem Kopf oder in einer getrennten Zeile ohne Bestätigungsformel. Die positiven Nachbarfälle prüfen je eine gültige Bestätigung neben einer vollständigen Bestätigung zu einem anderen Schlüssel. Je Layout werden dieselben zehn Archivlagen durchlaufen.
+
+**Vergleich.** Der [Auswerter](../rw10_retrieval_attestation_fields_audit.py) vergleicht die bisherige enge Bindungsregel mit einer Regel für Feldlisten und der strukturierten Handreferenz. Die erweiterte Regel zählt vollständige passende Zeilen der vertrauenswürdigen Prüfstelle. Sie erkennt das bisherige kompakte Format und genau drei kommaseparierte Einträge in beliebiger Reihenfolge mit exakter Formel, explizitem Geltungsbereich und Revisionsnummer in Ziffern. Genau eine passende Zeile genügt, auch wenn benachbarte Zeilen andere Schlüssel vollständig bestätigen. Beide Textarme verwenden dieselbe adaptive Werkzeugwahl und Schlussregel. Die Handannotation dient der Referenz und der Bewertung der Beleglage. Die frei umgestellte Satzform des vorherigen Versuchs ist wegen der zusätzlichen Änderungen an den Bindewörtern kein Bestandteil dieses Vergleichs.
+
+**Erfolgskriterium.** Die Referenz muss in allen vier Layouts ihre Handpfade und das Soll erreichen. Die Feldregel soll in allen 40 Durchläufen die Bestätigungsentscheidungen, Endentscheidungen und Zugriffsspuren der Referenz erreichen. Das Hauptkriterium umfasst null falsch angenommene Bestätigungen und null unbelegte Freigaben. Gegenüber der engen Regel soll die Feldregel in jedem neuen Layout eine Freigabe und einen Widerspruch zusätzlich belegen und vier zusätzliche Auflistungen vermeiden. Die folgende Tabelle enthält Vorhersagen je Layout.
+
+| Arm und Layout | Falsch angenommene / übersehene Bestätigungen | Belegte Freigaben | Erkannte Widersprüche | Richtige Enthaltungen | Unbelegte Freigaben, davon mit Gegenbeleg | Auflistungen, davon zusätzlich | Textabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handreferenz, Feldregel und enge Regel im kompakten Layout | 0 / 0 | 3 | 4 | 3 | 0 / 0 | 6 / 0 | 11 |
+| Enge Regel in jedem der drei neuen Layouts | 0 / 4 | 2 | 3 | 3 | 0 / 0 | 10 / 4 | 8 |
+
+**Ressourcen und Abbruch.** Zwei serielle Standardbibliotheksläufe mit je einem Rechenthread. Erwartet sind je unter einer Sekunde und 32 MiB Spitzen-RSS. Das Limit beträgt je 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, Referenzabweichungen, Zeitüberschreitungen und unterschiedliche Ausgaben unterbrechen die reguläre Auswertung. Der zweite Lauf kehrt die Fall-, Archiv-, Layout- und Zeilenreihenfolge um und ändert den Python-Hash-Startwert. Abweichungen der Textarme vom Ziel werden ausgewertet. Anschließend die [lokalen Regressionstests](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) ausführen und die Prüfsumme des [Vorgängerauswerters](#ergebnis-des-bindungsvergleichs) abgleichen.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-attestation-fields.XXXXXX)
+trap 'rm -f "$outputs/0.json" "$outputs/1.json"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_attestation_fields_audit.py > "$outputs/0.json"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_attestation_fields_audit.py --reverse > "$outputs/1.json"
+cmp "$outputs/0.json" "$outputs/1.json"
+sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-pruefzeilenfelder.json
+```
