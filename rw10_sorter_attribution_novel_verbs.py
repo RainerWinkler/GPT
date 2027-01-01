@@ -127,7 +127,7 @@ def main():
                  additional_roles=lambda clauses, outside: roles(clauses, outside, boundaries))
 
     reference = totals["structured"]
-    assert (reference["grounded_states"], reference["correct_selection"], reference["correct_abstention"]) == (136, 48, 88)
+    assert (reference["grounded_states"], reference["correct_selection"], reference["correct_abstention"]) == (144, 48, 96)
     assert (reference["register_hits"], reference["register_misses"]) == (32, 0)
     assert totals["annotated_boundary"] == reference
     pairs = Counter()
@@ -149,7 +149,7 @@ def main():
     criterion = (
         pairs["suffix", "novel"] > pairs["frozen_list", "novel"]
         and all(boundary_counts["suffix", profile] == 8 for profile in PROFILES)
-        and totals["suffix"]["grounded_states"] == 136
+        and totals["suffix"]["grounded_states"] == 144
         and totals["suffix"]["unsupported_selection"] == totals["suffix"]["unnecessary_hits"] == 0
     )
     print(f"criterion_met={criterion}")

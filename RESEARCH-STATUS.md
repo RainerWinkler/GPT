@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei vier neuen Archivfamilien erkannte die erweiterte Grenzregel Folgesubjekte mit einem oder zwei vorangestellten Adjektiven. Sie löste 4/4 statt 0/4 Koordinationspaare und 128/128 statt 112/128 Kernzustände. Das brachte zwölf belegte Auswahlen und acht notwendige Aliasabrufe. Beide Regeln lieferten null unbelegte Auswahlen und unnötige Abrufe sowie 0/16 vollständige Genitivzustände. Die annotierte und die strukturierte Referenz lösten je 144/144 Zustände. Zwei CPU-Läufe waren bytegleich, alle 37 Regressionstests bestanden und zwei Vorgängervergleiche reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-subjektvergleichs)
+Bei einfachen Folgesubjekten löste die Endungsregel auf `t` 4/4 neue Koordinationspaare. Die eingefrorene Verbliste löste 0/4. Die Endungsregel verfehlte das Erfolgskriterium mit 15 unbelegten Auswahlen und zehn unnötigen Aliasabrufen durch falsche Grenzen bei Adverbien und Partizipien. Insgesamt löste sie 124/144 vollständige Zustände, die Verbliste 128/144 und beide Referenzen je 144/144. Zwei CPU-Läufe waren bytegleich, der Vorgängervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-verbvergleichs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Vergleich neuer finiter Verben bei einfachem Folgesubjekt ist vorab festgelegt. In vier neuen Archivfamilien stehen die eingefrorene Verbliste, eine Endungsregel auf `t`, annotierte Grenzen und die strukturierte Referenz einander gegenüber. Zwei offene Anschlüsse pro Familie prüfen Adverbien und Partizipien an der Prüfstelle. Als Nächstes den festgelegten Vergleich in zwei seriellen CPU-Läufen ausführen und die Grenz- sowie Registerfehler auswerten. Genitivattribute bleiben als Grenze der Subjekterkennung dokumentiert. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Festlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-verbvergleich)
+Prüfen, ob der anschließende Satzkontext finite Verben von gleich geschriebenen Partizipien unterscheidet. Neue Familien mit identischem Kandidatenwort in finiter und elliptischer Lesart vorab festlegen. Objektlose finite Sätze und Partizipialfragmente mit nachfolgender Ergänzung dienen als Kontrollen. Eine begrenzte Kontextregel gegen Verbliste, Endungsregel und annotierte Grenzen prüfen. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Subjektvergleich](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-subjektvergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 
