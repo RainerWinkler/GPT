@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from itertools import product
 
-from rw10_sorter_attribution_action_boundaries import automatic_actions
+from rw10_sorter_attribution_action_boundaries import ACTION_START, automatic_actions
 from rw10_sorter_attribution_approval_binding import action_adopts
 from rw10_sorter_attribution_approval_transfer import TARGET_MARKER, approval_gate, frame_tokens, load
 from rw10_sorter_attribution_clause_scope import cue_role
@@ -19,7 +19,7 @@ CORPUS = PREVIOUS.with_name("2027-01-01-rw-10-aussagestatus-vollfassungsabruf.js
 ARMS = ("structured", "no_lookup", "always", "targeted")
 
 
-def note_status(text):
+def note_status(text, *, action_start=ACTION_START):
     quotes = QUOTE_SPAN.findall(text)
     if len(quotes) != 1 or cue_role(words(quotes[0])) == "unknown":
         return "open"
@@ -27,7 +27,7 @@ def note_status(text):
     target, _, follow_up = text.partition(". ")
     if words(target)[:3] != TARGET_MARKER or quotes[0] not in target or ". " in follow_up:
         return "open"
-    actions = automatic_actions(target)
+    actions = automatic_actions(target, action_start=action_start)
     if actions is None:
         return "open"
     action, = (action for action in actions if quotes[0] in action)
@@ -61,12 +61,16 @@ def resolve_note(arm, text, key, read):
     replies = read(key)
     if status != "open":
         return status, "redundant"
+    return clarify_note(text, key, replies)
+
+
+def clarify_note(text, key, replies):
     matches = [reply for reply_key, reply in replies if reply_key == key]
     if len(matches) != 1:
-        return status, "key_rejected" if replies else "missing"
+        return "open", "key_rejected" if replies else "missing"
     reply, = matches
     if QUOTE_SPAN.findall(reply) != QUOTE_SPAN.findall(text):
-        return status, "quote_rejected"
+        return "open", "quote_rejected"
     clarified = note_status(reply)
     return clarified, "unresolved" if clarified == "open" else "clarified"
 
@@ -79,7 +83,8 @@ def expected_outcome(status, label, same):
     return "denied", not same, Counter(hit=1), Counter({("denied" if same else "other"): 1})
 
 
-def evaluate(doc, profiles, quoted_words, totals, by_profile):
+def evaluate(doc, profiles, quoted_words, totals, by_profile, *,
+             forms=("short", "adopted", "pending"), arms=ARMS, resolver=resolve_note):
     requested, alias, other = (words(doc[field]) for field in ("requested", "alias", "other"))
     assert len({requested, alias, other}) == 3 and all((requested, alias, other))
     name = named_clause(doc["confirmation"], track_carrier=True)
@@ -88,7 +93,7 @@ def evaluate(doc, profiles, quoted_words, totals, by_profile):
     opening, closing = doc["quotes"]
     quotes = {label: opening + word + closing for label, word in quoted_words.items()}
     for (label, quote), same in product(quotes.items(), (True, False)):
-        texts = {form: doc[form].format(quote=quote) for form in ("short", "adopted", "pending")}
+        texts = {form: doc[form].format(quote=quote) for form in forms}
         swapped_quote, = (other_quote for other_quote in quotes.values() if other_quote != quote)
         key, variants = retrieval_fixtures(doc, texts, swapped_quote, quote)
         source, revision, _ = key
@@ -102,7 +107,7 @@ def evaluate(doc, profiles, quoted_words, totals, by_profile):
             replies = tuple(variants[reply_id] for reply_id in reply_ids)
             expected = expected_outcome(expected_status, label, same)
             _, expected_selection, expected_queries, _ = expected
-            for arm in ARMS:
+            for arm in arms:
                 reads = []
                 reverse_reads = []
 
@@ -117,8 +122,8 @@ def evaluate(doc, profiles, quoted_words, totals, by_profile):
                 if arm == "structured":
                     status, outcome = expected_status, "annotated"
                 else:
-                    status, outcome = resolve_note(arm, text, key, read)
-                    assert (status, outcome) == resolve_note(arm, text, key, read_reversed)
+                    status, outcome = resolver(arm, text, key, read)
+                    assert (status, outcome) == resolver(arm, text, key, read_reversed)
                     assert reads == reverse_reads and reads in ([], [key])
                 role = cue_role(words(quote)) if status == "adopted" else "unknown"
                 claims = (name, (role, alias))
