@@ -1233,3 +1233,34 @@ Die beiden Läufe mit Python 3.12.3 dauerten 1,58 s und 1,60 s bei 233.928 und 2
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
 
 Die vier konstruierten Familien messen die Wirkung der drei festgelegten Wörter und ihrer Position. Die 224 Zustände wiederholen dieselben Satzmuster mit anderen Abrufantworten, Zitaten oder Aliaszielen. Die Genitivgrenze der Subjekterkennung, freie Syntax, Suchqualität und ein möglicher Modellvorteil wurden hier nicht untersucht. Ein nächster Vergleich kann mit wortgleichen unzureichenden Kurz- und Vollfassungen prüfen, ob eine separat adressierbare, revisionsgebundene Belegstelle den Freigabebezug liefert. Aktuelle, veraltete, widersprüchliche und fehlende Belegstellen mit festem Abrufbudget vergleichen. Die vorsichtige Enthaltung ist dafür die Referenz ohne zweiten Abruf.
+
+## Zweiter Abruf für den Freigabebezug
+
+### Festlegung vor dem Belegabruf
+
+Wir prüfen, ob eine separat adressierte Freigabestelle nach unzureichender Vollfassung belegte Auswahlen ermöglicht, ohne die Fehler des lokalen Rückfalls zu übernehmen. In den neun Kernprofilen je Familie bleiben die unmarkierte Kurznotiz und beide gelieferten Vollfassungen wortgleich. Der aktive Treffer gibt den offenen Anschluss wieder, die ältere Fassung formuliert eine eindeutige Übernahme. Wir verwenden dafür bewusst dieselben vier Familien wie im [Dauervergleich](#ergebnis-des-dauervergleichs). Der Vergleich isoliert die Abrufpolitik auf einer bekannten Fehlerklasse.
+
+Der [Versuchsdatensatz](2027-01-01-rw-10-aussagestatus-freigabebelege.json) legt Abrufanker, Belegtexte und Sollstatus fest. Alle Kernprofile bis auf die Kontrolle ohne Verweis enthalten in den Metadaten der aktiven Vollfassung einen Verweis auf eine Belegstelle. In zwei Profilen liegt dort eine aktuelle Aussage vor, die die einzige Freigabe entweder der Folgehandlung oder der Zitatübernahme zuordnet. Jeweils ein älterer Treffer enthält die gegenteilige Zuordnung. Sechs weitere Profile liefern einen alten Treffer, ein Paar widersprüchlicher aktueller Treffer, keinen Treffer, einen Treffer für eine andere Notiz, einen anderen Anker oder ein anderes Zitat. In der Kontrolle ohne Verweis enthält der Testspeicher einen passenden Beleg, aber aus der Notiz und ihrer Vollfassung ergibt sich kein Abrufschlüssel. Zwei klare Vollfassungen mit gegenläufigem Zweitbeleg und zwei bereits lokal eindeutige Fassungen prüfen die Abrufschwelle. Die beiden Zitatwörter und die beiden aktiven Aliasziele ergeben mit 13 Profilen und vier Familien 208 Zustände. Die archivierte Aliasrevision zeigt jeweils auf das andere Ziel.
+
+Wir vergleichen die bisherige Enthaltung nach unzureichender Vollfassung mit derselben Regel, ergänzt um einen gezielten zweiten Abruf. Dieser ist nur bei weiterhin offenem Status und einem Verweis aus der passenden aktiven Vollfassung zulässig. Der Schlüssel besteht aus Quelle, aktiver Revision, Notiz-ID und Anker. Nur genau ein Treffer mit diesem Schlüssel, demselben Zitat und expliziter Zuordnung der Freigabe klärt den Status. Die Satzschablonen enthalten genau eine Freigabe. Bei Zuordnung zur Folgehandlung gilt die ausgesprochene Übernahme, bei Zuordnung zur Zitatübernahme steht sie aus. Bei fehlender eindeutiger Zuordnung bleibt der Status offen. Die strukturierte Referenz erhält den vorab annotierten Status. Belegrolle und Aliasentscheidung folgen der [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json).
+
+Das primäre Kriterium verlangt gegenüber Enthaltung 32 zusätzliche vollständige Zustände und zwölf belegte Auswahlen bei null unbelegten Auswahlen und null unnötigen Aliasabrufen. Vollständig umfasst Status, Belegrolle, Endentscheidung und passende Aliasabrufspur. Die strukturierte Referenz und der erweiterte Arm sollen 208 vollständige Zustände mit 36 belegten Auswahlen, 172 richtigen Enthaltungen und 24 notwendigen Aliasabrufen erreichen. Für die Enthaltung erwarten wir 176 vollständige Zustände, 24 belegte Auswahlen und 16 Aliasabrufe. Beide automatischen Arme sollen je 176 Vollfassungen abrufen, davon 32 klärend und 144 ergebnislos. Für den erweiterten Arm erwarten wir 128 zweite Abrufe, davon 32 klärend und 96 ergebnislos. Alle 64 Zustände mit hinreichendem Erstbeleg und alle 16 Zustände ohne Verweis müssen den zweiten Abruf überspringen. Ein ergebnisloser Abruf an einer offenen Stelle wird separat von einem Abruf ohne Anlass gezählt. Pro Zustand ist höchstens ein zweiter Abruf zulässig.
+
+Korpus, strukturierte Referenz und Invarianz bei umgekehrten Antwort-, Beleg- und Registerreihenfolgen sind vor der Ergebnisinterpretation zu prüfen. Bei fehlerhafter Prüfung wird abgebrochen. Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Dauervergleich soll seine dokumentierte Prüfsumme reproduzieren. Training und externe Ressourcen sind nicht erforderlich.
+
+Der Auswerter `rw10_sorter_attribution_followup_evidence.py` protokolliert je Zustand Status, Belegrolle, Auswahl und beide Quellenabrufe sowie die Aliasentscheidung.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-followup-evidence.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_followup_evidence.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-freigabebelege.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_duration_markers.py | sha256sum
+```

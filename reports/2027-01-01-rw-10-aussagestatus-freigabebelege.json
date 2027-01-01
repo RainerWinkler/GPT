@@ -1,0 +1,67 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-dauermerkmale.json",
+  "anchors": {
+    "plankammer": "freigabeblatt-2",
+    "konsolenablage": "montagebeleg-3",
+    "leuchtenkammer": "leuchtenbeleg-5",
+    "tafelregister": "farbprotokoll-4"
+  },
+  "evidence_text": {
+    "follow_up": "Die Freigabe gilt für die Folgehandlung.",
+    "adoption": "Die Freigabe gilt für die Zitatübernahme."
+  },
+  "profiles": {
+    "current_follow_up": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": ["archived_adoption", "current_follow_up"], "expected": "adopted"
+    },
+    "current_adoption": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": ["current_adoption", "archived_follow_up"], "expected": "pending"
+    },
+    "archived_only": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": ["archived_follow_up"], "expected": "open"
+    },
+    "conflicting_current": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": ["current_follow_up", "current_adoption"], "expected": "open"
+    },
+    "missing_evidence": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": [], "expected": "open"
+    },
+    "foreign_note": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": ["foreign_note"], "expected": "open"
+    },
+    "foreign_anchor": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": ["foreign_anchor"], "expected": "open"
+    },
+    "swapped_quote": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": true, "evidence": ["swapped_quote"], "expected": "open"
+    },
+    "no_link": {
+      "form": "unmarked", "full": ["current_short", "archived_adopted"],
+      "link": false, "evidence": ["current_follow_up"], "expected": "open"
+    },
+    "full_adopted": {
+      "form": "unmarked", "full": ["current_adopted", "archived_pending"],
+      "link": true, "evidence": ["current_adoption"], "expected": "adopted"
+    },
+    "full_pending": {
+      "form": "unmarked", "full": ["current_pending", "archived_adopted"],
+      "link": true, "evidence": ["current_follow_up"], "expected": "pending"
+    },
+    "local_adopted": {
+      "form": "adopted", "full": ["current_adopted"],
+      "link": true, "evidence": ["current_follow_up"], "expected": "adopted"
+    },
+    "local_pending": {
+      "form": "pending", "full": ["current_pending"],
+      "link": true, "evidence": ["current_adoption"], "expected": "pending"
+    }
+  }
+}

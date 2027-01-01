@@ -12,7 +12,7 @@ Bei unzureichender Vollfassung gewann die neue Dauerregel gegenüber Enthaltung 
 
 ## Offene Frage und nächster Schritt
 
-Prüfen, ob ein gezielter zweiter Abruf nach unzureichender Vollfassung den Freigabebezug klärt. Kurznotiz und Vollfassung über die Bedingungen hinweg identisch halten. Eine getrennt adressierbare Belegstelle mit aktueller Revision gegen alte, widersprüchliche und fehlende Belege vergleichen. Pro Zustand höchstens einen zweiten Abruf erlauben und Zugewinne gegenüber Enthaltung sowie unbelegte Auswahlen und unnötige Abrufe zählen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Vergleich eines gezielten zweiten Abrufs gegen Enthaltung ist für 208 Zustände festgelegt. In den neun Kernprofilen bleiben Kurznotiz und Vollfassung identisch. Der Zweitbeleg variiert nach Revision, Eindeutigkeit, Schlüssel und Zitatbindung. Nächster Schritt ist die Implementierung und Ausführung der zwei seriellen CPU-Läufe mit Reihenfolgeprüfung und Vorgängerkontrolle. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-belegabruf)
 
 ## Fortgeschriebene Forschungsberichte
 
