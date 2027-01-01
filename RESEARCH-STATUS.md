@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Aus freien Belegantworten gewann die Bindung der Zeilenkennung an den Geltungssatz 144 von 156 vollständigen Zuständen. Die Kennungssuche erreichte 108, das annotierte Feld 156. Die Bindung verhinderte 36 falsche Statusklärungen und 27 unbelegte Endauswahlen der Kennungssuche. Bei zwölf gültigen Rückbezügen im Folgesatz fehlte ihr die Klärung. In allen Armen blieben 24 der 120 zweiten Abrufe Fehlabrufe. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-belegtextvergleichs)
+Die Nachbarsatzregel gewann 36 gültige Klärungen zurück. Bei widersprüchlichen Geltungsangaben mit passender erster Zeile erzeugte sie zwölf falsche Klärungen, neun unbelegte Auswahlen und sechs unnötige Aliasabrufe. Sie verfehlte das primäre Kriterium. Direkte Bindung, Rückbezugsregel und Annotation erreichten 132, 156 und 192 von 192 vollständigen Zuständen. In allen Armen blieben zwölf von 156 zweiten Abrufen Fehlabrufe. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-rückbezugsvergleichs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der [vorab festgelegte Rückbezugsvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-rückbezugsvergleich) prüft 16 Kontrastprofile in drei Archivfamilien. Dieselbe Kennung kann in einem Folgesatz zur aktuellen oder zu einer fremden Freigabe gehören. Neutrale Unterbrechungen, Umschreibungen und zwei widersprüchliche Geltungsangaben prüfen die Grenzen der Nachbarsatzregel. Korpus, Entscheidungssoll und Auswerter sind gespeichert. Nächster Schritt sind zwei serielle CPU-Läufe. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Kann eine Konfliktsperre widersprüchliche Zeilenangaben abweisen und explizite Korrekturen oder Angaben zu getrennten Freigaben erhalten? Neue Kontraste mit denselben Zeilenpaaren und vorab annotierter Zuordnung vorbereiten. Nachbarsatzregel, Konfliktprüfung und annotiertes Geltungsfeld vergleichen. Verweisauswahl und Gleichheitsprüfung festhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

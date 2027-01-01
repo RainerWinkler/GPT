@@ -1795,3 +1795,23 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegrueckbezu
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_text.py | sha256sum
 ```
+
+### Ergebnis des Rückbezugsvergleichs
+
+Vorabfestlegung, Korpus und Auswerter liegen in Commit `8914cc3608ccec8766c30dde9891d5b6348314e7`. Alle Vorhersagen traten ein. Die Rückbezugsregel verfehlte das primäre Kriterium. Sie gewann 36 gültige Klärungen und verlor zwölf zuvor vollständige Zustände. Der Nettogewinn lag bei 24 vollständigen Zuständen.
+
+| Quelle des Zeilenfelds | Vollständige Zustände / 192 | Belegte Auswahl / 63 | Richtige Enthaltung / 129 | Unbelegte Auswahl | Falsche Statusklärung aus Zweitabruf | Unnötiger Aliasabruf |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direkte Bindung | 132 | 18 | 129 | 0 | 0 | 0 |
+| Direkte Bindung mit Rückbezug | 156 | 45 | 120 | 9 | 12 | 6 |
+| Annotiertes Geltungsfeld | 192 | 63 | 129 | 0 | 0 | 0 |
+
+Die Rückbezugsregel traf beide Wortstellungen des direkten Anschlusses und den Anschluss nach einer vorangestellten fremden Freigabe mit je zwölf Klärungen. Beim Prüfvermerk und bei der dazwischenstehenden fremden Freigabe blieb sie jeweils zwölfmal korrekt offen. Sie verfehlte je zwölf gültige Bezüge mit neutraler Unterbrechung und mit neuer Umschreibung. Beide Textarme klärten alle zwölf direkt gebundenen Zustände.
+
+Bei widersprüchlichen Ausschließlichkeitsangaben mit passender erster Zeile führte der erste Folgesatz in allen zwölf Zuständen zu einer falschen Klärung. In neun davon folgte eine unbelegte Auswahl. Sechs lösten einen unnötigen Aliasabruf aus. In drei Fällen blieb die Endentscheidung wegen des aktiven Aliasziels korrekt, obwohl Status und Begründung fehlerhaft waren. Bei umgekehrter Textreihenfolge sperrte die Gleichheitsprüfung die fremde Zeile in allen zwölf Zuständen. Die Annotation ließ beide Reihenfolgen offen. Alle Arme sperrten die zwölf Antworten mit vertauschtem Zitatfeld. Je Arm klärten zwölf von 180 Vollfassungen den Status. Von 156 zweiten Abrufen führten 144 zum Ziel und zwölf zum falschen Anker. Diese zwölf Fehlabrufe erzeugten in diesem Korpus keine falsche Klärung.
+
+Die Läufe mit je einem Thread dauerten 1,70 s und 1,58 s bei 234.548 und 234.544 KiB Spitzen-RSS. Die Standardausgaben waren bytegleich, SHA-256 `dc13a7676405414f6d22e7d86a681f72a388e195f04dbec4f2e242ce5c1b7d6b`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-belegrueckbezug.json) lautet `1be6bc3126a359e42c7e7d7bf31142e075e180e92e568b34b1b35a6c6aad2d95`. Der Vorgänger reproduzierte `198bbab940d3c1fbfd2016f87f0e2a99297a45d231f3612e34ec15851cabca90`. Die Referenz-, Abrufspur- und Reihenfolgeprüfungen für abgerufene Einträge bestanden. Der Auswerter gibt die ermittelten Felder und die vollständige Spur je Zustand aus. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-rückbezugsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+In den drei konstruierten Familien entkräftet eine spätere widersprüchliche Angabe die lokal passende Zeilenbindung. Die beiden erkannten Formulierungen waren vorab bekannt. Die Häufigkeit dieses Fehlers in frei verfassten Archivtexten bleibt offen. Als Nächstes sollen dieselben Zeilenpaare in neuen Antworttexten einen ungelösten Widerspruch, eine ausdrückliche Korrektur und getrennte Freigaben bilden. Damit lässt sich prüfen, ob eine Konfliktsperre unbelegte Klärungen verhindert und zugleich gültige Korrekturen und getrennte Geltungsbereiche zulässt. Abrufe und Gleichheitsprüfung bleiben dabei fest.
