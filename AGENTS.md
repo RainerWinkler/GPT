@@ -18,6 +18,13 @@ Lies zu Beginn jedes Auftrags:
 3. RESEARCH-ACTUAL-FOCUS.md
 4. RESEARCH-STATUS.md
 
+## Forschungsberichte
+
+- Führe für jede Forschungsfrage genau einen fortgeschriebenen Bericht unter `reports/`. Suche vor einem neuen Versuch den passenden Bericht und ergänze dort einen Abschnitt. Ein neuer Lauf, eine Regelvariante oder eine Wiederholung derselben Frage gehört in den bestehenden Bericht.
+- Halte Hypothese, Vergleich, Erfolgskriterium und Versuchsbedingungen vor der Ausführung fest. Ergänze danach den Befund, seine Grenzen und offene Fragen. Verlinke Daten, Auswertung und Reproduktionsbefehl und nenne den Commit der Vorabfestlegung, falls vorhanden.
+- Bewahre bisherige Detailberichte unter `reports/archive/` auf und verlinke sie aus dem fortgeschriebenen Bericht. Pflege beim Archivieren die relativen Verweise und erhalte die für die Reproduktion verwendeten Datenpfade.
+- Halte `RESEARCH-STATUS.md` als kurze Übergabe mit aktuellem Befund, offener Frage und nächstem Schritt. Verlinke für Details auf die fortgeschriebenen Berichte.
+
 ## Git-Commits
 
 - Erstelle Commits für fachlich zusammenhängende, nachvollziehbare
