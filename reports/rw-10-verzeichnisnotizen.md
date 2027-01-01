@@ -1367,3 +1367,7 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisgeltung
 rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_selection.py | sha256sum
 ```
+
+### Abbruch und Korrektur des Testmaterials
+
+Vorabfestlegung, Korpus und Auswerter wurden in `8982e064913f93612e229d1dee75b8e9dda9df2d` gesichert. Der erste Lauf brach bei der dritten Familie in der Eingabeprüfung von `make_templates` ab. Deren Nominalmuster fordert unmittelbar nach dem Artikel ein Substantiv. Die Dauerangabe „eine halbe Stunde am Stück“ wurde vor dem Wiederholungslauf in „eine Stunde am Stück“ geändert. Es gab keine vollständige Auswertung. Verweise, Sollwerte und Kriterien blieben gleich.

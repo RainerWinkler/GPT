@@ -12,7 +12,7 @@ Bei höchstens einem zweiten Abruf löste die Wortregel 96/176 Zustände vollst�
 
 ## Laufender Vergleich und nächster Schritt
 
-Der [Geltungsvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-geltungsvergleich) ist vorab festgelegt. Er vergleicht dieselbe Relevanzregel mit Freitext oder strukturiertem Geltungsfeld bei höchstens einem zweiten Abruf. Thema und Geltung werden gekreuzt, Konflikt- und Gleichheitskontrollen bleiben erhalten. Als Nächstes den festgelegten Korpus und Auswerter sichern, dann zwei serielle CPU-Läufe und die Vorgängerprüfung ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Geltungsvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-geltungsvergleich) vergleicht dieselbe Relevanzregel mit Freitext oder strukturiertem Geltungsfeld bei höchstens einem zweiten Abruf. Die Korpusprüfung brach wegen einer nicht zum vorhandenen Muster passenden Dauerangabe ab. Die [Korrektur](reports/rw-10-verzeichnisnotizen.md#abbruch-und-korrektur-des-testmaterials) ist dokumentiert. Als Nächstes zwei serielle CPU-Läufe mit der korrigierten Eingabe und die Vorgängerprüfung ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
