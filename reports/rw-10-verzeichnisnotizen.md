@@ -1431,3 +1431,26 @@ PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_
 ### Abbruch und Korrektur des Testmaterials
 
 Vorabfestlegung, Korpus und Auswerter wurden in `c4b83cd03ed2ec706b1a2bb4eb4992d59d049d03` gesichert. Der erste Lauf brach bei der Prüfung der Namensbestätigung ab. Die bestehende Referenzfunktion `named_clause` erkennt Namensbestätigungen mit „…“. Zwei Familien verwendeten dort »…«. Nur in diesen beiden Bestätigungen wurden die Anführungszeichen vereinheitlicht. Die Zitatrollen in den geprüften Vollfassungen und Belegen, die Verweisbeschreibungen, Sollwerte und Kriterien blieben gleich. Aus dem abgebrochenen Lauf liegt keine vollständige Auswertung vor.
+
+Die Korrektur wurde vor dem Wiederholungslauf in `ef946f2138a70ff67e9345e8eb07a6622ef2f911` gesichert.
+
+### Ergebnis des Relevanzvergleichs
+
+Der Zeilenbezug verdoppelte die Zahl vollständiger Zustände gegenüber der Wortregel von 80 auf 160. Er erfüllte die Abdeckungsvorgabe und verfehlte das fehlerfreie Gesamtkriterium. Alle vorab erwarteten Summen traten ein. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Vollständige Zustände / 224 | Belegte Auswahl / 72 | Richtige Enthaltung / 152 | Unbelegte Auswahl | Zweite Abrufe (Ziel / anderer oder kein Sollanker) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Wortregel | 80 | 24 | 116 | 36 | 64 (16 / 48) | 40 (32 / 24) |
+| Erweiterte Wortregel | 112 | 24 | 128 | 24 | 80 (48 / 32) | 32 (32 / 16) |
+| Regel mit Zeilenbezug | 160 | 36 | 140 | 12 | 96 (80 / 16) | 32 (24 / 8) |
+| Annotiertes Thema | 192 | 48 | 152 | 0 | 96 (96 / 0) | 32 (16 / 0) |
+
+Die erweiterte Wortregel gewann jeweils 16 Zustände mit bekannter Umschreibung und mit verworfenem wörtlichem Treffer neben einer bekannten Umschreibung. Im Profil mit zwei geltenden Treffern verwandelte sie 16 fehlgeleitete Abrufe in Enthaltungen. Der Zeilenbezug löste die drei Ablenkungsprofile vollständig. Bei zwei davon stellte er 32 klärende Abrufe her, beim Profil ohne geeigneten Verweis verhinderte er 16 Fehlabrufe. Der Abruf am falschen Verweis blieb in allen 16 Zuständen mit separatem Zeilenhinweis bestehen und zog zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe nach sich. Alle 16 Antworten bestanden die Schlüssel-, Revisions- und Zitatprüfung. Kein Arm führte Aliasabrufe ohne Treffer aus.
+
+Die Themenannotation vermied diese 16 Fehlabrufe und stellte 16 klärende Abrufe zu den neuen Umschreibungen her. In den zwei Welten mit identisch sichtbaren Verweisen und vertauschtem Sollanker enthielten sich alle Arme in je 16 Zuständen. Dieselbe Enthaltung war in den 16 Konfliktzuständen richtig. Eine annotierte Themenzuordnung liefert dort für beide Kandidaten denselben Wert. Die 208 Vollfassungsabrufe je Arm klärten jeweils 16 Zustände. In allen 32 bereits geklärten Zuständen unterblieb der zweite Abruf.
+
+Die zwei seriellen CPU-Läufe unter Python 3.12.3 dauerten 1,82 s und 1,96 s bei 234.404 und 234.508 KiB Spitzen-RSS. Die bytegleiche Standardausgabe hatte die SHA-256 `0a45fd664f26141eabdb5d48f6a7f17a872bf49eecd30242f094a4749f1fcbb0`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-verweisrelevanz.json) lautet `9e456c7e0d47ab531923fdec3062c4d4a22a48e0eff1b68f8f3016b1551b5c35`. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-relevanzvergleich)
+
+Der Geltungsvergleich reproduzierte nach der Wiederverwendung des Auswerters seine SHA-256 `75b8338faddda1982610b6b4ade9a17e9462aec39c551e7cc2785d33f8f0f4d0`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+Die vier konstruierten Familien wiederholen dieselben Profile. Die bekannten Wortpaare sind aus dem Vorgängerkorpus abgeleitet und die Formulierungsvarianten gezielt nach Regelabdeckung angelegt. Die Differenzen messen den Beitrag von Wortpaaren, Zeilenbezug und annotierter Relevanz unter diesen Bedingungen. Die Übertragbarkeit auf tatsächlich verfasste Verzeichnisnotizen und der Nutzen eines Lernmodells bleiben offen. Als Nächstes lohnt ein Vergleich mit einer satzlokalen Regel auf neuen Kontrastpaaren. Fälle, in denen der Zeilenbezug trotz gemeinsamem Satz zum falschen Teilsatz gehört, prüfen die verbleibende Grenze. Ein gültiger satzübergreifender Rückbezug kontrolliert, ob die engere Regel zulässige Abrufe verliert.

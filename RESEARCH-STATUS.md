@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Ein separat geliefertes Geltungsfeld löste bei gleicher Relevanzregel 128/192 Zustände vollständig, gegenüber 108/192 mit Freitext, 96/192 mit Enthaltung und 192/192 mit annotiertem Anker. Alle 32 zweiten Abrufe des Feldarms trafen das Ziel. Die Freitextregel erzeugte durch „nicht mehr geltend“ neun unbelegte Auswahlen und sechs unnötige Aliasabrufe. Je 32 weitere Zustände blieben wegen Themenumschreibungen oder identischer sichtbarer Verweise offen. Die zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-geltungsvergleichs)
+Bei festem Geltungsfeld lösten Wortregel, zusätzliche Wortpaare, Zeilenbezug und annotiertes Thema 80, 112, 160 und 192 von 224 Zuständen vollständig. Die Regel mit Zeilenbezug löste alle 48 einfachen Ablenkungsfälle. Ein Zeilenhinweis in einem separaten Satz verursachte jedoch 16 Fehlabrufe und zwölf unbelegte Auswahlen. Damit scheiterte das fehlerfreie Gesamtkriterium. Die Themenannotation löste die neuen Umschreibungen und den Gegenfall mit separatem Zeilenhinweis. 32 Zustände mit identischen sichtbaren Verweisen blieben auch dort offen. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-relevanzvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Vergleich zur Themenrelevanz ist vorab festgelegt. Der erste Lauf brach bei der Eingabeprüfung der Namensbestätigungen ab. Die beiden betroffenen Bestätigungen verwenden jetzt die von der Referenzfunktion erkannten Anführungszeichen. Als Nächstes die zwei seriellen CPU-Läufe und die Reproduktion des Geltungsvergleichs mit dem korrigierten Testmaterial ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Korrektur](reports/rw-10-verzeichnisnotizen.md#abbruch-und-korrektur-des-testmaterials-1)
+Auf neuen Kontrastpaaren prüfen, ob eine satzlokale Regel das Thema zuverlässiger an die aktuelle Zeile bindet. Ablenkungen innerhalb desselben Satzes und gültige satzübergreifende Rückbezüge prüfen. Geltungsfeld, Themenannotation und Abrufbudget beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
