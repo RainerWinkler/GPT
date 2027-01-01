@@ -2507,3 +2507,32 @@ Die seriellen CPU-Läufe unter Python 3.12.3 dauerten 2,44 und 2,31 Sekunden bei
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Als Nächstes lohnt ein Kontrast mit vertrauten Prädikaten, bei dem eine lokale Verneinung den Änderungsbezug umkehrt. Zwei symmetrische Satzhälften sollen für beide Objekte je eine ausgeführte und eine verneinte Handlung nennen. Die Minimalpaare tauschen die Verneinungen, während Prädikate, Objektreihenfolge und Kennungen erhalten bleiben. Eine enge Regel, die Verneinung und Prädikat zusammen auswertet, lässt sich gegen die eingefrorene Wortbewertung und die Handannotation prüfen. Damit lässt sich untersuchen, ob der nächste Engpass bei der Verknüpfung vertrauter Signale liegt.
+
+## Lokale Polarität bei vertrauten Prädikaten
+
+### Festlegung vor dem Polaritätstausch
+
+Die bisherige Wortbewertung hat ein vertrautes Änderungsprädikat im neuen Satzrahmen erkannt. Wir prüfen, ob sie auch die ausgeführte von der verneinten Änderung unterscheidet. Die Hypothese sagt voraus, dass beide eingefrorenen Positionsarme in sämtlichen Zuständen die Bindung offenlassen und keines der 32 Polaritätspaare lösen. Die enge Polaritätsregel und die unabhängige Handannotation sollen 32 von 32 Paaren und 256 von 256 Zuständen lösen, ohne Fehlklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe. Die reproduzierte Positivkontrolle des Fenstervergleichs muss für den beidseitigen Arm weiterhin 16 von 16 vertraute Prädikatpaare lösen.
+
+Die [Notizrahmen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaet.json) verwenden pro Objekt eine knappe Archivnotation wie `gespeichert (ja) / nachgelesen (nein)`. Beide Objekte nennen dieselben zwei Prädikate in derselben Reihenfolge, je eines mit `ja` und eines mit `nein`. Genau ein Objekt hat eine bestätigte Änderung. Beim ersten Objekt kann die Änderung bestätigt und das Nachlesen verneint sein oder umgekehrt. Das zweite Objekt erhält die komplementären Markierungen. Innerhalb eines Minimalpaars tauschen ausschließlich die vier Markierungen ihre Plätze. Prädikate, Objektreihenfolge, Wortabstände zur Kennung, bisheriger Status und Korrekturrichtung bleiben gleich. Die Sollzeilen ergeben sich aus der festgelegten Änderungsrolle und der bestehenden Richtungsannotation.
+
+Zwei Satzrahmen werden mit beiden vertrauten Prädikatfamilien, beiden Objektreihenfolgen, beiden Reihenfolgen innerhalb der Handlungsliste und beiden Korrekturrichtungen gekreuzt. Das ergibt 32 belegbezogene Paare mit je acht Zuständen im selben zurückgehaltenen Archiv. Die [Auswertung](../rw10_sorter_attribution_link_evidence_role_polarity.py) stellt die beiden Modelle aus den bisherigen 16 Entwicklungssätzen je Familie unverändert wieder her. Beide Prädikate und Markierungen liegen im rechten Vierwortfenster und beiden Objekten steht dieselbe Folge von Prädikaten gegenüber. Die Markierungen sind in den Lerndaten unbekannt. Die enge Regel liest die beiden markierten Prädikate je Objekt, verlangt ein bekanntes Prädikatpaar und genau eine bestätigte Änderung. Isolierte Kontrollfälle prüfen unbekannte Prädikate, fehlende oder doppelte Bestätigung, unvollständige Markierungen und uneinheitliche Reihenfolge. Die Regel ist auf diese Archivnotation zugeschnitten.
+
+Ein Paar ist vollständig gelöst, wenn beide Sollzeilen und alle acht Folgeentscheidungen stimmen. Erfasst werden richtige, falsche und offene Bindungen, Fehlklärungen, Auswahlen und Aliasabrufe. Vor der Wertung prüft die Auswertung die Textdifferenz, die Abstände und die Kandidatenfenster. Je Teillauf gelten dieselben 144 Kontrollzustände einschließlich der zitierten Berichtigung und dieselben Belegabrufe wie im Fenstervergleich. Die bestehenden Prüfungen variieren die Antwort- und Aliasreihenfolge.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 30 Sekunden pro Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, voneinander abweichende Wiederholungsausgaben, eine veränderte Standardausgabe des Fenstervergleichs oder ein Zeitabbruch stoppen die Auswertung. Abweichungen von der Modellhypothese bleiben Befunde. Die bestehenden Testsuiten folgen den [Testbefehlen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-polarity.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_polarity.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaet.json
+rg '^polarity /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_predicate_transfer.py | sha256sum
+```

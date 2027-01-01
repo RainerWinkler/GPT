@@ -1,0 +1,6 @@
+{
+  "frames": {
+    "ablage": "Berichtigung: Für den Bezug auf Zeile {second} vermerkt die Ablage bei der {early} {early_actions} und nach erneutem Abgleich bei der {late} {late_actions}",
+    "protokoll": "Berichtigung: Zum Verweis auf Zeile {second} nennt das Protokoll für die {early} {early_actions} sowie laut der erneuten Sichtung für die {late} {late_actions}"
+  }
+}

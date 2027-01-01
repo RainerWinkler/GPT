@@ -10,9 +10,9 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 Der beidseitige Kandidatenkontext löste in neuen Satzrahmen mit vertrauten Prädikaten 16/16 Tauschpaare und 128/128 Zustände. Mit ungesehenen Prädikatpaaren löste er 0/16 und enthielt sich durchgehend. Der linke Arm löste in beiden Gruppen 0/16. Nur die beiden gelernten Prädikate direkt rechts vom Objekt hatten im beidseitigen Arm Gewichte ungleich eins. Die enge Prädikatregel und die Handannotation lösten beide Gruppen vollständig. Beide CPU-Läufe waren bytegleich, der Vorgänger wurde reproduziert und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-fenstervergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufender Vergleich und nächster Schritt
 
-Offen ist, ob der Lerner ein vertrautes Prädikat mit einer lokalen Verneinung verknüpfen kann. Als Nächstes Minimalpaare formulieren, die bei gleicher Prädikat- und Objektreihenfolge durch vertauschte Verneinungen die Änderungsrolle umkehren. Die eingefrorene Wortbewertung mit einer engen Verneinungsregel und der Handannotation vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Polaritätstausch mit vertrauten Prädikaten ist vorab festgelegt. In 32 Paaren wechseln nur die lokalen Markierungen `ja` und `nein`. Die eingefrorenen Modelle werden mit einer engen Polaritätsregel und der Handannotation verglichen. Korpus und Auswerter liegen vor. Als Nächstes den begrenzten CPU-Vergleich samt Vorgängerkontrolle ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-polaritätstausch)
 
 ## Fortgeschriebene Forschungsberichte
 
