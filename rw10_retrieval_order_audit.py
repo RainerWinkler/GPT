@@ -75,7 +75,10 @@ def choose(arm, view, inventory, attempted, step):
     return None
 
 
-def run(arm, view, perform, reference_actions=(), *, recover_list_failure=False):
+def run(
+    arm, view, perform, reference_actions=(), *, recover_list_failure=False,
+    prioritize_fallback=None,
+):
     certified = view.verified
     complete = certified or (arm == "trust_claim" and view.claims_complete)
     inventory = view.hints if complete else None
@@ -94,6 +97,11 @@ def run(arm, view, perform, reference_actions=(), *, recover_list_failure=False)
         elif list_failed:
             # Use known IDs for the next lookup without certifying coverage.
             action = choose(arm, view, view.hints, attempted, step)
+            if prioritize_fallback is not None:
+                pending = view.hints - attempted
+                preferred = prioritize_fallback(pending)
+                if preferred in pending:
+                    action = f"read:{preferred}"
         else:
             action = choose(arm, view, inventory, attempted, step)
         if action is None:

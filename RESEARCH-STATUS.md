@@ -8,7 +8,7 @@ RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Mod
 
 ## Offene Frage und nächster Schritt
 
-Bei ausgefallener Auflistung und zwei bekannten ungelesenen IDs ist offen, welcher Text den einzigen verbleibenden Zugriff erhalten soll. Direktverweis und klauselspezifischen Verzeichnishinweis bei gleichem Budget gegen Handpfade prüfen. Gegenbeleg zwischen den IDs tauschen und richtige, irreführende und fehlende Hinweise kontrollieren.
+Der Vergleich des letzten Textabrufs ist für zwölf Archivlagen festgelegt und implementiert. Direktverweis, klauselspezifischer Hinweis und Handpfade teilen zwei Zugriffe. Fünf Kontrastpaare tauschen den Gegenbeleg zwischen den IDs. Als Nächstes die zwei seriellen Läufe und anschließend die Regression prüfen. [Vorabfestlegung und Reproduktion](reports/rw-10-quellenabruf.md#festlegung-vor-dem-hinweisvergleich)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 

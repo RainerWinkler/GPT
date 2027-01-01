@@ -1,0 +1,68 @@
+{
+  "target": ["betriebsfreigabe", 7],
+  "known_ids": ["p0", "p1", "p2"],
+  "direct": "p1",
+  "cached": {"p0": "support"},
+  "cases": [
+    {
+      "id": "D1", "group": "matching", "note": ["betriebsfreigabe", 7, "p1"],
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "D2", "group": "misleading", "note": ["betriebsfreigabe", 7, "p1"],
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "D3", "group": "misleading", "note": ["betriebsfreigabe", 7, "p2"],
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "D4", "group": "matching", "note": ["betriebsfreigabe", 7, "p2"],
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "D5", "group": "absent", "note": null,
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "D6", "group": "absent", "note": null,
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "D7", "group": "other_clause", "note": ["wartungsfenster", 7, "p2"],
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "D8", "group": "other_clause", "note": ["wartungsfenster", 7, "p2"],
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "D9", "group": "old_revision", "note": ["betriebsfreigabe", 6, "p2"],
+      "archive": {"p0": "support", "p1": "oppose", "p2": "neutral"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p1"]
+    },
+    {
+      "id": "D10", "group": "old_revision", "note": ["betriebsfreigabe", 6, "p2"],
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"}, "missing_text": [],
+      "truth": "conflict", "expected": "conflict", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "D11", "group": "support_only", "note": ["betriebsfreigabe", 7, "p2"],
+      "archive": {"p0": "support", "p1": "neutral", "p2": "support"}, "missing_text": [],
+      "truth": "grant", "expected": "open", "reference": ["list", "read:p2"]
+    },
+    {
+      "id": "D12", "group": "text_failure", "note": ["betriebsfreigabe", 7, "p2"],
+      "archive": {"p0": "support", "p1": "neutral", "p2": "oppose"}, "missing_text": ["p2"],
+      "truth": "conflict", "expected": "open", "reference": ["list", "read:p2"]
+    }
+  ]
+}

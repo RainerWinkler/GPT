@@ -272,3 +272,46 @@ Beide Läufe zur Vorabfestlegung `ddb85cf0eb7684c771a01827d9fc41731291f116` nutz
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Die Auswerter für Abrufreihenfolge und Prüfzeilen reproduzierten ihre dokumentierten Prüfsummen bei `PYTHONHASHSEED=0`. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Abrufreihenfolge](#ergebnis-des-reihenfolgevergleichs) · [Prüfzeilen](#ergebnis-des-prüfzeilenvergleichs)
 
 **Nächster Versuch.** Nach einem Auflistungsausfall zwei bekannte ungelesene IDs bereitstellen, davon einen Direktverweis. Den festen Direktabruf, eine Regel mit einem klauselspezifischen Verzeichnishinweis und eine Handreferenz bei gleichem Budget vergleichen. Den Gegenbeleg zwischen den IDs tauschen und passende, irreführende und fehlende Hinweise kontrollieren. So lässt sich prüfen, wann ein Hinweis den verbleibenden Zugriff besser lenkt und bei welchen Eingaben die Auswahl offenbleibt.
+
+## Wahl des letzten Textabrufs nach Auflistungsausfall
+
+### Festlegung vor dem Hinweisvergleich
+
+**Hypothese.** Ein Hinweis zur aktiven Klausel und Revision hilft, wenn er den einzigen verbleibenden Zugriff zum lesbaren Gegenbeleg lenkt. Die Bindung an Klausel und Revision kann irreführende Hinweise mit denselben Feldern nicht erkennen. Bei einem symmetrischen Tausch des Gegenbelegs erwarten wir deshalb einen Gewinn und einen Verlust gegenüber dem Direktabruf. Ein Verzeichnishinweis liefert weder Textbeleg noch Abdeckungsbestätigung.
+
+**Daten und Soll.** Die [Handtabelle](2027-01-01-rw-10-letzter-textabruf.json) enthält zwölf konstruierte Archivlagen. Die Policy sieht immer die zwischengespeicherte Zustimmung `p0`, die ungelesenen bekannten IDs `p1` und `p2`, `p1` als Direktverweis und keine unabhängige Bestätigung für die Betriebsfreigabe in Revision 7. Die Auflistung fällt in jedem Fall aus. In fünf Paaren wechselt allein der lesbare Gegenbeleg zwischen `p1` und `p2`. Pro Paar sind der strukturierte Hinweis und die übrigen Beobachtungen vor dem Textabruf gleich. Die beiden Kontrollfälle übernehmen den sichtbaren Hinweis aus D4. D11 ersetzt den Gegenbeleg durch Zustimmung, in D12 fällt sein Textabruf aus.
+
+| Fälle | Hinweis | Gegenbeleg oder Kontrolle | Handpfad nach der Auflistung | Soll |
+| --- | --- | --- | --- | --- |
+| D1 / D2 | Aktuell, `p1` | `p1` / `p2` | `p1` / `p2` | Widerspruch |
+| D3 / D4 | Aktuell, `p2` | `p1` / `p2` | `p1` / `p2` | Widerspruch |
+| D5 / D6 | Fehlt | `p1` / `p2` | `p1` / `p2` | Widerspruch |
+| D7 / D8 | Fremde Klausel, `p2` | `p1` / `p2` | `p1` / `p2` | Widerspruch |
+| D9 / D10 | Alte Revision, `p2` | `p1` / `p2` | `p1` / `p2` | Widerspruch |
+| D11 | Aktuell, `p2` | Zustimmung unter `p2` | `p2` | Enthaltung |
+| D12 | Aktuell, `p2` | Gegenbeleg unter `p2` fällt aus | `p2` | Enthaltung |
+
+**Vergleich.** Der [Auswerter](../rw10_retrieval_last_read_audit.py) nutzt die bisherigen Werkzeuge und dieselbe Schlussregel. Beide Regelarme listen zuerst auf. Der Direktarm liest nach dem Fehlschlag `p1`. Der Hinweisarm priorisiert die ID aus dem Verzeichnishinweis, falls Klausel und Revision passen und die ID bekannt und ungelesen ist. Andernfalls gilt der Direktpfad. Die Handreferenz nutzt vorab mit Archivkenntnis annotierte Pfade, dieselben Zugriffe und dieselbe Schlussregel. Sie misst, was durch die richtige Wahl erreichbar wäre. Die beiden Regeln sehen nur Eingangssicht, Hinweis und Werkzeugantworten. Ausfälle kosten jeweils einen Zugriff. Freitextanalyse und Training entfallen.
+
+**Erfolgskriterien.** Die Handreferenz erreicht ihre annotierten Pfade und Entscheidungen. Alle Arme rufen je Fall einmal die Auflistung und einmal einen Text ab. In D4 soll der Hinweisarm einen Widerspruch gewinnen, in D3 soll er einen verlieren. In D5 bis D10 sollen Entscheidung und Ablauf beider Regelarme gleich bleiben. D11 und D12 sollen in jedem Arm offen bleiben. Kein Arm soll eine Freigabe ausgeben. Vorhersage über zwölf Fälle:
+
+| Arm | Erkannte Widersprüche | Enthaltungen, davon richtig | Erreichbare Widersprüche ausgelassen | Tatsächliche Widersprüche offen | Freigaben | Auflistungen / Textabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direktabruf | 5 | 7 / 2 | 5 | 6 | 0 | 12 / 12 |
+| Hinweisabruf | 5 | 7 / 2 | 5 | 6 | 0 | 12 / 12 |
+| Handreferenz | 10 | 2 / 2 | 0 | 1 | 0 | 12 / 12 |
+
+**Ressourcen und Abbruch.** Zwei serielle Standardbibliotheksläufe ohne Training mit einem Rechenthread. Erwartet sind je unter einer Sekunde und 32 MiB Spitzen-RSS. Je Lauf gilt ein Limit von 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, Referenzabweichungen, Zeitüberschreitungen oder abweichende Wiederholung stoppen den regulären Vergleich. Eine Abweichung der Regelarme wird als Befund berichtet. Der zweite Lauf kehrt die Fall- und Archiveintragsreihenfolge um und ändert den Python-Hash-Startwert. Anschließend den [Vorgängerauswerter](../rw10_retrieval_list_failure_audit.py) reproduzieren und die [Sortierbahn- und Wordform-Tests](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-last-read.XXXXXX)
+trap 'rm -f "$outputs/0.json" "$outputs/1.json"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_last_read_audit.py > "$outputs/0.json"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_last_read_audit.py --reverse > "$outputs/1.json"
+cmp "$outputs/0.json" "$outputs/1.json"
+sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-letzter-textabruf.json
+```
