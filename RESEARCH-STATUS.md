@@ -8,11 +8,11 @@ In RW‑10 geht es um die Geltung konkurrierender Glossarverweise vor dem Rollen
 
 ## Letztes Ergebnis
 
-Der Vergleich auf wortgleichen Sätzen mit wechselndem Geltungsbereich von „nicht“ verfehlte das Hauptkriterium. Beide wortbasierten Lernarme gaben identische Scores je Paar aus. Der Teilsatzarm trennte eine von vier Familien bei der festgelegten Schwelle, löste 4 von 16 positiven Datumsprofilen und ließ alle 24 Profile ohne Bezug korrekt offen. Die Satzregel verwarf alle verneinten Bezugsdaten und akzeptierte vier Nebendaten mit Geltungswörtern. Beide Läufe waren bytegleich, die historische Ausgabe des Vorgängers stimmte überein und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-negationsvergleichs)
+Das getrennte Rollenmodell mit Negationssperre erfüllte das Hauptkriterium. Es löste 8 von 16 Bezugsprofilen, ließ alle 48 Profile ohne Bezug offen und gewann gegenüber dem gemeinsamen Teilsatzmodell 192 belegte Endauswahlen. Die Rollenregel mit Sperre löste ebenfalls acht Bezugsprofile und ließ vier bejahte Nebendaten durch. Beide CPU-Läufe waren bytegleich und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-datumsrollenvergleichs)
 
 ## Laufender Vergleich und nächster Schritt
 
-Der Datumsrollenvergleich hält das Geltungswort innerhalb jeder Familie gleich und vergleicht Regel und Lernmodell jeweils mit und ohne Negationssperre. Der erste Start stoppte bei „maßgeblich“ in der Korpusprüfung vor dem Training. Die neue Wortliste wird wie der Text normalisiert. Als Nächstes die zwei seriellen CPU-Läufe ausführen und Fehlannahmen sowie Wiedergewinn je Familie auswerten. [Vorabfestlegung und Befehl](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsrollenvergleich) · [Korrektur](reports/rw-10-verzeichnisnotizen.md#abbruch-bei-der-korpusprüfung)
+Offen ist die Bindung der Datumsrolle an einen von zwei konkurrierenden Werten im selben Treffertext. Den nächsten Vergleich mit eingefrorenem Rollenfit und unveränderter Schwelle vorab festlegen. Pro datiertem Teilsatz einen Kandidaten prüfen. Dabei beide Datumswerte und die Reihenfolge der Teilsätze tauschen sowie je zwei Nebendaten und zwei widersprüchliche Bezugsdaten als Kontrollen aufnehmen. [Anschlussversuch](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-datumsrollenvergleichs)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
