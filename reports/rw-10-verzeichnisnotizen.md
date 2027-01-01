@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Offen ist, ob der Nachweis der Namensgleichheit auch aus widersprüchlichen oder veralteten Registerständen gelingt.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Offen bleibt die Übertragung auf eigenständige lokale Dokumente mit unabhängigen Formulierungen.
 
 ## Versuche
 
@@ -270,3 +270,22 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_revision.py
 done
 ```
+
+### Ergebnis der Registerrevision
+
+Vorabfestlegung und Auswerter wurden in `4a08139e1da64a2e8d8aeb18129ab4e334dbe368` gesichert. Die Prüfung sichtbarer Eingaben, Reihenfolgeinvarianz, Referenz und Abrufzahlen bestand. Die Verzeichnisabfragen ergaben in jedem Arm 32 Treffer und vier erfolglose Abrufe. Beide Registerarme benötigten je 20 Aliasabfragen. Der Revisionsfilter wandelte die vier Archivtreffer ohne aktiven Treffer in erfolglose Abfragen um.
+
+| Arm | Registerkontraste / 20 | Festlegungspaare / 576 | Enthaltungspaare / 1.856 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Sperre ohne Register | 12 | 320 | 1.856 | 1.280 | 0 | 0 |
+| Register über alle Revisionen | 12 | 448 | 1.728 | 1.792 | 128 | 512 |
+| Register mit aktiver Revision | 20 | 576 | 1.856 | 2.304 | 0 | 0 |
+| Strukturierte Verzeichnisreferenz | 20 | 576 | 1.856 | 2.304 | 0 | 0 |
+
+Der Abruf mit aktiver Revision erfüllte das Kriterium. Er bestimmte alle 20 Verneinungsrollen richtig, erhielt die 1.280 belegten Endauswahlen der eingefrorenen Sperre und gewann 1.024 hinzu. Ohne Revisionsfilter erzeugte der ausschließlich archivierte Fremdverweis 512 unbelegte Endauswahlen. Bei einem aktiven Fremdverweis neben einem archivierten Verweis auf den bestätigten Eintrag gingen durch den ungefilterten Abruf 512 belegbare Endauswahlen verloren. Bei einem aktiven Verweis auf den bestätigten Eintrag und einem archivierten Fremdverweis enthielten sich beide Registerarme. Die korrekte Endentscheidung verdeckte dort, dass der ungefilterte Abruf das Verneinungsziel für mehrdeutig hielt.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `6ae2aafe7b161b8ca2410a83dc67b139f63e7436a995c5922f616c5ca87f3018`. Sie dauerten 2,86 s und 2,89 s mit 239.372 und 239.200 KiB Spitzen-RSS. Der Auswerter protokolliert die Datenprüfsummen, Rollen pro Rahmen und die Profilzähler. Der unveränderte Namenskorpus hat die SHA-256 `f16b492c4fc67f83474f8ff17b353f6be068ff3f79287456f96d360e621c1c9b`.
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_target.py | sha256sum` die [dokumentierte Prüfsumme der Namenszuordnung](#ergebnis-der-namenszuordnung).
+
+Die vier wiederverwendeten Notizrahmen isolieren die Registerrevision. Quelle, aktive Revision und kanonische Eintragsschlüssel werden als vertrauenswürdige Metadaten vorgegeben. Die 2.432 Sortierbahnpaare liefern keine unabhängige Freitextstichprobe. Als nächster Schritt bieten sich zwei eigenständige lokale Dokumentfälle mit widersprüchlichen Registerverweisen an. Bei festem Revisionsabruf sollen handannotierte Aussageträger und Aliasziele gegenüber den eingefrorenen Textregeln zeigen, ob neue Formulierungen oder die Registerabdeckung die Übertragung begrenzen. Dafür sind zunächst voneinander unabhängige Sollrollen und Sollentscheidungen festzulegen.

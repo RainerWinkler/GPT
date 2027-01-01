@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 ## Letztes Ergebnis
 
-Ein vorgegebenes Namensregister löste alle 24 Zielkontraste und ermöglichte 1.024 zusätzliche belegte Endauswahlen bei null unbelegten Bindungen oder Auswahlen. Pauschales Ausklammern abweichender Namen erzeugte 1.536 unbelegte Endauswahlen. Zwei Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und drei Vorgängeraudits reproduzierten ihre Prüfsummen. [Ergebnis der Namenszuordnung](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-namenszuordnung)
+Der Registerabruf mit aktiver Revision löste 20/20 Kontraste und ermöglichte gegenüber der Sperre ohne Register 1.024 zusätzliche belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Ohne Revisionsfilter verursachte ein Archivtreffer 512 unbelegte Endauswahlen. Zwei Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und das Vorgängeraudit reproduzierte seine Prüfsumme. [Ergebnis der Registerrevision](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-registerrevision)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob der Registerabruf einen scheinbar eindeutigen Archivtreffer sicher aussondert. Hypothese, fünf Registerstände, Sollrollen, Kriterien und Auswerter sind für den Revisionsvergleich festgelegt. Als Nächstes die zwei dokumentierten CPU-Läufe ausführen und die Entscheidungen mit und ohne Revisionsfilter vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Festlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zur-registerrevision)
+Offen ist die Übertragung auf eigenständige lokale Dokumente. Dafür zwei neue Konfliktfälle mit wechselnder Registerlage und unabhängig annotierten Aussageträgern, Aliaszielen und Endentscheidungen vorbereiten. Eingefrorene Textregeln und strukturierte Referenz bei identischem Revisionsabruf vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Reproduktion und Grenzen](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-registerrevision)
 
 ## Fortgeschriebene Forschungsberichte
 
