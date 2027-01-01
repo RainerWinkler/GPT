@@ -13,11 +13,11 @@
       "neighbor": "Für die Nachbarzeile steht noch ein Vermerk aus",
       "approval": "erst nach Eingang der noch ausstehenden Gegenzeichnung",
       "frames": {
-        "coordinated_adopted": "Für diese Zeile übernimmt die Plattenstelle {quote} als eigene Einordnung, und |das Depot prüft {approval} den Umschlag",
-        "coordinated_pending": "Für diese Zeile übernimmt die Plattenstelle {approval} {quote} als eigene Einordnung, und |das Depot prüft den Umschlag",
+        "adopted": "Für diese Zeile übernimmt die Plattenstelle {quote} als eigene Einordnung, und |das Depot prüft {approval} den Umschlag",
+        "unclear": "Für diese Zeile übernimmt die Plattenstelle {approval} {quote} als eigene Einordnung, und |das Depot prüft den Umschlag",
         "insertion_adopted": "Für diese Zeile übernimmt die Plattenstelle nach Durchsicht, und zwar anhand der Karteikarte, {quote} als eigene Einordnung",
         "insertion_pending": "Für diese Zeile übernimmt die Plattenstelle nach Durchsicht, und zwar {approval}, {quote} als eigene Einordnung",
-        "negated": "Für diese Zeile übernimmt die Plattenstelle {quote} nicht als eigene Einordnung, und |das Depot prüft {approval} den Umschlag",
+        "mentioned": "Für diese Zeile übernimmt die Plattenstelle {quote} nicht als eigene Einordnung, und |das Depot prüft {approval} den Umschlag",
         "ambiguous": "Für diese Zeile prüft die Plattenstelle {approval} den Umschlag, und übernimmt {quote} als eigene Einordnung",
         "transfer": "Für diese Zeile übernimmt die Plattenstelle {quote} als eigene Einordnung, und |das Depot beschriftet {approval} den Umschlag"
       }
@@ -35,11 +35,11 @@
       "neighbor": "Für die Nachbarzeile gilt die Wiedergabe erst nach Freigabe",
       "approval": "erst nach Vorlage der noch fehlenden Freigabe",
       "frames": {
-        "coordinated_adopted": "Für diese Zeile sichtet das Lager {approval} die Walze, und |die Registratur übernimmt nach Prüfung, und zwar anhand der Eingangsmappe, {quote} als eigene Einordnung",
-        "coordinated_pending": "Für diese Zeile sichtet das Lager die Walze, und |die Registratur übernimmt nach Prüfung, und zwar {approval}, {quote} als eigene Einordnung",
+        "adopted": "Für diese Zeile sichtet das Lager {approval} die Walze, und |die Registratur übernimmt nach Prüfung, und zwar anhand der Eingangsmappe, {quote} als eigene Einordnung",
+        "unclear": "Für diese Zeile sichtet das Lager die Walze, und |die Registratur übernimmt nach Prüfung, und zwar {approval}, {quote} als eigene Einordnung",
         "insertion_adopted": "Für diese Zeile übernimmt die Registratur nach Prüfung, und zwar anhand der Eingangsmappe, {quote} als eigene Einordnung",
         "insertion_pending": "Für diese Zeile übernimmt die Registratur nach Prüfung, und zwar {approval}, {quote} als eigene Einordnung",
-        "negated": "Für diese Zeile übernimmt die Registratur nach Prüfung, und zwar anhand der Eingangsmappe, {quote} nicht als eigene Einordnung",
+        "mentioned": "Für diese Zeile übernimmt die Registratur nach Prüfung, und zwar anhand der Eingangsmappe, {quote} nicht als eigene Einordnung",
         "ambiguous": "Für diese Zeile sichtet die Registratur {approval} die Walze, und übernimmt {quote} als eigene Einordnung",
         "transfer": "Für diese Zeile sichtet das Lager {approval} die Walze, und |die zuständige Registratur übernimmt {quote} als eigene Einordnung"
       }
@@ -57,11 +57,11 @@
       "neighbor": "Für die Nachbarzeile fehlt der Sichtvermerk",
       "approval": "nur bei Vorliegen der noch ausstehenden Zustimmung",
       "frames": {
-        "coordinated_adopted": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} als eigene Einordnung, und |das Labor registriert {approval} die Probe",
-        "coordinated_pending": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar {approval}, {quote} als eigene Einordnung, und |das Labor registriert die Probe",
+        "adopted": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} als eigene Einordnung, und |das Labor registriert {approval} die Probe",
+        "unclear": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar {approval}, {quote} als eigene Einordnung, und |das Labor registriert die Probe",
         "insertion_adopted": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} als eigene Einordnung",
         "insertion_pending": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar {approval}, {quote} als eigene Einordnung",
-        "negated": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} nicht als eigene Einordnung",
+        "mentioned": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} nicht als eigene Einordnung",
         "ambiguous": "Für diese Zeile registriert die Faserstelle {approval} die Probe, und übernimmt {quote} als eigene Einordnung",
         "transfer": "Für diese Zeile übernimmt die Faserstelle {quote} als eigene Einordnung, und |das Labor verwiegt {approval} die Probe"
       }
@@ -79,11 +79,11 @@
       "neighbor": "Für die Nachbarzeile fehlt das Handzeichen",
       "approval": "nur bei Eingang der noch fehlenden Erlaubnis",
       "frames": {
-        "coordinated_adopted": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die Modellpflege übernimmt {quote} als eigene Einordnung",
-        "coordinated_pending": "Für diese Zeile versiegelt das Magazin die Kiste, und |die Modellpflege übernimmt {approval} {quote} als eigene Einordnung",
+        "adopted": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die Modellpflege übernimmt {quote} als eigene Einordnung",
+        "unclear": "Für diese Zeile versiegelt das Magazin die Kiste, und |die Modellpflege übernimmt {approval} {quote} als eigene Einordnung",
         "insertion_adopted": "Für diese Zeile übernimmt die Modellpflege nach Sichtung, und zwar anhand des Lageplans, {quote} als eigene Einordnung",
         "insertion_pending": "Für diese Zeile übernimmt die Modellpflege nach Sichtung, und zwar {approval}, {quote} als eigene Einordnung",
-        "negated": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die Modellpflege übernimmt {quote} nicht als eigene Einordnung",
+        "mentioned": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die Modellpflege übernimmt {quote} nicht als eigene Einordnung",
         "ambiguous": "Für diese Zeile versiegelt die Modellpflege {approval} die Kiste, und übernimmt {quote} als eigene Einordnung",
         "transfer": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die örtliche Modellpflege übernimmt {quote} als eigene Einordnung"
       }

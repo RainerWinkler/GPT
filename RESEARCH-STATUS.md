@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Auf vier neuen Archivfamilien löste das eingefrorene Dreiklassenmodell mit der handannotierten Übernahmehandlung 3/4 Freigabepaare und 72/80 Zustände, mit dem ganzen Zielteilsatz 0/4 und 60/80. Es gewann neun belegte Auswahlen und sechs erforderliche Aliasabrufe. In der Fahnenkammer blieb auch die alleinstehende Übernahme unter der Schwelle. Mit 44/48 Kontrollen verfehlte das Modell das Gesamtkriterium. Die handlungsgebundene Regel und die strukturierte Referenz lösten je 80/80. Zwei CPU-Ausgaben waren bytegleich, alle 37 Regressionstests bestanden und beide Vorgängervergleiche reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-eingabevergleichs)
+Die automatische Grenzregel löste 8/8 Kernpaare und 112/112 Kernzustände ohne unbelegte Auswahlen oder unnötige Aliasabrufe. Die Trennung an „, und “ löste 2/8 Paare und verursachte zwölf unbelegte Auswahlen bei gemeinsamem Subjekt. Bei erweitertem Subjekt oder neuem Verb im expliziten Folgesatz löste die automatische Regel 0/16 Transferzustände. Die annotierte und die strukturierte Referenz lösten je 128/128 Gesamtzustände. Beide CPU-Ausgaben waren bytegleich, alle 37 Regressionstests bestanden und zwei Vorgängervergleiche reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-grenzvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der [Grenzvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-grenzvergleich) ist vorbereitet. Vier neue Archivfamilien prüfen Koordination, Einschübe, offenen Freigabebezug und den Transfer auf erweiterte Folgesätze. Korpus, Auswerter und Erfolgskriterien liegen im Repository. Als Nächstes den dokumentierten Vergleich zweimal seriell ausführen, dann Grenzfehler und Entscheidungsfolgen auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Lässt sich ein erweitertes explizites Subjekt an einer Handlungsgrenze erkennen, ohne unklare Anschlüsse freizugeben? Auf neuen Familien eine begrenzte Nominalgruppenerkennung mit unverändertem Verbinventar gegen die aktuelle und die annotierte Grenze prüfen. Ähnlich beginnende Einschübe und mehrdeutige Anschlüsse als Kontrollen vorsehen. Neue finite Verben getrennt untersuchen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

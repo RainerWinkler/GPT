@@ -10,6 +10,8 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Im [Wortregelvergleich](#ergebnis-des-wortregelvergleichs) traf der Lernarm dieselben Entscheidungen wie die Wortregel. Beide verfehlten die Wiedergaben ohne Signalwörter und gaben in drei Konflikten die Auswahl frei. Der [Teilsatzvergleich](#ergebnis-des-teilsatzvergleichs) isoliert den Beitrag der Signalzuordnung bei bekannten Grenzen. Offen bleibt zuerst die Erkennung der Teilsatzgrenzen aus Rohtext.
 
+Der [Grenzvergleich](#ergebnis-des-grenzvergleichs) beantwortet die engere Frage nach der automatischen Abgrenzung der Übernahmehandlung innerhalb eines vorgegebenen Teilsatzes. Die Regel löste alle Kernpaare und enthielt sich bei erweitertem Subjekt oder neuem Verb. Offen bleibt die sichere Erweiterung auf diese Folgesätze.
+
 ## Versuche
 
 Die verlinkten Detailberichte enthalten die Vorabfestlegung, Auswertung und
@@ -888,3 +890,28 @@ cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-handlungsgrenzen.json
 rg '^pair|^total|^summary|^boundaries|^criterion' "$outputs/0.txt"
 ```
+
+### Abbruch beim Start des Grenzvergleichs
+
+Der erste Lauf der Vorabfestlegung `df30c3c1e90661a80d03fecaaf0dd59b0952af6e` brach nach 1,67 s ab. Der gemeinsame Auswerter verlangte die bisherigen Profilnamen `adopted`, `unclear` und `mentioned`. Der Abbruch erfolgte vor der ersten Zustandsbewertung. Korpus und Aufruf verwenden für dieselben Profile jetzt die erwarteten Namen. Die Texte, Annotationen, Grenzregel, Sollwerte und Kriterien gelten weiterhin wie vorab festgelegt.
+
+### Ergebnis des Grenzvergleichs
+
+Die automatische Regel erfüllte das Kernkriterium. Sie lokalisierte alle unterstützten Grenzen und lieferte bei allen vier Fällen mit gemeinsamem Subjekt die vorab festgelegte Enthaltung. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Koordinationspaare / 4 | Einschubpaare / 4 | Kernzustände / 112 | Transferzustände / 16 | Belegte Auswahlen / 48 | Unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trennung am Konnektor | 2 | 0 | 72 | 16 | 30 | 12 | 12 / 8 |
+| Automatische Grenze | 4 | 4 | 112 | 0 | 36 | 0 | 8 / 0 |
+| Annotierte Grenze | 4 | 4 | 112 | 16 | 48 | 0 | 0 / 0 |
+| Strukturierte Referenz | 4 | 4 | 112 | 16 | 48 | 0 | 0 / 0 |
+
+Pauschales Trennen verlor bei zwei koordinierten Paaren und allen vier Einschubpaaren den vor dem Zitat stehenden Teil der geltenden Übernahme. Damit fehlten 18 belegte Auswahlen und zwölf notwendige Aliasabrufe im Kern. Alle zwölf unbelegten Auswahlen und acht unnötigen Aliasabrufe entstanden in den vier Fällen mit gemeinsamem Subjekt. Die Trennung isolierte die Übernahme von der vorgelagerten Freigabe und behandelte sie als geltend. Bei aktivem Alias zum gesuchten Namen sperrte der unnötige Abruf die Auswahl. Die Entscheidung war in diesen vier Zuständen eine Enthaltung mit falschem Aussagestatus und falscher Registerspur. Die Trennung löste insgesamt 68 von 80 erwarteten Enthaltungen. Die übrigen Arme lösten alle 80. Kein Arm hatte einen Register-Leerabruf.
+
+Bei allen vier eindeutigen Transferformulierungen lieferte die Regel keine Handlungsgrenze. In der Plattenstelle und im Faserarchiv lag das folgende Verb außerhalb des Inventars. In der Walzendeponie und im Gipsmodelllager war das Subjekt durch ein Adjektiv erweitert. So blieben zwölf belegte Auswahlen und acht erforderliche Aliasabrufe aus. Die pauschale Trennung löste diese vier Formulierungen vollständig. Sie enthielten je genau einen echten Konnektor und keinen Einschub. Das Kernresultat zeigt einen Nutzen der expliziten Strukturmerkmale im geprüften Muster. Die Übertragbarkeit über dieses Muster hinaus bleibt offen. Der Transferteil enthält zwei bewusst gewählte Abweichungen pro Fehlerart. Die 16 Registerzustände entsprechen vier eigenständigen Formulierungen.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `2d2e68e6a928b91adcd240141790a5349d5626e487600410f60455f115b2b034`. Sie dauerten 1,71 s und 1,59 s bei 234.212 und 234.000 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-handlungsgrenzen.json) lautet `996cb8c6dedf5a910b8c6439675e4d0bdea7bad1b088632b1ef342c001e324b2`. Der Auswerter protokolliert die ermittelten Grenzen, Rollen und Registerpfade. [Reproduktionsbefehl](#festlegung-vor-dem-grenzvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierten `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_action_input.py | sha256sum` und derselbe Befehl für `rw10_sorter_attribution_approval_binding.py` die Prüfsummen des [Eingabe-](#ergebnis-des-eingabevergleichs) und des [Bindungsvergleichs](#ergebnis-des-bindungsvergleichs).
+
+Als Nächstes bietet sich ein kleiner Vergleich auf neuen Familien mit erweitertem explizitem Subjekt bei unverändertem Verbinventar an. Eine begrenzte Erkennung von Nominalgruppen kann gegen die jetzige Grenzregel und die annotierte Grenze geprüft werden. Einen Umfangsgewinn nur bei gleicher Sicherheit werten. Dafür erweiterte Folgesubjekte mit ähnlich beginnenden Einschüben und mehrdeutigen Anschlüssen paaren. Neue finite Verben als eigene offene Transferfrage festhalten.

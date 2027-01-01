@@ -24,13 +24,13 @@ CONNECTORS = re.compile(rf"{QUOTE_SPAN.pattern}|(?P<connector>{re.escape(DELIMIT
 ACTION_START = re.compile(r"(?:der|die|das) [A-ZÄÖÜ]\w* (?:übernimmt|prüft|sichtet|registriert|versiegelt)\b")
 INSERTION = re.compile(r"zwar [^,]+,")
 ANNOTATED_BOUNDARY = DELIMITER + "|"
-PAIRS = ("coordinated", "insertion")
+PAIRS = {"coordinated": ("adopted", "unclear"), "insertion": ("insertion_adopted", "insertion_pending")}
 PROFILES = {
-    "coordinated_adopted": "adopted",
-    "coordinated_pending": "unclear",
+    "adopted": "adopted",
+    "unclear": "unclear",
     "insertion_adopted": "adopted",
     "insertion_pending": "unclear",
-    "negated": "mentioned",
+    "mentioned": "mentioned",
     "ambiguous": "unclear",
     "transfer": "adopted",
 }
@@ -86,11 +86,11 @@ def prepare(document, quoted_words, boundary_counts):
         templates[profile] = template.format(approval=document["approval"], quote="{quote}")
         parts = marked.split(ANNOTATED_BOUNDARY)
         assert all("|" not in part for part in parts)
-        assert len(parts) == (2 if profile.startswith("coordinated") or profile == "transfer"
-                              or (profile == "negated" and "|" in marked) else 1)
+        assert len(parts) == (2 if profile in (*PAIRS["coordinated"], "transfer")
+                              or (profile == "mentioned" and "|" in marked) else 1)
         assert template.count("{quote}") == 1 and DELIMITER in template
-        expected_gates = int(profile not in {"insertion_adopted", "negated"}
-                             or (profile == "negated" and len(parts) == 2))
+        expected_gates = int(profile not in {"insertion_adopted", "mentioned"}
+                             or (profile == "mentioned" and len(parts) == 2))
         assert template.count("{approval}") == expected_gates
         for label, word in quoted_words.items():
             quote = opening + word + closing
@@ -141,9 +141,8 @@ def main():
     transfer = Counter()
     for doc in documents:
         for arm in (*ARMS, "structured"):
-            for pair in PAIRS:
-                correct = sum(by_document[doc["id"], f"{pair}_{side}", arm]["grounded_states"]
-                              for side in ("adopted", "pending"))
+            for pair, profiles in PAIRS.items():
+                correct = sum(by_document[doc["id"], profile, arm]["grounded_states"] for profile in profiles)
                 pairs[arm, pair] += correct == 8
                 print(f"pair / {doc['id']} / {pair} / {arm}: {correct}/8")
             transfer[arm] += by_document[doc["id"], "transfer", arm]["grounded_states"]
