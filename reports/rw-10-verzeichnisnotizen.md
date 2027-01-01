@@ -1596,3 +1596,25 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisrelativ
 rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_clause_scope.py | sha256sum
 ```
+
+### Ergebnis des Relativsatzvergleichs
+
+Vorabfestlegung, Korpus und Auswerter wurden in `93704dfa05e52a09b9ddd2580ce54de127d1a5e4` gesichert. Die Einschubregel stellte alle zwölf Zielabrufe des erkannten Musters wieder her und gewann gegenüber der bestehenden Rückbezugsregel zwölf vollständige Zustände. Sie erfüllte das primäre Kriterium. Alle vorab erwarteten Summen traten ein.
+
+| Arm | Vollständige Zustände / 228 | Belegte Auswahl / 81 | Richtige Enthaltung / 147 | Unbelegte Auswahl | Zweite Abrufe (Ziel / anderer oder kein Sollanker) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Satzregel | 132 | 36 | 120 | 27 | 84 (48 / 36) | 30 / 18 |
+| Teilsatzregel mit Rückbezug | 168 | 36 | 147 | 0 | 48 (48 / 0) | 30 / 0 |
+| Rückbezugsregel mit Einschuberkennung | 180 | 45 | 147 | 0 | 60 (60 / 0) | 24 / 0 |
+| Annotierte Bindung | 204 | 63 | 147 | 0 | 84 (84 / 0) | 12 / 0 |
+| Vorgegebener Sollanker | 228 | 81 | 147 | 0 | 108 (108 / 0) | 0 / 0 |
+
+Die Einschubregel erhielt alle zuvor gültigen Abrufe der Rückbezugsregel. Sie traf alle 24 eindeutigen Rückbezüge, ließ die 24 sachfremden und mehrdeutigen Rückbezüge korrekt offen und übersprang die 24 Ablenkungen mit Thema oder Zeilenbezug ausschließlich im Einschub. Bei der Satzregel erzeugten allein die beiden Einschubablenkungen 24 Fehlabrufe und 18 unbelegte Endauswahlen. Die dritte Quelle ihrer Fehlabrufe blieb die schon bekannte Ablenkung im selben Satz.
+
+Die annotierte Bindung gewann gegenüber der Einschubregel zwölf Zielabrufe mit „deren“ oder „dessen“ und zwölf bei neuen Themenumschreibungen. In den zwei Welten mit identisch sichtbaren Verweisen und vertauschtem Sollanker ließen alle vier Auswahlregeln insgesamt 24 Zielabrufe aus. In der sichtgleichen Konfliktwelt war die Enthaltung bei zwölf Zuständen richtig. Je Arm klärten zwölf von 216 Vollfassungen den Status. Die 24 bereits lokal oder durch die Vollfassung geklärten Zustände lösten keinen zweiten Abruf aus. Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+Die beiden CPU-Läufe unter Python 3.12.3 dauerten 2,05 s und 1,81 s bei 234.772 und 234.400 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `d71e6f1a369eb2accf5176df7506253d676dca7e95790ee6605f87cb6d652dfb`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-verweisrelativsatz.json) lautet `1c21d8848d085d75f6fa552918587c87f910c521cbb327320f537ef5661f1ab6`. Der Vorgänger reproduzierte `3e9353889b754dfb184874a5eb6a4d5050e61bbc060e6f0ce330d02cef27f7b3`. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-relativsatzvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Die vier Zustände je Familienformulierung prüfen nachgelagerte Folgen für unterschiedliche Zitatrollen und aktive Aliasziele. Für den sprachlichen Vergleich stehen drei konstruierte Formulierungen je Profil zur Verfügung. Die geprüften Ablenkungen testen, ob die Regel Hinweise aus einem korrekt abgegrenzten Einschub vermischt. Offen bleibt, ob dieselbe Regel einen selbstständigen Teilsatz fälschlich als Einschub entfernt und dadurch fremde Hinweise verbindet. Der nächste Vergleich soll die eingefrorene Regel auf neuen Kontrastpaaren mit derselben Kommastruktur und demselben Segmentbeginn anwenden. Annotierte selbstständige Teilsätze prüfen falsche Brücken, passende Relativsätze und Genitivformen die Abdeckung.
