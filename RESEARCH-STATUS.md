@@ -12,7 +12,7 @@ Bei festen Teilsatzgrenzen löste die Statussuche außerhalb einfacher Zitate al
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, wann ein zitiertes Statuswort durch ausdrückliche Übernahme für die Notiz gilt. Als Nächstes mit festen Teilsatzgrenzen neue Kontraste mit identischem zitiertem Wortlaut und drei Rahmungen vorab festlegen: ausdrückliche Übernahme, bloße Erwähnung und unklare Geltung. Die eingefrorene Suche außerhalb von Zitaten, eine feste Übernahmeregel und die handannotierte Referenz vergleichen. Beide aktiven Aliasziele beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatwortvergleichs)
+Offen ist, wann ein zitiertes Statuswort durch ausdrückliche Übernahme für die Notiz gilt. Der Vergleich mit festen Teilsatzgrenzen, drei Rahmungen und beiden aktiven Aliaszielen ist vorbereitet. Als Nächstes den festgelegten Vergleich in zwei seriellen CPU-Läufen ausführen, beide Ausgaben vergleichen und den Befund zur festen Übernahmeform und zu den Paraphrasen ergänzen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-übernahmevergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

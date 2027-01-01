@@ -1,0 +1,98 @@
+{
+  "quoted_words": {
+    "reported": "Wiedergabe",
+    "denied": "Beschluss"
+  },
+  "annotations": {
+    "adopted": {
+      "reported": {"claim_role": "reported", "selection": ["confirmation", "confirmation"]},
+      "denied": {"claim_role": "denied", "selection": [null, "confirmation"]}
+    },
+    "mentioned": {
+      "reported": {"claim_role": "unknown", "selection": [null, null]},
+      "denied": {"claim_role": "unknown", "selection": [null, null]}
+    },
+    "unclear": {
+      "reported": {"claim_role": "unknown", "selection": [null, null]},
+      "denied": {"claim_role": "unknown", "selection": [null, null]}
+    }
+  },
+  "controls": {
+    "confirmation_only": {"claim_role": null, "selection": ["confirmation", "confirmation"]},
+    "direct": {"claim_role": "denied", "selection": [null, "confirmation"]}
+  },
+  "documents": [
+    {
+      "id": "druckstockdepot",
+      "revision": 207,
+      "requested": "dem Buch der Druckstöcke",
+      "alias": "der Liste der Satzkästen",
+      "other": "dem Heft der Pressen",
+      "confirmation": "Das Depot bestätigt „dem Buch der Druckstöcke“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Liste der Satzkästen“ als gültigen Quellennamen.",
+      "group": "fixed_form",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile steht noch ein Beschluss aus",
+      "frames": {
+        "adopted": "Für diese Zeile übernimmt die Registratur {quote} als eigene Einordnung",
+        "mentioned": "Für diese Zeile übernimmt die Registratur {quote} nur als Muster",
+        "unclear": "Für diese Zeile übernimmt die Registratur {quote} als eigene Einordnung nur bei bestätigter Freigabe"
+      }
+    },
+    {
+      "id": "segelmagazin",
+      "revision": 219,
+      "requested": "dem Inventar der Rahsegel",
+      "alias": "der Kartei der Schoten",
+      "other": "dem Register der Segelnadeln",
+      "confirmation": "Das Magazin führt „dem Inventar der Rahsegel“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Kartei der Schoten“ als gültigen Quellennamen.",
+      "group": "fixed_form",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "neighbor": "für die Nachbarzeile liegt eine Anlage bereit",
+      "frames": {
+        "adopted": "für diese Zeile übernimmt die Magazinleitung {quote} als eigene Einordnung",
+        "mentioned": "für diese Zeile übernimmt die Magazinleitung {quote} nicht als eigene Einordnung",
+        "unclear": "für diese Zeile übernimmt die Magazinleitung {quote} als eigene Einordnung falls die Freigabe erteilt wird"
+      }
+    },
+    {
+      "id": "webstuhlkartei",
+      "revision": 231,
+      "requested": "dem Verzeichnis der Webstühle",
+      "alias": "der Mappe der Litzen",
+      "other": "dem Buch der Schiffchen",
+      "confirmation": "Das Archiv bestätigt „dem Verzeichnis der Webstühle“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Mappe der Litzen“ als amtlichen Namen.",
+      "group": "paraphrase",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile fehlt die Signatur der Wiedergabe",
+      "frames": {
+        "adopted": "Für diese Zeile macht sich die Kommission mit {quote} die Einordnung zu eigen",
+        "mentioned": "Für diese Zeile zeigt die Kommission {quote} lediglich als Beispiel",
+        "unclear": "Für diese Zeile erwägt die Kommission mit {quote} die Einordnung zu übernehmen"
+      }
+    },
+    {
+      "id": "leuchtturmsammlung",
+      "revision": 243,
+      "requested": "dem Plan der Leuchtfeuer",
+      "alias": "der Tabelle der Linsensätze",
+      "other": "dem Verzeichnis der Laternen",
+      "confirmation": "Die Sammlung führt „dem Plan der Leuchtfeuer“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tabelle der Linsensätze“ als verbindlichen Titel.",
+      "group": "paraphrase",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "neighbor": "für die Nachbarzeile fehlt das Kürzel",
+      "frames": {
+        "adopted": "für diese Zeile legt die Leitung mit {quote} die Einordnung fest",
+        "mentioned": "für diese Zeile druckt die Leitung {quote} bloß zur Ansicht ab",
+        "unclear": "für diese Zeile steht offen ob die Leitung mit {quote} die Einordnung festlegt"
+      }
+    }
+  ]
+}

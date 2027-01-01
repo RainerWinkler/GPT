@@ -586,3 +586,31 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_boundaries.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-zitatgrenzenvergleichs).
 
 Der Befund gilt für acht konstruierte Kontrastpaare bei festen Teilsatzgrenzen und vollständig geschlossenen, rein erwähnten Zitaten. Die beiden Registerstände prüfen Folgen derselben Formulierung. Die Übertragbarkeit auf freie Dokumente bleibt offen. Der nächste Versuch kann prüfen, ob eine Verzeichnisnotiz einen zitierten Wortlaut ausdrücklich als eigene Entscheidung übernimmt. Dazu dieselbe zitierte Statusformulierung in drei Rahmungen verwenden, die eine ausdrückliche Übernahme, bloße Erwähnung oder unklare Geltung anzeigen. Bei festen Grenzen die Suche außerhalb von Zitaten, eine vorab festgelegte Übernahmeregel und die handannotierte Referenz vergleichen. Die beiden Aliasziele trennen korrekte Sperren, begründete Auswahlen und zufällig richtige Endentscheidungen.
+
+## Ausdrückliche Übernahme zitierter Statuswörter
+
+### Festlegung vor dem Übernahmevergleich
+
+Die Suche außerhalb von Zitaten sollte bei ausdrücklicher Übernahme den geltenden Status übergehen. Eine auf den Zielteilsatz beschränkte Übernahmeregel sollte die dadurch ausgelassenen Auswahlen und Abrufe beim festgelegten Satzmuster korrigieren. Sie sollte bei bloßer Erwähnung, Verneinung der Übernahme und offener Freigabe weiterhin auf die zitierte Statusangabe verzichten. Zwei weitere Konstruktionen prüfen, wie viel Übernahme durch das einzelne Satzmuster ungedeckt bleibt.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) enthält vier neue konstruierte Archivfamilien. Jede enthält die zitierten Wörter „Wiedergabe“ und „Beschluss“ jeweils in drei Rahmungen. Die Rahmung macht das Statuswort zur eigenen Einordnung des folgenden Satzes, erwähnt es nur oder lässt seine Geltung offen. Wortlaut und Anführungszeichen bleiben innerhalb jeder Dreiergruppe gleich. In zwei Familien steht die Übernahme in der Form „für diese Zeile übernimmt die [Stelle] [Zitat] als eigene Einordnung“. Die anderen beiden Familien formulieren sie als Sich-zu-eigen-Machen oder Festlegen. Die Nachbarzeile bleibt je Familie unverändert. Zwei Nachbarzeilen tragen ein eigenes Statuswort. In beiden Gruppen kommen beide Anführungszeichenarten und beide Positionen des Zielteilsatzes vor. Die direkte Bestätigung allein und mit direkter Verneinung bilden zwei ungerahmte Kontrollen je Familie. Die aktive Revision verweist entweder auf den bestätigten oder auf den fremden Namen. Die archivierte Revision verweist jeweils auf den anderen Namen. Das ergibt 48 gerahmte und 16 ungerahmte Zustände.
+
+Der [Auswerter](../rw10_sorter_attribution_quote_adoption.py) vergleicht die eingefrorene Suche außerhalb von Zitaten, dieselbe Suche mit einer eng gefassten Übernahmeregel und eine strukturierte Referenz mit separat handannotierten Rollen und Endauswahlen. Alle erhalten dieselben festen Teilsätze. Die Übernahmeregel verwendet das zitierte Statuswort nur bei einer vollständigen Übereinstimmung des eindeutigen Zielteilsatzes mit der oben angegebenen Form. Sie übernimmt Wortschatz, Bestätigungs- und Verneinungsparser, Aliasauflösung und Endentscheidung aus den Vorgängerversuchen. Vollständig richtig ist ein Zustand bei übereinstimmendem Status, genanntem Ziel, Endauswahl, Aliasrolle und Registerspur.
+
+Das primäre Kriterium verlangt alle acht vollständigen Übernahmezustände des festen Musters, mehr vollständige Zustände in dieser Gruppe als bei der eingefrorenen Suche und null unbelegte Auswahlen im gesamten Übernahmearm. Beide Textarme müssen alle 48 Kontrollen vollständig lösen, darunter die Erwähnungen, unklaren Rahmungen und ungerahmten Fälle. Die acht Übernahmezustände der Paraphrasen werden separat ausgewiesen. Die strukturierte Referenz muss 64 vollständige Zustände mit 24 belegten Auswahlen, 40 Enthaltungen und 16 Aliasabrufen ohne Leerabruf liefern. Bei verletzten Korpus-, Referenz- oder Invarianzprüfungen wird der Versuch abgebrochen. Die Ausgabe muss bei beiden Läufen bytegleich sein. Korpus, Regeln und Kriterien bleiben nach Ausführung fest.
+
+Zwei serielle CPU-Läufe mit je einem Thread und verschiedenen Python-Hash-Seeds. Erwartet werden jeweils unter zehn Sekunden und 384 MiB Spitzen-RSS. Je Lauf gilt eine Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Für den Vergleich ist kein Training nötig.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-quote-adoption.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_adoption.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" "$outputs/1.txt" reports/2027-01-01-rw-10-aussagestatus-zitatuebernahme.json
+rg '^total|^group / .* / adopted /|^criterion_' "$outputs/0.txt"
+```
