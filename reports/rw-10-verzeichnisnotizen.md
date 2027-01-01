@@ -1282,3 +1282,34 @@ Auf vier zweite Abrufe kam in diesem Korpus eine zusätzliche vollständige Ents
 Die beiden Läufe mit Python 3.12.3 dauerten 1,65 s und 1,62 s mit 234.280 und 234.184 KiB Spitzen-RSS. Sie lieferten bytegleiche Standardausgaben mit SHA-256 `41a64c885ab567ebce69f0541bc996a1b1e8a80840cd38a18b9f18a612e5affa`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-freigabebelege.json) lautet `0d812dfcfcb3bee311891230886bd9a87c79a2226e7dc319fc1490c29055aa85`. Der Dauervergleich reproduzierte `bf3f1c39ab07ee06d63f36019a008df3ae0fdf9a29d5913db6e0e04cee322511`. [Reproduktionsbefehl](#festlegung-vor-dem-belegabruf)
 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+## Auswahl unter konkurrierenden Freigabeverweisen
+
+### Festlegung vor dem Verweisvergleich
+
+Wir prüfen, wie viele belegte Entscheidungen eine einfache Auswahlregel bei mehreren Verweisen zurückgewinnt. Wir erwarten einen Gewinn bei direktem Wortlaut und eine Lücke bei Umschreibungen. Ein lexikalisch passender Entwurf prüft zusätzlich, ob die bisherige Prüfung des geladenen Belegs eine fehlgeleitete Auswahl auffängt.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-verweisauswahl.json) enthält vier neue Archivfamilien mit elf Profilen. In den neun Kernprofilen je Familie und Zitat sind die Kurznotiz und die unzureichende aktuelle Vollfassung wortgleich. Ihre Metadaten enthalten zwei oder drei beschriebene Verweise. Zwei Profile beschreiben den richtigen Verweis mit den Wörtern „Freigabe“ und „Zuordnung“. Zwei beschreiben ihn durch eine Umschreibung. In einem davon weist der wörtlich passende Verweis auf einen unergiebigen Text. Im Entwurfsprofil beschreibt nur die Umschreibung den maßgeblichen Bescheid. Der wörtlich passende Verweis ist ausdrücklich als verworfen, ungültig oder zurückgezogen beschrieben, liefert aber einen aktuellen Schlüsseltreffer mit passendem Zitat und gegenteiliger Aussage. Ein Profil ohne passenden Verweis bietet über den wörtlichen Treffer nur eine veraltete Aussage. In einem Profil liefern zwei gleich beschriebene Verweise widersprüchliche aktuelle Aussagen ohne Hinweis auf Vorrang. In zwei weiteren Profilen sind die sichtbaren Beschreibungen und Anker dieses Konfliktprofils identisch. Dort gibt es jeweils nur einen klärenden Text, dessen Anker wechselt. Eine hinreichende Vollfassung und eine lokal eindeutige Kurznotiz prüfen die Abrufschwelle. Die beiden bekannten Zitatrollen und die beiden aktiven Aliasziele ergeben 176 Zustände. Die archivierte Aliasrevision zeigt jeweils auf das andere Ziel.
+
+Drei Arme verwenden dieselbe strenge Prüfung der Kurznotiz und der aktiven Vollfassung. Bei weiterhin offenem Status enthält sich der erste Arm. Der zweite betrachtet die Beschreibungen aus der passenden aktiven Vollfassung und ruft genau dann einen Verweis ab, wenn genau eine Beschreibung beide kleingeschriebenen Wörter „freigabe“ und „zuordnung“ als separate Wörter enthält. Bei mehreren Treffern oder beim Fehlen eines Treffers erfolgt kein Abruf. Der dritte Arm erhält den im Korpus annotierten Anker oder dessen Fehlen. Er muss den ausgewählten Beleg nach denselben Regeln abrufen und auswerten. Kein Arm erhält den Sollstatus als Eingabe. In beiden Abrufarmen gelten der Schlüssel aus Quelle, aktiver Revision, Notiz-ID und Anker, das Zitat und die Zuordnung der Freigabe aus dem [vorigen Versuch](#festlegung-vor-dem-belegabruf). Nur der gewählte Anker liefert eine Antwort. Für die Zählung vollständiger Zustände verwenden wir den Sollstatus im Korpus, die unabhängige [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) und den vorgesehenen Aliasabruf. Bei „Wiedergabe“ erlaubt geltender Status die Auswahl bei beiden Aliaszielen. Bei „Beschluss“ ist der Aliasabruf nötig und die Auswahl nur für das andere Ziel erlaubt.
+
+Das primäre Kriterium verlangt, dass die Wortregel mindestens die Hälfte der mit annotiertem Anker gegenüber Enthaltung zusätzlich lösbaren Zustände gewinnt, bei null unbelegten Auswahlen, null unnötigen Aliasabrufen und höchstens einem zweiten Abruf je Zustand. Wir erwarten 64, 96 und 176 vollständige Zustände sowie 12, 24 und 60 belegte Auswahlen für Enthaltung, Wortregel und annotierten Abruf. Die Wortregel gewinnt demnach 32 der 112 zusätzlichen Zustände. Wir erwarten für die Wortregel 80 zweite Abrufe, darunter 32 zum richtigen Verweis, 32 abgelehnte oder inhaltlich ergebnislose Antworten und 16 akzeptierte Entwürfe mit falschem Status. Die Entwürfe sollen zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe ergeben. Alle drei Arme sollen in den beiden Kontrollen den zweiten Abruf überspringen. Der annotierte Arm soll 112 zweite Abrufe ausführen, alle klärend. Zweite Abrufe werden getrennt von Vollfassungs- und Aliasabrufen gezählt. Abrufe zum falschen Verweis, Treffer am annotierten Anker und Fälle ohne Abruf trotz annotierten Ankers werden separat erfasst. Der Anker ist nur bei fortbestehendem Klärungsbedarf annotiert. In der Konfliktbedingung ist keiner der beiden Verweise hinreichend.
+
+Fehlerhafte Korpus-, Referenz- oder Invarianzprüfungen brechen den Lauf ab. Für jeden Zustand prüfen wir umgekehrte Reihenfolgen von Verweisen, Antworttreffern, Belegen und Registerzeilen. Zusätzlich prüfen wir die Gleichheit der sichtbaren Eingabe der drei Konkurrenzprofile mit geteilten Beschreibungen. Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der direkte Vorgänger soll seine dokumentierte Prüfsumme reproduzieren. Formulierungen, Regel und Kriterien bleiben nach dem Lauf fest. Es sind kein Training und keine externen Ressourcen vorgesehen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_selection.py) protokolliert je Zustand die gewählte Belegstelle, den Status, die Belegrolle, die Endentscheidung und alle Abrufe.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-selection.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_selection.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisauswahl.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_followup_evidence.py | sha256sum
+```

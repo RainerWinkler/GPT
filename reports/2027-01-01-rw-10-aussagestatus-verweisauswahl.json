@@ -1,0 +1,155 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-freigabebelege.json",
+  "profiles": {
+    "literal_adopted": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "near", "unresolved"], ["b", "literal", "adopted"]]
+    },
+    "literal_pending": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "pending",
+      "links": [["a", "literal", "pending"], ["b", "near", "unresolved"], ["c", "other", "unresolved"]]
+    },
+    "paraphrase_adopted": {
+      "form": "short", "full": "current_short", "target": "c", "expected": "adopted",
+      "links": [["a", "near", "unresolved"], ["b", "other", "unresolved"], ["c", "paraphrase", "adopted"]]
+    },
+    "paraphrase_pending": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "literal", "unresolved"], ["b", "paraphrase", "pending"]]
+    },
+    "draft_decoy": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "pending",
+      "links": [["a", "paraphrase", "pending"], ["b", "draft", "adopted"], ["c", "near", "unresolved"]]
+    },
+    "no_target": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "near", "unresolved"], ["b", "literal", "archived_adopted"]]
+    },
+    "tied_conflict": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "shared", "adopted"], ["b", "shared", "pending"]]
+    },
+    "indistinguishable_a": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "shared", "adopted"], ["b", "shared", "unresolved"]]
+    },
+    "indistinguishable_b": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "shared", "unresolved"], ["b", "shared", "adopted"]]
+    },
+    "full_adopted": {
+      "form": "short", "full": "current_adopted", "target": null, "expected": "adopted",
+      "links": [["a", "literal", "pending"], ["b", "near", "unresolved"]]
+    },
+    "local_pending": {
+      "form": "pending", "full": "current_pending", "target": null, "expected": "pending",
+      "links": [["a", "near", "unresolved"], ["b", "literal", "adopted"]]
+    }
+  },
+  "documents": [
+    {
+      "source": "federnmagazin",
+      "revision": 751,
+      "note": "bogen-4",
+      "other_note": "bogen-6",
+      "requested": "Inventar der Drahtfedern",
+      "alias": "Verzeichnis der Spiralteile",
+      "other": "Bestandsbuch der Wickelspulen",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Drahtfedern“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Magazin{gate} {quote} als eigene Einordnung",
+      "subject": "die Wickelrolle",
+      "verb": "wickelt",
+      "object": "den Federdraht",
+      "duration": "einen Vormittag am Stück",
+      "approval": "erst nach Sichtung der Wickelkarte",
+      "anchors": {"a": "x41", "b": "x17", "c": "x28"},
+      "descriptions": {
+        "literal": "Vermerk zur Zuordnung der Freigabe",
+        "paraphrase": "Verbindlicher Bescheid darüber, wofür die Genehmigung erteilt wurde",
+        "near": "Freigabe zum Zugriff auf die Rollenkiste",
+        "other": "Blatt zur Lesbarkeit des Randvermerks",
+        "draft": "Verworfener Entwurf zur Zuordnung der Freigabe",
+        "shared": "Freigabe: Zuordnung laut Prüfblatt"
+      }
+    },
+    {
+      "source": "polstersammlung",
+      "revision": 757,
+      "note": "mappe-2",
+      "other_note": "mappe-9",
+      "requested": "Katalog der Stoffrollen",
+      "alias": "Liste der Bahnstoffe",
+      "other": "Register der Füllkissen",
+      "confirmation": "Die Sammlung bestätigt „Katalog der Stoffrollen“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt die Sammlung{gate} {quote} als eigene Einordnung",
+      "subject": "die Presse",
+      "verb": "polstert",
+      "object": "den Deckel",
+      "duration": "eine Schicht ohne Unterbrechung",
+      "approval": "nur bei vorliegendem Stoffzettel",
+      "anchors": {"a": "x28", "b": "x41", "c": "x17"},
+      "descriptions": {
+        "literal": "Ablagekarte: Zuordnung für diese Freigabe",
+        "paraphrase": "Bestätigte Auskunft, welcher Arbeitsschritt genehmigt wurde",
+        "near": "Zuordnung des Stoffmusters zum Kasten",
+        "other": "Eintrag zur Breite der Bahn",
+        "draft": "Verworfener Vorschlag: Freigabe und ihre Zuordnung",
+        "shared": "Prüfkarte zur Freigabe und ihrer Zuordnung"
+      }
+    },
+    {
+      "source": "buestenarchiv",
+      "revision": 761,
+      "note": "tafel-7",
+      "other_note": "tafel-8",
+      "requested": "Register der Gipsbüsten",
+      "alias": "Verzeichnis der Modellköpfe",
+      "other": "Inventar der Gussformen",
+      "confirmation": "Die Sammlung bestätigt „Register der Gipsbüsten“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "der Automat",
+      "verb": "bürstet",
+      "object": "den Sockel",
+      "duration": "die Mittagsschicht ohne Pause",
+      "approval": "erst nach Durchsicht des Sockelblatts",
+      "anchors": {"a": "x17", "b": "x28", "c": "x41"},
+      "descriptions": {
+        "literal": "Freigabe für diese Zeile – Einzelblatt zur Zuordnung",
+        "paraphrase": "Gültige Entscheidung, auf welchen Vorgang sich das Einverständnis bezieht",
+        "near": "Freigabe zur Entnahme der Bürste",
+        "other": "Skizze der Sockelfläche",
+        "draft": "Ungültige Probefassung der Zuordnung zur Freigabe",
+        "shared": "Einzelblatt zur Zuordnung der Freigabe"
+      }
+    },
+    {
+      "source": "falterdepot",
+      "revision": 769,
+      "note": "blatt-5",
+      "other_note": "blatt-6",
+      "requested": "Bestandsliste der Kartenfalter",
+      "alias": "Kartei der Faltwerke",
+      "other": "Liste der Papierwaagen",
+      "confirmation": "Die Sammlung bestätigt „Bestandsliste der Kartenfalter“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Depot{gate} {quote} als eigene Einordnung",
+      "subject": "die Walze",
+      "verb": "faltet",
+      "object": "die Probekarte",
+      "duration": "eine Viertelstunde am Stück",
+      "approval": "nur bei unterschriebenem Faltbogen",
+      "anchors": {"a": "x41", "b": "x28", "c": "x17"},
+      "descriptions": {
+        "literal": "Blatt mit Zuordnung zur betreffenden Freigabe",
+        "paraphrase": "Maßgeblicher Bescheid zum Umfang der erteilten Zustimmung",
+        "near": "Zuordnung der Probekarte zur Ablage",
+        "other": "Skizze der Falzkante",
+        "draft": "Zurückgezogener Entwurf für die Zuordnung der Freigabe",
+        "shared": "Freigabe und Zuordnung im Prüfvermerk"
+      }
+    }
+  ]
+}

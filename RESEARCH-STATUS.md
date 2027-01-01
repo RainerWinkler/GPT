@@ -12,7 +12,7 @@ Bei unveränderter unzureichender Vollfassung gewann der gezielte zweite Abruf g
 
 ## Offene Frage und nächster Schritt
 
-Kann eine einfache Regel bei zwei oder drei plausiblen Verweisen vor dem Abruf den passenden auswählen? Bei weiter höchstens einem zweiten Abruf auf neuen Formulierungen eine feste Auswahlregel, Enthaltung und eine Referenz mit annotiertem Verweis vergleichen. Fälle ohne passenden Verweis und mit unauflösbarer Konkurrenz einplanen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Versuchsplan zur Verweisauswahl](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-verweisvergleich) und der Korpus sind vor der Ausführung festgelegt. Nächster Schritt ist der lokale Vergleich von Enthaltung, Wortregel und annotiertem Zielverweis in 176 Zuständen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
