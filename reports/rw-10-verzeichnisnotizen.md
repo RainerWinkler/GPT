@@ -2560,3 +2560,33 @@ Die seriellen CPU-Läufe unter Python 3.12.3 dauerten 2,52 und 2,61 Sekunden bei
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Als Nächstes lohnt ein Vergleich mit beschrifteten Polaritätsbeispielen in neuen Entwicklungsrahmen. Beide Handlungs- und Objektreihenfolgen im Lernen gleich häufig verwenden. Mit denselben Trainingssätzen Einzelmerkmale gegen ein gemeinsames Merkmal aus Prädikat und lokaler Markierung vergleichen. Die heutigen Testschablonen, die enge Regel und die Handannotation als feste Referenzen verwenden. Damit lassen sich der Beitrag der Aufsicht und der Beitrag der Merkmalsdarstellung getrennt messen.
+
+## Lernen aus beschrifteten Polaritätsbeispielen
+
+### Festlegung vor dem Lernvergleich
+
+Wir prüfen, ob beschriftete Polaritätsbeispiele allein genügen oder der Ranglerner ein gemeinsames Merkmal für Prädikat und Markierung braucht. Bei gleich häufigen Einzelwörtern je Position und Rolle erwarten wir Einheitsgewichte, Gleichstand und Enthaltung für den Arm mit positionierten Einzelwörtern. Der zweite Arm erhält zusätzlich das positionsunabhängige Tupel aus Prädikat und direkt folgender Markierung an den beiden Handlungsslots im selben rechten Vierwortfenster. Er verwendet dieselbe geglättete Häufigkeitsschätzung, dasselbe Produkt der Gewichte und dieselbe Gleichstandsregel. Die Merkmalsbildung kennt die Markierungen und die Slotstruktur. Welche Prädikate zu welcher Rolle beitragen, ergibt sich aus den Labels der Entwicklungsnotizen.
+
+Die [Entwicklungsvorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetslernen.json) kreuzen zwei neue Rahmen mit beiden Objektreihenfolgen, beiden Handlungsreihenfolgen und beiden Positionen der bestätigten Änderung. Das ergibt je Prädikatfamilie 16 Entwicklungssätze mit 32 Objektkandidaten. Beide Arme lernen je Familie aus denselben Sätzen. Für beide Rollen stehen die Wörter `ja` und `nein` an jeder Markierungsposition gleich häufig. Die [Testvorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaet.json), Prädikatfamilien, Sollzeilen, 32 Paare und 256 Zustände stammen aus dem Polaritätstausch. Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_polarity_learning.py) prüft die Balance und über den [gemeinsamen Auswertungsweg](../rw10_sorter_attribution_link_evidence_role_polarity.py) die Trennung von Entwicklungs- und Testtexten nach Maskierung der Zeilenkennungen und Normalisierung der Leerzeichen. Der Versuch misst Transfer auf andere Satzrahmen bei vertrauten Prädikaten und derselben Markierungsnotation.
+
+Das primäre Kriterium verlangt 32 richtige Paare und 256 vollständige Zustände für die gemeinsamen Merkmale sowie keine Fehlklärungen, unbelegten Auswahlen oder unnötigen Aliasabrufe. Für die neu gelernten Einzelmerkmale erwarten wir 0 richtige Paare und 256 offene Bindungen. Der eingefrorene Einzelwortarm aus dem Vorgängerversuch dient als Kontrolle für den Effekt der zusätzlichen Labels. Die enge Polaritätsregel und die unabhängige Handannotation müssen beide Seiten jedes Paars korrekt binden und alle Folgeentscheidungen richtig lösen. Je Teillauf und Arm gelten die 144 bestehenden Kontrollzustände sowie dieselben Vollfassungs- und Belegabrufe. Die Prüfung mit geänderter Antwort- und Aliasreihenfolge bleibt erhalten. Der Auswerter protokolliert je Familie die gelernten Gewichte, Paarbindungen und Folgefehler.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 30 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, unterschiedliche Ausgaben, eine veränderte Standardausgabe des Polaritätstauschs oder ein Zeitabbruch stoppen die Auswertung. Verfehlte Modellkriterien bleiben als Befund stehen. Für die bestehenden Testsuiten gelten die beiden Unittest-Befehle unter [Reproduktion und Grenzen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-polarity-learning.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/frozen.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_polarity_learning.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaet{,slernen}.json
+rg '^development /|^learning /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_polarity.py > "$outputs/frozen.txt"
+printf '6f3d769a4b5de5fac0f5c55e2afe8b6a9a2726567a8807b1986ef01463944227  %s\n' \
+  "$outputs/frozen.txt" | sha256sum -c
+```

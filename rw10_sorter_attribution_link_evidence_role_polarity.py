@@ -57,14 +57,18 @@ def polarity_release(front):
     return None
 
 
-def test_data(base, templates, predicates, change_first):
-    quoted = base["quoted_frame"]
-    frames = {quoted: {**base["frames"][quoted], "split": "quote-fixture"}}
+def action_lists(predicates, change_first):
     actions = [
         (f"{predicates['change']} (ja)", f"{predicates['mention']} (nein)"),
         (f"{predicates['change']} (nein)", f"{predicates['mention']} (ja)"),
     ]
-    changed, mentioned = (" / ".join(pair if change_first else pair[::-1]) for pair in actions)
+    return tuple(" / ".join(pair if change_first else pair[::-1]) for pair in actions)
+
+
+def test_data(base, templates, predicates, change_first):
+    quoted = base["quoted_frame"]
+    frames = {quoted: {**base["frames"][quoted], "split": "quote-fixture"}}
+    changed, mentioned = action_lists(predicates, change_first)
     for (name, template), (placement, split) in product(templates.items(), TEST_SPLITS.items()):
         early, late = (("{object}", changed), ("{other}", mentioned))
         if placement == "mention_near":
@@ -77,6 +81,7 @@ def test_data(base, templates, predicates, change_first):
 
 def pairs(data, fronts, predicates):
     row_ids = load(ROW_CORPUS)["row_ids"]["furniersammlung"]
+    normalized_fronts = {tuple(mask_rows(front).split()) for front in fronts}
     frames = {name: form for name, form in data["frames"].items() if form["split"] in TEST_SPLITS.values()}
     groups = defaultdict(list)
     for split, rows, _, profiles in contrasts({**data, "frames": frames}, row_ids):
@@ -85,7 +90,8 @@ def pairs(data, fronts, predicates):
             front = sentence.partition(",")[0]
             candidates = list(OBJECT_MENTION.finditer(front))
             order = tuple(candidate[0] for candidate in candidates)
-            assert len(order) == len(set(order)) == 2 and mask_rows(front) not in fronts
+            assert len(order) == len(set(order)) == 2
+            assert tuple(mask_rows(front).split()) not in normalized_fronts
             for candidate in candidates:
                 right = words(front[candidate.end():])[:4]
                 assert set(right[::2]) == {predicates["change"], predicates["mention"]}
@@ -123,16 +129,21 @@ def check_rule():
                             + "gespeichert (nein) / nachgelesen (ja)") is None
 
 
-def audit_cases(base, templates, families, development):
+def frozen_scopes(development, family, predicates, objects):
+    fronts = development_fronts(development, objects, predicates)
+    assert {"ja", "nein"}.isdisjoint(token for front in fronts for token in words(front))
+    scopes = {
+        arm: partial(object_scope, changes_release=partial(release_is_changed, arm=arm, weights=fit(fronts, arm)))
+        for arm in ARMS
+    }
+    return fronts, scopes
+
+
+def audit_cases(base, templates, families, build_scopes):
     objects = tuple(load(PILOT_CORPUS.with_name(base["base_corpus"]))["objects"].values())
     results = defaultdict(Counter)
     for family, predicates in families.items():
-        fronts = development_fronts(development, objects, predicates)
-        assert {"ja", "nein"}.isdisjoint(token for front in fronts for token in words(front))
-        scopes = {
-            arm: partial(object_scope, changes_release=partial(release_is_changed, arm=arm, weights=fit(fronts, arm)))
-            for arm in ARMS
-        }
+        fronts, scopes = build_scopes(family, predicates, objects)
         scopes[RULE] = partial(object_scope, changes_release=polarity_release)
         for change_first in (True, False):
             group = f"{family}-{'change' if change_first else 'mention'}-first"
@@ -163,8 +174,9 @@ def audit_cases(base, templates, families, development):
 
 def main():
     check_rule()
+    development = load(TRANSFER_CORPUS)["development_fronts"]
     results = audit_cases(experiment_data(), load(CORPUS)["frames"], load(PREDICATE_CORPUS)["families"],
-                          load(TRANSFER_CORPUS)["development_fronts"])
+                          partial(frozen_scopes, development))
     for arm, counts in results.items():
         assert counts["pairs"] == 32
         if arm in {RULE, "annotated_object"}:

@@ -12,7 +12,7 @@ Beim Polaritätstausch mit vertrauten Prädikaten enthielten sich der linke und 
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob der Lerner mit beschrifteten Polaritätsbeispielen überträgt. Als Nächstes dieselben balancierten Entwicklungsnotizen zum Lernen mit Einzelmerkmalen und mit einem gemeinsamen Merkmal aus Prädikat und lokaler Markierung verwenden. Auf den feststehenden Polaritätspaaren gegen die enge Regel und die Handannotation prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob der Lerner mit beschrifteten Polaritätsbeispielen überträgt. Die Vorabfestlegung und der Auswerter für den Vergleich zwischen positionierten Einzelwörtern und gemeinsamen Merkmalen aus Prädikat und lokaler Markierung liegen vor. Beide Arme verwenden dieselben balancierten Entwicklungsnotizen. Als Nächstes den festgelegten CPU-Vergleich samt Vorgängerkontrolle und Tests ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-lernvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

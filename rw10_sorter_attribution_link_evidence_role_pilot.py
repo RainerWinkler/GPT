@@ -47,9 +47,12 @@ def features(front, candidate, arm):
     if arm == "local_words":
         return set(window)
     left = set(enumerate(reversed(window), start=1))
-    if arm == "bilateral_context":
+    if arm in {"bilateral_context", "bilateral_polarity_pairs"}:
         right = words(front[candidate.end():])[:WINDOW]
         left.update((-offset, token) for offset, token in enumerate(right, start=1))
+        if arm == "bilateral_polarity_pairs":
+            left.update((predicate, marker) for predicate, marker in zip(right[::2], right[1::2])
+                        if marker in {"ja", "nein"})
     return left
 
 
