@@ -2235,3 +2235,25 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-wo
 rg '^vocabulary /|^criterion_' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_pilot.py | sha256sum
 ```
+
+### Prüfung der Ergebniszähler
+
+Im ersten Lauf nach Vorab-Commit `65764cbe4f571b8a5201233af3a07203deb79301` banden beide Lernarme je acht von acht Paaren in beiden Wortschatzgruppen. Die Standardausgaben stimmten über beide Hash-Seeds überein. Bei der Prüfung der Regelzeilen fiel ein Fehler im Summenausdruck für belegte Auswahlen auf. Der gemeinsame Auswerter zählt `selection` bereits als belegte Auswahl und führt `unsupported` separat. Die neue Zusammenfassung hatte `unsupported` erneut abgezogen. Der Summenausdruck wird auf `selection` und `omitted` aus dem gemeinsamen Auswerter zurückgeführt. Korpus, Paarbindung, Abrufprüfung, Modell und Erfolgskriterien bleiben gleich. Die beiden Läufe und die Vorgängerprüfung werden mit der korrigierten Ausgabe wiederholt.
+
+### Ergebnis des Wortschatzvergleichs
+
+Beide lokalen Lernarme banden in beiden Wortschatzgruppen alle acht Paare, lösten alle 64 Zustände je Gruppe und erfüllten die vertraute Kontrolle. Das vorab festgelegte Kriterium für eine Abhängigkeit von den ersetzten Wörtern blieb für beide Arme unerfüllt. Die folgenden Werte gelten jeweils separat für die vertraute und die neue Wortschatzgruppe.
+
+| Arm | Richtige Paare / 8 | Vollständig / 64 | Belegte Auswahl / 24 | Unbelegte Auswahl | Fehlende belegte Auswahl | Falsche / fehlende Klärung | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nächstgelegenes Objekt | 4 | 32 | 12 | 12 | 12 | 16 / 16 | 8 / 8 |
+| Ausschluss von `mit der` | 0 | 0 | 0 | 24 | 24 | 32 / 32 | 16 / 16 |
+| Lokale Wortmenge | 8 | 64 | 24 | 0 | 0 | 0 / 0 | 0 / 0 |
+| Geordneter lokaler Kontext | 8 | 64 | 24 | 0 | 0 | 0 / 0 | 0 / 0 |
+| Annotiertes Berichtigungsobjekt | 8 | 64 | 24 | 0 | 0 | 0 / 0 | 0 / 0 |
+
+Der Worttausch schwächte die Trennung der Kandidaten trotz gleicher Entscheidungen. In der Registratur mit zuerst genanntem Änderungsobjekt sank der Quotient aus Änderungs- und Erwähnungswert für die Wortmenge von 72,9 auf 10/9 und für den geordneten Kontext von 5 auf 89/83. In dieser Lage war beim neuen Wortschatz `der` das gemeinsame bekannte Merkmal. `mit` am Änderungsobjekt gab den Ausschlag. Bei anderen Lagen waren zusätzlich eine maskierte Kennung oder ein vorangehendes Objektmerkmal verfügbar. Die Werte sind Quotienten der Modellwerte und messen hier die Trennung der Kandidaten. Der Befund gilt für zwei konstruierte Rahmen im selben zurückgehaltenen Archiv. Die neuen Wörter standen immer in der beiläufigen Phrase. Deren Zeitbezug wechselte von `nach` zu `seit`, während die Annotation der Änderungsrolle gleich blieb. Die geänderte Angabe behielt stets `mit der`. Offen ist, wie viele Bindungen ohne diesen Hinweis erhalten bleiben. Ein nächster Versuch kann `mit` nur bei der Bewertung neutralisieren und die Text- und Abrufspuren unverändert lassen. Ergebnisse wären nach Satzrahmen, Nähe und Wortschatzgruppe zu prüfen.
+
+Alle 144 Kontrollzustände waren je Gruppe und Arm vollständig. Je Arm und Gruppe führten 160 von 172 Belegabrufen zum Sollanker, darunter alle 64 Testabrufe. Die Abrufspuren stimmten je Zustand zwischen den Armen überein. Die Prüfungen mit umgekehrter Antwort- und Aliasreihenfolge bestanden.
+
+Die korrigierten Läufe dauerten 2,19 und 2,12 Sekunden bei 235.040 und 235.076 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `43e48b7612b8a15bd9f77482e6750a5cdd5f16c47cfec8ee637f2dfb2b5d1831`. Der [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json) hat SHA-256 `ea7e7dec4236ed00c44025ef072e91eb12d80d4bb149380e31b9ca9c64e938e4`. Der Vorgänger reproduzierte `475a4010a9c63ac090eb83521091662a234a3f5a879e88157129077115cb603a`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Auswerter](../rw10_sorter_attribution_link_evidence_role_vocabulary.py) · [Reproduktionsbefehl](#festlegung-vor-dem-wortschatzvergleich) · [Testbefehle](#reproduktion-und-grenzen)

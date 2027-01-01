@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die lokale Wortmenge und der geordnete Kontext banden alle 16 Testpaare und lösten alle 128 Testzustände ohne Fehlklärung oder falsche Aliasabrufe. Beide eingefrorenen Regeln lösten je acht Paare mit 32 Fehlklärungen im Test. Die globale Wortmenge band kein Paar. Das Kriterium für einen Zusatznutzen der Wortpositionen blieb unerfüllt. Abrufspuren stimmten überein, beide Läufe waren bytegleich und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-piloten-zur-änderungsrolle)
+Die lokale Wortmenge und der geordnete Kontext banden je acht von acht Paaren und lösten je 64 Zustände sowohl mit vertrautem als auch mit neuem Wortschatz in der beiläufigen Phrase. Fehlklärungen und unnötige Aliasabrufe blieben aus. Der Worttausch verringerte den Abstand der Kandidatenwerte, änderte aber keine Bindung. Die Abstandsregel band je vier Paare und die Regel für `mit der` keines. Die korrigierten Läufe waren bytegleich und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-wortschatzvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob der Transfer auf vertrauten Wörtern unmittelbar vor dem Objekt beruht. Für den Wortschatzvergleich sind zwei neue Satzrahmen mit gepaarten Varianten, der Auswerter und die Kriterien vorbereitet. Als Nächstes den dokumentierten Vergleich mit zwei Hash-Seeds ausführen und Paarbindungen, Fehlklärungen und Aliasabrufe nach Wortschatzgruppe auswerten. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-wortschatzvergleich). Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, wie stark die Modelle vom beibehaltenen `mit` am geänderten Objekt abhängen. Als nächsten Versuch vorab festlegen, `mit` nur im Kandidatenwert zu neutralisieren. Beide eingefrorenen Arme bei identischen Texten und Abläufen vergleichen. Paarbindungen, Enthaltungen, Fehlklärungen und Aliasabrufe je Wortschatzgruppe und Näheposition messen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

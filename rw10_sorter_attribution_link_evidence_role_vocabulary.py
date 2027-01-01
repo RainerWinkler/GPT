@@ -113,11 +113,10 @@ def summarize(group, totals, by_profile, paired, splits):
             bindings += both
         results[arm] = bindings, test
         valid = test["evidence_clarified"] - test["evidence_wrong_status"]
-        supported = test["selection"] - test["unsupported"]
         missed_clarifications = annotated["evidence_clarified"] - controls["evidence_clarified"] - valid
-        missed_selections = annotated["selection"] - controls["selection"] - supported
+        assert test["selection"] + test["omitted"] == 24
         print(f"vocabulary / {group} / {arm}: pairs={bindings} complete={test['grounded']} "
-              f"supported={supported} unsupported={test['unsupported']} missing_selection={missed_selections} "
+              f"supported={test['selection']} unsupported={test['unsupported']} missing_selection={test['omitted']} "
               f"wrong_clarification={test['evidence_wrong_status']} missing_clarification={missed_clarifications} "
               f"missing_alias={test['alias_missing']} unnecessary_alias={test['alias_unneeded']} "
               f"unbound_evidence={test['evidence_outcome_row_missing']}")
