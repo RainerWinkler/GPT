@@ -5,9 +5,11 @@ import re
 from collections import Counter
 from functools import partial
 
+from rw10_sorter_attribution_link_evidence_role_glossary_date_retrieval import BASE_DEADLINES, PROFILES
 from rw10_sorter_attribution_link_evidence_role_glossary_date_text import (
-    DATE, FIELD, FIELD_WORD, ISO, PROFILES, STRUCTURED, evaluate_date_cases, load, text_metadata,
+    DATE, FIELD, FIELD_WORD, ISO, STRUCTURED, evaluate_date_cases, text_metadata,
 )
+from rw10_sorter_attribution_link_evidence_role_glossary_scope import load
 
 
 CORPUS = PROFILES.with_name("2027-01-01-rw-10-glossardatumsnebenfelder.json")
@@ -69,8 +71,9 @@ def checked_cases(corpus, profiles):
 
 def main(reverse_records):
     cases = checked_cases(load(CORPUS), load(PROFILES)["profiles"])
+    notices = load(BASE_DEADLINES)["notices"]
     readers = {FIELD_WORD: partial(text_metadata, arm=FIELD_WORD), EXCLUSION: exclusion_metadata}
-    dates, fields, states = evaluate_date_cases(cases, reverse_records, readers, "date_exclusion")
+    dates, fields, states = evaluate_date_cases(cases, notices, reverse_records, readers, "date_exclusion")
     for group in GROUPS:
         for arm in ARMS:
             print(f"date_exclusion_summary / {group} / {arm}: dates={dict(dates[group, arm])} "

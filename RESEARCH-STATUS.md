@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei festem Abrufanker erkannte die Feldwortregel alle acht Texte mit bekannten Datumsbezeichnungen und bestand alle acht Kontrollen. Bei acht Texten mit umschriebenen Bezeichnungen erkannte sie kein Bezugsdatum. Dadurch gingen gegenüber der strukturierten Referenz 384 belegbare Endauswahlen verloren. Die Wahl des ersten Datums erzeugte über alle Gruppen 672 unbelegte Endauswahlen, die Feldwortregel keine. Die Läufe waren bytegleich, die Vorgängerausgabe wurde bestätigt und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-datumsfeldvergleichs)
+Die Ausschlussregel gewann bei acht Treffern mit erkannten Nebenfeldern 384 belegte Endauswahlen gegenüber der Feldwortregel. Bei umschriebenen Nebenfeldern verlor sie dieselbe Zahl gegenüber der strukturierten Referenz. In zwei Kontrollen ohne Bezugsdatum wertete sie ein einzelnes verbliebenes Nebendatum als Freigabe und erzeugte 192 unbelegte Endauswahlen. Die Läufe waren bytegleich, die historische Vorgängerausgabe wurde bestätigt und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-nebenfeldvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen bleibt, wie sich umschriebene Bezugsdaten von weiteren Datumsrollen unterscheiden lassen. Die [Vorabfestlegung zum Nebenfeldvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-nebenfeldvergleich) enthält 24 Textvarianten, Kriterien und Reproduktionsbefehle. Als Nächstes die zwei seriellen Läufe und die Regressionstests ausführen und den Befund zu Wiedergewinn und falschen Freigaben eintragen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen bleibt, ob ein kleiner gelernter Selektor umschriebene Bezugsdaten gezielt erkennt und bei fehlendem Bezugsdatum offenlässt. Als Nächstes Fälle für einen Satzselektor mit positiver Evidenz und kalibrierter Enthaltung festlegen. Formulierungsfamilien auf getrennte Trainings-, Kalibrierungs- und Testmengen verteilen. Neue Kontrastfälle mit und ohne Bezugsdatum gegen die Feldwortregel, die Ausschlussregel und die strukturierte Referenz auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

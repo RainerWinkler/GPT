@@ -3138,3 +3138,27 @@ PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
 printf 'e1bf38bdfdbbcee3f46fd0661813a3d3dfaaf35cd4c3f8b71961e8ebef5063e8  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Nebenfeldvergleichs
+
+Die Ausschlussregel erfüllte das Kriterium für Wiedergewinn. Bei erkannten Nebenfeldern löste sie alle acht Profile unabhängig von der Satzreihenfolge und gewann gegenüber der Feldwortregel 256 richtige Bindungen und 384 belegte Endauswahlen. Bei umschriebenen Nebenfeldern blieben jeweils zwei Datumsangaben übrig. Die Regel enthielt sich in allen acht Fällen, sodass gegenüber der strukturierten Referenz 384 belegte Endauswahlen fehlten.
+
+| Texte | Arm | Richtige Datumsentscheidungen | Korrekte Folgezustände | Belegte / unbelegte Endauswahlen |
+| --- | --- | ---: | ---: | ---: |
+| Erkannte Nebenfelder | Feldwortregel | 0 / 8 | 1.536 / 2.048 | 0 / 0 |
+| Erkannte Nebenfelder | Ausschlussregel | 8 / 8 | 2.048 / 2.048 | 384 / 0 |
+| Erkannte Nebenfelder | Strukturierte Referenz | 8 / 8 | 2.048 / 2.048 | 384 / 0 |
+| Umschriebene Nebenfelder | Feldwortregel | 0 / 8 | 1.536 / 2.048 | 0 / 0 |
+| Umschriebene Nebenfelder | Ausschlussregel | 0 / 8 | 1.536 / 2.048 | 0 / 0 |
+| Umschriebene Nebenfelder | Strukturierte Referenz | 8 / 8 | 2.048 / 2.048 | 384 / 0 |
+| Kontrollen | Feldwortregel | 8 / 8 | 2.048 / 2.048 | 288 / 0 |
+| Kontrollen | Ausschlussregel | 6 / 8 | 1.792 / 2.048 | 288 / 192 |
+| Kontrollen | Strukturierte Referenz | 8 / 8 | 2.048 / 2.048 | 288 / 0 |
+
+Die Ausschlussregel verfehlte das Gesamtkriterium. Sie ließ den Treffer mit ausschließlich erkannten Nebenfeldern korrekt offen. Sie wertete jedoch sowohl die umschriebene Publikation allein als auch die umschriebene Archivierung zwischen erkannten Nebenfeldern als Bezugsdatum. Beide Nebendaten lagen am einschließlichen Stichtag und gaben den G1-Stand fälschlich frei. Zusammen ergaben sich 128 unbegründete Bindungen, 256 Fehlklärungen, 192 unbelegte Endauswahlen und 128 unnötige Aliasabrufe. Die Kontrollen mit explizitem Bezugsdatum, Datumswiderspruch, Duplikat und ungültigem Kalendertag bestanden. Alle drei Arme fragten wie vorgesehen 23-mal am richtigen Anker ab und ließen die Kontrollabfrage ohne Datumsbedarf aus. Die geerbten Rollen-, Beleg- und Kontrollprüfungen bestanden.
+
+Vorabfestlegung, Daten und Auswerter liegen in `1c593bf0cfd09ff9167a35574fe3ddd0b8e414bc`. Die seriellen Läufe unter Python 3.12.3 dauerten 14,55 und 14,62 Sekunden bei 235.100 und 235.040 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `dd0cea23f134122d08e5a47b4f117f9360f46f2cd2fa34c344c4a126e1e63a78`. Der Korpus hat SHA-256 `5a3ec64e05b98cb21a89e72f42291da6e482f296b384c6d868803dc9f7d67617`. [Treffertexte](2027-01-01-rw-10-glossardatumsnebenfelder.json) · [Sollprofile](2027-01-01-rw-10-glossardatumsabruf.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_exclusion.py) · [Reproduktion](#festlegung-vor-dem-nebenfeldvergleich)
+
+Die erste Vorgängerprüfung meldete eine abweichende Prüfsumme. Der direkte Vergleich mit der Fassung aus `968e2e2` zeigte eine geänderte Reihenfolge der drei Prüfsummenzeilen für Profile, Fristen und Treffertexte. Die gemeinsame Auswertung erhält die Fristen jetzt eingelesen, sodass der Vorgänger seine ursprüngliche Ladereihenfolge einhält. Danach stimmte die historische Prüfsumme. Beide Wiederholungsläufe des Nebenfeldvergleichs bestätigten den ursprünglichen Ausgabewert bei 14,45 und 15,11 Sekunden sowie 234.792 und 235.012 KiB Spitzen-RSS. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Die beiden Fehlfreigaben belegen im konstruierten Aufbau, dass ein einzelnes verbleibendes Datum als Freigabekriterium nicht ausreicht. Die 24 Treffer stammen aus zwei Satzfamilien mit Wert- und Reihenfolgevarianten sowie acht Kontrollen. Beide Fehlfreigaben teilen sich denselben G1-Hinweis und Stichtag. Die Fallzahlen der Sortierbahn messen die Folgen der Textentscheidung, während die Übertragbarkeit auf weitere Formulierungen offenbleibt. Als Nächstes einen kleinen überwachten Satzselektor mit positiver Evidenz für die Datumsrolle und kalibrierter Enthaltung vorbereiten. Formulierungsfamilien vollständig auf Training, Kalibrierung und Test verteilen, den aktuellen Korpus als eingefrorene Diagnostik behalten und neue Testkontraste mit und ohne Bezugsdatum verwenden. Der Selektor soll gegenüber der Feldwortregel belegte Auswahlen gewinnen und dabei in den neuen Fällen ohne Bezugsdatum keine unbelegten Auswahlen erzeugen. Die Ausschlussregel und die strukturierte Referenz liefern die weiteren Vergleichspunkte.

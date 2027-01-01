@@ -65,8 +65,7 @@ def checked_cases(corpus, profiles):
     return cases
 
 
-def evaluate_date_cases(cases, reverse_records, text_readers, label):
-    notices = load(BASE_DEADLINES)["notices"]
+def evaluate_date_cases(cases, notices, reverse_records, text_readers, label):
     revisions, aliases, edit, inputs = comparison_setup(reverse_records)
     arms = (*text_readers, STRUCTURED)
     dates, fields, states = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
@@ -108,9 +107,11 @@ def evaluate_date_cases(cases, reverse_records, text_readers, label):
 
 
 def main(reverse_records):
-    cases = checked_cases(load(CORPUS), load(PROFILES)["profiles"])
+    profiles = load(PROFILES)["profiles"]
+    notices = load(BASE_DEADLINES)["notices"]
+    cases = checked_cases(load(CORPUS), profiles)
     readers = {arm: partial(text_metadata, arm=arm) for arm in (FIELD_WORD, FIRST)}
-    dates, fields, states = evaluate_date_cases(cases, reverse_records, readers, "date_text")
+    dates, fields, states = evaluate_date_cases(cases, notices, reverse_records, readers, "date_text")
     for group in GROUPS:
         for arm in POLICIES:
             print(f"date_text_summary / {group} / {arm}: dates={dict(dates[group, arm])} "
