@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Offen ist die Erkennung der Aussageträgerschaft bei neuen Zuschreibungsrahmen.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Offen ist, ob der Hybrid über eine einfache Wortregel hinaus beiträgt und auf neue Umschreibungen überträgt.
 
 ## Versuche
 
@@ -352,3 +352,24 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_transfer_pilot.py
 done
 ```
+
+### Ergebnis des Lernpiloten
+
+Versuchsplan, Korpus und Auswerter liegen in der Vorabfestlegung `01b237331170cb0a68b05dcff5d90072a9a23a8e`. Die Fall-, Reihenfolge- und Referenzprüfungen bestanden. Das Modell speichert 57 gelernte Likelihood-Verhältnisse. Auf den vier getrennten Testfamilien erfüllte es das vorab gesetzte Kriterium.
+
+| Arm | Belegte Auswahlen / 8 | Richtige Enthaltungen / 8 | Unbelegte Auswahlen | Falsche Wiedergaben | Richtige Aussagen und Ziele / 16 | Richtige Registerspur / 16 | Treffer / Leerabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Textregel | 4 | 8 | 0 | 0 | 8 | 13 | 4 / 0 |
+| Beliebiger Doppelpunkt-Rahmen | 8 | 4 | 4 | 4 | 12 | 13 | 4 / 0 |
+| Gelernter Rahmen | 6 | 8 | 0 | 0 | 11 | 13 | 4 / 0 |
+| Strukturierte Referenz | 8 | 8 | 0 | 0 | 16 | 16 | 7 / 0 |
+
+Der Hybrid erkannte die Wiedergaben im Museumsinventar und im Hafenamt mit Likelihood-Verhältnissen von 47,80 und 35,17 bei vorab gesetzter Schwelle 3. In beiden standen Wörter aus den Entwicklungsrahmen. Die neuen Umschreibungen im Vereins- und Tonarchiv blieben mit 1,92 und 0,24 unter der Schwelle. Alle vier direkten Verneinungen sperrten die Auswahl nach je einem Treffer in der aktiven Revision. Bei drei geltend eingeleiteten Verneinungen enthielt sich der Hybrid wegen des offenen Aussagestatus. Die Referenz enthielt sich dort nach erfolgreichem Registerabruf und Zuordnung zum bestätigten Namen. Der pauschale Arm blendete diese drei sowie die unklare Gegenpassage als Wiedergaben aus und traf vier unbelegte Auswahlen.
+
+Im separaten Rückblick erkannte der Hybrid die Wiedergabe im Bildarchiv mit dem Verhältnis 16,83. Die umgestellte Verneinung im Stadtarchiv ließ sich schon vor der Rahmenentscheidung nicht zerlegen. Das betraf auch ihre wiedergegebene Variante.
+
+Beide Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `f551da4c6d4b7d195c1401f9f4db9049f819085114ac92da9c3ecd4e3bff0469`. Sie dauerten 1,83 s und 1,72 s bei 233.868 und 233.616 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-transfer.json) lautet `d09e789810d80e1d0790029882101296f20abab84014f2175858dad992a73c76`. Der Reproduktionsbefehl steht in der Vorabfestlegung. Die Ausgabe enthält pro Zustand die Sollwerte, tatsächlich erkannten Aussagen, Likelihood-Verhältnisse und Registerabfragen.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_transfer.py | sha256sum` die Prüfsumme des [Vorgängeraudits](#ergebnis-des-dokumenttransfers).
+
+Vier konstruierte Testfamilien und eine feste Satzgrammatik begrenzen den Befund. Die Wahl der Registerrevision und die Ableitung der Endentscheidung waren vorgegeben. Für den nächsten Vergleich die vorhandene Klassifikation und eine explizite Wortregel aus denselben Entwicklungsrahmen einfrieren. Neue Dokumentfamilien sollen getrennt prüfen, ob vertraute Wiedergabewörter in geltenden Rahmen falsche Freigaben auslösen und ob Wiedergaben ohne diese Wörter erkannt werden. Aktive Aliasziele können geltende Verneinungen in einer eigenen Kontrolle entscheidungswirksam von unklaren Rahmen trennen.

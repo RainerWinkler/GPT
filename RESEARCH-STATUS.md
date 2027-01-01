@@ -4,15 +4,15 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um die Quellenbindung aus Verzeichnisnotizen.
+RW‑10 untersucht an einer lokalen Sortierbahn und in konstruierten Archivdokumenten, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um den Aussagestatus von Verzeichnisnotizen.
 
 ## Letztes Ergebnis
 
-In zwei neuen lokalen Archivfällen fand die eingefrorene Textregel 4 von 8 belegbaren Auswahlen und alle 6 Sollenthaltungen. Die strukturierte Referenz löste alle 14 Zustände mit identischem Revisionsabruf. Im Stadtarchiv blieb die umgestellte Verneinung vor dem Registerabruf unerkannt. Beide neuen Wiedergaberahmen kosteten je eine belegbare Auswahl. Kein Arm traf eine unbelegte Auswahl. Zwei Läufe lieferten bytegleiche Ausgaben, alle 37 Regressionstests bestanden und das Vorgängeraudit reproduzierte seine Prüfsumme. [Dokumenttransfer und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-dokumenttransfers)
+Der aus zwölf Rahmen gelernte Klassifikator erreichte 6 von 8 belegbaren Auswahlen gegenüber 4 mit der eingefrorenen Textregel. Beide trafen alle 8 Sollenthaltungen. Die zwei gewonnenen Auswahlen betrafen neue Rahmen mit vertrauten Wörtern. Zwei neue Umschreibungen blieben offen. Der pauschale Doppelpunkt-Arm traf vier unbelegte Auswahlen. Der Hybrid erkannte alle vier direkten Verneinungen und fragte dort das Register ab. Drei ausdrücklich geltend gerahmte Verneinungen blieben offen. Die strukturierte Referenz löste alle 16 Zustände und hatte sieben Registertreffer gegenüber vier beim Hybrid. Zwei Läufe ergaben bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und das Vorgängeraudit reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-lernpiloten)
 
 ## Offene Frage und nächster Schritt
 
-Der Lernpilot zum Aussagestatus ist vorab festgelegt und noch nicht ausgewertet. Zwölf Rahmen aus drei Entwicklungsfamilien trainieren einen kleinen Klassifikator. Vier getrennte Testfamilien prüfen dieselbe Verneinung als direkte Aussage, als Wiedergabe und mit einem geltenden oder unklaren Rahmen. Als Nächstes den festgelegten Auswerter mit zwei Hash-Seeds ausführen und belegte Auswahlen, falsch erkannte Wiedergaben und Registertreffer festhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#lernpilot-zum-aussagestatus-neuer-verneinungen)
+Den eingefrorenen Klassifikator mit einer vorab festgelegten Wortregel aus denselben Entwicklungsrahmen vergleichen. Neue Dokumentfamilien sollen vertraute Wiedergabewörter in geltenden Rahmen und Wiedergaben ohne diese Wörter prüfen. In einer eigenen Kontrolle das aktive Aliasziel wechseln, damit offene und erkannte geltende Rahmen unterschiedliche Endentscheidungen erfordern. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Grenzen](reports/rw-10-verzeichnisnotizen.md#lernpilot-zum-aussagestatus-neuer-verneinungen)
 
 ## Fortgeschriebene Forschungsberichte
 
