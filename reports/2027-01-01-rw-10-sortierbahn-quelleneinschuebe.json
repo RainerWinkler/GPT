@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Schleusenjournal",
+    "context": ["Nordhalle", "Wartungsdienst"],
+    "events": [["lampenrunde", "revoked"], ["klappenrunde", "asserted"]],
+    "prefix": "Unklar bleibt, ob der Schlüssel vorliegt, und",
+    "subject": "die letzte Meldung zur Klappenrunde",
+    "short_source": "laut Schichtbuch",
+    "source_7": "laut dem ausschließlich intern geführten digitalen Wartungsbuch",
+    "known_condition_7": "laut Wartungsbuch ausschließlich bei geöffneter zweiter Schleuse",
+    "fresh_condition_7": "laut Wartungsbuch vorbehaltlich der Freigabe beider Schleusen",
+    "source_8": "laut dem aktuellen Bericht der örtlichen technischen Leitung",
+    "known_condition_8": "laut dem aktuellen Bericht nur bei geöffneten Schleusen",
+    "fresh_condition_8": "laut dem aktuellen Bericht im Fall freier Schleusen",
+    "auxiliary": "wurde",
+    "predicate": "nach der letzten Meldung zur Lampenrunde abgezeichnet",
+    "question": "Liegt der Schlüssel vor, und wurde die letzte Meldung zur Klappenrunde nach der letzten Meldung zur Lampenrunde abgezeichnet?",
+    "revoked": "Nach der Klappenrunde wurde die Lampenrunde beendet."
+  },
+  {
+    "name": "Pressenprotokoll",
+    "context": ["Werkhalle", "Pressendienst"],
+    "events": [["stempellauf", "asserted"], ["hebebühnenlauf", "revoked"]],
+    "prefix": "Zu klären bleibt, ob das Messgerät einsatzbereit ist, und",
+    "subject": "der Prüfvermerk zum Stempellauf",
+    "short_source": "laut Werkstattheft",
+    "source_7": "laut dem digitalen Protokoll des örtlichen Pressenteams",
+    "known_condition_7": "laut Protokoll nur bei vollständig montiertem Schutzgitter",
+    "fresh_condition_7": "laut Protokoll unter der Voraussetzung freier Prüfplätze",
+    "source_8": "laut dem nur intern zugänglichen Protokoll der Werkstatt",
+    "known_condition_8": "laut dem neuen Protokoll ausschließlich bei freier Werkbank",
+    "fresh_condition_8": "laut dem neuen Protokoll bei durchgehend ausreichender Belüftung",
+    "auxiliary": "war",
+    "predicate": "nach dem Prüfvermerk zum Hebebühnenlauf eingetragen",
+    "question": "Ist das Messgerät einsatzbereit, und war der Prüfvermerk zum Stempellauf nach dem Prüfvermerk zum Hebebühnenlauf eingetragen?",
+    "revoked": "Der Hebebühnenlauf war nach dem Stempellauf abgeschlossen."
+  }
+]

@@ -12,7 +12,7 @@ Im [Einschubversuch](reports/2027-01-01-rw-10-sortierbahn-neutrale-einschuebe.md
 
 ## Nächster konkreter Schritt
 
-Die zwei neu formulierten neutralen Einschübe und die sechs Bedingungen als Entwicklungsfälle nutzen. Frische Quellenangaben mit `laut` nach Länge abgleichen und ihre Funktion variieren. Die offene Frage ist, ob sich längere neutrale Angaben von gleich langen Einschränkungen unterscheiden lassen. Vergleichsarme sind die aktuelle Längenregel, eine enge Regel für sprachliche Merkmale und die vorgegebene Markierung. Abruf und Richtung bleiben fest. Erfolg sind zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Endauswahlen.
+Der [Versuch zu gleich langen Quellenangaben](reports/2027-01-01-rw-10-sortierbahn-quelleneinschuebe.md) ist festgelegt. Zwei neue Szenarien vergleichen neutrale `laut`-Einschübe mit gleich langen Bedingungen in bekannten und umformulierten Formen. Die vorhandene Längenregel, eine erweiterte Längenregel, eine Regel für bekannte Wortfolgen und die vorgegebene Markierung erhalten denselben Abruf und dieselbe Zeitrichtung. Nächster Schritt ist der Transferlauf nach Prüfung der Satzkontraste und der strukturierten Referenz. Erfolg sind zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Endauswahlen.
 
 ## Vergleichsgrundlage und offene Fragen
 

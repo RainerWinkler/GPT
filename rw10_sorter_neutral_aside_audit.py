@@ -69,14 +69,15 @@ def check_development(development: list[dict]) -> None:
     assert profiles == 6
 
 
-def profiles(scenario: dict, events: tuple, forward: tuple[str, str]):
+def profiles(scenario: dict, events: tuple, forward: tuple[str, str], *,
+             kinds=KINDS, conditions=CONDITIONS, neutral_kinds=("known_aside", "new_aside")):
     prefix, subject, auxiliary, predicate = (scenario[key] for key in ("prefix", "subject", "auxiliary", "predicate"))
     assert auxiliary in AUXILIARIES
     plain, _ = relation_tokens(f"{prefix} {subject} {auxiliary} {predicate}.", events)
     assert plain.count("und") == 1
     cut = plain.index("und") + 1 + len(TOKEN.findall(subject))
     assert plain[cut] == auxiliary and plain.index("@") < cut < plain.index("nach")
-    for kind in (*KINDS, *CONDITIONS):
+    for kind in (*kinds, *conditions):
         phrase = "" if kind == "plain" else scenario[kind]
         words = tuple(TOKEN.findall(phrase.casefold()))
         assert not {",", "nach", "und"}.intersection(words)
@@ -86,7 +87,7 @@ def profiles(scenario: dict, events: tuple, forward: tuple[str, str]):
         asserted = f"{lead} {auxiliary} {predicate}."
         first, refs = relation_tokens(asserted, events)
         assert refs == forward[::-1] and first == plain[:cut] + insertion + plain[cut:]
-        if kind in CONDITIONS:
+        if kind in conditions:
             yield kind, "open", asserted, ()
             continue
 
@@ -94,7 +95,7 @@ def profiles(scenario: dict, events: tuple, forward: tuple[str, str]):
         second, second_refs = relation_tokens(opened, events)
         assert second_refs == refs and second[end] == "nach"
         assert second == first[:end] + first[end + 1:-1] + (auxiliary, first[-1])
-        marked = words if kind in {"known_aside", "new_aside"} else ()
+        marked = words if kind in neutral_kinds else ()
         yield f"{kind}/assertion", "asserted", asserted, marked
         yield f"{kind}/question", "open", opened, marked
 
@@ -103,12 +104,12 @@ def profiles(scenario: dict, events: tuple, forward: tuple[str, str]):
     yield "direct_question", "open", scenario["question"], ()
 
 
-def build_transfer(corpus: list[dict], development: list[dict]) -> tuple:
+def build_transfer(corpus: list[dict], development: list[dict], *, profile_builder=profiles, first_revision=78) -> tuple:
     used_names = {scenario["name"] for scenario in development}
     used_events = {label for scenario in development for label, _ in scenario["events"]}
     groups, rows, gold, active = [], [], {}, set()
     assert len(corpus) == 2
-    for revision, scenario in enumerate(corpus, 78):
+    for revision, scenario in enumerate(corpus, first_revision):
         assert scenario["name"] not in used_names
         used_names.add(scenario["name"])
         events = tuple(map(tuple, scenario["events"]))
@@ -117,7 +118,7 @@ def build_transfer(corpus: list[dict], development: list[dict]) -> tuple:
         used_events.update(dict(events))
         labels = {status: label for label, status in events}
         forward = labels["revoked"], labels["asserted"]
-        for key, status, sentence, marked in profiles(scenario, events, forward):
+        for key, status, sentence, marked in profile_builder(scenario, events, forward):
             name = f"{scenario['name']}/{key}"
             if status == "asserted":
                 active.add(name)
