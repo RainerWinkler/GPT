@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Der neue Kontrastkorpus kreuzt die Rolle von `mit der` mit der Nähe zur neuen Zeile. Die eingefrorenen Regeln lösten je 64 von 128 Testzuständen in unterschiedlichen Lagen und erzeugten je 96 falsche Klärungen insgesamt. Die Objektannotation löste alle 528 Zustände und band beide Sollzeilen aller 48 Paare. Abrufspuren stimmten überein, beide Läufe waren bytegleich und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-rollentauschvergleichs)
+Die lokale Wortmenge und der geordnete Kontext banden alle 16 Testpaare und lösten alle 128 Testzustände ohne Fehlklärung oder falsche Aliasabrufe. Beide eingefrorenen Regeln lösten je acht Paare mit 32 Fehlklärungen im Test. Die globale Wortmenge band kein Paar. Das Kriterium für einen Zusatznutzen der Wortpositionen blieb unerfüllt. Abrufspuren stimmten überein, beide Läufe waren bytegleich und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-piloten-zur-änderungsrolle)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob ein kleines Lernmodell die Änderungsrolle auf zwei zurückgehaltene Satzrahmen und die Furniersammlung überträgt. Der [Lernpilot](reports/rw-10-verzeichnisnotizen.md#lernpilot-zur-änderungsrolle) ist vorab festgelegt. Als Nächstes die zwei seriellen CPU-Läufe mit dem dokumentierten Befehl ausführen, Prüfsummen vergleichen und Paarbindungen, Fehlklärungen und Aliasabrufe auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob der Transfer auf vertrauten Wörtern unmittelbar vor dem Objekt beruht. Als Nächstes neue Testpaare mit ausgetauschten Kopf- und Präpositionswörtern in der beiläufigen Phrase und sprachlich gleich aufgebauten Kontrollen mit vertrauten Wörtern vorab festlegen. Die eingefrorenen lokalen Arme gegen die Objektannotation prüfen. Paarbindungen, Fehlklärungen und Aliasabrufe getrennt nach Wortschatzgruppe zählen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

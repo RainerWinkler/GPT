@@ -2187,3 +2187,22 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-ro
 rg '^fit|^held-out|^pairs / .* / test|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_swap.py | sha256sum
 ```
+
+### Ergebnis des Piloten zur Änderungsrolle
+
+Plan und Auswerter sind in `f8ac4e7d449bd89fa8c57b334cc85a2bcf4a4172` eingefroren. Beide lokalen Lernarme erreichten die annotierte Referenz. Das vorab festgelegte Kriterium für einen Zusatznutzen der Wortpositionen blieb unerfüllt, weil die lokale Wortmenge dieselben Entscheidungen lieferte. Beide lokalen Arme lösten in jedem der zwei Testrahmen alle 64 Zustände und in jeder der vier Lagen alle vier Paare. Das schließt die vier Paare ein, die beide eingefrorenen Regeln verfehlten.
+
+| Arm | Richtige Paare / 16 | Vollständig / 128 | Belegte Auswahl / 48 | Unbelegte Auswahl | Fehlende belegte Auswahl | Fehlklärungen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nächstgelegenes Objekt | 8 | 64 | 24 | 24 | 24 | 32 | 16 / 16 |
+| Ausschluss von `mit der` | 8 | 64 | 24 | 24 | 24 | 32 | 16 / 16 |
+| Globale Wortmenge | 0 | 64 | 0 | 0 | 48 | 0 | 32 / 0 |
+| Lokale Wortmenge | 16 | 128 | 48 | 0 | 0 | 0 | 0 / 0 |
+| Geordneter lokaler Kontext | 16 | 128 | 48 | 0 | 0 | 0 | 0 / 0 |
+| Annotiertes Berichtigungsobjekt | 16 | 128 | 48 | 0 | 0 | 0 | 0 / 0 |
+
+Die globale Wortmenge ließ die Zeilenbindung in allen 384 Kontrastzuständen offen. In 64 Testzuständen war der offene Status dennoch der richtige Beobachtungsstatus, weil der Beleg für die andere Zeile galt. Der Paarzähler erfasst die ausgebliebene Bindung separat. Beide lokalen Arme lösten alle 528 Zustände. Alle Arme lösten alle 144 Kontrollzustände und benutzten pro Zustand dieselbe Abrufspur. Je Arm führten 480 der 492 Belegabrufe zum Sollanker, darunter alle 128 Testabrufe. Die Reihenfolgeprüfungen für den Abruf und die Aliasentscheidung bestanden.
+
+Aus 32 Kandidatenbeispielen entstanden 25 Likelihood-Verhältnisse für die globale Wortmenge, 16 für die lokale Wortmenge und 25 für den geordneten Kontext. Die zwei seriellen Läufe unter Python 3.12.3 dauerten 2,22 und 2,03 Sekunden bei 235.224 und 235.100 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `475a4010a9c63ac090eb83521091662a234a3f5a879e88157129077115cb603a`. Die Prüfsumme des [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json) blieb `ee8fc79af0161f8bfa6b010124538f41ed031f223b83b4ba333e9ea4896e6d16`. Der Rollentauschvergleich reproduzierte `4db65da4346851ccc98f2138775eef52a94df6318446a5dde6b508674a570a20`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Auswerter](../rw10_sorter_attribution_link_evidence_role_pilot.py) · [Reproduktionsbefehl](#festlegung-vor-dem-lernlauf) · [Testbefehle](#reproduktion-und-grenzen)
+
+Der Transfer bezieht sich auf zwei konstruierte Satzrahmen mit wiederkehrenden Phrasen, in einem zugleich zurückgehaltenen Archiv. Die Position der Objektkandidaten und die Logik für Abruf und Endentscheidung waren vorgegeben. Die 128 Testzustände wiederholen sprachliche Kontraste über unterschiedliche Kennungen, Zitatrollen und Aliasziele. Für den nächsten Versuch vorab neue Kontrastpaare mit ausgetauschten Kopf- und Präpositionswörtern in der beiläufigen Phrase festlegen. Dazu sprachlich gleich aufgebaute Kontrollen mit vertrauten Wörtern aufnehmen und die eingefrorenen lokalen Arme sowie die Objektannotation vergleichen. So lässt sich prüfen, wie stark der Gewinn vom bekannten Wortschatz im Kandidatenfenster abhängt.
