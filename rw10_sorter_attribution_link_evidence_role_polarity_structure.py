@@ -27,14 +27,23 @@ ACTION_LIST = re.compile(r" (\w+)(?: \(([^()/]*)\))? / (\w+)(?: \(([^()/]*)\))?"
 BETWEEN_LISTS = re.compile(r" (?:und|sowie) [^/()]+ ")
 
 
-def structured_release(front):
+def known_change_slots(pairs):
+    return tuple(
+        0 if CHANGE_TO_MENTION.get(first) == second
+        else 1 if CHANGE_TO_MENTION.get(second) == first
+        else None
+        for first, second in pairs
+    )
+
+
+def structured_release(front, *, change_slots=known_change_slots):
     objects = list(OBJECT_MENTION.finditer(front))
     if len(objects) < 2:
         return polarity_release(front)
     if len(objects) != 2 or objects[0][0].casefold() == objects[1][0].casefold():
         return None
 
-    markers = []
+    pairs, marks = [], []
     for candidate, end in zip(objects, (objects[1].start(), len(front)), strict=True):
         span = front[candidate.end():end]
         actions = ACTION_LIST.match(span)
@@ -48,13 +57,13 @@ def structured_release(front):
             return None
 
         first, first_marker, second, second_marker = actions.groups()
-        if CHANGE_TO_MENTION.get(first) == second:
-            markers.append(first_marker)
-        elif CHANGE_TO_MENTION.get(second) == first:
-            markers.append(second_marker)
-        else:
-            return None
+        pairs.append((first, second))
+        marks.append((first_marker, second_marker))
 
+    slots = change_slots(pairs)
+    if None in slots:
+        return None
+    markers = [mark[slot] for mark, slot in zip(marks, slots, strict=True)]
     if set(markers) != {"ja", "nein"}:
         return None
     changed = objects[markers.index("ja")]

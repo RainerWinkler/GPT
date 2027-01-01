@@ -1,0 +1,57 @@
+{
+  "aliases": {
+    "gespeichert": "nalfiert",
+    "nachgelesen": "toviert",
+    "eingetragen": "merviert",
+    "kontrolliert": "salfiert"
+  },
+  "entries": {
+    "nalfiert": ["change"],
+    "toviert": ["mention"],
+    "merviert": ["change"],
+    "salfiert": ["mention"]
+  },
+  "scenarios": {
+    "glossary_complete": {"expected": "original"},
+    "duplicate_agreement": {
+      "entries": {"nalfiert": ["change", "change"], "merviert": ["change", "change"]},
+      "expected": "original"
+    },
+    "missing_change_role": {
+      "remove": ["nalfiert", "merviert"],
+      "expected": "open"
+    },
+    "missing_read_role": {
+      "remove": ["toviert", "salfiert"],
+      "expected": "open"
+    },
+    "conflicting_change_role": {
+      "entries": {"nalfiert": ["change", "mention"], "merviert": ["mention", "change"]},
+      "expected": "open"
+    },
+    "conflicting_read_role": {
+      "entries": {"toviert": ["mention", "change"], "salfiert": ["change", "mention"]},
+      "expected": "open"
+    },
+    "same_role_twice": {
+      "entries": {"toviert": ["change"], "salfiert": ["change"]},
+      "expected": "open"
+    },
+    "unrelated_conflict": {
+      "entries": {"kelviert": ["change", "mention"]},
+      "expected": "original"
+    },
+    "read_polarities_swapped": {
+      "text_variant": "read_polarities_swapped",
+      "expected": "original"
+    },
+    "change_marker_missing": {
+      "text_variant": "change_yes_missing",
+      "expected": "open"
+    },
+    "ambiguous_list_boundary": {
+      "text_variant": "unassigned_revision",
+      "expected": "open"
+    }
+  }
+}

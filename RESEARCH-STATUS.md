@@ -12,7 +12,7 @@ Die Strukturregel löste 448 belegbare Bindungen, 384 nötige Enthaltungen und a
 
 ## Offene Frage und nächster Schritt
 
-Die Regel kennt die Rollen der beiden Prädikatpaare vorab. Als Nächstes die Listenstruktur beibehalten, neue Prädikate einsetzen und die Rollen in einem lokalen Glossar zur Laufzeit bereitstellen. Gegen dieselbe Strukturprüfung ohne Abruf und gegen Handannotation vergleichen. Fälle mit fehlenden oder widersprüchlichen Einträgen vorab annotieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Glossarvergleich ist vorab festgelegt und implementiert. Er prüft dieselbe Strukturregel mit vier neuen Prädikaten in elf Szenarien mit und ohne Glossarabruf gegen die Handannotation. Vor der Auswertung stehen zwei serielle CPU-Läufe, der Vergleich mit der Vorgängerausgabe und die bestehenden Tests an. [Festlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-glossarvergleich) Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

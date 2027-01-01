@@ -2719,3 +2719,35 @@ Vorabfestlegung, Daten und Auswerter liegen in `83cb5aaffb196673fcc57a2105206e4a
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund beruht auf zwei bekannten Prädikatpaaren, expliziten Trennern und 64 Basisnotizen eines konstruierten Testarchivs. Er zeigt, dass die gelernte Gewichtung in dieser Darstellung eine bereits belegbare Entscheidung verschlechtern kann. Die Prädikatrollen waren der Regel vorgegeben. Ein unabhängiger nächster Versuch kann bei beibehaltener Listenstruktur neue Prädikate einsetzen und die Rollen erst zur Laufzeit in einem lokalen Glossar bereitstellen. Strukturprüfung mit und ohne Glossarabruf sowie die Handannotation trennen den Nutzen des Abrufs vom Nutzen der vorgegebenen Syntax. Fehlende und widersprüchliche Rolleneinträge prüfen die Enthaltung.
+
+## Abruf von Prädikatrollen aus einem lokalen Glossar
+
+### Festlegung vor dem Glossarvergleich
+
+Kann die Listenregel eine Zeile zu vier neuen Prädikaten binden, wenn deren Rollen erst zur Laufzeit aus einem lokalen Glossar stammen? Die Hypothese sagt voraus, dass der Abruf bei eindeutigen Rolleneinträgen die belegbare Bindung wiederherstellt. Fehlt eine der beiden Rollen oder widersprechen sich ihre Einträge, bleibt die Bindung offen. Auch bei zwei eindeutigen Einträgen für dieselbe Rolle fehlt die Voraussetzung für eine Bindung. Identische Mehrfacheinträge und Konflikte zu nie verwendeten Prädikaten sollen die Entscheidung nicht stören.
+
+Die [Glossardaten und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-rollenglossar.json) ersetzen jedes der vier vertrauten Prädikate durch ein vorab festgelegtes Kunstwort. Beide Listenslots, beide Satzrahmen, Reihenfolgen, Zeilenrichtungen, Zitatkontext und Abrufkette bleiben erhalten. Acht Szenarien verwenden dieselbe vollständige Notiz mit identischen Kennungen. Sie variieren ausschließlich die Glossareinträge. Drei weitere Szenarien verwenden das vollständige Glossar und übernehmen je eine vorab annotierte Textvariante aus dem Lücken- oder Strukturvergleich. Getauschte Lesemarkierungen lassen die richtige Änderung erkennbar. Eine fehlende Änderungsmarkierung und ein unzugeordneter Zusatz verlangen Enthaltung. Die umgekehrte Handlungsreihenfolge läuft mit umgekehrter Reihenfolge der Glossarbelege. Es gibt je Szenario 64 Notizfassungen mit vier Folgezuständen. Diese Fassungen variieren dieselben sprachlichen Kontraste in einem konstruierten Archiv. Die unabhängig vorab annotierte Sollzeile stammt bei zulässiger Bindung aus der Originalnotiz, sonst bleiben Zeile und Status offen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary.py) vergleicht dieselbe Strukturprüfung mit dem bisherigen festen Wortschatz (`polarity_rule` in der Ausgabe), mit zur Laufzeit geladenen Rollen und mit der Handannotation. Der Glossararm sucht nach den Prädikaten aus der Notiz, sobald beide Listengrenzen erkannt sind. Er fragt jedes verschiedene Prädikat höchstens einmal pro Prüfung ab. Pro Liste muss genau eine eindeutige Änderungsrolle und eine eindeutige Leserolle vorliegen. Die Lesemarkierung kann unabhängig davon fehlen oder abweichen. Ein Glossareintrag muss die Rolle belegen, auch wenn am betreffenden Prädikat keine für die Bindung relevante Polarität steht. Die Klassifikation erhält keine Sollzeile und keinen Hinweis auf das Szenario. Die Schlüsselabfragen des Auswerters umfassen die direkte Bindungsprüfung und die Folgezustände.
+
+Das Erfolgskriterium für den Glossararm verlangt 256 korrekte Bindungen, 448 korrekte Enthaltungen und 2.816 vollständige Folgezustände ohne Fehlklärung, unbelegte Auswahl oder unnötigen Aliasabruf. Bei unklarer Listengrenze darf kein Glossarabruf erfolgen. Für den Arm mit festem Wortschatz erwarten wir Enthaltung in allen Fällen. Verglichen werden Bindungen, Enthaltungen, belegte und unbelegte Auswahlen, Aliasabrufe und Anfragen je Glossarschlüssel. Handannotation, 144 geerbte Kontrollzustände pro Teillauf und Arm sowie die Beleg- und Aliasprüfungen müssen bestehen. Das Kriterium umfasst keine Modell- oder Trainingsleistung.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden pro Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 20 Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, unterschiedliche Ausgaben, eine veränderte Standardausgabe des Strukturvergleichs oder ein Zeitabbruch stoppen die Auswertung. Abweichungen von der Hypothese werden dokumentiert. Die beiden bestehenden Testsuites folgen den [Testbefehlen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-rollenglossar.json
+rg '^glossary /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 40s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_polarity_structure.py > "$outputs/previous.txt"
+printf '34230cf5073b35618b2fa62f62a365d1bea69753f86e00fb575a0fc86c3b489b  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```
