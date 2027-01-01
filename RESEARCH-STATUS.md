@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Eine Sperre bei einer weiteren Zeilenkennung im unzugeordneten Folgesatz verhinderte zwölf falsche Klärungen und neun unbelegte Auswahlen. Bei bloßer Erwähnung derselben fremden Kennung kostete sie zwölf gültige Klärungen und neun belegte Auswahlen. Beide Textarme erreichten 180 von 204 vollständigen Zuständen, die annotierte Referenz 204. Die Sperre verfehlte das Erfolgskriterium. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-versuchs-mit-kennungssperre)
+Bei gleichem Berichtigungshinweis, Wortbestand und gleicher Kennungsfolge löste die Wortregel 72 von 96 Testzuständen, die vorherige Prüfung 48 und die Objektannotation 96. Nennt die Einleitung beide Objekte, erzeugt die Wortregel zwölf falsche Klärungen und verliert zwölf gültige. Die Abrufspuren blieben in allen Armen gleich. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-objektvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der [Versuch zum Geltungsobjekt](reports/rw-10-verzeichnisnotizen.md#geltungsobjekt-bei-gleichem-berichtigungshinweis) ist vorab festgelegt. Er vergleicht die bisherige Prüfung, eine Wortregel und die Bereitstellung des annotierten Berichtigungsobjekts. Je Paar bleiben Hinweis, Wortmenge und Zeilenfolge gleich. Nächster Schritt sind zwei serielle CPU-Läufe nach Sicherung von Korpus und Auswerter. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Kann die Zuordnung zur eigentlichen Änderung gelingen, wenn eine beiläufig genannte Freigabe näher an der geänderten Zeile steht? Als Nächstes Nähe und grammatische Rolle in neuen Satzpaaren getrennt variieren, die Satzrahmen trennen und die nächstgelegene Objektbezeichnung mit der annotierten Referenz vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

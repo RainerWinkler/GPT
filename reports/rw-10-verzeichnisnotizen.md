@@ -1993,3 +1993,23 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-beleggeltungso
 rg '^total|^split|^pairs|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_row_guard.py | sha256sum
 ```
+
+### Ergebnis des Objektvergleichs
+
+Vorabfestlegung, Korpus und Auswerter liegen in Commit `7512529618d940c1330b107f625b5ca74eef55bc`. Die quantitativen Vorhersagen trafen ein. Die Wortregel verfehlte das Transferkriterium. Die Referenz mit Objektannotation erfüllte ihr Kriterium. Ein vollständiger Zustand umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur.
+
+| Prüfung | Vollständige Zustände / 288 | Testzustände / 96 | Paare mit zwei richtigen Zeilen / 12 im Test | Belegte Auswahl / 108 | Richtige Enthaltung / 180 | Unbelegte Auswahl | Falsche Klärung | Fehlender / unnötiger Aliasabruf |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Geltungsprüfung | 216 | 48 | 0 | 81 | 153 | 27 | 36 | 18 / 18 |
+| Wortregel vor dem Komma | 264 | 72 | 6 | 99 | 171 | 9 | 12 | 6 / 6 |
+| Annotiertes Berichtigungsobjekt | 288 | 96 | 12 | 108 | 180 | 0 | 0 | 0 / 0 |
+
+Die Wortregel löste alle 48 Entwicklungszustände und alle 48 Zustände des Testrahmens mit vorangestellter Zeile. Im anderen Testrahmen stand `Freigabe` auf beiden Seiten des Paars in der Einleitung. Die Regel übernahm dadurch bei beiden Seiten die neue Zeile. Bei der Registerberichtigung zur gesuchten Zeile folgten zwölf falsche Klärungen mit neun unbelegten Auswahlen und sechs unnötigen Aliasabrufen. Bei der Registerberichtigung zur fremden Zeile entfielen zwölf gültige Klärungen mit neun belegten Auswahlen und sechs nötigen Aliasabrufen. Alle 144 Kontrollzustände blieben in jedem Arm vollständig.
+
+In jedem Arm klärten zwölf von 276 Vollfassungen den Status. Von 252 zweiten Abrufen führten 240 zum Sollanker und zwölf zum falschen Anker. Die falsch geklärten Testfälle der Wortregel folgten auf Abrufe am Sollanker. Die Reihenfolge- und Abrufspurprüfungen bestanden. Das annotierte Objekt genügte in diesen Fällen, um mit denselben Texten und Kennungen die richtige Freigabe zu prüfen.
+
+Die Läufe mit je einem Thread dauerten 1,65 und 1,67 Sekunden bei 234.952 und 235.116 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `140f1a14a2075721b33fa7b6867fbc1dfa746f2407d7c142035c9fbeab7e784f`. Der [Korpus](2027-01-01-rw-10-aussagestatus-beleggeltungsobjekt.json) hat SHA-256 `8e09f18ef49abf7d8b19d68a5e2c75eddf7cd5f37e24b30fb2260d1b3b7d3ab3`. Der Vorgänger reproduzierte `213f3f71f8ca579fa169a353af96aad949285ce0671be87a52ce3e850042f7ad`. [Auswerter](../rw10_sorter_attribution_link_evidence_object.py) · [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-objektvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
+
+Die drei Archivfamilien instanziieren dieselben drei Satzrahmen mit anderen Kennungen. Die zwölf Testpaare entsprechen vier Kombinationen aus Satzrahmen und Änderungsrichtung. Der Versuch isoliert den Beitrag eines vorgegebenen Berichtigungsobjekts. Wie zuverlässig ein Modell oder eine Regel dieses Objekt aus freiem Text gewinnt, bleibt offen. Ein nächster Versuch kann die Entfernung einer beiläufig genannten Freigabe von der geänderten Zeile gegen ihre grammatische Rolle kreuzen. Ein Vergleich mit einer festen Regel für die nächstgelegene Objektbezeichnung und der Objektannotation prüft, ob die Bindung an die eigentliche Änderung über getrennte Satzrahmen hinweg trägt.
