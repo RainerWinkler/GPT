@@ -2771,3 +2771,38 @@ Die drei vollständigen Szenarien mit eindeutigen relevanten Rollen und die Fass
 Die beiden seriellen Läufe unter Python 3.12.3 dauerten 5,78 und 5,99 Sekunden bei 234.888 und 234.960 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `88bc8f45bfee84174e767dc679c08faa39c099b88eda27d8bdd39875648e6943`. Die Glossardaten haben SHA-256 `e4a5931f71929e49b364c6e01367506d19b3752f135b059ea7fe7277853e8b50`. Der Strukturvergleich reproduzierte `34230cf5073b35618b2fa62f62a365d1bea69753f86e00fb575a0fc86c3b489b`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Glossardaten und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-rollenglossar.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary.py) · [Reproduktion](#festlegung-vor-dem-glossarvergleich) · [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund trennt im konstruierten Archiv den Beitrag der gespeicherten Rollen vom Beitrag der Listenstruktur. Die Rollen liegen als strukturierte Einträge in einem lokalen, einmal geladenen Glossar vor. Der Auswerter bekommt jeweils den passenden Verzeichnisstand. Wenn ein unpassender Stand beide Rollen eindeutig vertauscht, kann die Prüfung der Listenform diesen Geltungsfehler allein nicht erkennen. Als Nächstes sollen identische Notizen mit zwei widersprechenden, jeweils eindeutigen Glossarrevisionen prüfen, wann der zur Notiz passende Stand ermittelbar ist. Eine Auswahl nach expliziter Revisionskennung lässt sich mit einer Suche allein nach Prädikat und der Handannotation vergleichen. Eine fehlende gültige und eine mehrdeutige Revisionsreferenz dienen als Enthaltungskontrollen.
+
+## Geltung von Glossarrevisionen
+
+### Festlegung vor dem Revisionsvergleich
+
+Genügt eine explizite Revisionsreferenz, um dieselbe Korrektur bei widersprechenden Glossarständen richtig auszulegen? Die Hypothese sagt voraus, dass die Strukturprüfung mit dem referenzierten Stand alle belegbaren Bindungen findet und sich bei fehlender, unbekannter oder mehrdeutiger Referenz enthält. Eine Suche nach Prädikat über beide Stände soll wegen widersprüchlicher Rollen auch die belegbaren Fälle offenlassen. Bei festem Vorrang für G1 erwarten wir unabhängig von der Referenz immer dieselbe Bindung, sofern die Listenstruktur genügt. Die Fälle unter G2 sollen zeigen, ob damit eine formal plausible Bindung auf die falsche Zeile entsteht.
+
+Die [Glossarstände und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-glossarrevisionen.json) verwenden die vier Kunstwörter aus dem vorigen Lauf. G1 trägt dieselben Rollen wie das bisherige vollständige Glossar. G2 vertauscht bei allen vier Prädikaten Änderung und Lesen. Beide Rollen sind innerhalb jedes Stands eindeutig. Für beide Handlungen liegen in den vollständigen Notizen entgegengesetzte Polaritäten vor. Bei G1 bleibt daher die Originalannotation gültig. Bei G2 wechselt die bestätigte Änderung zum jeweils anderen Objekt und die Freigabe zur jeweils anderen Zeile. Die Handannotation verwendet die auf diese Weise vorab festgelegte Zeile und den dazugehörenden Status. Sie erhält keine Ausgabe des Auswerters.
+
+Die Notizen bleiben bis auf den Referenzkopf gleich, wenn er G1, G2, beide, keinen oder den unbekannten Stand G3 nennt. Eine sechste Fassung nennt G1 bei unklarer Listengrenze. Sie übernimmt den unzugeordneten Zusatz aus dem Strukturvergleich. In diesen vier offenen Szenarien verlangt die Annotation Enthaltung. Je Szenario bleiben beide Prädikatfamilien, beide Satzrahmen, Handlungs- und Objektreihenfolgen sowie Korrekturrichtungen erhalten. Insgesamt ergeben sich 384 Notizfassungen mit je vier Folgeentscheidungen. Die vier Zustände einer Fassung teilen sich dieselbe Bindungsaufgabe. Zitatkontext, Zeilenkennungen und Belegabruf bleiben gleich.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_revisions.py) verwendet dieselbe Listenregel in drei Varianten. Der Abruf über Revisionskennung akzeptiert genau einen gültigen Kopf am Beginn des Korrektursatzes. Danach holt er die Rollen über die Kombination aus Revisionskennung und Prädikat. Der Prädikatabruf über beide Stände führt passende Rolleneinträge zusammen. Der Vergleich mit festem Vorrang nimmt für jedes Prädikat den lexikografisch ersten Stand G1. Beide Vergleichsarme entfernen denselben Referenzkopf, bevor sie die Listenform prüfen. Die geerbten Fälle ohne Glossarkopf nutzen weiterhin die bisherige Prüfung, wenn sie sich mit dem bekannten Vokabular auflösen lassen. Die neue Auswertung zeichnet Rollenabfragen je Stand und Prädikat auf. Der feste Vorrang wird als eigene Vergleichsannahme gewertet.
+
+Das primäre Kriterium umfasst für den Abruf per Revisionskennung 128 richtige Bindungen, 256 richtige Enthaltungen und 1.536 vollständige Folgezustände ohne Fehlklärung, unbelegte Auswahl oder unnötigen Aliasabruf. Er darf Rollen nur im jeweils referenzierten Stand prüfen und soll bei ungültiger Referenz oder unklarer Listengrenze keine Rollenabfrage auslösen. In den beiden gültigen Szenarien erwarten wir je 288 Abfragen pro verwendetem Kunstwort über direkte Prüfung und Folgeentscheidungen. Die Handannotation muss alle Sollzustände erfüllen. Pro Teillauf und Arm müssen alle 144 geerbten Kontrollzustände sowie die Beleg- und Aliasprüfungen bestehen. Für die Vergleichsarme erfassen wir zusätzlich falsche und fehlende Bindungen, belegte und unbelegte Auswahlen, Aliasabrufe und die Stände der abgefragten Rolleneinträge.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 15 Sekunden und 384 MiB Spitzen-RSS. Im zweiten Lauf kehren wir die Reihenfolge der Glossarstände um und wechseln den Python-Hash-Startwert. Der Korpus, die Auswertung und alle übrigen Parameter bleiben gleich. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, unterschiedliche Ausgaben, eine veränderte Standardausgabe des vorigen Glossarvergleichs oder ein Zeitabbruch stoppen die Auswertung. Abweichungen von der Hypothese werden dokumentiert. Die beiden bestehenden Testsuites folgen den [Testbefehlen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-revisions.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_revisions.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_revisions.py \
+  --reverse-catalog > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-glossarrevisionen.json
+rg '^revisions /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 40s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary.py > "$outputs/previous.txt"
+printf '88bc8f45bfee84174e767dc679c08faa39c099b88eda27d8bdd39875648e6943  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```

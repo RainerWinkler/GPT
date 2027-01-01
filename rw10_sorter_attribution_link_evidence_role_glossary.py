@@ -52,6 +52,19 @@ def edit_reply(reply, _variant, predicates, changed_object, *, text_variant, ali
     return prefix + correction + front + comma + tail
 
 
+def scenario_states(arm, name, totals, by_profile, splits):
+    control = sum((by_profile[arm, label] for label in splits["controls"]), Counter())
+    assert control["grounded"] == 144 and control["evidence_outcome_quote_rejected"] == 12
+    profiles = [counts for (tested_arm, label), counts in by_profile.items()
+                if tested_arm == arm and label.startswith(f"{name}/")]
+    assert len(profiles) == 16
+    counts = sum(profiles, Counter())
+    assert counts["full_reads"] == counts["evidence_reads"] == counts["evidence_target"] == 64
+    assert (totals[arm]["full_reads"], totals[arm]["evidence_reads"],
+            totals[arm]["evidence_target"]) == (196, 172, 160)
+    return {key: counts[key] for key in VARIANT_METRICS}
+
+
 def main():
     corpus = load(CORPUS)
     aliases, original_entries = corpus["aliases"], corpus["entries"]
@@ -89,16 +102,7 @@ def main():
             data = test_data(base, frames, predicates, change_first)
             totals, by_profile, _, splits = run_comparison(data, audit)
             for arm in (*scopes, REFERENCE):
-                control = sum((by_profile[arm, label] for label in splits["controls"]), Counter())
-                assert control["grounded"] == 144 and control["evidence_outcome_quote_rejected"] == 12
-                profiles = [counts for (tested_arm, label), counts in by_profile.items()
-                            if tested_arm == arm and label.startswith(f"{name}/")]
-                assert len(profiles) == 16
-                counts = sum(profiles, Counter())
-                assert counts["full_reads"] == counts["evidence_reads"] == counts["evidence_target"] == 64
-                assert (totals[arm]["full_reads"], totals[arm]["evidence_reads"],
-                        totals[arm]["evidence_target"]) == (196, 172, 160)
-                states[arm].update({key: counts[key] for key in VARIANT_METRICS})
+                states[arm].update(scenario_states(arm, name, totals, by_profile, splits))
 
         correct = "correct_rows" if scenario["expected"] == "original" else "correct_abstentions"
         assert scenario["expected"] in {"original", "open"}

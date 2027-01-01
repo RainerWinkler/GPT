@@ -1,0 +1,29 @@
+{
+  "base_glossary": "2027-01-01-rw-10-aussagestatus-belegobjekt-rollenglossar.json",
+  "revisions": {
+    "G1": {
+      "nalfiert": ["change"],
+      "toviert": ["mention"],
+      "merviert": ["change"],
+      "salfiert": ["mention"]
+    },
+    "G2": {
+      "nalfiert": ["mention"],
+      "toviert": ["change"],
+      "merviert": ["mention"],
+      "salfiert": ["change"]
+    }
+  },
+  "scenarios": {
+    "revision_g1": {"header": "[Glossar G1] ", "expected": "original"},
+    "revision_g2": {"header": "[Glossar G2] ", "expected": "opposite"},
+    "missing_reference": {"header": "", "expected": "open"},
+    "unknown_reference": {"header": "[Glossar G3] ", "expected": "open"},
+    "ambiguous_reference": {"header": "[Glossar G1] [Glossar G2] ", "expected": "open"},
+    "ambiguous_list_boundary": {
+      "header": "[Glossar G1] ",
+      "text_variant": "unassigned_revision",
+      "expected": "open"
+    }
+  }
+}

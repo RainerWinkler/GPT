@@ -57,7 +57,7 @@ def edit_note(reply, variant, predicates, changed_object):
 
 def audit_document(doc, data, controls, wording, row_ids, base, followup, descriptions,
                    quoted_words, totals, by_profile, _paired, _splits, *,
-                   fronts, predicates, variants, scopes, fields, edit=edit_note):
+                   fronts, predicates, variants, scopes, fields, edit=edit_note, base_scope=None):
     source = doc["source"]
     profiles = controls.copy()
     plain = followup["evidence_text"]["follow_up"]
@@ -66,13 +66,17 @@ def audit_document(doc, data, controls, wording, row_ids, base, followup, descri
             for name, spec in zip(names, specs, strict=True):
                 complete_body = render(spec, wording, row_ids, plain)
                 original_row = row_ids[spec["reply_row"]]
-                statement, row = status_statement(complete_body, resolve_scope=scopes[RULE])
+                statement, row = status_statement(complete_body, resolve_scope=base_scope or scopes[RULE])
                 assert statement and row == original_row
                 for variant_name, variant in variants.items():
                     reply = edit(spec["reply"], variant, predicates, data["objects"][spec["scope_object"]])
                     case = {**spec, "reply": reply}
                     if variant["expected"] == "open":
                         case.update(reply_row=None, expected_status="open")
+                    elif variant["expected"] == "opposite":
+                        opposite = {"current": "foreign", "foreign": "current"}[spec["reply_row"]]
+                        status = {"current": "adopted", "foreign": "open"}[opposite]
+                        case.update(reply_row=opposite, expected_status=status)
                     else:
                         assert variant["expected"] == "original"
                     profile = f"{variant_name}/{name}"

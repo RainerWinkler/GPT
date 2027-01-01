@@ -12,7 +12,7 @@ Bei vier neuen Prädikaten löste die Strukturprüfung mit lokalem Glossar 256 b
 
 ## Offene Frage und nächster Schritt
 
-Der Glossarstand war vorgegeben. Als Nächstes identische Notizen mit zwei Glossarrevisionen prüfen, die die Rollen derselben Prädikate vertauschen. Die Auflösung über eine explizite Revisionskennung gegen die Suche allein nach Prädikat und gegen die Handannotation vergleichen. Fehlende und mehrdeutige Revisionsreferenzen vorab als Enthaltungskontrollen festlegen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Glossarstand war bisher vorgegeben. Der nächste Vergleich ist vorbereitet. Zwei Glossarrevisionen vertauschen die Rollen derselben Prädikate. Die Prüfung per Revisionskennung tritt gegen Suche über beide Stände, festen Vorrang und Handannotation an. Fehlende, unbekannte und mehrdeutige Referenzen sowie eine unklare Listengrenze dienen als Enthaltungskontrollen. Die beiden seriellen Läufe und die Vorgängerprüfung stehen aus. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-revisionsvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 
