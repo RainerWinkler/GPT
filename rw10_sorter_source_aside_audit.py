@@ -15,7 +15,7 @@ from rw10_sorter_temporal_coordination_audit import coordinated_filter
 CORPUS = DEVELOPMENT.with_name("2027-01-01-rw-10-sortierbahn-quelleneinschuebe.json")
 KINDS = ("plain", "short_source", "source_7", "source_8")
 CONDITIONS = ("known_condition_7", "fresh_condition_7", "known_condition_8", "fresh_condition_8")
-KNOWN_RESTRICTIONS = {("nur", "bei"), ("ausschließlich", "bei")}
+KNOWN_RESTRICTIONS = {(adverb.casefold(), "bei") for adverb in ("nur", "ausschließlich")}
 ACTIVE_PAIRS, CONTROL_PAIRS = 256, 576
 
 

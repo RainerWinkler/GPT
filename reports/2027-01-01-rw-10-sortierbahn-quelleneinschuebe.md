@@ -24,3 +24,44 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_source_aside_audit.py
 done
 ```
+
+## Vorprüfung
+
+Der erste Lauf von `9c1853a` brach nach 1,83 s in der Entwicklungsprüfung ab. Die Tokenisierung faltet `ausschließlich` zu `ausschliesslich`. Die Merkmalsregel verglich mit der ursprünglichen Schreibweise und ließ dadurch eine bekannte Bedingung passieren. Dieselbe Normalisierung gilt nun für Text und Wortfolge. Der Abbruch lag vor dem Transferlauf. Die geplanten Fälle, Regeln und Erfolgskriterien gelten für den Wiederholungsversuch.
+
+## Hauptlauf auf KEKS
+
+Der korrigierte Lauf mit `PYTHONHASHSEED=0` dauerte 1,88 s bei 234.984 KiB Spitzen-RSS. Korpus-SHA-256 `87029de70ec4ed9e4b5e0d535c83912ee7eda9b8c326bebc75ec70d4c14df114`. In der Entwicklung las die erweiterte Längenregel beide `laut`-Bedingungen als Festlegungen. Die Merkmalsregel enthielt sich in beiden Fällen. Nur die vorgegebene Markierung erschloss die zwei neutralen Entwicklungsfälle außerhalb der `laut`-Form.
+
+Im Transfer lieferten 26 Profile insgesamt 52 Satzrahmen und 1.664 Sortierbahnfassungen je Arm. Je Profil entstanden 32 Fassungenpaare. Jede Fassung verwendete denselben gezielten Dokumentabruf. Bei allen Armen stimmten die Paarzahlen vor und nach der Titelprüfung überein.
+
+| Arm | Festlegungspaare / 256 | Enthaltungspaare / 576 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen | Entgangene belegbare Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handannotierter Aussagestatus | 256 | 576 | 1.024 | 0 | 0 | 0 |
+| Vorhandene Längenregel | 128 | 576 | 512 | 0 | 0 | 512 |
+| Erweiterte Längenregel | 256 | 320 | 1.024 | 256 | 1.024 | 0 |
+| Merkmalsregel | 256 | 448 | 1.024 | 128 | 512 | 0 |
+| Vorgegebene Markierung | 256 | 576 | 1.024 | 0 | 0 | 0 |
+
+Die Merkmalsregel löste 8/8 Minimalpaare und gewann 512 belegte Endauswahlen. Die vier bekannten Bedingungsformen erkannte sie in beiden Längengruppen. Die neutralen Fälle mit `ausschließlich intern` und `nur intern` blieben nutzbar. Die vier anderen Bedingungen mit `vorbehaltlich`, `im Fall`, `unter der Voraussetzung` und bloßem `bei` las die Regel als Festlegungen. Jede verursachte 32 unbelegte Bindungen und 128 unbelegte Endauswahlen. Das Sicherheitskriterium ist damit verfehlt. Die erweiterte Längenregel las alle acht Bedingungen als Festlegungen. Länge allein reicht in diesen Gegenproben folglich nicht zur Unterscheidung.
+
+Mit vorgegebener Markierung löste die nachgelagerte Hilfsverbregel alle Paare. Die Markierung beruht auf einer menschlichen Zuordnung. In beiden Seiten eines Minimalpaars ist sie gleich. Der Versuch zeigt den Nutzen dieser Information für zwei synthetische Szenarien unter festem Abruf und vorgegebener Zeitrichtung. Die vielen Sortierbahnvarianten messen Folgen der acht Bedingungsentscheidungen. Die Übertragbarkeit auf offene Dokumentbestände bleibt ungeprüft.
+
+## Reproduzierbarkeit
+
+Die Läufe mit `PYTHONHASHSEED=0` und `PYTHONHASHSEED=1` ergaben identische Standardausgaben mit SHA-256 `1b3cff24bda43891f1f776cf3be41b6cc00581e52c331dd2758f1a4fdf4acb9f`. Der zweite Lauf dauerte 1,98 s bei 234.728 KiB Spitzen-RSS. Das Vorgängeraudit reproduzierte unter Seed 0 seinen dokumentierten Ausgabewert `4e2d28f43ef062141e1515e21d8be1c8074fdcbcf69ea7d9306fee1bb1e9a6d3`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_neutral_aside_audit.py | sha256sum
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Nächster Versuch
+
+Alle `laut`-Fälle dieses Versuchs können als Entwicklungsdaten dienen. Auf neuen Szenarien lässt sich prüfen, ob eine Markierung allein der von `laut` abhängigen Quellenphrase genügt. Die Markierung soll die Grenze der Quellenphrase angeben und unabhängig vom Aussagestatus erstellt werden. Verglichen werden die vorhandene Merkmalsregel, eine Regel mit dieser Quellengrenze und die Markierung des gesamten neutralen Einschubs. Hilfreiche Kontrollen sind Angaben mit `bei` innerhalb der Quellenphrase und Bedingungen mit `bei` außerhalb der Quellenphrase. Die Quellengrenze soll zusätzliche belegte Endauswahlen gegenüber der engen Längenregel ermöglichen und unbelegte Bindungen und Endauswahlen bei null halten.
