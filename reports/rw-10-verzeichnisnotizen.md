@@ -771,3 +771,32 @@ cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-freigabebindung.json
 rg '^fit|^features|^score|^pair|^total|^condition|^criterion_' "$outputs/0.txt"
 ```
+
+### Ergebnis des Bindungsvergleichs
+
+Die Vorabfestlegung samt Korpus und Auswerter liegt in `2f5c3e951f5b0d615264c7b4e17051846c3bcd88`. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden. Das Regelkriterium wurde erreicht. Der Dreiklassenarm verfehlte sein Transferkriterium. Er löste alle 32 Kontrollen und alle 16 Zustände mit aufgeschobener Übernahme. Bei allen vier geltenden Übernahmen blieb er unter dem Schwellenwert.
+
+| Arm | Freigabepaare / 4 | Vollständige Zustände / 64 | Belegte Auswahlen / 24 | Richtige Enthaltungen / 40 | Unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene drei Klassen | 0 | 48 | 12 | 40 | 0 | 8 / 0 |
+| Eingefrorene feste Freigabesicherung | 0 | 48 | 12 | 40 | 0 | 8 / 0 |
+| Übernahmeregel mit Sicherung im gesamten Zielteilsatz | 0 | 48 | 12 | 40 | 0 | 8 / 0 |
+| Übernahmeregel mit Sicherung in der zitattragenden Handlung | 4 | 64 | 24 | 40 | 0 | 0 / 0 |
+| Strukturierte Referenz | 4 | 64 | 24 | 40 | 0 | 0 / 0 |
+
+Die handlungsgebundene Regel gewann zwölf belegte Auswahlen und acht erforderliche Aliasabrufe gegenüber derselben Übernahmeregel mit Sicherung im ganzen Zielteilsatz. Vier davon betrafen ein Aliasziel zum bestätigten Namen und sperrten die Auswahl. Vier Abrufe beim Fremdverweis ermöglichten eine belegte Auswahl. Die drei schwächeren Arme enthielten sich in den vier Zuständen mit erforderlicher Sperre bei falschem Aussagestatus und ohne Aliasabruf. In allen Armen gab es null Register-Leerabrufe. Die mitprotokollierte Suche außerhalb von Zitaten und die frühere Übernahmeregel erzielten ebenfalls je 48 vollständige Zustände.
+
+| Familie | Vollständige Bigrammhäufigkeiten gleich | Häufigkeiten im Lernvokabular gleich | Verhältnis für Übernahme bei Freigabe der anderen Handlung / der Übernahme |
+| --- | --- | --- | ---: |
+| Plankammer | Ja | Ja | 0,320 / 0,320 |
+| Lichtbildamt | Ja | Ja | 0,123 / 0,123 |
+| Glasmuseum | Nein | Nein | 0,305 / 0,646 |
+| Siegelkabinett | Nein | Ja | 0,097 / 0,097 |
+
+Im Siegelkabinett lagen die Unterschiede vollständig außerhalb des eingefrorenen Vokabulars. Damit konnte der Arm tatsächlich nur in einer der vier Familien überhaupt zwischen den Paarseiten unterscheiden. Dort erhielt die aufgeschobene Übernahme den höheren Wert. Beide Werte lagen deutlich unter dem unveränderten Schwellenwert von zwei. Für die drei Familien mit identischen Eingabemerkmalen kann eine Schwellenwertänderung allein keine richtige Zuordnung herstellen.
+
+Die beiden CPU-Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `8144b00f86e510401b1a00874eab5d8425d0fb97edbf040066db6bf04914ce49`. Sie dauerten 1,50 s und 1,64 s bei 233.912 und 234.056 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-freigabebindung.json) lautet `84a180efb1afcb5d75bff4aff187d329612943940d0322a68faca4accd4c9716`. Der [Auswerter](../rw10_sorter_attribution_approval_binding.py) protokolliert die exakten Modellwerte und pro Zustand die Entscheidung mit Sollwerten. Der Reproduktionsbefehl steht in der [Vorabfestlegung](#festlegung-vor-dem-bindungsvergleich).
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_approval_transfer.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-freigabevergleichs).
+
+Die vier konstruierten Familien verwenden das gleiche Übernahmemuster, einfache Koordination mit expliziter Grenze und die zwei Freigabeformeln der festen Sicherung. Die Aliasstände und Zitatwörter prüfen Entscheidungsfolgen derselben Formulierung. Der Regelbefund gilt für diese Konstruktionen. Ob der Dreiklassenarm von einer Eingabe mit expliziter Handlungsbindung profitiert, bleibt offen. Ein kleiner Folgeversuch kann auf neuen Familien den ganzen Zielteilsatz gegen die handannotierte Übernahmehandlung prüfen, bei unverändertem Modell und unverändertem Schwellenwert. Eine unbedingte Übernahme ohne zweite Handlung dient als Kontrolle dafür, ob das Modell das Übernahmemuster bereits erkennt. Damit lässt sich prüfen, ob der Informationsverlust durch die Eingabedarstellung oder fehlende Erkennung des Übernahmemusters den jeweiligen Fehler erklärt.

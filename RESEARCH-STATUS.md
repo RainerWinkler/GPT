@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Der Dreiklassenarm löste 3/4 Freigabepaare vollständig. Der binäre Arm mit denselben Trainingsbeispielen und die feste Freigabesicherung lösten je 1/4, eingefrorene Wortpaare 0/4. Beide neu trainierten Arme hatten bei Aufschub null unbelegte Auswahlen und null unnötige Aliasabrufe. Im Fibeldepot verfehlte eine geltende Übernahme in allen Textarmen den Schwellenwert. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-freigabevergleichs)
+Bei gleichen Wörtern und wechselndem Bezug der Freigabe löste die handlungsgebundene Regel 4/4 Paare und 64/64 Zustände. Der eingefrorene Dreiklassenarm und beide Sicherungen über den ganzen Zielteilsatz lösten 0/4 Paare und je 48/64 Zustände. Sie ließen zwölf belegte Auswahlen und acht erforderliche Aliasabrufe aus. Drei Paare waren im Lernvokabular identisch. Beim vierten Paar bewertete das Modell die aufgeschobene Übernahme höher. Beide CPU-Ausgaben waren bytegleich, alle 37 Regressionstests bestanden und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-bindungsvergleichs)
 
-## Laufende Prüfung und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der Bindungsvergleich ist vor dem Lauf festgelegt. Vier neue Archivpaare verschieben dieselbe Freigabe zwischen der Zitatübernahme und einer anderen Handlung. Zwei Paare haben identische Einzelwort- und Bigrammhäufigkeiten. Die eingefrorenen Modelle, eine Sicherung pro Zielteilsatz, dieselbe Sicherung pro Handlung und die strukturierte Referenz werden mit beiden Aliaszielen geprüft. Als Nächstes zwei serielle CPU-Läufe und die Regressionstests ausführen und die Befunde eintragen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-bindungsvergleich)
+Kann das eingefrorene Modell dieselben Entscheidungen treffen, wenn die Freigabe nur im Kontext ihrer Handlung eingegeben wird? Auf neuen Familien den ganzen Zielteilsatz mit der handannotierten Übernahmehandlung vergleichen. Eine unbedingte Übernahme ohne zweite Handlung prüft, ob das Modell das Muster bereits erkennt. Schwellenwert und Registerbedingungen konstant halten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Grenzen und Folgefrage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-bindungsvergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 
