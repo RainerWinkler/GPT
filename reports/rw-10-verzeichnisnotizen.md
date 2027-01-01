@@ -1489,3 +1489,28 @@ PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_
 ### Abbruch und Korrektur der Korpusprüfung
 
 Vorabfestlegung, Korpus und Auswerter wurden in `66b52b85aa29fecba05b20498b4f9a5e84f382f8` gesichert. Der erste Lauf endete vor der Auswertung in der Korpusprüfung. Sie verlangte Token-Gleichheit der satzinternen und der getrennten Ablenkung, obwohl `words` das absichtlich verschiedene Satzzeichen als Token enthält. Die korrigierte Prüfung verlangt die Gleichheit der Beschreibungen bei genau diesem Wechsel von Komma zu Punkt und ignoriert die Großschreibung. Korpus, Regeln und Kriterien bleiben gleich.
+
+Die Korrektur wurde vor dem Wiederholungslauf in `27c90be43a0137665bafb21b6f83a1d8eb804ff7` gesichert.
+
+### Ergebnis des Satzvergleichs
+
+Die Satzregel gewann netto 16 vollständige Zustände und verfehlte das primäre Kriterium. Alle vorab erwarteten Summen traten ein. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Vollständige Zustände / 208 | Belegte Auswahl / 72 | Richtige Enthaltung / 136 | Unbelegte Auswahl | Zweite Abrufe (Ziel / anderer oder kein Sollanker) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ganze Beschreibung | 112 | 36 | 100 | 36 | 96 (48 / 48) | 48 (24 / 24) |
+| Satzregel | 128 | 24 | 124 | 12 | 48 (32 / 16) | 24 (32 / 8) |
+| Annotiertes Thema | 176 | 48 | 136 | 0 | 64 (64 / 0) | 32 (16 / 0) |
+| Vorgegebener Sollanker | 208 | 72 | 136 | 0 | 96 (96 / 0) | 48 (0 / 0) |
+
+Die Satzregel verhinderte je 16 Fehlabrufe beim getrennten Zeilenhinweis und beim Bezug auf eine Nebenangabe im Folgesatz. Gleichzeitig verlor sie 16 klärende Abrufe bei gültigen Rückbezügen. Die satzinterne Ablenkung erzeugte in beiden Textarmen 16 Fehlabrufe. Alle Antworten bestanden die Schlüssel-, Revisions- und Zitatprüfung und führten zu einem falschen Status, der bei zwölf Zuständen in eine unbelegte Auswahl mündete. Die Satzregel verhinderte damit insgesamt 24 unbelegte Auswahlen, kostete aber zwölf belegbare Auswahlen.
+
+Die Themenannotation löste die drei Ablenkungsprofile vollständig, stellte die 16 Abrufe mit gültigem Rückbezug her und gewann 16 weitere Zielabrufe mit neuen Umschreibungen. In den zwei Welten mit identisch sichtbaren Verweisen und vertauschtem Sollanker enthielten sich beide Textregeln und die Themenannotation bei insgesamt 32 Zuständen. In der sichtgleichen Konfliktwelt war die Enthaltung bei 16 Zuständen richtig. Pro Arm klärten 16 von 192 Vollfassungen den Status. Die 32 schon lokal oder durch die Vollfassung geklärten Zustände lösten in keinem Arm einen zweiten Abruf aus.
+
+Die seriellen CPU-Läufe unter Python 3.12.3 dauerten 1,82 s und 1,94 s bei 234.284 und 234.380 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `219e2bd914974351d54a207fc65ec4fb45953332e773f0b8e77d85cf5b23a10e`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-verweissatzbezug.json) lautet `43c7d7a175ac1342cbd8cb3560012cd08960d93ff44ab5190a86b2eba4a98159`. Der Vorgänger reproduzierte `0a45fd664f26141eabdb5d48f6a7f17a872bf49eecd30242f094a4749f1fcbb0`. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-satzvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+Die vier konstruierten Familien wiederholen dieselben Profile mit systematisch variierten Beschreibungen. Die 208 Zustände prüfen auch die Weitergabe eines Fehlers an Zitatrolle und Endentscheidung. Die Evidenz für die Textregel beruht auf vier Formulierungen pro Profil. Satzgrenzenerkennung bei Abkürzungen und Zitaten, tatsächliche Verzeichnisnotizen und der Beitrag eines Lernmodells wurden hier nicht geprüft.
+
+Als Nächstes sollen getrennt annotierte Themen- und Bezugsangaben zeigen, welche der beobachteten Fehler sich durch explizite Teilsatzbindungen und Rückbezüge bei neuen Beschreibungen vermeiden lassen. Eine schmale Regel kann bei bekanntem Wortschatz gegen diese strukturierte Referenz antreten. Mehrdeutige Antezedenten und neue Wortstellungen sollen als Kontrollfälle dienen.

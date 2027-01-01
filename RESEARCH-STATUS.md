@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei festem Geltungsfeld lösten Wortregel, zusätzliche Wortpaare, Zeilenbezug und annotiertes Thema 80, 112, 160 und 192 von 224 Zuständen vollständig. Die Regel mit Zeilenbezug löste alle 48 einfachen Ablenkungsfälle. Ein Zeilenhinweis in einem separaten Satz verursachte jedoch 16 Fehlabrufe und zwölf unbelegte Auswahlen. Die Themenannotation vermied diese Fehler. 32 Zustände mit identischen sichtbaren Verweisen blieben auch dort offen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-relevanzvergleichs)
+Bei festem Geltungsfeld lösten die Regel über die ganze Beschreibung, die Satzregel, die Themenannotation und der vorgegebene Sollanker 112, 128, 176 und 208 von 208 Zuständen vollständig. Die Satzregel vermied 32 Fehlabrufe, behielt 16 satzinterne Fehlabrufe mit zwölf unbelegten Auswahlen und verlor alle 16 gültigen satzübergreifenden Abrufe. Sie verfehlte das Erfolgskriterium. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-satzvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Satzvergleich prüft satzinterne Ablenkungen und gültige satzübergreifende Rückbezüge bei festem Geltungsfeld. Der erste Lauf brach vor der Auswertung ab, weil die Korpusprüfung die beabsichtigte Änderung von Komma zu Punkt fälschlich zurückwies. Die Prüfung kontrolliert jetzt genau diesen Zeichenwechsel. Als Nächstes die zwei seriellen CPU-Läufe und die Vorgängerprüfung ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Konfiguration und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-satzvergleich)
+Für den nächsten Versuch Themen- und Zeilenbezug getrennt von Hand festhalten und auf neuen Beschreibungen prüfen, welche Fehler eine kleine Regel mit Teilsatzbindung und explizitem Rückbezug vermeidet. Mehrdeutige Rückbezüge und neue Wortstellungen als Kontrollen aufnehmen. Geltungsfeld und Abrufbudget beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
