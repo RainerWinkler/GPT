@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 ## Letztes Ergebnis
 
-Die lexikalische Regel gewann gegenüber der strengen Zuschreibungsregel 384 belegte Endauswahlen bei null unbelegten Bindungen und Auswahlen. Das satzlokale Negationsmerkmal trennte drei von vier Kontrastpaaren. Kein Lernarm löste beide Rollen eines Paars. Der satzlokale Lernarm gewann 640 belegte Endauswahlen und erzeugte 256 unbelegte aus zwei eingebetteten Zitaten. Zwei Läufe lieferten identische Ergebnisse. Alle 37 Regressionstests bestanden. [Kontrastversuch und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-bezug-der-negation)
+Die Regel mit Aussageträger gewann gegenüber der strengen Zuschreibungsregel 896 belegte Endauswahlen ohne unbelegte Bindung oder Auswahl. Dieselbe Teilsatzregel ohne Zuordnung zum Aussageträger erzeugte bei gleichem Gewinn 512 unbelegte Endauswahlen aus drei Wiedergaben und einem Vorschlag. Der nachgestellte Wiedergabehinweis blieb offen und kostete 128 belegbare Endauswahlen gegenüber der strukturierten Referenz. Zwei Läufe lieferten identische Ergebnisse. Alle 37 Regressionstests bestanden. [Kontrastversuch und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-aussageträger)
 
-## Laufender Versuch und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Vier neue Kontrastpaare zum Aussageträger halten den bestätigenden Teilsatz konstant. Der erste Lauf brach vor der Auswertung ab, da ein Ereignisname bereits im früheren Quellenverzeichnis vorkam. Der Name wurde im neuen Szenario ersetzt. Als Nächstes die Korrektur sichern und den unveränderten Regelvergleich zweimal ausführen. Eine menschliche Entscheidung ist dafür nicht erforderlich. [Vorabfestlegung und Abbruch](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-aussageträger)
+Offen ist, wie die Quellenbindung auf eine direkte Bestätigung neben einer geltenden Verneinung reagiert. Für einen neuen Kontrast die Bestätigung und den Wortlaut der Verneinung festhalten und nur den Aussageträger der Verneinung wechseln. Eine Regel mit expliziter Gegeninformation gegen die bisherige Regel und eine handannotierte Referenz prüfen. Erfolg bedeutet Enthaltung beim geltenden Widerspruch und Erhalt der belegten Auswahl bei zitierter Verneinung. Eine menschliche Entscheidung ist dafür aktuell nicht erforderlich. [Folgerung im Forschungsbericht](reports/rw-10-verzeichnisnotizen.md#ergebnis)
 
 ## Fortgeschriebene Forschungsberichte
 

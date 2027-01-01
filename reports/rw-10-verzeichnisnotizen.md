@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die lexikalische Regel trennte drei der vier Kontrastpaare und gewann 384 belegte Endauswahlen ohne unbelegte Bindung oder Auswahl. Das satzlokale Merkmal erhöhte die Ausbeute des Lernarms gegenüber dem Textarm um 256 belegte Endauswahlen. Die 256 unbelegten Endauswahlen aus zwei eingebetteten Zitaten blieben bestehen. Der nächste Vergleich soll direkte Aussagen und die bloße Wiedergabe derselben Aussage anhand ihres Teilsatzbezugs trennen.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Offen bleibt der Umgang mit echter Gegeninformation im selben Verzeichnis. Ein nächster Versuch soll eine geltende Verneinung mit zitierter Verneinung bei jeweils vorhandener direkter Bestätigung vergleichen.
 
 ## Versuche
 
@@ -127,3 +127,31 @@ done
 ### Abbruch und Wiederanlauf
 
 Der erste Lauf mit Vorabfestlegung `e161d58b35555dc64e3c3aa9814865ded3848fc3` brach nach 1,88 s bei der Fallprüfung ab. Das Ereignis `seilwechsel` war bereits im früheren Quellenverzeichnis enthalten. Bis dahin gab es keine Regel- oder Referenzbewertung. Für den Wiederanlauf ersetzt `klöppeltausch` das Ereignis an allen vier Stellen im Szenario. Die Verzeichnisnotizen, Annotationen und Auswahlkriterien bleiben dabei identisch. Bereits beim Abbruch lag der Spitzen-RSS bei 236.116 KiB, da die gemeinsame Auswertung PyTorch und NumPy indirekt importiert. Die Grammatik selbst verwendet die Standardbibliothek und es findet weiterhin kein Training statt. Für den Wiederanlauf erwarten wir unter 384 MiB Spitzen-RSS bei unveränderter Zeitgrenze.
+
+### Ergebnis
+
+Der korrigierte Korpus wurde vor dem Wiederanlauf in `a5547984041ad5072f92dbdd60b6ab56b2b9fcd7` gesichert. Die Kontrastprüfung, die Gleichheit der sichtbaren Eingaben über elf Verzeichnisstände und die unabhängige Statusreferenz bestanden. Jeder Verzeichnisarm hatte 40 Treffer und vier erfolglose Abrufe auf Satzrahmenebene. Die Umkehr der Notizreihenfolge änderte weder Entscheidung noch Abruf.
+
+| Arm | Festlegungspaare / 448 | Enthaltungspaare / 2.496 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen | Fälschlich extrahierte Belege / 20 Notizen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strenge Zuschreibungsregel | 192 | 2.496 | 768 | 0 | 0 | 0 |
+| Teilsatzregel ohne Aussageträger | 416 | 2.368 | 1.664 | 128 | 512 | 4 |
+| Teilsatzregel mit Aussageträger | 416 | 2.496 | 1.664 | 0 | 0 | 0 |
+| Strukturierte Referenz | 448 | 2.496 | 1.792 | 0 | 0 | 0 |
+
+Die Regel mit Aussageträger erfüllte das Kriterium. Vier paraphrasierte Bestätigungen lieferten 512 zusätzliche belegte Endauswahlen. Eine direkte Bestätigung neben einer erkannten Wiedergabe lieferte in drei Fällen weitere 384. Der nachgestellte Wiedergabehinweis blieb offen. Zusammen mit einer direkten Bestätigung kostete diese Enthaltung 128 belegbare Endauswahlen gegenüber der strukturierten Referenz. Beide Teilsatzregeln erkannten alle vier Verneinungen, während die vier paraphrasierten Bedingungen offen blieben. Die vier gemischten Widersprüche aus direkter Bestätigung und paraphrasierter Bedingung führten damit zur korrekten Enthaltung.
+
+| Kontrast | Ohne Aussageträger, direkt / Wiedergabe | Mit Aussageträger, direkt / Wiedergabe |
+| --- | --- | --- |
+| Vorangestellter Musterrahmen | Name / Name | Name / Wiedergabe |
+| Punkt oder Doppelpunkt | Name / Name | Name / Wiedergabe |
+| Gemeinsamer negierter Nebensatz | Name / Name | Name / Wiedergabe |
+| Nachgestellter Musterrahmen | Name / offen | Name / offen |
+
+Die Teilsatzregel ohne Aussageträger erzeugte 384 unbelegte Endauswahlen aus drei Wiedergaben und 128 aus dem Vorschlag mit Doppelpunkt. Wenn eine direkte Bestätigung neben einer Wiedergabe stand, blieb ihre Endauswahl trotz der fälschlichen Belegzuordnung korrekt. Das Punkt-Doppelpunkt-Paar zeigt, dass derselbe Wortlaut mit gleicher Wortreihenfolge je nach Satzgrenze direkte Aussage oder Wiedergabe ist.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `986c1355f6ea18b70d1a994ed88181452025999a472eb4518d3f74319e2e15b5`. Sie dauerten 4,06 s und 3,86 s bei 240.356 und 240.480 KiB Spitzen-RSS. Die SHA-256 des korrigierten Korpus lautet `9c904320b42c57584e6566c8929651d639404163fa840d841240d303c7dfc5d3`.
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [vorigen Versuch](#reproduktion-und-grenzen). Das Vorgängeraudit reproduzierte dort den dokumentierten Ausgabewert.
+
+Die vier Kontrastpaare messen die Wirkung der vorgesehenen Rahmen in zwei konstruierten Szenarien. Abrufschlüssel und Zeitrichtungen sind vorgegeben. Mehrfach eingebettete Zitate, unbekannte Aussageträger und geltende Gegeninformation in derselben Revision bleiben offen. Die aktuelle Regel behandelt eine erkannte Verneinung als ausbleibenden positiven Beleg. Für den nächsten Versuch bietet sich ein Vergleich identischer Verzeichnisstände mit derselben direkten Bestätigung und entweder geltender oder zitierter Verneinung an. Eine Regel mit expliziter Gegeninformation kann gegen die bisherige Regel und eine handannotierte Referenz geprüft werden. Der Abrufschlüssel und die übrigen Kontrollen bleiben dafür konstant.
