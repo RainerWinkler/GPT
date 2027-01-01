@@ -2357,3 +2357,32 @@ Je Gruppe und Arm waren alle 144 Kontrollzustände vollständig, zwölf von 196 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Die Ergebnisse gelten für zwei konstruierte Paraphrasen in einem zurückgehaltenen Archiv. Die vielen Zustände wiederholen diese Sprachformen über Kennungen, Zitatrollen und Aliasziele. Der Modellvorsprung der lokalen Wortmenge in der Registratur kann an zwei Merkmalen hängen, die selbst keine Änderung ausdrücken. Als Nächstes sollen paarweise natürliche, bedeutungserhaltende Varianten den Subjektartikel beziehungsweise die vorherige Objektmaske aus dem Vierwortfenster entfernen. Beide Wortschatzgruppen, beide Nähepositionen, die Handannotation und die Erfassung mit `für die` als Kontrolle erhalten. So lässt sich unterscheiden, ob die erfolgreiche Bindung auf der Änderungsformulierung oder auf sprachlichem Begleitkontext beruht.
+
+## Zeitangabe als Kontrast für Begleitkontext
+
+### Festlegung vor dem Zeitangabenvergleich
+
+Wir prüfen, ob die lokale Wortmenge bei neuem Wortschatz in der Registratur von Begleitkontext abhängt. Die Hypothese sagt voraus, dass die vier bisher richtigen Registraturpaare nach dem Verschieben der Zeitangabe in beiden Nähepositionen in Gleichstände fallen. Bei vertrautem Wortschatz erwarten wir weiterhin vollständige Bindungen, weil die Wortwahl der Erwähnung die Kandidaten unterscheidet. Beim geordneten Kontext erwarten wir das bisherige Muster mit vier offenen Registraturpaaren bei neuem Wortschatz und vollständigen Bindungen bei vertrautem Wortschatz.
+
+Das [Variantenrezept](2027-01-01-rw-10-aussagestatus-belegobjekt-begleitkontext.json) setzt in der [bisherigen Paraphrase](2027-01-01-rw-10-aussagestatus-belegobjekt-paraphrasen.json) die Zeitangabe `ab morgen` als gleichbedeutendes `von morgen an` unmittelbar vor `der {object}`. Die Satzvariante entfernt bei näherer Erwähnung den Subjektartikel `die` und bei näherer Änderung die Maske `objekt` des vorher erwähnten Objekts aus dem lokalen Vierwortfenster. `der` bleibt direkt am geänderten Objekt. Die Wortstellung der beiden Objekte untereinander und relativ zur Zeilenkennung, die Korrekturrichtung und die handannotierte Änderungsrolle bleiben erhalten. Die metrischen Abstände können sich ändern. Die Erfassung mit `für die` und die 144 übrigen Kontrollen je Gruppe behalten ihren Wortlaut.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_context.py) rekonstruiert dieselben Gewichte aus 16 Entwicklungssätzen. Er bewertet die bisherige und die verschobene Zeitangabe je mit vertrautem und neuem Wortschatz. Jede der vier Gruppen enthält vier Registratur- und vier Erfassungspaare mit je zwei Korrekturrichtungen pro Näheposition, insgesamt 64 Testzustände pro Gruppe im selben zurückgehaltenen Archiv. Er prüft identische Annotationen, gleichbleibende Fenster an der Erwähnung, den Verlust genau des erwarteten bekannten Wortmerkmals am Änderungsobjekt und das Ausbleiben neuer bekannter Positionsmerkmale. Die unveränderten Fälle müssen je Vergleichsarm dieselben Entscheidungs- und Abrufzähler liefern. Die Handannotation muss alle acht Paare und 64 Testzustände lösen. Die Abstandsregel muss weiterhin vier Paare lösen und die Regel für `mit der` alle 64 Bindungen offenlassen. Diagnose und Verlauf der Folgeabrufe werden mit ausgegeben.
+
+Das primäre Kriterium verlangt für die lokale Wortmenge bei neuem Wortschatz einen Rückgang von acht auf vier richtige Paare mit 32 offenen Bindungen und 48 vollständig richtigen Zuständen. Die Erfassung muss vollständig bleiben. Das vertraute Vokabular soll acht Paare und 64 vollständige Zustände behalten. Beim geordneten Kontext sollen sich die Werte der beiden Wortschatzgruppen durch die Umstellung jeweils nicht ändern. Für beide Lernarme sollen falsche Klärungen, unbelegte Auswahlen und unnötige Aliasabrufe ausbleiben. Verfehlte Modellkriterien bleiben als Befund stehen.
+
+Geplant sind zwei serielle CPU-Läufe mit je einem Rechenthread und 30 Sekunden Zeitgrenze mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Bei Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehlern, unterschiedlicher Standardausgabe, abweichender Vorgängerprüfsumme oder Zeitabbruch wird die Auswertung angehalten. Die beiden bestehenden Testsuiten folgen den [dokumentierten Befehlen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-context.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_context.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-{begleitkontext,paraphrasen}.json
+rg '^vocabulary /|^criterion /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_paraphrases.py | sha256sum
+```
