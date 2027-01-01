@@ -12,7 +12,7 @@ Die [Relativsatzregel](reports/2027-01-01-rw-10-sortierbahn-relativsatzgrenze.md
 
 ## Nächster konkreter Schritt
 
-Die vier Fassungen mit selbstständigem Einschub und die zwei Bedingungskontrollen aus dem Relativsatzversuch als Entwicklungsfälle verwenden. An frischen Paaren prüfen, ob das Markieren neutraler Einschübe den Beginn des verbleibenden Teilsatzes hinreichend bestimmt. Als Referenz die neutralen Einschübe vorgeben und eine enge Textregel mit der Relativsatzregel vergleichen. Abruf und Richtung festhalten. Erfolg sind zusätzliche belegte Auswahlen mit neutralen Einschüben bei null unbelegten Bindungen und Endauswahlen, insbesondere bei Bedingungen mit neuen Einleitungswörtern.
+Für den [Versuch zu neutralen Einschüben](reports/2027-01-01-rw-10-sortierbahn-neutrale-einschuebe.md) sind Hypothese, Kriterien, Korpus und Auswerter vorbereitet. Vier Fassungen mit selbstständigem Einschub und zwei Bedingungskontrollen aus dem Relativsatzversuch dienen der Entwicklung. Der Transfer vergleicht eine enge Textregel und eine vorgegebene Markierung an acht Minimalpaaren und acht Kontrollen. Abruf und Richtung bleiben fest. Nächster Schritt ist der dokumentierte CPU-Vergleich mit zwei seriellen Hash-Seeds, einschließlich Prüfung des Korpus und der Statusreferenz.
 
 ## Vergleichsgrundlage und offene Fragen
 

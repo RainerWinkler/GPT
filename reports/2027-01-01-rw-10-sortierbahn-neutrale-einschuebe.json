@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Quittungsbuch",
+    "context": ["Westhalle", "Wareneingang"],
+    "events": [["plombenrunde", "asserted"], ["markenrunde", "revoked"]],
+    "prefix": "Zu prüfen bleibt, ob die Zugangskarte vorliegt, und",
+    "subject": "die abschließende Quittung aus der Plombenrunde",
+    "relative": "die im Übergabefach hinterlegt wurde",
+    "known_aside": "laut Übergabebuch",
+    "new_aside": "der Stempel liegt bei",
+    "finite_condition": "solange die Zugangsfreigabe galt",
+    "verbless_condition": "nur bei vollständig lesbaren Stempeln",
+    "source_condition": "laut Aushang nur bei freiem Zugang",
+    "auxiliary": "wurde",
+    "predicate": "nach der abschließenden Quittung aus der Markenrunde ausgestellt",
+    "question": "Liegt die Zugangskarte vor, und wurde die abschließende Quittung aus der Plombenrunde nach der abschließenden Quittung aus der Markenrunde ausgestellt?",
+    "revoked": "Nach der Plombenrunde wurde die Markenrunde beendet."
+  },
+  {
+    "name": "Eichkarten",
+    "context": ["Messhalle", "Prüfdienst"],
+    "events": [["justierlauf", "revoked"], ["messlauf", "asserted"]],
+    "prefix": "Offen ist, ob der Anzeigewert stimmt, und",
+    "subject": "der letzte Eintrag zum Messlauf",
+    "relative": "dessen Anlage digital erfasst war",
+    "known_aside": "der Messtechniker hat das Kürzel vermerkt",
+    "new_aside": "zur Orientierung ist die Seitenzahl markiert",
+    "finite_condition": "so die Messstrecke freigegeben war",
+    "verbless_condition": "außer bei gesperrtem Prüfstand",
+    "source_condition": "laut Betriebsanweisung ausschließlich bei freier Messstrecke",
+    "auxiliary": "war",
+    "predicate": "nach dem letzten Eintrag zum Justierlauf abgezeichnet",
+    "question": "Stimmt der Anzeigewert, und war der letzte Eintrag zum Messlauf nach dem letzten Eintrag zum Justierlauf abgezeichnet?",
+    "revoked": "Der Justierlauf war nach dem Messlauf abgeschlossen."
+  }
+]
