@@ -239,3 +239,34 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen und `timeout -k 2s 30s .venv/bin/python -Bu "$script" | sha256sum` reproduzierten `rw10_sorter_directory_note_audit.py`, `rw10_sorter_directory_note_attribution.py` und `rw10_sorter_directory_note_conflict.py` ihre [dokumentierten Ausgabewerte](#ergebnis-der-widerspruchssperre).
 
 Die Prüfung umfasst vier konstruierte Freitextrahmen und ein vorgegebenes Register. Der Gewinn belegt den Beitrag der Namenszuordnung unter diesen Bedingungen. Der nächste Versuch kann Bestätigung und Aliasverneinung konstant halten und einen eindeutigen Fremdverweis aus der aktiven Revision einem identischen Archivtreffer gegenüberstellen. Als Kontrollen dienen ein aktueller Verweis auf den bestätigten Eintrag und ein fehlender aktiver Nachweis. Die frühere [Revisionsprüfung](rw-10-quellenabruf.md) betraf die Vollständigkeit von Beleg-IDs. Hier entscheidet die Revision über die Identität des verneinten Eintrags.
+
+## Kontrastversuch zur Registerrevision
+
+### Festlegung vor der Ausführung
+
+Ein Treffer auf einen fremden Eintrag soll die Aliasverneinung nur ausklammern, wenn er aus der aktiven Registerrevision stammt. Wird der identische Fremdverweis ausschließlich im Archiv gefunden, erwarten wir ohne Revisionsfilter eine unbelegte Auswahl. Steht ein fremder Verweis in der aktiven Revision neben einem Archivverweis auf den bestätigten Eintrag, erwarten wir ohne Filter eine unnötige Enthaltung.
+
+Der Versuch verwendet bewusst dieselben vier Satzrahmen des [Namenskorpus](2027-01-01-rw-10-sortierbahn-notiznamensbezug.json). Bestätigung, Aliasverneinung, Quelle, Klausel und Zeitrichtung bleiben je Rahmen fest. Die [Testdaten und Rollenannotationen im Auswerter](../rw10_sorter_directory_note_revision.py) ergänzen fünf Registerstände. Die erwarteten Entscheidungen der Sortierbahnprofile sind separat von den Rollenannotationen festgelegt.
+
+| Aktive Revision | Archiv | Sollrolle der Aliasverneinung | Sollentscheidung |
+| --- | --- | --- | --- |
+| Fremder Eintrag | Leer | Fremd | Auswahl |
+| Leer | Derselbe fremde Eintrag | Ungeklärt | Enthaltung |
+| Bestätigter Eintrag | Fremder Eintrag | Verneint den bestätigten Eintrag | Enthaltung |
+| Fremder Eintrag | Bestätigter Eintrag | Fremd | Auswahl |
+| Leer | Leer | Ungeklärt | Enthaltung |
+
+Die vier übrigen Verzeichnisstände prüfen Bestätigung allein, Bestätigung neben zitierter Verneinung, Bestätigung neben widersprechender Bedingung sowie fehlende Notizen bei vorhandener Bestätigung in einer fremden Klausel. Auch Frage und Gegenrichtung bleiben wie im vorigen Versuch. Verglichen werden die eingefrorene Sperre ohne Namensregister, die Namenszuordnung über alle Revisionen derselben Quelle, die Namenszuordnung mit dem Schlüssel aus Quelle und aktiver Revision sowie die strukturierte Verzeichnisreferenz. Die beiden Registerarme erhalten dieselben Einträge, fassen identische Ziele zusammen und verwenden dieselbe Grammatik. Bei mehreren möglichen Zielen enthalten sie sich.
+
+Das Erfolgskriterium verlangt in allen 20 Registerkontrasten die richtige Rolle und Endentscheidung. Die Revisionsregel soll die belegten Entscheidungen der eingefrorenen Sperre erhalten, mindestens eine belegte Endauswahl hinzugewinnen und null unbelegte Bindungen oder Endauswahlen erzeugen. Die Referenz muss alle 576 Festlegungs- und 1.856 Enthaltungspaare in 76 Profilen lösen. Je Profil wiederholen 32 Sortierbahnpaare dieselbe Notizbedingung. Die sichtbaren Eingaben werden über neun Stände abgeglichen. Die Umkehr der Notiz- und Registerreihenfolge darf Entscheidungen, Rollen und Abrufzahlen nicht ändern. Erwartet werden je Arm 32 Treffer und vier erfolglose Verzeichnisabrufe. Ohne Revisionsfilter erwarten wir 16 Treffer und vier erfolglose Aliasabfragen, mit Filter zwölf Treffer und acht erfolglose Aliasabfragen.
+
+Es gibt kein Training. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Wir führen zwei Läufe mit je einem CPU-Thread und unterschiedlichen Python-Hash-Seeds nacheinander aus. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Bei verletzter Fall-, Abruf- oder Referenzprüfung wird abgebrochen. Bei einem Auswertungsfehler werden Ursache und gegebenenfalls Korrektur vor einem Wiederanlauf festgehalten. Testdaten, Grammatik und Erfolgskriterien bleiben fest.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_revision.py
+done
+```

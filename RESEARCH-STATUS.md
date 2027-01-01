@@ -12,7 +12,7 @@ Ein vorgegebenes Namensregister löste alle 24 Zielkontraste und ermöglichte 1.
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob der Registerabruf einen scheinbar eindeutigen Archivtreffer sicher aussondert. Als Nächstes bei unveränderter Bestätigung und Aliasverneinung denselben Fremdverweis einmal in der aktiven Revision und einmal im Archiv anbieten. Einen aktuellen Verweis auf den bestätigten Eintrag und einen fehlenden aktiven Nachweis als Kontrollen aufnehmen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsbedingungen und Grenzen](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-ziel-der-verneinung)
+Offen ist, ob der Registerabruf einen scheinbar eindeutigen Archivtreffer sicher aussondert. Hypothese, fünf Registerstände, Sollrollen, Kriterien und Auswerter sind für den Revisionsvergleich festgelegt. Als Nächstes die zwei dokumentierten CPU-Läufe ausführen und die Entscheidungen mit und ohne Revisionsfilter vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Festlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zur-registerrevision)
 
 ## Fortgeschriebene Forschungsberichte
 
