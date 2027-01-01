@@ -12,7 +12,7 @@ Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der stre
 
 Der [Grenzvergleich](#ergebnis-des-grenzvergleichs) prüft die automatische Abgrenzung der Übernahmehandlung innerhalb eines vorgegebenen Teilsatzes. Die Regel löste alle Kernpaare und enthielt sich bei erweitertem Subjekt oder neuem Verb. Der [Subjektvergleich](#ergebnis-des-subjektvergleichs) gewann alle vier Koordinationspaare mit vorangestellten Adjektiven ohne unbelegte Auswahl. Genitivattribute bleiben offen. Bei neuen finiten Verben erzeugten sowohl die [Endungsregel](#ergebnis-des-verbvergleichs) als auch die [Kontextregel](#ergebnis-des-kontextvergleichs) unbelegte Auswahlen. Der [Vollfassungsversuch](#ergebnis-des-vollfassungsversuchs) löste mit gezieltem Abruf alle 144 Zustände und sparte 32 von 144 Vollfassungsabrufen. Im [Versuch mit schwachen Grenzen](#ergebnis-des-versuchs-mit-schwachen-grenzen) verhinderte Abruf mit Enthaltung bei unzureichender Antwort alle 24 unbelegten Auswahlen und kostete zwölf belegbare Auswahlen aus transitiven Kurznotizen. Offen bleibt, welche lokalen Merkmale Objekt und Dauerangabe so unterscheiden, dass sich diese Verluste verringern lassen.
 
-Der aktuelle [Konfliktvergleich](#ergebnis-des-konfliktvergleichs) zeigt, dass sich widersprüchliche Zeilenangaben sperren und zugleich ausdrückliche Berichtigungen sowie eigenständige Freigaben berücksichtigen lassen. Der nächste Versuch prüft, ob die Bindung bei unbekannt formulierten Berichtigungen in beiden Korrekturrichtungen verlässlich bleibt.
+Der [Konfliktvergleich](#ergebnis-des-konfliktvergleichs) zeigt, dass sich widersprüchliche Zeilenangaben sperren und zugleich ausdrückliche Berichtigungen sowie eigenständige Freigaben berücksichtigen lassen. Bei neuen Formulierungen verliert die Prüfung gültige Klärungen und lässt falsche zu. Im [Versuch mit Kennungssperre](#ergebnis-des-versuchs-mit-kennungssperre) verhinderte eine zusätzliche Sperre zwölf Fehlklärungen und kostete zwölf gültige Klärungen. Offen ist, welche Merkmale den Bezug einer Berichtigung zur gesuchten Freigabe über Satzmuster hinweg erkennen lassen.
 
 ## Versuche
 
@@ -1944,3 +1944,23 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegkennungss
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_correction.py | sha256sum
 ```
+
+### Ergebnis des Versuchs mit Kennungssperre
+
+Vorabfestlegung, Korpus und Auswerter liegen in Commit `1188ba8041843d15f152a3ebced60a23340fe66d`. Alle quantitativen Vorhersagen traten ein. Die Sperre verfehlte das Erfolgskriterium, weil sie bei bloßer Erwähnung der fremden Zeile gültige Klärungen unterdrückte. Vollständigkeit erfordert den richtigen Status, die passende Zitatrolle, Endentscheidung und Aliasabrufspur.
+
+| Prüfung | Vollständige Zustände / 204 | Belegte Auswahl / 81 | Richtige Enthaltung / 123 | Unbelegte Auswahl | Falsche Statusklärung | Fehlender / unnötiger Aliasabruf |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene differenzierende Prüfung | 180 | 72 | 114 | 9 | 12 | 6 / 6 |
+| Zusätzliche Kennungssperre | 180 | 63 | 123 | 0 | 0 | 12 / 0 |
+| Annotiertes Geltungsfeld | 204 | 81 | 123 | 0 | 0 | 0 / 0 |
+
+Die zwölf Fehlklärungen entstanden bei Berichtigungen auf die fremde Zeile nach einem Abruf am richtigen Anker. Die Sperre verhinderte sie sowie die damit verbundenen neun unbelegten Auswahlen und sechs unnötigen Aliasabrufe. Bei einer bloßen Erwähnung derselben fremden Kennung blockierte sie zwölf gültige Klärungen, darunter neun belegte Auswahlen und sechs nötige Aliasabrufe. Bei Berichtigungen auf die gesuchte Zeile ließen beide Textarme zwölf gültige Klärungen aus. Bei bloßer Erwähnung der gesuchten Zeile enthielten sich beide zwölfmal korrekt. Die Sperre meldete in allen vier Profilen eine fehlende Bindung. Gleiche Endentscheidungen in Enthaltungsfällen können also mit verschiedenen Befunden zum Zeilenbezug einhergehen.
+
+Alle 13 Kontrollprofile blieben in beiden Textarmen vollständig. Darunter waren die zitierte Berichtigung, die wiederholte bloße Erwähnung derselben Kennung und die ausdrücklich getrennten Freigaben. Je Arm klärten zwölf von 192 Vollfassungen den Status. Von 168 zweiten Abrufen führten 156 zum annotierten Anker und zwölf zum falschen Anker. Referenz-, Abrufspur- und Reihenfolgeprüfungen bestanden.
+
+Die zwei Läufe mit je einem Thread dauerten 1,74 und 1,77 Sekunden bei 234.568 und 234.368 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `213f3f71f8ca579fa169a353af96aad949285ce0671be87a52ce3e850042f7ad`. Der [Korpus](2027-01-01-rw-10-aussagestatus-belegkennungssperre.json) hat SHA-256 `6ffb4b53cebd29d2ed9a576e9751f62480f4e653d9f1f5eb3b396cf765db377e`. Der Vorgänger reproduzierte `a8384fd5e257a87ac609522106f9f78bbe2196254c72866e564023b896b51dca`. Der Auswerter gibt die ermittelten Felder und die vollständige Spur je Zustand aus. [Auswerter](../rw10_sorter_attribution_link_evidence_row_guard.py) · [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-versuch-mit-kennungssperre)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund umfasst drei konstruierte Archivfamilien mit jeweils einem konkurrierenden Nachsatz. Er belegt den Zielkonflikt für eine Sperre allein anhand einer fremden Kennung. Offene Punkte sind mehrere unzugeordnete Sätze und die Häufigkeit des Zielkonflikts in freien Archivtexten. Als kleiner nächster Schritt lassen sich neue Kontraste bilden, in denen derselbe Berichtigungshinweis einmal die Freigabe und einmal nur einen Registerverweis betrifft. Bei nach Satzrahmen getrennten Beispielen soll eine Wortregel gegen die annotierte Zuordnung des jeweiligen Geltungsobjekts geprüft werden. Der Vergleich kann zeigen, welchen Beitrag die Bestimmung des Geltungsobjekts leistet, bevor ein weiterer Lernarm begründet wird.

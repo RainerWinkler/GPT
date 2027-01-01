@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei Berichtigungen auf die fremde Zeile hielt die eingefrorene Regel fälschlich an der ersten Bindung fest. Ein neuer Hinweis, ein neu formulierter Geltungssatz und die Kombination führten zu je zwölf falschen Klärungen. Insgesamt gab es 27 unbelegte Auswahlen. Die Regel erreichte 108 von 192 vollständigen Zuständen, die annotierte Referenz 192. Alle 36 Fehlklärungen folgten auf Abrufe am richtigen Anker. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-formulierungsvergleichs)
+Eine Sperre bei einer weiteren Zeilenkennung im unzugeordneten Folgesatz verhinderte zwölf falsche Klärungen und neun unbelegte Auswahlen. Bei bloßer Erwähnung derselben fremden Kennung kostete sie zwölf gültige Klärungen und neun belegte Auswahlen. Beide Textarme erreichten 180 von 204 vollständigen Zuständen, die annotierte Referenz 204. Die Sperre verfehlte das Erfolgskriterium. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-versuchs-mit-kennungssperre)
 
 ## Offene Frage und nächster Schritt
 
-Kann eine Sperre bei einer weiteren Zeilenkennung Fehlklärungen verhindern und gültige Klärungen erhalten? Korpus, Vergleich und Erfolgskriterium stehen fest. Neue Berichtigungen und bloße Erwähnungen teilen die Reihenfolge der Kennungen. Als Nächstes die eingefrorene Regel, die Sperre und die Annotation mit zwei seriellen CPU-Läufen vergleichen und Gewinne und Verluste je Paar auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-versuch-mit-kennungssperre)
+Kann ein System erkennen, was berichtigt wird, wenn beide Sätze denselben Berichtigungshinweis und dieselben Kennungen enthalten? Als Nächstes neue Paare konstruieren, bei denen die Berichtigung einmal die Freigabe und einmal nur einen Registerverweis betrifft. Satzrahmen getrennt halten und die Wortregel mit einer Prüfung anhand des annotierten Geltungsobjekts vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
