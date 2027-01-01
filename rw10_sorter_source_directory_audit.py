@@ -105,6 +105,14 @@ def check_same_inputs(groups):
     print("same_inputs=8 groups of 64 inputs across 5 directory states")
 
 
+def score_profiles(arm, groups, statuses):
+    counts = {}
+    for group in groups:
+        profile = [group]
+        counts.update(display(arm, profile, passage_decisions(profile, statuses)))
+    return counts
+
+
 def main():
     payload, development = CORPUS.read_bytes(), DEVELOPMENT.read_bytes()
     for path, data in ((CORPUS, payload), (DEVELOPMENT, development)):
@@ -114,7 +122,7 @@ def main():
         corpus, json.loads(development), profile_builder=base_profiles, first_revision=84,
     )
     check_same_inputs(groups)
-    reference = display("structured", groups, passage_decisions(groups, gold))
+    reference = score_profiles("structured", groups, gold)
     assert len(reference) == 44
     for counts in reference.values():
         assert counts["raw_pairs"] == counts["decided_pairs"] == 32
@@ -163,7 +171,7 @@ def main():
                         and decisions[f"{family}/{kind}/assertion/condition", "open"] == "open"
                         for family in scenarios for kind in KINDS)
         print(f"frames / {arm}: exact={exact}/{len(rows)} directory_contrasts={contrasts}/4")
-        by_profile = display(arm, groups, passage_decisions(groups, decisions))
+        by_profile = score_profiles(arm, groups, decisions)
         for state in STATES:
             counts = sum((counts for name, counts in by_profile.items()
                           if name.endswith(f"/assertion/{state}")), Counter())
