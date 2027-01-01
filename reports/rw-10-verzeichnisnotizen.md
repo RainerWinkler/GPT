@@ -1427,3 +1427,7 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisrelevan
 rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_validity.py | sha256sum
 ```
+
+### Abbruch und Korrektur des Testmaterials
+
+Vorabfestlegung, Korpus und Auswerter wurden in `c4b83cd03ed2ec706b1a2bb4eb4992d59d049d03` gesichert. Der erste Lauf brach bei der Prüfung der Namensbestätigung ab. Die bestehende Referenzfunktion `named_clause` erkennt Namensbestätigungen mit „…“. Zwei Familien verwendeten dort »…«. Nur in diesen beiden Bestätigungen wurden die Anführungszeichen vereinheitlicht. Die Zitatrollen in den geprüften Vollfassungen und Belegen, die Verweisbeschreibungen, Sollwerte und Kriterien blieben gleich. Aus dem abgebrochenen Lauf liegt keine vollständige Auswertung vor.

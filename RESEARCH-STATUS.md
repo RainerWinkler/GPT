@@ -12,7 +12,7 @@ Ein separat geliefertes Geltungsfeld löste bei gleicher Relevanzregel 128/192 Z
 
 ## Offene Frage und nächster Schritt
 
-Der Vergleich zur Themenrelevanz ist vor der Ausführung festgelegt. Auf 224 Zuständen in vier neuen Archivfamilien treten die bisherige Wortregel, zusätzliche Wortpaare, ein Zeilenbezug und die annotierte Themenrelevanz gegeneinander an. Als Nächstes zwei serielle CPU-Läufe und die Reproduktion des Geltungsvergleichs ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-relevanzvergleich)
+Der Vergleich zur Themenrelevanz ist vorab festgelegt. Der erste Lauf brach bei der Eingabeprüfung der Namensbestätigungen ab. Die beiden betroffenen Bestätigungen verwenden jetzt die von der Referenzfunktion erkannten Anführungszeichen. Als Nächstes die zwei seriellen CPU-Läufe und die Reproduktion des Geltungsvergleichs mit dem korrigierten Testmaterial ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Korrektur](reports/rw-10-verzeichnisnotizen.md#abbruch-und-korrektur-des-testmaterials-1)
 
 ## Fortgeschriebene Forschungsberichte
 
