@@ -12,7 +12,7 @@ Der Registerabruf mit aktiver Revision löste 20/20 Kontraste und ermöglichte g
 
 ## Offene Frage und nächster Schritt
 
-Offen ist die Übertragung auf eigenständige lokale Dokumente. Dafür zwei neue Konfliktfälle mit wechselnder Registerlage und unabhängig annotierten Aussageträgern, Aliaszielen und Endentscheidungen vorbereiten. Eingefrorene Textregeln und strukturierte Referenz bei identischem Revisionsabruf vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Reproduktion und Grenzen](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-registerrevision)
+Zwei neue lokale Archivfälle mit wechselnder Registerlage und separat festgelegten Sollrollen und Endentscheidungen sind vorbereitet. Nächster Schritt ist der eingefrorene Vergleich von Textregel und strukturierter Referenz bei identischem Revisionsabruf. Der Versuch wurde noch nicht ausgeführt. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Festlegung, Daten und Reproduktion](reports/rw-10-verzeichnisnotizen.md#transfer-auf-lokale-archivdokumente)
 
 ## Fortgeschriebene Forschungsberichte
 

@@ -289,3 +289,26 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_target.py | sha256sum` die [dokumentierte Prüfsumme der Namenszuordnung](#ergebnis-der-namenszuordnung).
 
 Die vier wiederverwendeten Notizrahmen isolieren die Registerrevision. Quelle, aktive Revision und kanonische Eintragsschlüssel werden als vertrauenswürdige Metadaten vorgegeben. Die 2.432 Sortierbahnpaare liefern keine unabhängige Freitextstichprobe. Als nächster Schritt bieten sich zwei eigenständige lokale Dokumentfälle mit widersprüchlichen Registerverweisen an. Bei festem Revisionsabruf sollen handannotierte Aussageträger und Aliasziele gegenüber den eingefrorenen Textregeln zeigen, ob neue Formulierungen oder die Registerabdeckung die Übertragung begrenzen. Dafür sind zunächst voneinander unabhängige Sollrollen und Sollentscheidungen festzulegen.
+
+## Transfer auf lokale Archivdokumente
+
+### Festlegung vor dem Lauf
+
+Die aktive Revision soll auch in einem neuen Dokumentkontext ausreichen, um eine Verneinung zu einem fremden Eintrag auszuklammern. Wir erwarten, dass die eingefrorene Regel die direkt formulierte Verneinung im Bildarchiv auswertet. Im Stadtarchiv erwarten wir, dass eine umgestellte Verneinung trotz eines verfügbaren Fremdverweises offenbleibt. Bei den Wiedergaben erwarten wir zusätzliche Enthaltungen durch die neuen Zuschreibungsrahmen. Die strukturierte Referenz soll über denselben Registerabruf die vom Text unabhängigen Sollentscheidungen erreichen.
+
+Der [Korpus](2027-01-01-rw-10-dokumenttransfer.json) enthält zwei eigens verfasste lokale Archivfälle außerhalb der Sortierbahn. Die Aufgabe lautet jeweils, die freigegebene Passage zum gesuchten Quellennamen auszuwählen oder sich bei unaufgelöstem Konflikt zu enthalten. Die Bestätigung und die Gegeninformation sind je Fall in eigenen Passagen abgelegt. Die vier Registerzustände lassen beide Texte unverändert. Sie prüfen einen aktiven Fremdverweis, denselben Verweis nur im Archiv, einen aktiven Verweis auf den bestätigten Eintrag neben einem archivierten Fremdverweis und den umgekehrten Revisionskonflikt. In den drei Kontrollen tritt an die Stelle der direkten Verneinung eine Wiedergabe desselben Wortlauts, fehlt die Verneinung oder fehlt die Bestätigung. Der Korpus hält Aussageträger, Art der Aussage und erwähntes Ziel pro Passage fest. Die erwarteten Endauswahlen stehen in einer eigenen Tabelle pro Dokument. Die sieben Zustände pro Dokument ergeben 14 Entscheidungen, darunter acht belegbare Auswahlen und sechs Sollenthaltungen.
+
+Der [Auswerter](../rw10_sorter_directory_note_transfer.py) vergleicht den unveränderten Textarm aus dem Revisionsversuch mit einer strukturierten Referenz aus den handannotierten Aussagen. Beide Arme sehen dieselben vorsegmentierten Passagen und beziehen Aliasdaten ausschließlich aus der aktiven Revision derselben Quelle. Quellen-ID, aktive Revision, Suchziel und Passagenzuordnung sind vertrauenswürdige Eingaben. Bei aufgelöster Quellenbindung wird die ID der bestätigenden Passage ausgegeben. Die Regel verarbeitet höchstens eine Bestätigung und eine Gegenpassage. Geprüft werden Entscheidung, Aussagestatus und erwähntes Ziel, aufgelöste Aliasrolle, Anzahl der Treffer und Leerabrufe sowie Invarianz bei umgekehrter Register- und Passagenreihenfolge. Die Rollenprüfung unterscheidet direkte Aussagen von wiedergegebenem Inhalt. Sie prüft keine Extraktion frei formulierter Namen der Aussageträger.
+
+Der Transfer gilt als gelungen, wenn der Textarm in allen 14 Zuständen Entscheidung, Aussagestatus, erwähntes Ziel und Aliasrolle trifft, dieselben notwendigen Registerabfragen wie die Referenz ausführt und keine unbelegte Auswahl liefert. Die Referenz muss alle 14 Sollentscheidungen sowie die aufgelöste Rolle und Abrufzahl pro Zustand liefern. Für die Aliase erwarten wir dort je Dokument vier Treffer und einen Leerabruf. Bei verletzter Fall-, Reihenfolge- oder Referenzprüfung brechen wir ab. Ein Fehlschlag des Textarms ist ein Ergebnis. Korpus, Regeln und Kriterien bleiben nach dem Lauf fest. Die zwei konstruierten Dokumente sind die Freitextstichprobe. Ein Rückschluss auf beliebige Dokumente oder auf Dokumentensuche ist mit dieser Prüfung nicht möglich.
+
+Wir führen zwei Läufe mit unterschiedlichen Python-Hash-Seeds nacheinander und ohne Training aus. Je Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_transfer.py
+done
+```

@@ -1,0 +1,54 @@
+{
+  "documents": [
+    {
+      "id": "stadtarchiv",
+      "title": "Stadtarchiv · Vermerk zur Übergabe der Hafenakten",
+      "request": "Welche freigegebene Passage belegt den Quellennamen für die Übergabe der Hafenakten?",
+      "source": "archivregistratur",
+      "revision": 12,
+      "requested": "der Hafenchronik bei Hochwasser",
+      "alias": "der Magazinrolle am Kai",
+      "other": "dem Pegelprotokoll des Zollamts",
+      "passages": {
+        "A-12-01": "Die Archivstelle bestätigt „der Hafenchronik bei Hochwasser“ als verbindlichen Titel.",
+        "A-12-02": "Unter „der Magazinrolle am Kai“ weist die Fachstelle keinen verbindlichen Quellennamen aus.",
+        "A-12-03": "Aus dem Entwurf für den Lesesaal ist noch folgender Wortlaut überliefert: Unter „der Magazinrolle am Kai“ weist die Fachstelle keinen verbindlichen Quellennamen aus."
+      },
+      "annotations": {
+        "A-12-01": {"role": "name", "carrier": "Archivstelle", "target": "der Hafenchronik bei Hochwasser"},
+        "A-12-02": {"role": "denied", "carrier": "Fachstelle", "target": "der Magazinrolle am Kai"},
+        "A-12-03": {"role": "reported", "carrier": "Entwurf für den Lesesaal", "target": "der Magazinrolle am Kai"}
+      },
+      "expected_selection": {
+        "active_other": "A-12-01", "archive_only": null, "active_same": null,
+        "active_other_archive_same": "A-12-01", "reported": "A-12-01",
+        "confirmation": "A-12-01", "denial_only": null
+      }
+    },
+    {
+      "id": "bildarchiv",
+      "title": "Bildarchiv · Korrekturblatt zum Leihverkehr",
+      "request": "Welche freigegebene Passage belegt den Quellennamen für den Leihverkehr?",
+      "source": "bildregistratur",
+      "revision": 7,
+      "requested": "dem Lichtbildverzeichnis bei Rückgabe",
+      "alias": "dem Leihbuch der Glasplatten",
+      "other": "der Negativkartei des Museums",
+      "passages": {
+        "B-07-01": "Das Bildarchiv führt „dem Lichtbildverzeichnis bei Rückgabe“ als amtlichen Namen.",
+        "B-07-02": "Die Bildkartei führt keineswegs „dem Leihbuch der Glasplatten“ als gültigen Quellennamen.",
+        "B-07-03": "Die folgende Zeile ist aus einem verworfenen Entwurf übernommen: Die Bildkartei führt keineswegs „dem Leihbuch der Glasplatten“ als gültigen Quellennamen."
+      },
+      "annotations": {
+        "B-07-01": {"role": "name", "carrier": "Bildarchiv", "target": "dem Lichtbildverzeichnis bei Rückgabe"},
+        "B-07-02": {"role": "denied", "carrier": "Bildkartei", "target": "dem Leihbuch der Glasplatten"},
+        "B-07-03": {"role": "reported", "carrier": "Verworfener Entwurf", "target": "dem Leihbuch der Glasplatten"}
+      },
+      "expected_selection": {
+        "active_other": "B-07-01", "archive_only": null, "active_same": null,
+        "active_other_archive_same": "B-07-01", "reported": "B-07-01",
+        "confirmation": "B-07-01", "denial_only": null
+      }
+    }
+  ]
+}
