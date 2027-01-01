@@ -614,3 +614,7 @@ cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" "$outputs/1.txt" reports/2027-01-01-rw-10-aussagestatus-zitatuebernahme.json
 rg '^total|^group / .* / adopted /|^criterion_' "$outputs/0.txt"
 ```
+
+### Abbruch und Wiederholung
+
+Der erste Lauf der Vorabfestlegung `06eac68b8188b59f121f718b0a0242d20975ad93` brach nach 1,61 s an der Tokenprüfung des Zitats ab. Der Tokenisierer liefert die Anführungszeichen als eigene Tokens. Die Prüfung auf ein einzelnes Statuswort tokenisiert daher den Wortlaut innerhalb der Zeichen. Die separate Prüfung der vollständigen Zitatspanne bleibt bestehen. Da der Abbruch vor dem ersten ausgewerteten Zustand auftrat, wird der Vergleich einmal mit korrigierter Eingabeprüfung wiederholt.

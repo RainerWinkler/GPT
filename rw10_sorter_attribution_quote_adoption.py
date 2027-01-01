@@ -43,7 +43,7 @@ def cases(document, corpus):
     opening, closing = document["quotes"]
     for role, status_word in corpus["quoted_words"].items():
         quote = opening + status_word + closing
-        assert words(quote) == (status_word.casefold(),) and status_word.casefold() in CUES[role]
+        assert words(status_word) == (status_word.casefold(),) and status_word.casefold() in CUES[role]
         for profile, template in document["frames"].items():
             assert template.count("{quote}") == 1
             target = template.format(quote=quote)

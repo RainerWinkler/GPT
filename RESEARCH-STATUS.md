@@ -12,7 +12,7 @@ Bei festen Teilsatzgrenzen löste die Statussuche außerhalb einfacher Zitate al
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, wann ein zitiertes Statuswort durch ausdrückliche Übernahme für die Notiz gilt. Der Vergleich mit festen Teilsatzgrenzen, drei Rahmungen und beiden aktiven Aliaszielen ist vorbereitet. Als Nächstes den festgelegten Vergleich in zwei seriellen CPU-Läufen ausführen, beide Ausgaben vergleichen und den Befund zur festen Übernahmeform und zu den Paraphrasen ergänzen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-übernahmevergleich)
+Offen ist, wann ein zitiertes Statuswort durch ausdrückliche Übernahme für die Notiz gilt. Der erste Lauf brach vor der Auswertung ab, weil die Tokenprüfung die Anführungszeichen mitzählte. Nach Korrektur der Eingabeprüfung den festgelegten Vergleich in zwei seriellen CPU-Läufen ausführen und beide Ausgaben vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-übernahmevergleich) · [Abbruch und Wiederholung](reports/rw-10-verzeichnisnotizen.md#abbruch-und-wiederholung)
 
 ## Fortgeschriebene Forschungsberichte
 
