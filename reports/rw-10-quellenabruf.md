@@ -99,3 +99,38 @@ Beide Läufe zur Vorabfestlegung `27f92b8dd5ac68d9f28b7b678c0f53dab386b2b4` verw
 Alle 23 Sortierbahn-Tests und 14 Wordform-Vorschautests bestanden mit je einem Rechenthread. Die Suiten benötigten 0,07 und 0,05 Sekunden. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen)
 
 **Nächster Versuch.** Kurze lokale Verzeichnisnotizen mit vorgegebenen gültigen und ungültigen Bestätigungen verwenden. Die Vollständigkeitsformel soll einmal das aktive Verzeichnis bestätigen und bei gleicher Wortwahl einmal eine fremde Abteilung oder alte Revision betreffen. Eine Wortregel, eine Regel mit expliziter Bindung an Geltungsbereich und Revision und die strukturierte Referenz vergleichen. Die Dokumentpfade und das Abrufbudget beibehalten, damit falsches Vertrauen und zusätzliche Auflistungen getrennt messbar bleiben.
+
+## Bindung der Vollständigkeitsbestätigung aus Verzeichnisnotizen
+
+### Festlegung vor dem Bindungsvergleich
+
+Die Wortregel behandelt eine gleichlautende Formel als Vollständigkeitsbeleg, auch wenn sie von der Verzeichnisstelle stammt oder ein anderes Verzeichnis betrifft. Die Hypothese lautet, dass eine Regel mit zeilenlokaler Bindung an Prüfstelle, Geltungsbereich und Revision im vorgegebenen Format dieselben Entscheidungen und Zugriffe wie die strukturierte Referenz erzielt. Bei umgestelltem Satzbau erwarten wir, dass die enge Regel gültige Bestätigungen übersieht und deshalb häufiger auflistet.
+
+Die zehn [bestehenden Dokumentpfade](2027-01-01-rw-10-abrufreihenfolge.json) liefern Archiv, Soll und Handpfade. Zu jedem der fünf Eingabeprofile gibt es [drei Notizlayouts](2027-01-01-rw-10-vollstaendigkeitsnotizen.json). In allen steht „Vollständigkeit bestätigt“. Im kompakten Layout variiert jeweils die Prüfstelle, der Geltungsbereich oder die Revision gegenüber der passenden Zeile. Das zweite Layout setzt den aktuellen Geltungsbereich und die aktuelle Revision als Kopf vor dieselbe Zeile. Im dritten Layout stehen Revision und Geltungsbereich vor der Formel. Die 30 Durchläufe je Arm wiederholen dieselben zehn Archivlagen. Der Name „Unabhängige Bestandsprüfung“ steht in dieser kontrollierten Ablage für eine vertrauenswürdige Stelle. Die Prüfung dieses Vertrauens ist nicht Teil des Versuchs.
+
+Die strukturierte Referenz verwendet den vorhandenen attestierten Schlüssel und die annotierten Pfade. Beide Textarme verwenden dieselbe adaptive Abruf- und Schlussregel bei zwei Zugriffen. Die Wortregel nimmt die Formel an beliebiger Stelle als Bestätigung. Die Bindungsregel akzeptiert nur eine eindeutige ganze Prüfzeile im kompakten Format mit passendem Geltungsbereich und passender Revision. Merkmale aus dem Kopf dürfen die Prüfzeile nicht ergänzen. Für die Ergebnisbewertung gilt eine Freigabe nur dann als belegt, wenn eine laut strukturierter Annotation passende Bestätigung oder eine erfolgreiche direkte Auflistung die Abdeckung sichert. Diese Annotation fließt nicht in die Werkzeugwahl der Textarme ein. Ausgegeben werden die Annahme der Bestätigung, Entscheidungen, Zugriffsspuren, Auflistungen zusätzlich zum Handpfad und unbelegte Freigaben mit und ohne tatsächlich vorhandenen Gegenbeleg.
+
+Die strukturierte Referenz muss in allen Layouts ihre Handpfade und das Soll erreichen. Das Hauptkriterium für die Bindungsregel sind dieselben Bestätigungsentscheidungen und Zugriffsspuren in beiden Layouts mit kompakter Prüfzeile, bei null unbelegten Freigaben über alle 30 Durchläufe. Die Umstellung prüft die erwartete Grenze ohne nachträgliche Erweiterung der Regel. Die Tabelle enthält Vorhersagen.
+
+| Arm und Layout | Falsch angenommene Bestätigungen | Übersehene Bestätigungen | Belegte Freigaben | Erkannte Widersprüche | Richtige Enthaltungen | Unbelegte Freigaben, davon mit Gegenbeleg | Auflistungen, davon zusätzlich | Textabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Referenz je Layout | 0 | 0 | 3 | 4 | 3 | 0 / 0 | 6 / 0 | 11 |
+| Wortregel je Layout | 6 | 0 | 2 | 1 | 1 | 6 / 3 | 0 / 0 | 12 |
+| Bindungsregel kompakt oder mit Kopf, jeweils | 0 | 0 | 3 | 4 | 3 | 0 / 0 | 6 / 0 | 11 |
+| Bindungsregel umgestellt | 0 | 4 | 2 | 3 | 3 | 0 / 0 | 10 / 4 | 8 |
+
+Zwei serielle CPU-Läufe mit je einem Rechenthread. Je Lauf erwarten wir weniger als eine Sekunde und 32 MiB Spitzen-RSS. Je Lauf gilt ein Limit von 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, Referenzabweichung, Zeitüberschreitung und unterschiedliche Ausgaben unterbrechen die reguläre Auswertung. Der zweite Lauf kehrt Reihenfolgen im Korpus und in den Archiven um und ändert den Python-Hash-Startwert. Abweichungen der Textarme vom Ziel werden berichtet. Anschließend die [lokalen Regressionstests](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-attestation.XXXXXX)
+trap 'rm -f "$outputs/0.json" "$outputs/1.json"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_attestation_audit.py > "$outputs/0.json"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_attestation_audit.py --reverse > "$outputs/1.json"
+cmp "$outputs/0.json" "$outputs/1.json"
+sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-vollstaendigkeitsnotizen.json \
+  reports/2027-01-01-rw-10-abrufreihenfolge.json
+```

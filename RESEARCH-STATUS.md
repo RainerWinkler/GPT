@@ -8,7 +8,7 @@ RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Mod
 
 ## Offene Frage und nächster Schritt
 
-Als Nächstes prüfen, ob kurze Verzeichnisnotizen eine unabhängige Vollständigkeitsbestätigung an das aktive Verzeichnis binden lassen. Dieselbe Formel soll einmal für die aktive Revision und den zuständigen Geltungsbereich gelten und einmal eine andere Revision oder Abteilung betreffen. Wortregel, explizite Bindungsregel und strukturierte Referenz bei gleicher Ablage und zwei Zugriffen vergleichen. Falsches Vertrauen und zusätzliche Auflistungen getrennt zählen. Der frühere 65‑Parameter-Selektor traf bei vorgegebenen vollständigen Antwortmustern die Referenzwahl. [Abruftransfer](reports/rw-10-probenwahl.md#ergebnis-des-abruftransfers)
+Der Bindungsvergleich ist vorbereitet. Drei Notizlayouts variieren Aussteller, Revision, Geltungsbereich und Satzbau bei gleicher Vollständigkeitsformel. Wortregel, explizite Bindungsregel und strukturierte Referenz verwenden dieselben zehn Dokumentpfade und zwei Zugriffe. Als Nächstes die beiden seriellen Läufe vergleichen und Fehlannahmen, zusätzliche Auflistungen und Endentscheidungen auswerten. [Vorabfestlegung und Reproduktion](reports/rw-10-quellenabruf.md#festlegung-vor-dem-bindungsvergleich)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
