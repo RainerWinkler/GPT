@@ -14,7 +14,7 @@
 
 ## Reproduktion
 
-Der [Auswerter](../rw10_sorter_neutral_aside_audit.py) erzeugt die sortierten Fassungen aus dem [Transferkorpus](2027-01-01-rw-10-sortierbahn-neutrale-einschuebe.json). Er prüft die Verschiebung des Hilfsverbs und die identischen Zeitreferenzen auf beiden Seiten jedes Minimalpaars. Die Markierung liefert ausschließlich den Wortlaut neutraler selbstständiger Einschübe. Der Auswerter verwendet die jüngste Relativsatzregel und die bestehende Auswahlprüfung.
+Der [Auswerter](../rw10_sorter_neutral_aside_audit.py) erzeugt die Sortierbahnfassungen aus dem [Transferkorpus](2027-01-01-rw-10-sortierbahn-neutrale-einschuebe.json). Er prüft die Verschiebung des Hilfsverbs und die identischen Zeitreferenzen auf beiden Seiten jedes Minimalpaars. Die Markierung liefert ausschließlich den Wortlaut neutraler selbstständiger Einschübe. Der Auswerter verwendet die jüngste Relativsatzregel und die bestehende Auswahlprüfung.
 
 ```bash
 set -e
@@ -24,3 +24,42 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_neutral_aside_audit.py
 done
 ```
+
+## Hauptlauf auf KEKS
+
+Vorab festgelegter Versuchsstand `64a12ed`. Hauptlauf mit `PYTHONHASHSEED=0` in 2,32 s bei 234.788 KiB Spitzen-RSS. Korpus-SHA-256 `06acbd99f9bdca7661258cb1a0911b5f45aa609e1ed4b13e8cdbd38abe78e719`. Die enge Textregel und die Handmarkierung trafen alle sechs Entwicklungsstatus. Die beiden älteren Regeln trafen je vier.
+
+Im Transfer lieferten 24 Profile insgesamt 48 Rahmen und 1.536 Fassungen pro Arm. Jedes Profil enthielt 32 Fassungenpaare. Jede Fassung verwendete denselben gezielten Klarstellungsabruf. Bei allen Armen stimmten die Paarzahlen vor und nach Titelprüfung überein.
+
+| Arm | Festlegungspaare / 256 | Enthaltungspaare / 512 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen | Entgangene belegbare Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handannotierter Aussagestatus | 256 | 512 | 1.024 | 0 | 0 | 0 |
+| Relativsatzregel | 128 | 512 | 512 | 0 | 0 | 512 |
+| Beliebiges Kommapaar | 256 | 320 | 1.024 | 192 | 768 | 0 |
+| Enge Textregel | 192 | 512 | 768 | 0 | 0 | 256 |
+| Vorgegebene Markierung | 256 | 512 | 1.024 | 0 | 0 | 0 |
+
+Die enge Textregel erfüllte das Erfolgskriterium. Sie löste 6/8 Minimalpaare und gewann 256 belegte Endauswahlen gegenüber der Relativsatzregel. Hinzu kamen die Einschübe `laut Übergabebuch` und `der Messtechniker hat das Kürzel vermerkt`. Die Festlegungen mit `der Stempel liegt bei` und `zur Orientierung ist die Seitenzahl markiert` blieben offen. Die Handmarkierung löste auch diese beiden Paare und gewann so weitere 256 belegte Endauswahlen. Für diese Fälle genügte es folglich, den neutralen Einschub zu erkennen. Danach konnte dieselbe Hilfsverbregel den Aussagestatus bestimmen.
+
+Pauschales Überspringen löste alle acht Minimalpaare und las alle sechs eingeschobenen Bedingungen als Festlegungen. Jeder Bedingungsfehler führte zu 32 unbelegten Bindungen und 128 unbelegten Endauswahlen. Das betraf auch beide Einschränkungen mit `laut`. Die enge Regel wies diese ab, weil mehr als ein Wort auf `laut` folgte. Ob sich neutrale und einschränkende Quellenangaben bei gleicher Länge unterscheiden lassen, bleibt offen.
+
+Die Anzahl der Sortierbahnfassungen misst die Auswirkung der wenigen Sprachentscheidungen auf Bindung und Endauswahl. Der sprachliche Transfer beruht auf zwei handkonstruierten Szenarien und einem Kommapaar pro Einschub. Abruf, Ereignisse und Zeitrichtung waren vorgegeben. Gemessen wurde die Bestimmung des Aussagestatus in dieser Konstruktion.
+
+## Reproduzierbarkeit
+
+Die beiden seriellen Läufe mit `PYTHONHASHSEED=0` und `PYTHONHASHSEED=1` ergaben identische Standardausgaben mit SHA-256 `4e2d28f43ef062141e1515e21d8be1c8074fdcbcf69ea7d9306fee1bb1e9a6d3`. Der zweite Lauf dauerte 2,23 s bei 234.824 KiB Spitzen-RSS. Das Vorgängeraudit reproduzierte unter Seed 0 seinen dokumentierten Ausgabewert `c84062aecb3dda2ed0bc1c5490b1b8260ef632e4bf9f597732f77d7d50832d2b`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden.
+
+```bash
+set -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_relative_subject_audit.py | sha256sum
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Nächster Versuch
+
+Die beiden neu formulierten neutralen Einschübe und die sechs Bedingungen können als Entwicklungsfälle dienen. Frische Gegenpaare sollen mit `laut` beginnen, möglichst gleich lang sein und sich in ihrer Funktion unterscheiden. Eine längere neutrale Quellenangabe soll ebenso vorkommen wie eine ähnlich lange Einschränkung der Zeitangabe. Damit lässt sich eine Regel für sprachliche Merkmale gegen eine reine Längenregel und die vorgegebene Markierung prüfen. Zu messen sind zusätzliche belegte Endauswahlen und jede unbelegte Bindung oder Endauswahl.
