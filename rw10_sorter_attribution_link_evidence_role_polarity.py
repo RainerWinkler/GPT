@@ -174,9 +174,11 @@ def audit_cases(base, templates, families, build_scopes):
 
 def main():
     check_rule()
+    base = experiment_data()
+    templates = load(CORPUS)["frames"]
+    families = load(PREDICATE_CORPUS)["families"]
     development = load(TRANSFER_CORPUS)["development_fronts"]
-    results = audit_cases(experiment_data(), load(CORPUS)["frames"], load(PREDICATE_CORPUS)["families"],
-                          partial(frozen_scopes, development))
+    results = audit_cases(base, templates, families, partial(frozen_scopes, development))
     for arm, counts in results.items():
         assert counts["pairs"] == 32
         if arm in {RULE, "annotated_object"}:

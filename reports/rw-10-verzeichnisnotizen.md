@@ -2590,3 +2590,25 @@ PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu \
 printf '6f3d769a4b5de5fac0f5c55e2afe8b6a9a2726567a8807b1986ef01463944227  %s\n' \
   "$outputs/frozen.txt" | sha256sum -c
 ```
+
+### Erster Lauf und Prüfung der Vorgängerausgabe
+
+Plan, Vorlagen und Auswerter waren vor dem Lauf in `9f41d2f3cfc1086a267b79345efbe0aa06bdbad4` festgehalten. Die beiden Läufe lieferten bytegleich 0 von 32 Paaren für die Einzelmerkmale und 32 von 32 für die gemeinsamen Merkmale sowie für beide Referenzen. Die Auswertung wurde an der Prüfsumme der Vorgängerausgabe angehalten. Der Vergleich mit `cddd988` zeigte genau eine verschobene Zeile mit der Prüfsumme der Prädikattransfer-Vorlagen. Ursache war die beim Auslagern der Scope-Erstellung geänderte Reihenfolge der Korpusladeaufrufe. Der Vorgängerauswerter lädt die Dateien wieder in der ursprünglichen Reihenfolge. Die Änderung betrifft die Ausgabe des Vorgängers. Die Daten, der Lernvergleich und die Kriterien gelten wie vorab festgelegt.
+
+### Ergebnis des Lernvergleichs
+
+Der Vergleich erfüllte beide vorab festgelegten Kriterien. Die neuen Labels ließen alle 19 Gewichte für positionierte Einzelwörter je Familie bei eins. Mit vier zusätzlichen Prädikat-Markierung-Tupeln je Familie löste der Lerner alle Paare. Die bestätigte Änderung und die verneinte Lesehandlung erhielten jeweils Gewicht `17`. Die verneinte Änderung und die bestätigte Lesehandlung erhielten jeweils `1/17`. In beiden Handlungsreihenfolgen ergab das Kandidatenwerte von `289` für das geänderte Objekt und `1/289` für das andere. Die enge Regel und die Handannotation erreichten dieselben Entscheidungen und Abrufzähler wie der Lerner mit Tupeln.
+
+| Arm | Richtige Paare / 32 | Richtige / falsche Zeilen | Vollständige Zustände / 256 | Offene Bindungen | Falsche / fehlende gültige Klärungen | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Einzelmerkmale | 0 | 0 / 0 | 128 | 256 | 0 / 128 | 0 / 0 | 64 / 0 |
+| Neu gelernte Einzelmerkmale | 0 | 0 / 0 | 128 | 256 | 0 / 128 | 0 / 0 | 64 / 0 |
+| Gemeinsame Merkmale, Polaritätsregel und Handannotation, je Arm | 32 | 64 / 0 | 256 | 0 | 0 / 0 | 96 / 0 | 0 / 0 |
+
+Die neu gelernten Einzelmerkmale ließen 96 belegte Endauswahlen aus. Bei 128 Zuständen genügte die Enthaltung für eine vollständige Folgeentscheidung, weil der Beleg aus Sicht der angefragten Zeile ohnehin keine Klärung ergeben sollte. Je Teillauf und Arm waren 144 von 144 Kontrollzuständen vollständig. Zwölf von je 196 Vollfassungsabrufen klärten den Status. 160 von je 172 Belegabrufen führten zum Sollanker, darunter alle 64 Testabrufe. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden.
+
+Die beiden vollständigen CPU-Läufe unter Python 3.12.3 dauerten 2,61 und 2,41 Sekunden bei 234.940 und 234.816 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `17c3f3958a8be13caf5719170a073be6370f5306eb9599b5403b2cdab25bb081`. Die Entwicklungsvorlagen haben SHA-256 `905bfc3577274c3e61f4908ab159cc22809b5056e7c452ff2a465e7a657dc8cc`. Testkorpus und Vorgängerausgabe reproduzierten `893f05608c8cac850ead6c984ee3c0fc33d831392238963dbb475e1a566cad07` und `6f3d769a4b5de5fac0f5c55e2afe8b6a9a2726567a8807b1986ef01463944227`. [Entwicklungsvorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetslernen.json) · [Testvorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaet.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_polarity_learning.py) · [Reproduktionsbefehl](#festlegung-vor-dem-lernvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund belegt Transfer zwischen konstruierten Satzrahmen bei zwei vertrauten Prädikatfamilien in einem Testarchiv. Die 32 Paare kombinieren 16 sprachliche Kontraste mit zwei Zeilenrichtungen. Die Slotstruktur und die Erkennung von `ja` und `nein` sind vorgegeben. Mehrdeutige oder unvollständig markierte Handlungslisten wurden für den Lernarm bislang nicht systematisch geprüft. Als Nächstes sollen gepaarte Varianten mit einer fehlenden oder widersprüchlichen Markierung anhand unabhängig festgelegter Sollreaktionen prüfen, wann der eingefrorene Lerner begründet bindet oder sich enthalten muss. Vollständige Listen bleiben Positivkontrollen. Die enge Regel dient als Vergleich.
