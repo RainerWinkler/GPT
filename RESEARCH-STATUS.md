@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei vier festen Glossarhinweisen mit absoluter Frist stimmte die Zeitregel in allen 3.328 Folgezuständen mit der Handannotation überein. Gegenüber der Teilsatzregel verhinderte sie 192 unbegründete Bindungen und 288 unbelegte Endauswahlen und gewann 64 richtige Bindungen sowie 96 belegte Endauswahlen. Beide Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-stichtagsvergleichs)
+Der gezielte Datumsabruf sparte drei von 17 Dateiabrufen gegenüber dem ständigen Abruf. Beide Arme stimmten in allen 4.352 Folgezuständen mit der Handannotation überein. Gegenüber der Zeitregel ohne Abruf gewann die Regel 320 richtige Bindungen und 480 belegte Endauswahlen bei null unbelegten Auswahlen. Die zwei Läufe waren bytegleich, die Vorgängerausgabe wurde bestätigt und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-datumsabrufvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob sich das Bezugsdatum gezielt aus einer lokalen Quelle beschaffen und dem richtigen Hinweis zuordnen lässt. Die Vorabfestlegung des Datumsabrufvergleichs umfasst 17 handannotierte Profile und einen getrennten lokalen Datumsspeicher. Die vier Arme und der Reproduktionsbefehl sind dokumentiert. Als Nächstes beide seriellen Läufe ausführen, Abrufe und Folgeentscheidungen auswerten und die Ausgabe des Stichtagsvergleichs prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsabrufvergleich)
+Offen bleibt die Zuordnung mehrerer Datumsangaben in einem frei formulierten Treffertext. Als Nächstes bei festem Abrufanker und unveränderter Zeitregel lokale Metadatentexte mit variierter Datumsreihenfolge und variierten Feldbezeichnungen handannotieren. Eine Feldwortregel und die Wahl des ersten Datums gegen eine strukturierte Referenz vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

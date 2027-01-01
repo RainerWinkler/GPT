@@ -3031,3 +3031,22 @@ PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
 printf '7d12fc5fdc00265e6596642532f36c0baf282ab243f2c731e7b279f546311868  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Datumsabrufvergleichs
+
+Der gezielte Abruf erfüllte das vorab festgelegte Kriterium. Er sparte drei von 17 Lesungen (17,6 %) gegenüber dem ständigen Abruf bei identischen Bindungen, Rollenabfragen und Endentscheidungen. Die drei ausgelassenen Abfragen betrafen jeweils eine Frist im Teilsatz der Vergleichsnotiz. Gegenüber der Zeitregel ohne Abruf gewannen beide Abrufarme 320 richtige Bindungen und 480 belegte Endauswahlen. Der Zugewinn stammt aus fünf Zeitprofilen mit verwertbarem Datum. Darunter war der Konkurrenzfall, in dem das Datum den befristeten G1-Stand ausschloss und G2 eindeutig machte.
+
+| Arm | Datumsabrufe | Richtige Bindungen | Richtige Enthaltungen | Fehlende Bindungen | Korrekte Folgezustände | Belegte / unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gezielter Abruf | 14 | 512 | 576 | 0 | 4.352 / 4.352 | 768 / 0 |
+| Ständiger Abruf | 17 | 512 | 576 | 0 | 4.352 / 4.352 | 768 / 0 |
+| Zeitregel ohne Abruf | 0 | 192 | 576 | 320 | 3.712 / 4.352 | 288 / 0 |
+| Handannotation | 0 | 512 | 576 | 0 | 4.352 / 4.352 | 768 / 0 |
+
+Jede Abfrage erreichte den vorgesehenen Anker. Von 14 gezielten Abrufen lieferten neun ein eindeutiges Datum. Der fehlende Treffer, die fremde Notiz und das Publikationsdatum ergaben jeweils keinen passenden Beleg. Zwei gültige verschiedene Tage ergaben einen Konflikt. Das Paar mit einem ungültigen Tag sperrte die Auflösung auch bei zusätzlich vorhandenem gültigem Datum. Doppelte gleiche Daten ließen die Bindung zu. Im gemischten Trefferblock zählte nur das spätere Datum der eigenen Notiz und der G1-Stand blieb offen. Kein Arm erzeugte unbegründete Bindungen, Fehlklärungen oder unnötige Aliasabrufe. Die eingebauten Rollen-, Beleg- und Kontrollprüfungen bestanden.
+
+Daten, Auswerter und Erfolgskriterium wurden vorab in `a7a0eab9b29388e2574eba901c66b602648243c1` gesichert. Unter Python 3.12.3 dauerten die zwei seriellen Läufe 11,04 und 10,58 Sekunden bei 235.052 und 234.932 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `deed61077d50c90f5a4bed8eb947fcb743ab29601dadfa9af4389c5bd66cc815`. Die Prüfsummen von Profilkorpus und Datumsspeicher sind `f96cdbf07d909bf1fbc2f1a8f17ed5bec19fb0c00a1d6a9e6befa1fbd2f3d448` und `d09fe38756315245ce0a3681da8ccc394dd030d58d227c719192b90f3907ab22`. [Profile](2027-01-01-rw-10-glossardatumsabruf.json) · [Datumsspeicher](2027-01-01-rw-10-glossardatumsspeicher.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_retrieval.py) · [Reproduktion](#festlegung-vor-dem-datumsabrufvergleich)
+
+Der Stichtagsvergleich reproduzierte seine dokumentierte Standardausgabe. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund gilt für vier konstruierte Hinweistexte mit bekannten Teilsatzgrenzen, Notizkennungen und Abrufankern. Die Folgezustände wiederholen diese Konstruktionen. Die Aufrufe öffnen pro Profil eine kleine JSON-Datei und lesen sie vollständig. Die einem passenden Feld bereits zugeordneten Datumswerte lassen sich mit der Regel vollständig verarbeiten. Offen ist die Auswahl des Bezugsdatums in einem Treffertext mit mehreren plausiblen Zeitangaben. Als Nächstes bei festem Anker und unveränderter Zeitregel kontrastierte lokale Metadatentexte mit umgestellter Reihenfolge und variierten Bezeichnungen handannotieren. Eine einfache Feldwortregel und die Wahl des ersten Datums gegen eine strukturierte Referenz vergleichen. Ein Lernvergleich ist begründet, falls die Feldwortregel bei neuen Formulierungen belegbare Entscheidungen verliert.
