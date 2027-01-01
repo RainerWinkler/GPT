@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Offen bleibt der Umgang mit echter Gegeninformation im selben Verzeichnis. Ein nächster Versuch soll eine geltende Verneinung mit zitierter Verneinung bei jeweils vorhandener direkter Bestätigung vergleichen.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Sie erhielt sämtliche 1.280 belegten Endauswahlen. Offen ist, ob sich eine geltende Verneinung eines ähnlich benannten anderen Eintrags zuverlässig von einem Widerspruch unterscheiden lässt.
 
 ## Versuche
 
@@ -178,3 +178,22 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_conflict.py
 done
 ```
+
+### Ergebnis der Widerspruchssperre
+
+Die Vorabfestlegung samt Korpus und Auswerter liegt in `7ab77120ceec300d58c68fcc512214dc157fef76`. Die Kontrastprüfung, die Gleichheit der sichtbaren Eingaben über sieben Verzeichnisstände und die unabhängige Statusreferenz bestanden. Jeder Arm machte 24 erfolgreiche und vier erfolglose Abrufe auf Satzrahmenebene. Die Umkehr der Notizreihenfolge änderte weder Entscheidung noch Abruf.
+
+| Arm | Gelöste Kontraste / 4 | Festlegungspaare / 320 | Enthaltungspaare / 1.600 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bisherige Regel mit Aussageträger | 0 | 320 | 1.472 | 1.280 | 128 | 512 |
+| Widerspruchssperre mit Aussageträger | 4 | 320 | 1.600 | 1.280 | 0 | 0 |
+| Widerspruchssperre ohne Aussageträger | 0 | 192 | 1.600 | 768 | 0 | 0 |
+| Strukturierte Verzeichnisreferenz | 4 | 320 | 1.600 | 1.280 | 0 | 0 |
+
+Die bisherige Regel akzeptierte die Bestätigung in allen vier Paaren auch bei geltender Verneinung. Die Sperre mit Aussageträger enthielt sich dort und akzeptierte in jedem Gegenstück die Bestätigung neben der zitierten Verneinung. Ohne Aussageträger behandelte die Sperre auch die vier zitierten Verneinungen als geltend. Das kostete 512 belegbare Endauswahlen. Die Kombination aus Aussageträger und Widerspruchssperre erreichte damit die Referenz und erfüllte das vorab gesetzte Kriterium. Der Unterschied entstand beim Zusammenführen der Notizen nach demselben Abruf.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `8b138d27a4a532290e02fc0ec02c03d243f23d992d2dbff68199d1c90efe8183`. Sie dauerten 2,56 s und 2,58 s bei 237.840 und 237.764 KiB Spitzen-RSS. Die SHA-256 des Korpus lautet `c5d89fc1b1b6083748d911577d17df1d7f011ba22086e5bed03db53853bcbced`.
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit denselben Umgebungsvariablen reproduzierten beide Vorgängeraudits ihre dokumentierte Standardausgabe. Für `rw10_sorter_directory_note_audit.py` lautet die SHA-256 `a6f66e4bd41ecb67e58180d5062e69a37904027861ca8362881c2833fe900159`, für `rw10_sorter_directory_note_attribution.py` `986c1355f6ea18b70d1a994ed88181452025999a472eb4518d3f74319e2e15b5`. Der Prüfbefehl lautet jeweils `timeout -k 2s 30s .venv/bin/python -Bu "$script" | sha256sum`.
+
+Die vier Paare verwenden zwei konstruierte Szenarien und bekannte Satzrahmen mit festen Abrufschlüsseln. Alle geltenden Verneinungen betreffen genau den bestätigten Namen. Die Regel behandelt abweichende Namen zurzeit als unbekannt. Ein nächster Kontrast kann bei identischer Bestätigung, Klausel und Aussageträgerschaft ausschließlich den verneinten Namen wechseln. Zu prüfen ist, ob eine eng begrenzte Zielzuordnung eine Verneinung zu einem ähnlich benannten anderen Eintrag sicher ausklammert. Eine unklare Namensgleichheit sollte dabei eine eigene Enthaltungskontrolle bilden.

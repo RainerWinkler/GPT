@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 ## Letztes Ergebnis
 
-Die Regel mit Aussageträger gewann gegenüber der strengen Zuschreibungsregel 896 belegte Endauswahlen ohne unbelegte Bindung oder Auswahl. Dieselbe Teilsatzregel ohne Zuordnung zum Aussageträger erzeugte bei gleichem Gewinn 512 unbelegte Endauswahlen aus drei Wiedergaben und einem Vorschlag. Der nachgestellte Wiedergabehinweis blieb offen und kostete 128 belegbare Endauswahlen gegenüber der strukturierten Referenz. Zwei Läufe lieferten identische Ergebnisse. Alle 37 Regressionstests bestanden. [Kontrastversuch und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-aussageträger)
+Die Widerspruchssperre mit Aussageträger löste alle vier neuen Kontrastpaare. Sie verhinderte 512 unbelegte Endauswahlen aus geltender Verneinung und erhielt alle 1.280 belegten Endauswahlen. Die Sperre ohne Aussageträger ließ bei zitierter Verneinung 512 belegbare Auswahlen offen. Zwei Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und beide Vorgängeraudits reproduzierten ihre bisherigen Ergebnisse. [Kontrastversuch zu geltender Gegeninformation](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zu-geltender-gegeninformation)
 
 ## Offene Frage und nächster Schritt
 
-Der Kontrast ist vorab festgelegt. Korpus und Auswerter für den Vergleich der Widerspruchssperre mit der bisherigen Regel, einer Sperre ohne Aussageträger und der handannotierten Referenz liegen vor. Die direkte Bestätigung und der Wortlaut der Verneinung bleiben gleich. Als Nächstes die zwei festgelegten CPU-Läufe ausführen und die bisherigen Auswertungen auf Regressionen prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zu-geltender-gegeninformation)
+Offen ist, ob die Regel eine geltende Verneinung eines ähnlich benannten anderen Eintrags sicher ausklammern kann. Dazu die Bestätigung und den Aussageträger beibehalten, nur den verneinten Namen wechseln und einen Fall mit unklarer Namensgleichheit als Enthaltungskontrolle aufnehmen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Ergebnis und Grenzen](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-widerspruchssperre)
 
 ## Fortgeschriebene Forschungsberichte
 
