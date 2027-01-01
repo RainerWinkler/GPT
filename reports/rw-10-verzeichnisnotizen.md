@@ -2093,3 +2093,21 @@ for arm in distance object; do
   PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu "rw10_sorter_attribution_link_evidence_${arm}.py" | sha256sum
 done
 ```
+
+### Ergebnis des Rollenvergleichs
+
+Vorabfestlegung, Korpus und Auswerter liegen in Commit `dc2c3363356cf12cf2887169bf977b5b196ff340`. Das primäre Transferkriterium für den bekannten Hinweis war erfüllt. Der Transfer auf den unbekannten Hinweis scheiterte wie erwartet. Alle quantitativen Vorhersagen trafen ein. Ein vollständiger Zustand umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur.
+
+| Prüfung | Vollständig / 624 | Bekannt, Änderung näher / 96 | Bekannt, Erwähnung näher / 96 | Neu, Änderung näher / 96 | Neu, Erwähnung näher / 96 | Falsche Klärung | Ausgebliebene gültige Klärung |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nächstgelegenes Objekt | 384 | 96 | 0 | 96 | 0 | 120 | 120 |
+| Ausschluss der bekannten Erwähnung | 528 | 96 | 96 | 48 | 48 | 0 | 96 |
+| Annotiertes Berichtigungsobjekt | 624 | 96 | 96 | 96 | 96 | 0 | 0 |
+
+Mit bekanntem Hinweis band die Rollenregel beide Seiten aller 24 Testpaare an die jeweilige Sollzeile. Bei unbekanntem Hinweis ließ sie alle 48 Testantworten ohne Zeilenbindung. Die Enthaltung war bei 96 Zuständen richtig. Bei den übrigen 96 blieben gültige Klärungen aus, darunter 72 belegte Auswahlen und 48 nötige Aliasabrufe. Die Abstandsregel führte insgesamt zu 90 unbelegten Auswahlen sowie je 60 fehlenden und unnötigen Aliasabrufen. Sie fand 144 belegte Auswahlen, die Rollenregel 162 und die Annotation 234. Alle 144 Kontrollzustände blieben in jedem Arm vollständig. Pro Arm führten 576 von 588 Zweitabrufen zum Sollanker. Alle Fehlklärungen der Abstandsregel folgten auf Abrufe am Sollanker. Die Prüfungen der Abrufspuren und der Reihenfolgeinvarianz bestanden.
+
+Bei je einem Thread dauerten die zwei Läufe 1,88 und 2,08 Sekunden bei 234.912 und 234.964 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `30051cfb6e6a81615c963ad622192c5f03c7acaf8b598ff80ab079c2148168e0`. Der [Korpus](2027-01-01-rw-10-aussagestatus-belegobjektrolle.json) hat SHA-256 `84ba5fc3f6b82af3e6f6b92df6b47feeb20df1b6501b8e5886300cd6ab62d1ad`. Der Abstandsvergleich reproduzierte `92dbe100dd961e99f93ee271669df24796880895ff83c9523a898990f6a37285`, der Objektvergleich `140f1a14a2075721b33fa7b6867fbc1dfa746f2407d7c142035c9fbeab7e784f`. [Auswerter](../rw10_sorter_attribution_link_evidence_role.py) · [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-rollenvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
+
+Die Rollenregel zeigt Transfer auf zwei neue Satzrahmen bei bekannter Form der Erwähnung. Alle Treffer in diesen Rahmen lassen sich anhand einer einzelnen Wortfolge erklären. Ob ein kleines Lernmodell die Rolle auch dann erkennt, wenn dieselbe Wortfolge im geänderten Objekt vorkommt, bleibt offen. Der nächste Schritt ist ein Kontrastkorpus, der `mit der` sowohl beim geänderten Objekt als auch bei einer beiläufigen Erwähnung verwendet und ganze Satzrahmen für den Test zurückhält. Die Annotation bleibt Referenz. Ein kleiner Lernpilot ist sinnvoll, sobald dieser Korpus mit Sollzeilen und unveränderter Abrufspur geprüft ist.

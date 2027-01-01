@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die Abstandsregel löste 96 von 96 Testzuständen mit näherem Änderungsobjekt und null von 96 mit näherer beiläufiger Erwähnung. Bei näherer Erwähnung entstanden 48 falsche Statusklärungen und 48 gültige blieben aus. Die Wortregel löste in beiden Lagen je 48 von 96, die Objektannotation alle 192. Die Abrufspuren blieben gleich. Beide Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-abstandsvergleichs)
+Die Rollenregel löste mit dem bekannten Hinweis `mit der` alle 192 Testzustände über zwei neue Satzrahmen und beide Nähepositionen. Bei unbekanntem Hinweis blieb die Bindung in allen 192 Zuständen offen. 96 Enthaltungen waren richtig und 96 gültige Klärungen blieben aus. Die Regel erzeugte keine falsche Klärung. Die Abstandsregel klärte insgesamt 120 Zustände fälschlich, die Objektannotation löste alle 624. Beide Läufe waren bytegleich und beide Vorgänger reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-rollenvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der [Rollenvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-rollenvergleich) ist vorab festgelegt. Zwei neue Satzrahmen kreuzen den Abstand des geänderten Objekts mit bekannter und unbekannter Formulierung der beiläufigen Erwähnung. Nächster Schritt ist der serielle Lauf mit Abstandsregel, Rollenregel und Objektannotation einschließlich Vorgänger- und Reproduktionsprüfung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob ein kleines Lernmodell die Rolle erkennt, wenn `mit der` auch beim geänderten Objekt stehen kann. Als Nächstes einen kleinen Kontrastkorpus erstellen, der beide Verwendungen derselben Wortfolge enthält und ganze Satzrahmen für den Test zurückhält. Sollzeilen und Abrufspuren mit der Objektannotation prüfen, bevor ein Lernpilot gegen die eingefrorenen Regeln startet. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
