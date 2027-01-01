@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Der eingefrorene Ranglerner band in allen 128 Notizen mit unklarer Lesemarkierung korrekt. Bei allen 256 unklaren Änderungen band er unbegründet. Das führte zu 512 Fehlklärungen und 384 unbelegten Auswahlen. Die enge Regel enthielt sich bei allen unklaren Änderungen und ließ auch die 128 belegbaren Bindungen bei unklarer Lesemarkierung offen. Eine belegbare und eine mehrdeutige Variante können exakt dieselben Rangwerte erhalten. Zwei Läufe waren bytegleich, der Vorgängerlauf ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-lückenvergleichs)
+Die Strukturregel löste 448 belegbare Bindungen, 384 nötige Enthaltungen und alle 3.328 Folgezustände. Die Strukturprüfung verhinderte alle 384 unbegründeten Bindungen des eingefrorenen Ranglerners. Der abgesicherte Lerner ließ bei getauschten Lesemarkierungen 64 belegbare Bindungen und 96 belegte Auswahlen aus. Zwei Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-strukturvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der [Strukturvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-strukturvergleich) ist vorab festgelegt. Er vergleicht eine erweiterte Änderungsregel mit dem eingefrorenen Lerner und dessen abgesicherter Fassung. Sechs neue Fassungen prüfen unter anderem Lesemarkierungen am anderen Objekt und Zusätze hinter vollständigen Listen. Als Nächstes folgen die zwei seriellen CPU-Läufe und die Prüfung der Vorgängerausgabe. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Die Regel kennt die Rollen der beiden Prädikatpaare vorab. Als Nächstes die Listenstruktur beibehalten, neue Prädikate einsetzen und die Rollen in einem lokalen Glossar zur Laufzeit bereitstellen. Gegen dieselbe Strukturprüfung ohne Abruf und gegen Handannotation vergleichen. Fälle mit fehlenden oder widersprüchlichen Einträgen vorab annotieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

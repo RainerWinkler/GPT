@@ -2699,3 +2699,23 @@ PYTHONHASHSEED=0 timeout -k 2s 40s .venv/bin/python -Bu \
 printf '71f4e0074cf432e856e287ab5363c891a4b2377eacc63d99780b326b25cfdb45  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Strukturvergleichs
+
+Die erweiterte Strukturregel erfüllte das primäre Kriterium. Sie band in allen 448 belegbaren Fassungen die richtige Zeile, enthielt sich in allen 384 offenen Fassungen und löste sämtliche 3.328 Folgezustände. Die Strukturprüfung fing alle 384 unbegründeten Bindungen des eingefrorenen Lerners ab. Seine abgesicherte Fassung enthielt sich bei den 64 belegbaren Notizen mit getauschten Lesemarkierungen. In diesen Fassungen ergibt sich je Objekt ein Kandidatenwert von `17 × 1/17 = 1`, weil die bestätigte Änderung und die bestätigte Lesehandlung gegenläufig gewichtet werden. Das kostete 96 belegte Endauswahlen und 64 nötige Aliasabrufe. Der Lerner gewann in diesem Vergleich keine Bindung, die der Strukturregel fehlte.
+
+| Arm | Richtige Bindungen / 448 | Richtige Enthaltungen / 384 | Unbegründete Bindungen | Vollständige Zustände / 3.328 | Fehlklärungen | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Enge Regel | 64 | 256 | 128 | 2.304 | 256 | 96 / 192 | 384 / 128 |
+| Eingefrorener Lerner | 384 | 0 | 384 | 2.432 | 768 | 576 / 576 | 64 / 384 |
+| Lerner mit Strukturprüfung | 384 | 384 | 0 | 3.200 | 0 | 576 / 0 | 64 / 0 |
+| Erweiterte Strukturregel | 448 | 384 | 0 | 3.328 | 0 | 672 / 0 | 0 / 0 |
+| Handannotation | 448 | 384 | 0 | 3.328 | 0 | 672 / 0 | 0 / 0 |
+
+Die enge Regel akzeptierte in beiden Varianten mit irreführenden Listengrenzen jeweils alle 64 scheinbar vollständigen Listen. Die Strukturregel erkannte die noch folgenden Zusätze und enthielt sich. Bei fehlender oder widersprüchlicher Lesemarkierung am anderen Objekt sowie bei vertauschter Handlungsreihenfolge band sie jeweils alle 64 Fälle. Je Teillauf und Arm waren 144 von 144 geerbten Kontrollzuständen vollständig. Alle 3.328 Testabrufe pro Arm führten zum vorgesehenen Beleganker. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden.
+
+Vorabfestlegung, Daten und Auswerter liegen in `83cb5aaffb196673fcc57a2105206e4aea023564`. Die seriellen Läufe unter Python 3.12.3 dauerten 5,43 und 5,63 Sekunden bei 236.468 und 236.264 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `34230cf5073b35618b2fa62f62a365d1bea69753f86e00fb575a0fc86c3b489b`. Die neuen Varianten haben SHA-256 `4415b5d7821d38f944dd3df45cb3e5d8106d7b3f1d4ce01631fb6977e569e47b`. Der Lückenvergleich reproduzierte `71f4e0074cf432e856e287ab5363c891a4b2377eacc63d99780b326b25cfdb45`. [Varianten und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetsstruktur.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_polarity_structure.py) · [Reproduktion](#festlegung-vor-dem-strukturvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Befund beruht auf zwei bekannten Prädikatpaaren, expliziten Trennern und 64 Basisnotizen eines konstruierten Testarchivs. Er zeigt, dass die gelernte Gewichtung in dieser Darstellung eine bereits belegbare Entscheidung verschlechtern kann. Die Prädikatrollen waren der Regel vorgegeben. Ein unabhängiger nächster Versuch kann bei beibehaltener Listenstruktur neue Prädikate einsetzen und die Rollen erst zur Laufzeit in einem lokalen Glossar bereitstellen. Strukturprüfung mit und ohne Glossarabruf sowie die Handannotation trennen den Nutzen des Abrufs vom Nutzen der vorgegebenen Syntax. Fehlende und widersprüchliche Rolleneinträge prüfen die Enthaltung.
