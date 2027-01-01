@@ -12,7 +12,7 @@ Der eingefrorene Ranglerner band in allen 128 Notizen mit unklarer Lesemarkierun
 
 ## Offene Frage und nächster Schritt
 
-Prüfen, ob eine Strukturprüfung für vollständig und komplementär markierte Änderungsprädikate die belegbaren Bindungen erhält und Fehlbindungen verhindert. Die erweiterte Regel gegen den abgesicherten Ranglerner vergleichen, mit neu annotierten Fällen für Markierungen am anderen Objekt und irreführende Listengrenzen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Strukturvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-strukturvergleich) ist vorab festgelegt. Er vergleicht eine erweiterte Änderungsregel mit dem eingefrorenen Lerner und dessen abgesicherter Fassung. Sechs neue Fassungen prüfen unter anderem Lesemarkierungen am anderen Objekt und Zusätze hinter vollständigen Listen. Als Nächstes folgen die zwei seriellen CPU-Läufe und die Prüfung der Vorgängerausgabe. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

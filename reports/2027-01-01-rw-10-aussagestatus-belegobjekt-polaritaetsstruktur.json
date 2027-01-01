@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "other_read_missing": {
+      "edits": [{"object": "mentioned", "predicate": "mention", "marker": "ja", "replacement": ""}],
+      "expected": "original"
+    },
+    "other_read_conflict": {
+      "edits": [{"object": "mentioned", "predicate": "mention", "marker": "ja", "replacement": "ja und nein"}],
+      "expected": "original"
+    },
+    "read_polarities_swapped": {
+      "edits": [
+        {"object": "changed", "predicate": "mention", "marker": "nein", "replacement": "ja"},
+        {"object": "mentioned", "predicate": "mention", "marker": "ja", "replacement": "nein"}
+      ],
+      "expected": "original"
+    },
+    "other_order_reversed": {
+      "edits": [{"object": "mentioned", "reverse": true}],
+      "expected": "original"
+    },
+    "unassigned_revision": {
+      "edits": [{"object": "changed", "suffix": " (Berichtigung: nein)"}],
+      "expected": "open"
+    },
+    "additional_change_at_other": {
+      "edits": [{"object": "mentioned", "suffix": " / {change} (ja)"}],
+      "expected": "open"
+    }
+  }
+}

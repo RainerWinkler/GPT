@@ -24,31 +24,40 @@ VARIANT_METRICS = (*METRICS, "evidence_clarified", "evidence_outcome_row_mismatc
                    "full_reads", "evidence_reads", "evidence_target")
 
 
-def edit_note(reply, variant, predicates, changed_object):
-    if "replacement" not in variant:
-        return reply
+def edit_action_list(reply, target, changed_object, transform):
     prefix, correction, rest = reply.partition(CORRECTION)
     front, comma, tail = rest.partition(",")
     assert correction and comma
     mentions = list(OBJECT_MENTION.finditer(front))
     assert len(mentions) == 2 and len({match[0] for match in mentions}) == 2
-    changed = variant["object"] == "changed"
+    assert target in {"changed", "mentioned"}
+    changed = target == "changed"
     mention, = (match for match in mentions if (match[0] == changed_object) == changed)
     actions = ACTIONS.match(front, mention.end())
     assert actions is not None
-    predicate = predicates[variant["predicate"]]
-    original = f"{predicate} ({variant['marker']})"
-    assert actions[0].count(original) == 1
-    marker = variant["replacement"]
-    edited = actions[0].replace(original, f"{predicate} ({marker})" if marker else predicate)
-    new_front = front[:actions.start()] + edited + front[actions.end():]
+    new_front = front[:actions.start()] + transform(actions[0]) + front[actions.end():]
     assert ROW_TOKEN.findall(new_front) == ROW_TOKEN.findall(front)
     return prefix + correction + new_front + comma + tail
 
 
+def edit_note(reply, variant, predicates, changed_object):
+    if "replacement" not in variant:
+        return reply
+    predicate = predicates[variant["predicate"]]
+    original = f"{predicate} ({variant['marker']})"
+    marker = variant["replacement"]
+    replacement = f"{predicate} ({marker})" if marker else predicate
+
+    def replace_marker(actions):
+        assert actions.count(original) == 1
+        return actions.replace(original, replacement)
+
+    return edit_action_list(reply, variant["object"], changed_object, replace_marker)
+
+
 def audit_document(doc, data, controls, wording, row_ids, base, followup, descriptions,
                    quoted_words, totals, by_profile, _paired, _splits, *,
-                   fronts, predicates, variants, scopes, fields):
+                   fronts, predicates, variants, scopes, fields, edit=edit_note):
     source = doc["source"]
     profiles = controls.copy()
     plain = followup["evidence_text"]["follow_up"]
@@ -60,7 +69,7 @@ def audit_document(doc, data, controls, wording, row_ids, base, followup, descri
                 statement, row = status_statement(complete_body, resolve_scope=scopes[RULE])
                 assert statement and row == original_row
                 for variant_name, variant in variants.items():
-                    reply = edit_note(spec["reply"], variant, predicates, data["objects"][spec["scope_object"]])
+                    reply = edit(spec["reply"], variant, predicates, data["objects"][spec["scope_object"]])
                     case = {**spec, "reply": reply}
                     if variant["expected"] == "open":
                         case.update(reply_row=None, expected_status="open")

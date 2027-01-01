@@ -2669,3 +2669,33 @@ Vorabfestlegung, Daten und Auswerter liegen in `fb83e291a7ef97585d4e725c89010c48
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund gilt für zwei vertraute Prädikatfamilien in einer konstruierten Archivnotation und für jeweils eine bearbeitete Markierung. Die vier Auswahlzustände je Text sind gemeinsame Varianten derselben Bindungsaufgabe. Als Nächstes lohnt ein Vergleich mit einer Strukturprüfung, die beide Änderungsprädikate samt vollständigen Klammermarkierungen identifiziert. Sie soll genau eine bestätigte und eine verneinte Änderung verlangen. Die Lesehandlung kann separat ausgewertet werden. Dazu die erweiterte Regel mit einem entsprechend abgesicherten Ranglerner vergleichen und an vorab annotierten Grenzfällen prüfen, etwa einer widersprüchlichen Markierung am jeweils anderen Objekt oder einer formal vollständigen Liste mit irreführenden Grenzen. Damit lässt sich ermitteln, ob das gelernte Ranking neben der Strukturprüfung noch zur Bindung beiträgt.
+
+## Strukturprüfung der Änderungsmarkierungen
+
+### Festlegung vor dem Strukturvergleich
+
+Kann die lokale Listenstruktur allein die geänderte Freigabe zuverlässig bestimmen? Die erweiterte Regel verlangt je Objekt zwei erkennbare Handlungsslots aus einem vertrauten Prädikatpaar. Sie prüft beide Listengrenzen und verlangt für die Änderung genau einmal `ja` und einmal `nein`. Für die Lesehandlung kann die Markierung fehlen, widersprüchlich sein oder denselben Wert wie die Änderung tragen. Die beiden Listen dürfen unterschiedliche Prädikatreihenfolgen haben. Die Regel bindet über die bestätigte Änderung. Ein zweiter Arm nutzt die Strukturprüfung nur als Freigabe für den eingefrorenen Ranglerner. Er erhält weder die bestätigte Objektkennung noch bereinigten Text. Zusätzlich laufen der unveränderte Lerner und die enge Regel aus dem Lückenvergleich sowie die unabhängige Handannotation.
+
+Zu den sieben bisherigen Fassungen kommen [sechs vorab annotierte Varianten](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetsstruktur.json). Die Lesemarkierung am nicht geänderten Objekt fehlt oder ist widersprüchlich. In einer weiteren Fassung tauschen ausschließlich die beiden Lesemarkierungen, sodass an jedem Objekt Lesen und Änderung dieselbe Polarität haben. Außerdem wechselt nur am nicht geänderten Objekt die Reihenfolge der Handlungsslots. In diesen vier Fassungen bleibt die Änderungszuordnung belegbar. Zwei Fassungen verlängern eine scheinbar vollständige Liste. Eine unzugeordnete Korrektur mit `nein` nach der Liste am geänderten Objekt lässt offen, auf welche der zwei Handlungen sich die Berichtigung bezieht. Eine zusätzliche ausdrücklich bestätigte Änderung am anderen Objekt macht dessen Markierungen widersprüchlich. In diesen beiden Fassungen verlangt die Handannotation Enthaltung. Sollzeile, Status, Kennungen und Abrufkette folgen jeweils der Basisnotiz und der vorab festgelegten Sollreaktion. Pro Variante werden dieselben 64 Testnotizen ausgewertet wie im Lückenvergleich. Die 832 Textfassungen umfassen 448 belegbare Bindungen und 384 erwartete Enthaltungen. Pro Fassung gibt es vier Folgeentscheidungen.
+
+Das primäre Kriterium verlangt für die erweiterte Regel alle 448 richtigen Bindungen und 384 richtigen Enthaltungen sowie 3.328 vollständige Zustände ohne Fehlklärung, unbelegte Auswahl oder unnötigen Aliasabruf. Für den abgesicherten Lerner erwarten wir alle 384 Enthaltungen. In den 64 Fassungen mit getauschten Lesemarkierungen erwarten wir Gleichstand, da sich die gelernten Gewichte für Lesen und Änderung je Objekt aufheben. Das Ranking soll keine von der Regel ausgelassene belegbare Bindung gewinnen. Die Vergleiche zählen richtige, falsche und fehlende Bindungen sowie Fehlklärungen, Endauswahlen und Aliasabrufe. Die vier Folgezustände einer Textfassung werden gemeinsam interpretiert.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_polarity_structure.py) verwendet dieselben Entwicklungstexte, Gewichte, Splitregeln und Abläufe wie der [Lückenvergleich](#festlegung-vor-dem-lückenvergleich). Je Kombination aus Prädikatfamilie und ursprünglicher Handlungsreihenfolge gelten alle 144 geerbten Kontrollzustände pro Arm. Vollständige Listen bleiben Positivkontrollen. Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 40 Sekunden pro Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 15 Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, unterschiedliche Ausgaben, eine veränderte Standardausgabe des Lückenvergleichs oder ein Zeitabbruch stoppen die Auswertung. Abweichungen von der Hypothese und verfehlte Kriterien werden dokumentiert. Die beiden bestehenden Testsuites folgen den [Testbefehlen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-polarity-structure.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 40s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_polarity_structure.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetsstruktur.json
+rg '^structure /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 40s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_polarity_gaps.py > "$outputs/previous.txt"
+printf '71f4e0074cf432e856e287ab5363c891a4b2377eacc63d99780b326b25cfdb45  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```
