@@ -1766,3 +1766,32 @@ Zwei serielle Läufe unter Python 3.12.3 dauerten 1,86 s und 1,76 s bei je 234.2
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Vergleich misst die Zuschreibung an einen vorgegebenen Statussatz in drei konstruierten Archivfamilien. Die Satzformen der direkten Geltung waren der Regel vorab bekannt. Die Nebensatzkontrolle lag in einem benachbarten Satz. Offene Formen umfassen Geltung über Satzgrenzen und Nebensätze innerhalb des Statussatzes. Ein nächster Versuch kann eine eng begrenzte Rückbezugsregel auf neue Kontraste mit denselben Zeilenkennungen prüfen. Der entscheidende Unterschied soll sein, ob ein Folgesatz auf die aktuelle Freigabe oder auf einen anderen Vermerk zurückverweist. Dazu eine fremde Freigabe zwischen Status und Rückbezug einfügen und prüfen, wann sich das Geltungsfeld begründet zuordnen lässt.
+
+## Rückbezug in der Belegantwort
+
+### Festlegung vor dem Rückbezugsvergleich
+
+Ein unmittelbar folgender, ausdrücklicher Rückbezug soll gültige Zeilenbindungen zurückgewinnen. Wir erwarten, dass die Beschränkung auf den Nachbarsatz eine fremde Freigabe zwischen Status und Rückbezug abfängt. Eine neutrale Unterbrechung soll die Grenze derselben Beschränkung zeigen. Zwei unmittelbar aufeinanderfolgende, ausschließliche Geltungsangaben ohne Korrekturhinweis sollen offen bleiben. Wir erwarten, dass die lokale Regel die zweite Angabe übergeht und bei passender erster Zeile fälschlich klärt.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegrueckbezug.json) behält die drei Archivfamilien, Zeilenkennungen und Verweisbeschreibungen des Vorgängers bei und variiert die Belegantworten. Eine Antwort mit einem Prüfvermerk und einer Freigabe ändert im Schluss nur den Bezugsausdruck. Eine fremde Freigabe in gleicher Formulierung steht entweder vor oder nach dem zu prüfenden Status. Ein neutraler Satz trennt einen sachlich gültigen Rückbezug vom Statussatz. Zwei widersprüchliche exklusive Angaben tauschen die Reihenfolge. Eine weitere Umschreibung verwendet einen anderen Satzbau. Direkte Bindung, zitierter Rückbezug, vertauschtes Zitatfeld, fremde Zeile nach einem Fehlabruf, Punktfassung, klärende Vollfassung und lokal ausstehender Status prüfen bestehende Grenzen. Das Geltungsfeld und der erwartete Status stehen im Korpus. Die erwartete Endentscheidung folgt aus der bestehenden [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json).
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_reference.py) vergleicht direkte Bindung, dieselbe Bindung mit einem Rückbezug und das annotierte Feld. Der neue Arm prüft bei fehlender direkter Kennung nur den unmittelbar folgenden, vollständigen Satz außerhalb von Zitaten. Er akzeptiert die Formen „Diese Freigabe gilt ausschließlich für Zeile X“ und „Ausschließlich Zeile X fällt unter diese Freigabe“. Die Statussatzprüfung, Maskierung, Verweisauswahl, Schlüssel-, Revisions-, Zitat- und Zeilengleichheitsprüfung bleiben gleich. Die archivierte Antwort enthält weiterhin den gegenteiligen Status. Der Rückbezugsarm prüft keine späteren Geltungssätze auf Konflikte.
+
+16 Profile, drei Familien, zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele ergeben 192 Zustände je Arm. Vollständigkeit umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur. Das primäre Kriterium verlangt gegenüber direkter Bindung mindestens 36 zusätzliche vollständige Zustände, alle 36 Klärungen bei unmittelbarem Rückbezug in beiden Wortstellungen und nach einer vorangestellten fremden Freigabe, Erhalt aller vollständigen Zustände der direkten Bindung und null falsche Statusklärungen, unbelegte Endauswahlen oder unnötige Aliasabrufe. Wir erwarten ein negatives Ergebnis. In der Reihenfolge direkte Bindung, Rückbezugsregel und Annotation erwarten wir 132, 156 und 192 vollständige Zustände sowie 18, 45 und 63 belegte Auswahlen. Die Rückbezugsregel soll beim Konflikt mit passender erster Zeile zwölf falsche Statusklärungen, neun unbelegte Auswahlen und sechs unnötige Aliasabrufe erzeugen. Bei umgekehrter Reihenfolge soll die Gleichheitsprüfung die fremde Zeile zurückweisen. Den neutral unterbrochenen und den umschriebenen Rückbezug soll die Regel in je zwölf Fällen verfehlen. In allen Armen erwarten wir 180 Vollfassungsabrufe mit zwölf Klärungen und 156 zweite Abrufe mit 144 Ziel- und zwölf Fehlabrufen.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet sind je weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, eine falsche annotierte Referenz, abweichende Abrufspuren oder Wiederholungsausgaben und eine geänderte Prüfsumme des Vorgängers brechen die Auswertung ab. Eine falsche Vorhersage oder ein verfehltes Erfolgskriterium wird als Ergebnis berichtet. Training und externe Ressourcen sind nicht erforderlich.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-reference.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_reference.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegrueckbezug.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_text.py | sha256sum
+```

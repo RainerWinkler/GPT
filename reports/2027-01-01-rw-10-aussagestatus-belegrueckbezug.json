@@ -1,0 +1,96 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-belegtextbindung.json",
+  "wording": {
+    "faltblattarchiv": {
+      "inspection": "Zum Siegel liegt ein Prüfvermerk vor.",
+      "competitor": "Im anderen Bestand gilt für die Umschlagprüfung eine eigene Freigabe.",
+      "interrupt": "Das Papier hat einen blauen Rand.",
+      "paraphrase": "Nur Zeile {current} ist von dieser Freigabe erfasst."
+    },
+    "siebdepot": {
+      "inspection": "Zum Rahmen liegt ein Prüfvermerk vor.",
+      "competitor": "Im anderen Depot gilt für die Bestandsaufnahme eine eigene Freigabe.",
+      "interrupt": "Die Karte trägt am Rand einen Stempel.",
+      "paraphrase": "Die soeben genannte Freigabe erstreckt sich allein auf Zeile {current}."
+    },
+    "furniersammlung": {
+      "inspection": "Zur Blattkante liegt ein Prüfvermerk vor.",
+      "competitor": "In der anderen Sammlung gilt für die Ausleihe eine eigene Freigabe.",
+      "interrupt": "Das Blatt steckt in einer grauen Hülle.",
+      "paraphrase": "Zeile {current} ist die einzige Zeile im Geltungsbereich der eben genannten Freigabe."
+    }
+  },
+  "forms": {
+    "direct": "Die Freigabe zu Zeile {current} gilt für die Folgehandlung.",
+    "current_scope": "Diese Freigabe gilt ausschließlich für Zeile {current}.",
+    "foreign_scope": "Diese Freigabe gilt ausschließlich für Zeile {foreign}.",
+    "fronted": "Ausschließlich Zeile {current} fällt unter diese Freigabe.",
+    "inspection_scope": "Dieser Prüfvermerk gilt ausschließlich für Zeile {current}."
+  },
+  "profiles": {
+    "direct": {
+      "description": "relative", "reply": "{direct}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "adjacent": {
+      "description": "relative", "reply": "{inspection} {plain} {current_scope}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "adjacent_fronted": {
+      "description": "relative", "reply": "{plain} {fronted}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "other_record": {
+      "description": "relative", "reply": "{inspection} {plain} {inspection_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "intervening_approval": {
+      "description": "relative", "reply": "{plain} {competitor} {current_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "preceding_approval": {
+      "description": "relative", "reply": "{competitor} {plain} {current_scope}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "neutral_interruption": {
+      "description": "relative", "reply": "{plain} {interrupt} {current_scope}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "paraphrase": {
+      "description": "relative", "reply": "{plain} {paraphrase}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "conflict_current_first": {
+      "description": "relative", "reply": "{plain} {current_scope} {foreign_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "conflict_foreign_first": {
+      "description": "relative", "reply": "{plain} {foreign_scope} {current_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "quoted_scope": {
+      "description": "relative", "reply": "{plain} Auf der Musterkarte steht „{current_scope}“.",
+      "reply_row": null, "expected_status": "open"
+    },
+    "swapped_quote": {
+      "description": "relative", "reply": "{plain} {current_scope}", "swap_quote": true,
+      "reply_row": "current", "expected_status": "open"
+    },
+    "independent_foreign": {
+      "description": "independent", "reply": "{plain} {foreign_scope}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "periods": {
+      "description": "periods", "reply": "{plain} {foreign_scope}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "full_adopted": {
+      "description": "full_adopted", "reply": "{plain}",
+      "reply_row": null, "expected_status": "adopted"
+    },
+    "local_pending": {
+      "description": "local_pending", "reply": "{plain}",
+      "reply_row": null, "expected_status": "pending"
+    }
+  }
+}

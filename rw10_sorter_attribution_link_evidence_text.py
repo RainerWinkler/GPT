@@ -24,13 +24,17 @@ STATUS_SENTENCE = re.compile(
 )
 
 
-def status_statement(body):
-    sentences = QUOTE_SPAN.sub("⟦Zitat⟧", body).split(".")[:-1]
-    matches = [match for sentence in sentences if (match := STATUS_SENTENCE.fullmatch(sentence.strip()))]
+def status_statement(body, *, following_row=None):
+    sentences = [sentence.strip() for sentence in QUOTE_SPAN.sub("⟦Zitat⟧", body).split(".")[:-1]]
+    matches = [(index, match) for index, sentence in enumerate(sentences)
+               if (match := STATUS_SENTENCE.fullmatch(sentence))]
     if len(matches) != 1:
         return "", None
-    match, = matches
-    return f"Die Freigabe gilt für die {match['action']}.", match["front"] or match["inside"]
+    (index, match), = matches
+    row = match["front"] or match["inside"]
+    if row is None and following_row is not None and index + 1 < len(sentences):
+        row = following_row(sentences[index + 1])
+    return f"Die Freigabe gilt für die {match['action']}.", row
 
 
 def unique_id(body):
@@ -38,10 +42,10 @@ def unique_id(body):
     return next(iter(rows)) if len(rows) == 1 else None
 
 
-def text_check(key, quote, replies, *, arm, expected_row):
+def text_check(key, quote, replies, *, arm, expected_row, following_row=None):
     fields = []
     for reply_key, cited, body, annotated in replies:
-        statement, bound = status_statement(body)
+        statement, bound = status_statement(body, following_row=following_row)
         if arm == "unique_id":
             row = unique_id(body)
         elif arm == "bound_id":
@@ -69,7 +73,8 @@ def render(spec, wording, row_ids, plain):
     )
 
 
-def replies(key, quote, swapped_quote, payload, evidence_text, spec, row_ids, *, wording):
+def replies(key, quote, swapped_quote, payload, evidence_text, spec, row_ids, *,
+            wording, render_reply=render):
     result = []
     for reply_key, cited, body in make_evidence(key, quote, payload, evidence_text):
         if reply_key != key:
@@ -77,7 +82,7 @@ def replies(key, quote, swapped_quote, payload, evidence_text, spec, row_ids, *,
             body = f"Die Freigabe zu Zeile {row} gilt für die Zitatübernahme."
         elif payload == "adopted":
             row = row_ids.get(spec["reply_row"])
-            body = render(spec, wording, row_ids, body)
+            body = render_reply(spec, wording, row_ids, body)
             if spec.get("swap_quote"):
                 cited = swapped_quote
         else:
