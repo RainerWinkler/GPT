@@ -8,7 +8,7 @@ Die strukturierte Referenz löste alle acht vollständigen Kalibrierungswelten m
 
 ## Offene Frage und Weiterarbeit
 
-Die Kalibrierungsfamilie bleibt für einen getrennten Transfer reserviert. Der RW‑7-Checkpoint ist lokal vorhanden und sein Gewichtecontainer auf der CPU lesbar. Ein eingefrorener Modellvergleich braucht noch einen geprüften Modellaufbau, passende Eingabelängen und ein Ausgabeformat.
+In strukturierten Dokumentfällen trifft ein gelernter Selektor die Werkzeugwahl der Referenz. Offen bleibt, wie zuverlässig die nötigen Beschreibungen der erwartbaren Antworten aus lückenhaften lokalen Quellen gewonnen werden können. Die Kalibrierungsfamilie bleibt für einen getrennten Transfer reserviert. Der RW‑7-Checkpoint ist lokal vorhanden und sein Gewichtecontainer auf der CPU lesbar. Ein eingefrorener Modellvergleich braucht noch einen geprüften Modellaufbau, passende Eingabelängen und ein Ausgabeformat.
 
 ## Versuche
 
@@ -62,3 +62,25 @@ PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
 cmp "$outputs/0.json" "$outputs/1.json"
 sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-abruftransfer.json
 ```
+
+### Ergebnis des Abruftransfers
+
+Alle drei Fits erreichten das vorab festgelegte Kriterium. Sie trafen in allen acht Tabellen dieselbe Werkzeugwahl wie die strukturierte Referenz. Die Referenz bestand alle Prüfungen gegen die Handtabelle. Die einfache Regel entsprach der Vorhersage.
+
+| Arm | Belegte Entscheidungen / 36 | Richtige Enthaltungen | Ausgelassene belegbare Entscheidungen | Unbelegte Entscheidungen | Abrufe | Abrufe ohne Klärung | Unnötige Abrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unterschiedliche Antworten zählen | 12 | 14 | 10 | 0 | 32 | 24 | 8 |
+| Lernarm je Startwert | 22 | 14 | 0 | 0 | 24 | 6 | 0 |
+| Strukturierte Referenz | 22 | 14 | 0 | 0 | 24 | 6 | 0 |
+
+Der Wechsel der Zielzuordnung im Museum änderte die Werkzeugwahl aller Fits und der Referenz. Die einfache Regel blieb beim Transportvermerk und verlor in der ersten Variante zwei Lösungen. Im Herbarium brachte der Wechsel zum Übergabeprotokoll sechs zusätzliche Lösungen, im Theater zwei. Im Theater führten zwei beantwortete Abrufe auch mit der richtigen Werkzeugwahl zur Enthaltung. In der Bibliothek enthielten sich alle Arme nach den vier erst beim Abruf erkannten Leerbefunden. Beim vorher bekannten Quellenausfall und beim unauflösbaren Konflikt ersparten Lernarm und Referenz je vier Abrufe ohne Aussicht auf Klärung. Vier belegte Entscheidungen in der Sternwarte waren bereits ohne Werkzeug möglich. Auf die 18 durch Abruf geklärten Entscheidungen kamen bei Lernarm und Referenz je 1,33 Abrufe pro Entscheidung. Bei der einfachen Regel waren es vier Abrufe pro durch Abruf geklärter Entscheidung.
+
+Die 96 Trainingszeilen haben nach der Darstellung als sortierte Häufigkeiten nur vier verschiedene Merkmalsmuster. Der mittlere quadratische Trainingsfehler lag je Startwert bei gerundet 0, 0,000046 und 0,001822. Die Fits übertrugen die Wahl auf mehr als zwei mögliche Antworten und auf sechs statt vier Welten. Die geschätzten Werte waren dabei ungenau. Im Herbarium erhielt die optimale Quelle je nach Fit einen Wert zwischen 6,48 und 6,89 bei nur sechs klärbaren Welten. Die Korrektheit der Auswahl belegt daher keine kalibrierte Schätzung.
+
+Die Vorabfestlegung samt Daten und Auswertung liegt in `7502e50fd12d44a79b29171909333134ba30175c`. Mit Python 3.12.3 und PyTorch 2.16.0+cpu dauerten die zwei seriellen Läufe 2,99 und 2,92 Sekunden bei 321.868 und 321.584 KiB Spitzen-RSS. Je Fit wurden 0,044 bis 0,058 Sekunden gemessen, je Auswertung unter einer Millisekunde. Das sind Zeiten für Tabellen im Arbeitsspeicher. Die fachlichen Standardausgaben waren bytegleich, SHA-256 `b1b62aa729e0abf148b8245425ffe03c0c65ee69c53969c1ca490f6952e075c1`. Der Korpus hat die SHA-256 `daa55ef288018118e89e6d2f15b83d7dcd2cfe05a73782d5960c1fd38dabc6`. [Korpus](2027-01-01-rw-10-abruftransfer.json) · [Auswerter](../rw10_retrieval_policy_transfer.py) · [Reproduktion](#festlegung-vor-dem-abruftransfer)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen)
+
+Die Dokumentfragen benennen synthetische Szenarien. Vor der Auswahl erhält jeder Arm die vollständigen erwartbaren Antwortmuster und die Zielwerte der plausiblen Welten. Der Befund gilt für die Werkzeugwahl in strukturierten Fällen. Freitext, Beleggewinnung und das Erkennen fehlender Welten bleiben offen. Die gemeinsame Entscheidungsregel erklärt die null unbelegten Ausgaben bei vollständigen Eingaben. Die Formel für die strukturierte Referenz liefert unter diesen Voraussetzungen dieselben Entscheidungen ohne Training.
+
+Als Nächstes sollen in lokalen Dokumentfällen zwei sinnvolle Erstzugriffe konkurrieren. Die unabhängige Auflistung kann einen aktiven Gegenbeleg sichtbar machen und einen zweiten Abruf erfordern. Der direkte Textabruf kann eine unabhängig erkennbare Lücke schneller schließen, wenn das Verzeichnis nachweislich vollständig ist. Zuerst eine Handtabelle für Fälle festlegen, in denen beide Wege bei höchstens zwei Zugriffen um dasselbe Budget konkurrieren. Dann eine feste Reihenfolge und eine adaptive Abrufregel mit einer strukturierten Referenz vergleichen. Der frühere Indexvergleich liefert dafür das Muster der gemeinsamen Verzeichnislücke. Hier entscheidet zusätzlich die Wahl des ersten Zugriffs, ob das verbleibende Budget die Klärung erlaubt. [Früherer Indexvergleich](rw-10-quellenabruf.md)

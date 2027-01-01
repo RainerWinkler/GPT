@@ -4,11 +4,11 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Die strukturierte Sortierbahnrechnung gewann mit adaptiver Folgeprobe vier belegte Lösungen in acht Welten. Gezielter Nachabruf mit vollständigem Verzeichnis gewann 64 belegte Auswahlen bei 64 zusätzlichen Abrufen. Beim Zweidatumsvergleich führte ein unvollständiger Kandidatensatz in vier Konfliktprofilen zu 384 unbelegten Endauswahlen. [Vergleich und Quellen](reports/rw-10-probenwahl.md#ausgangspunkt)
+RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Ein 65‑Parameter-Selektor lernte an binären Sortierbahnproben und traf für strukturierte Dokumentaufgaben bei allen drei Startwerten dieselbe Werkzeugwahl wie die Referenz. Beide lieferten 22 belegte Entscheidungen und 14 richtige Enthaltungen in 36 Prüfpfaden, bei jeweils 24 Abrufen. Die einfache Regel kam auf zwölf belegte Entscheidungen bei 32 Abrufen. Beide CPU-Läufe waren bytegleich und 37 Tests bestanden. Die vollständigen Antwortmuster und die gemeinsame Entscheidungsregel waren vorgegeben. [Ergebnis, Daten und Reproduktion](reports/rw-10-probenwahl.md#ergebnis-des-abruftransfers)
 
-## Laufender Versuch und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Die Hypothese, Daten und Kriterien für einen kleinen Transfer der Abrufwahl stehen fest. Der Selektor lernt an binären Sortierbahnproben und soll in sieben strukturierten Dokumentfamilien samt Gegenprobe die zielrelevante Quelle wählen. Vergleiche ihn mit der einfachen Abrufregel und der strukturierten Referenz an denselben 36 Prüfpfaden. Führe die zwei seriellen CPU-Läufe gemäß dem Bericht aus. Ergänze Entscheidungen, Enthaltungen, Abrufzahlen und Grenzen. [Vorabfestlegung und Reproduktion](reports/rw-10-probenwahl.md#festlegung-vor-dem-abruftransfer)
+Offen bleibt, wie eine Strategie mit unvollständigen Quellenangaben umgeht. Als Nächstes eine Handtabelle für lokale Dokumentfälle festlegen, in denen ein direkter Textabruf und eine unabhängige Verzeichnisprüfung um den ersten von höchstens zwei Zugriffen konkurrieren. Bei lückenhaftem Verzeichnis soll ein aktiver Gegenbeleg nur über die Auflistung mit anschließendem Textabruf erreichbar sein. Bei prüfbar vollständigem Verzeichnis soll ein anderer Fall den direkten Abruf begünstigen. Feste Reihenfolge, adaptive Regel und strukturierte Referenz vergleichen. Fehlfreigaben, richtige Enthaltungen und Abrufkosten getrennt messen. [Zweidatumsvergleich](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zweidatumsvergleichs) · [Bisherige Vollständigkeitsprüfung](reports/rw-10-quellenabruf.md)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
