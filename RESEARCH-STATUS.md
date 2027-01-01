@@ -12,7 +12,7 @@ Ein separat geliefertes Geltungsfeld löste bei gleicher Relevanzregel 128/192 Z
 
 ## Offene Frage und nächster Schritt
 
-Wie viel gewinnt eine feste Relevanzregel für Umschreibungen bei gegebenem Geltungsfeld? Auf neuen Archivfamilien mit einem zweiten Abruf gegen die bisherige Wortregel und annotierte Themenzuordnung prüfen. Geltende Ablenkungen mit Schlüsselwörtern für einen anderen Vorgang und identische Verweise als Kontrollen beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Vergleich zur Themenrelevanz ist vor der Ausführung festgelegt. Auf 224 Zuständen in vier neuen Archivfamilien treten die bisherige Wortregel, zusätzliche Wortpaare, ein Zeilenbezug und die annotierte Themenrelevanz gegeneinander an. Als Nächstes zwei serielle CPU-Läufe und die Reproduktion des Geltungsvergleichs ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-relevanzvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

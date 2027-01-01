@@ -1,0 +1,173 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-verweisgeltung.json",
+  "relevant_topics": ["literal", "covered", "novel"],
+  "profiles": {
+    "literal": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "literal", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "covered": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "other", "active", "unresolved"], ["b", "covered", "active", "pending"]]
+    },
+    "novel": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "novel", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "literal_with_decoy": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "literal", "active", "adopted"], ["b", "decoy", "active", "pending"]]
+    },
+    "covered_with_decoy": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "decoy", "active", "adopted"], ["b", "covered", "active", "pending"]]
+    },
+    "decoy_only": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "decoy", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "separate_scope": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "separate_scope", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "unknown_standing": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "literal", "unknown", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "withdrawn_literal": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "literal", "withdrawn", "adopted"], ["b", "covered", "active", "pending"]]
+    },
+    "tied_conflict": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "literal", "active", "adopted"], ["b", "literal", "active", "pending"]]
+    },
+    "indistinguishable_a": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "literal", "active", "adopted"], ["b", "literal", "active", "unresolved"]]
+    },
+    "indistinguishable_b": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "literal", "active", "unresolved"], ["b", "literal", "active", "adopted"]]
+    },
+    "full_adopted": {
+      "form": "short", "full": "current_adopted", "target": null, "expected": "adopted",
+      "links": [["a", "literal", "active", "pending"], ["b", "other", "active", "unresolved"]]
+    },
+    "local_pending": {
+      "form": "pending", "full": "current_pending", "target": null, "expected": "pending",
+      "links": [["a", "literal", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    }
+  },
+  "standing_text": {
+    "active": "Für die Akte maßgeblich.",
+    "withdrawn": "Diese Fassung wurde zurückgezogen.",
+    "unknown": "Die Wirksamkeit bleibt offen."
+  },
+  "documents": [
+    {
+      "source": "keramikdepot",
+      "revision": 821,
+      "note": "bogen-11",
+      "other_note": "bogen-12",
+      "requested": "Inventar der Tonschalen",
+      "alias": "Liste der Brennproben",
+      "other": "Register der Glasurtafeln",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Tonschalen“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Depot{gate} {quote} als eigene Einordnung",
+      "subject": "der Stempel",
+      "verb": "prägt",
+      "object": "den Tonrand",
+      "duration": "einen Vormittag am Stück",
+      "approval": "erst nach Sichtung der Brennkarte",
+      "anchors": {"a": "z41", "b": "z26"},
+      "topics": {
+        "literal": "Zuordnung der Freigabe für diese Zeile im Brennbogen.",
+        "covered": "Für diese Zeile ist festgehalten, welcher Schritt genehmigt wurde.",
+        "novel": "Festlegung für diese Zeile, worauf sich das grüne Licht erstreckt.",
+        "decoy": "Zuordnung der Freigabe für den Nachbareintrag im Brennbogen.",
+        "separate_scope": "Zuordnung der Freigabe für den Nachbareintrag im Brennbogen. Lesehinweis für diese Zeile.",
+        "other": "Angaben zur Lagertemperatur der Schalen."
+      }
+    },
+    {
+      "source": "filmarchiv",
+      "revision": 827,
+      "note": "rolle-3",
+      "other_note": "rolle-9",
+      "requested": "Register der Filmrollen",
+      "alias": "Kartei der Vorführkopien",
+      "other": "Verzeichnis der Teststreifen",
+      "confirmation": "Die Sammlung bestätigt »Register der Filmrollen« als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "das Messer",
+      "verb": "trennt",
+      "object": "den Streifen",
+      "duration": "eine Stunde ohne Pause",
+      "approval": "nur bei vorliegendem Schnittzettel",
+      "anchors": {"a": "z26", "b": "z41"},
+      "topics": {
+        "literal": "Freigabe und ihre Zuordnung für diesen Vorgang im Schnittprotokoll.",
+        "covered": "Für diesen Vorgang ist der Arbeitsschritt mit erteilter Zusage gekennzeichnet.",
+        "novel": "Auskunft für diesen Vorgang, was die Leitung durchgewinkt hat.",
+        "decoy": "Freigabe und ihre Zuordnung für den Montageschritt danach.",
+        "separate_scope": "Freigabe und ihre Zuordnung für den Montageschritt danach. Lesemarke für diesen Vorgang.",
+        "other": "Angaben zu Beschädigungen am Filmanfang."
+      }
+    },
+    {
+      "source": "tuchsammlung",
+      "revision": 839,
+      "note": "mappe-2",
+      "other_note": "mappe-8",
+      "requested": "Katalog der Stoffbahnen",
+      "alias": "Verzeichnis der Webmuster",
+      "other": "Inventar der Färbeproben",
+      "confirmation": "Die Sammlung bestätigt „Katalog der Stoffbahnen“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt die Sammlung{gate} {quote} als eigene Einordnung",
+      "subject": "die Bürste",
+      "verb": "kämmt",
+      "object": "den Faden",
+      "duration": "eine Schicht ohne Unterbrechung",
+      "approval": "erst nach Durchsicht der Tuchkarte",
+      "anchors": {"a": "z26", "b": "z41"},
+      "topics": {
+        "literal": "Vermerk zum aktuellen Eintrag mit der Zuordnung der Freigabe.",
+        "covered": "Nachtrag zum aktuellen Eintrag darüber, welche Handlung erlaubt ist.",
+        "novel": "Angabe zum aktuellen Eintrag, welche Arbeit die Leitung passieren lässt.",
+        "decoy": "Vermerk zur Freigabe samt Zuordnung beim folgenden Webmuster.",
+        "separate_scope": "Vermerk zur Freigabe samt Zuordnung beim folgenden Webmuster. Seitenzahl zum aktuellen Eintrag.",
+        "other": "Angaben zur Breite der Stoffbahn."
+      }
+    },
+    {
+      "source": "saatgutarchiv",
+      "revision": 853,
+      "note": "blatt-7",
+      "other_note": "blatt-8",
+      "requested": "Verzeichnis der Saatgutproben",
+      "alias": "Inventar der Probentüten",
+      "other": "Register der Erntekarten",
+      "confirmation": "Die Sammlung bestätigt »Verzeichnis der Saatgutproben« als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "das Sieb",
+      "verb": "sortiert",
+      "object": "das Saatkorn",
+      "duration": "einen Nachmittag am Stück",
+      "approval": "nur bei unterschriebenem Kontrollbogen",
+      "anchors": {"a": "z41", "b": "z26"},
+      "topics": {
+        "literal": "Blatt zur Zuordnung der dokumentierten Freigabe für diese Zeile.",
+        "covered": "Hier steht für diese Zeile, welcher Schritt von der Leitung genehmigt ist.",
+        "novel": "Für diese Zeile wurde festgehalten, wozu der Vorstand sein Einverständnis gab.",
+        "decoy": "Blatt zur Zuordnung der Freigabe für die Probe darunter.",
+        "separate_scope": "Blatt zur Zuordnung der Freigabe für die Probe darunter. Verweisnummer für diese Zeile.",
+        "other": "Angaben zur Lagerfeuchte im Saatgutfach."
+      }
+    }
+  ]
+}

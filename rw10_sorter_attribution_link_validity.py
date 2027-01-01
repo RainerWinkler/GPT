@@ -28,11 +28,15 @@ def free_text_metadata(description):
     return description, "active" if active else "unknown"
 
 
-def select_link(links, metadata):
+def word_match(description):
+    return KEYWORDS.issubset(words(description))
+
+
+def select_link(links, metadata, *, relevant=word_match):
     candidates = []
     for anchor, entry in links:
         description, standing = metadata(entry)
-        if standing == "active" and KEYWORDS.issubset(words(description)):
+        if standing == "active" and relevant(description):
             candidates.append(anchor)
     return candidates[0] if len(candidates) == 1 else None
 
@@ -46,7 +50,20 @@ def make_links(doc, links, *, include_field):
     return tuple(entries)
 
 
-def evaluate(doc, profiles, quoted_words, evidence_text, totals, by_profile, by_family):
+def validity_policies(doc, links, target):
+    free_links = make_links(doc, links, include_field=False)
+    field_links = make_links(doc, links, include_field=True)
+    assert free_links == tuple((anchor, description) for anchor, (description, _) in field_links)
+    return (
+        ("abstain", free_links, lambda links: None),
+        ("free_text", free_links, partial(select_link, metadata=free_text_metadata)),
+        ("validity_field", field_links, partial(select_link, metadata=lambda entry: entry)),
+        ("annotated_link", free_links, lambda links: target),
+    )
+
+
+def evaluate(doc, profiles, quoted_words, evidence_text, totals, by_profile, by_family, *,
+             make_policies=validity_policies):
     templates = make_templates(doc)
     templates["short"] = templates["duration"]
     requested, alias, other = (words(doc[field]) for field in ("requested", "alias", "other"))
@@ -74,30 +91,21 @@ def evaluate(doc, profiles, quoted_words, evidence_text, totals, by_profile, by_
             text = texts[spec["form"]]
             links = spec["links"]
             full_key, full_text = fixtures[spec["full"]]
-            free_links = make_links(doc, links, include_field=False)
-            field_links = make_links(doc, links, include_field=True)
-            assert free_links == tuple((anchor, description) for anchor, (description, _) in field_links)
-            free_reply = (full_key, full_text, free_links)
-            field_reply = (full_key, full_text, field_links)
-            visible[profile] = text, free_reply, field_reply
+            target = doc["anchors"].get(spec["target"])
+            policies = make_policies(doc, links, target)
+            visible[profile] = text, full_key, full_text, tuple(entries for _, entries, _ in policies)
 
             evidence_store = {}
             for slot, _, _, payload in links:
                 evidence_key = (*key, doc["anchors"][slot])
                 evidence_store[evidence_key] = make_evidence(evidence_key, quote, payload, evidence_text)
-            target = doc["anchors"].get(spec["target"])
             expected_reads = [] if target is None else [(*key, target)]
             expected_status = spec["expected"]
             expected = expected_outcome(expected_status, label, same)
             expected_role, expected_selection, expected_alias, expected_roles = expected
 
-            policies = (
-                (free_reply, lambda links: None),
-                (free_reply, partial(select_link, metadata=free_text_metadata)),
-                (field_reply, partial(select_link, metadata=lambda entry: entry)),
-                (free_reply, lambda links: target),
-            )
-            for arm, (current_reply, selector) in zip(ARMS, policies, strict=True):
+            for arm, entries, selector in policies:
+                current_reply = (full_key, full_text, entries)
                 args = (text, quote, key, (current_reply, archive_reply), selector, evidence_store)
                 observation = observe(*args)
                 assert observation == observe(*args, reverse=True), (source, profile, label, same, arm)

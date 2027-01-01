@@ -1396,3 +1396,34 @@ Die zwei seriellen CPU-Läufe unter Python 3.12.3 dauerten 1,75 s und 1,78 s bei
 Der Vorgänger reproduzierte seine dokumentierte Prüfsumme `b8a3081409a867587675570c1cc76ba0825c0b2d454768fb14538ccd2f7b9606`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
 
 Der nächste Vergleich hält das Geltungsfeld fest und prüft auf neuen Familien die Auswahl nach Themenrelevanz. Eine vorab festgelegte kleine Regel für Umschreibungen kann gegen die jetzige Wortregel und eine annotierte Themenzuordnung antreten. Geltende Verweise mit passenden Wörtern zu einem anderen Vorgang prüfen Fehlabrufe, identische sichtbare Verweise prüfen die Enthaltung. Das Budget bleibt bei höchstens einem zweiten Abruf.
+
+## Themenrelevanz bei festem Geltungsfeld
+
+### Festlegung vor dem Relevanzvergleich
+
+Wir prüfen, ob eine feste Regel für Umschreibungen und den Bezug zur aktuellen Zeile fehlende Belegabrufe zurückgewinnt. Zusätzliche Wortpaare sollen bekannte Umschreibungsmuster abdecken. Der Zeilenbezug soll geltende Worttreffer zu anderen Vorgängen aussortieren. Wir erwarten einen verbleibenden Fehlabruf, wenn das passende Thema und der Zeilenbezug in verschiedenen Sätzen stehen. Neue Umschreibungen außerhalb des Wortschatzes und identisch beschriebene Verweise prüfen getrennte Grenzen.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-verweisrelevanz.json) kombiniert vier bisher unbenutzte Archivfamilien mit 14 Profilen, zwei Zitatrollen und zwei gegensätzlichen aktiven Aliaszielen. Das ergibt 224 Zustände. Jede Familie enthält einen direkten Verweis, eine Umschreibung mit bekannten Wortpaaren und eine neue Umschreibung. Die drei Ablenkungsprofile setzen einen geltenden Treffer zu einem anderen Vorgang neben einen direkten Verweis, neben eine bekannte Umschreibung oder neben eine unergiebige Beschreibung. Das Profil mit getrenntem Zeilenbezug ergänzt diese Ablenkung um einen Satz zur aktuellen Zeile. Der Text des anderen Vorgangs bleibt unverändert. Zwei weitere Profile prüfen unbekannte und verworfene Geltung, zwei die bereits hinreichende Kurznotiz oder Vollfassung. Drei Konkurrenzprofile halten die sichtbaren Verweise konstant und wechseln zwischen Widerspruch und einem klärenden Text an jeweils einer der beiden Adressen. Fehlgeleitete Abrufe können weiterhin Schlüssel-, Revisions- und Zitatprüfung bestehen.
+
+Alle Arme dürfen nur einen eindeutigen relevanten Verweis mit Geltung `active` wählen. Höchstens ein zweiter Abruf ist bei fortbestehendem Klärungsbedarf erlaubt. Die Wortregel fordert wie im Vorgänger „Freigabe“ und „Zuordnung“. Die erweiterte Wortregel akzeptiert zusätzlich eines der Wortpaare „Schritt / genehmigt“, „Arbeitsschritt / Zusage“ oder „Handlung / erlaubt“ aus dem vorigen Korpus. Die Regel mit Zeilenbezug fordert bei derselben Wortregel zusätzlich eine der zusammenhängenden Wortfolgen „für diese Zeile“, „für diesen Vorgang“ oder „zum aktuellen Eintrag“ irgendwo in der Beschreibung. Im vierten Arm ist die Themenrelevanz pro Verweis von Hand als Feld kodiert. Sie bezeichnet den Bezug zur Freigabe des gesuchten Vorgangs einschließlich aller Kandidaten mit identischer Beschreibung. Der Sollanker dient in allen Armen ausschließlich der Auswertung. Der annotierte Arm enthält sich in den drei Konkurrenzprofilen ebenso wie die Textarme.
+
+Das primäre Kriterium verlangt mindestens 32 zusätzliche vollständige Zustände der Regel mit Zeilenbezug gegenüber der Wortregel. Zugleich fordert es null Fehlabrufe, null unbelegte Endauswahlen und null unnötige Aliasabrufe über alle Profile. Vollständig umfasst Status, Belegrolle, Endentscheidung und passende Aliasabrufspur. Für die drei Ablenkungsprofile ohne zusätzlichen Zeilenhinweis erwarten wir mit Zeilenbezug 48/48 vollständige Zustände. Für den satzübergreifenden Gegenfall erwarten wir dagegen 16 Fehlabrufe, zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe. Die Regel soll den Abdeckungsgewinn erreichen und das fehlerfreie Gesamtkriterium verfehlen.
+
+Wir erwarten 80, 112, 160 und 192 vollständige Zustände und 24, 24, 36 und 48 belegte Auswahlen in der Reihenfolge Wortregel, Erweiterung, Zeilenbezug und annotiertes Thema. Die erwarteten Solltreffer sind 16, 48, 80 und 96. Zusätzlich erwarten wir 48, 32, 16 und null Fehlabrufe. Jeder Arm soll 208 Vollfassungen abrufen, von denen 16 den Status klären. Der Abstand von 32 Zuständen zwischen Themenannotation und einem annotierten Sollanker entspricht den beiden Welten mit jeweils anderem klärendem Ziel. Sollstatus und Sollanker sind im Korpus annotiert. Belegrolle und Entscheidung leiten sich aus der [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) ab.
+
+Der [Auswerter](../rw10_sorter_attribution_link_relevance.py) verwendet dieselbe Abruf- und Prüfsequenz wie der Geltungsvergleich und protokolliert die Ergebnisse pro Zustand, Profil und Familie. Korpus-, Referenz- und Reihenfolgeprüfungen, die Gleichheit der sichtbaren Eingabe der Konkurrenzprofile und die Abrufgrenze müssen bestehen. Bei einem Fehler in diesen Prüfungen endet der Lauf. Zwei serielle CPU-Läufe mit je einem Thread und verschiedenen Python-Hash-Seeds sollen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpus, Regeln und Kriterien bleiben nach dem Lauf fest. Training und externe Ressourcen sind nicht vorgesehen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-relevance.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_relevance.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisrelevanz.json
+rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_validity.py | sha256sum
+```
