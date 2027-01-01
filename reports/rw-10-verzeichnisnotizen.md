@@ -743,3 +743,31 @@ Die [Vorabfestlegung](#festlegung-vor-dem-freigabevergleich) wurde in `7006a169a
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_adoption_transfer.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-transfervergleichs).
 
 Als Nächstes bietet sich ein Kontrastversuch mit denselben Wörtern und identischem Zitat an. Innerhalb des Zielteilsatzes soll die noch fehlende Freigabe einmal die Übernahme und einmal eine andere Handlung betreffen. Das prüft, ob der eingefrorene Dreiklassenarm die Freigabe an die richtige Handlung bindet. Als Vergleich eignen sich die feste Freigabesicherung, eine enge an die Handlung gebundene Regel und die strukturierte Referenz. Beide Aliasziele prüfen weiter die Folgen einer falschen Zuordnung.
+
+## Bindung einer ausstehenden Freigabe an die Handlung
+
+### Festlegung vor dem Bindungsvergleich
+
+Wir prüfen, ob der eingefrorene Dreiklassenarm eine noch fehlende Freigabe der Zitatübernahme oder einer anderen Handlung zuordnet. Die Hypothese ist, dass eine enge Regel mit Handlungsgrenzen beide Fälle zuverlässig unterscheidet. Beim Dreiklassenarm erwarten wir höchstens zwei vollständige Paare. Zwei Paare sind absichtlich so konstruiert, dass alle Einzelwort- und Bigrammhäufigkeiten gleich bleiben. Der Arm kann deren Paarseiten mit seinen Eingabemerkmalen prinzipiell nicht unterscheiden. Die anderen zwei Paare erlauben zu prüfen, ob die bisher gelernten Merkmale für einen Transfer ausreichen.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-freigabebindung.json) enthält vier neue konstruierte Archivfamilien. Im vorgegebenen Zielteilsatz stehen zwei koordinierte Handlungen in fester Reihenfolge. Die Freigabeformel wechselt zwischen ihnen. Zitatwortlaut, beide Handlungen und Wortbestand bleiben gleich. Die beiden Gruppen enthalten je einmal „erst nach“ und „nur bei“, beide Anführungszeichenarten und beide Positionen der Übernahmehandlung. In der Kontrollvariante mit verneinter Übernahme steht die Freigabe bei der anderen Handlung. Je Familie kommen zwei Zitatwörter und zwei aktive Aliasziele zum Einsatz. Die archivierte Revision verweist auf das jeweils andere Aliasziel. Dazu kommen die zwei ungerahmten Kontrollen pro Familie mit jeweils beiden Registerständen. Die [Sollrollen und Sollauswahlen](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) sind für die drei Rahmungen separat vorgegeben. Insgesamt entstehen 32 Paarzustände und 32 Kontrollzustände.
+
+Der [Auswerter](../rw10_sorter_attribution_approval_binding.py) rekonstruiert den Dreiklassenarm aus denselben zwölf Rahmungen mit unverändertem Wortpaarvokabular und Schwellenwert. Die bisherige Freigabesicherung sperrt den älteren Wortpaararm mit „erst nach“ oder „nur bei“ im ganzen Zielteilsatz. Zwei weitere Arme prüfen beide das enge Muster „übernimmt … [Zitat] als eigene Einordnung“. Sie unterscheiden sich darin, ob die Sicherung auf den ganzen Zielteilsatz oder auf die zitattragende Handlung begrenzt ist. Für diese beiden Arme liefert das wörtliche Trennzeichen „, und “ die Handlungsgrenze. Die strukturierte Referenz erhält die handannotierten Rollen. Alle Arme verwenden die bisherige Aliasauflösung und Endentscheidung. Vollständig richtig ist ein Zustand bei übereinstimmendem Status, genanntem Ziel, Endauswahl, Aliasrolle und Registerspur. Ein Paar zählt nur bei acht vollständigen Zuständen.
+
+Das Kriterium für die Regel verlangt 64 vollständige Zustände ohne unbelegte Auswahl oder unnötigen Aliasabruf, während dieselbe Regel mit Sicherung im gesamten Zielteilsatz kein vollständiges Paar erreicht. Für einen Transfer des Dreiklassenarms müssen beide Paare mit verschiedenen Bigrammhäufigkeiten und alle 32 Kontrollen vollständig richtig sein. Auch hier verlangen wir null unbelegte Auswahlen oder unnötige Aliasabrufe. Die vier Textpaare werden vor der Auswertung auf identischen Wortbestand und die vorgesehenen Bigrammgleichheiten geprüft. Die Ausgabe unterscheidet vollständige Merkmalsgleichheit und Gleichheit nach Beschränkung auf das Lernvokabular. Die strukturierte Referenz muss 64 vollständige Zustände mit 24 Auswahlen, 40 Enthaltungen und 16 Aliasabrufen ohne Leerabruf liefern. Abbruch bei verletzten Korpus-, Referenz- oder Invarianzprüfungen. Kriterien und Korpus bleiben nach Ausführung fest.
+
+Zwei serielle CPU-Läufe mit je einem Thread und unterschiedlichen Python-Hash-Seeds. Erwartet werden je Lauf unter zehn Sekunden und 384 MiB Spitzen-RSS. Je Lauf gilt eine Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Beide Standardausgaben müssen bytegleich sein. Neue Trainingsdaten sind für diesen Vergleich nicht vorgesehen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-approval-binding.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_approval_binding.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-freigabebindung.json
+rg '^fit|^features|^score|^pair|^total|^condition|^criterion_' "$outputs/0.txt"
+```

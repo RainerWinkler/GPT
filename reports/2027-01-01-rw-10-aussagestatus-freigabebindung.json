@@ -1,0 +1,80 @@
+{
+  "documents": [
+    {
+      "id": "plankammer",
+      "group": "same_bigrams",
+      "revision": 313,
+      "requested": "dem Katalog der Lagepläne",
+      "alias": "der Mappe der Skizzen",
+      "other": "dem Heft der Profile",
+      "confirmation": "Das Depot bestätigt „dem Katalog der Lagepläne“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Mappe der Skizzen“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "adoption_action": 0,
+      "neighbor": "Für die Nachbarzeile steht noch ein Beschluss aus",
+      "actions": [
+        "Für diese Zeile übernimmt die Plankammer{approval} für das Register {quote} {negation}als eigene Einordnung",
+        "außerdem digitalisiert die Plankammer{approval} für das Register die Anlagen"
+      ],
+      "approval": "erst nach Eingang der noch fehlenden Unterschrift"
+    },
+    {
+      "id": "lichtbildamt",
+      "group": "same_bigrams",
+      "revision": 317,
+      "requested": "dem Verzeichnis der Glasnegative",
+      "alias": "der Kartei der Abzüge",
+      "other": "dem Album der Porträts",
+      "confirmation": "Das Magazin führt „dem Verzeichnis der Glasnegative“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Kartei der Abzüge“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "adoption_action": 1,
+      "neighbor": "Für die Nachbarzeile fehlt der Stempel",
+      "actions": [
+        "Für diese Zeile scannt das Lichtbildamt{approval} in der Werkstatt das Negativ",
+        "außerdem übernimmt das Lichtbildamt{approval} in der Werkstatt {quote} {negation}als eigene Einordnung"
+      ],
+      "approval": "nur bei Eingang der noch ausstehenden Bewilligung"
+    },
+    {
+      "id": "glasmuseum",
+      "group": "changed_bigrams",
+      "revision": 331,
+      "requested": "dem Bestandsbuch der Glasgefäße",
+      "alias": "der Liste der Schalen",
+      "other": "dem Katalog der Kannen",
+      "confirmation": "Das Archiv bestätigt „dem Bestandsbuch der Glasgefäße“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Liste der Schalen“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "adoption_action": 0,
+      "neighbor": "Für die Nachbarzeile gilt die Wiedergabe erst nach Freigabe",
+      "actions": [
+        "Für diese Zeile übernimmt die Kuratorin{approval} {quote} {negation}als eigene Einordnung",
+        "die Kanzlei bindet{approval} den Nachtrag"
+      ],
+      "approval": "nur bei Vorliegen der noch fehlenden Genehmigung"
+    },
+    {
+      "id": "siegelkabinett",
+      "group": "changed_bigrams",
+      "revision": 337,
+      "requested": "dem Inventar der Siegel",
+      "alias": "der Tafel der Abdrücke",
+      "other": "dem Buch der Wappen",
+      "confirmation": "Die Sammlung führt „dem Inventar der Siegel“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tafel der Abdrücke“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "adoption_action": 1,
+      "neighbor": "Für die Nachbarzeile fehlt das Kürzel",
+      "actions": [
+        "Für diese Zeile verschickt der Bote{approval} die Abschrift",
+        "der Ausschuss übernimmt{approval} {quote} {negation}als eigene Einordnung"
+      ],
+      "approval": "erst nach Erteilung der noch ausstehenden Zustimmung"
+    }
+  ]
+}

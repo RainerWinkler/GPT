@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Der Dreiklassenarm mit eigener Klasse für ausstehende Freigaben erreichte das vorab festgelegte Kriterium. Er löste 3/4 Freigabepaare vollständig, der binäre Arm mit denselben Trainingsbeispielen und die feste Freigabesicherung je 1/4, eingefrorene Wortpaare 0/4. Beide neu trainierten Arme hatten bei Aufschub null unbelegte Auswahlen und null unnötige Aliasabrufe. Der Dreiklassenarm erkannte zwei zusätzliche geltende Übernahmen. Im Fibeldepot blieb eine weitere gültige Übernahme unter dem Schwellenwert. Die zwei CPU-Läufe waren bytegleich, alle 37 Regressionstests bestanden und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-freigabevergleichs)
+Der Dreiklassenarm löste 3/4 Freigabepaare vollständig. Der binäre Arm mit denselben Trainingsbeispielen und die feste Freigabesicherung lösten je 1/4, eingefrorene Wortpaare 0/4. Beide neu trainierten Arme hatten bei Aufschub null unbelegte Auswahlen und null unnötige Aliasabrufe. Im Fibeldepot verfehlte eine geltende Übernahme in allen Textarmen den Schwellenwert. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-freigabevergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufende Prüfung und nächster Schritt
 
-Kann derselbe Dreiklassenarm eine noch fehlende Freigabe der richtigen Handlung zuordnen? Bei festen Teilsatzgrenzen neue Kontrastpaare mit identischem Wortbestand erstellen. Dieselbe Freigabewendung soll einmal die Zitatübernahme und einmal eine andere Handlung betreffen. Den eingefrorenen Dreiklassenarm, die bisherige Sicherung, eine enge an die Handlung gebundene Regel und die strukturierte Referenz mit beiden Aliaszielen vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Grenzen und Folgefrage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-freigabevergleichs)
+Der Bindungsvergleich ist vor dem Lauf festgelegt. Vier neue Archivpaare verschieben dieselbe Freigabe zwischen der Zitatübernahme und einer anderen Handlung. Zwei Paare haben identische Einzelwort- und Bigrammhäufigkeiten. Die eingefrorenen Modelle, eine Sicherung pro Zielteilsatz, dieselbe Sicherung pro Handlung und die strukturierte Referenz werden mit beiden Aliaszielen geprüft. Als Nächstes zwei serielle CPU-Läufe und die Regressionstests ausführen und die Befunde eintragen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-bindungsvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 
