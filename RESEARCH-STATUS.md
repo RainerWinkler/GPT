@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Der gezielte Datumsabruf sparte drei von 17 Dateiabrufen gegenüber dem ständigen Abruf. Beide Arme stimmten in allen 4.352 Folgezuständen mit der Handannotation überein. Gegenüber der Zeitregel ohne Abruf gewann die Regel 320 richtige Bindungen und 480 belegte Endauswahlen bei null unbelegten Auswahlen. Die zwei Läufe waren bytegleich, die Vorgängerausgabe wurde bestätigt und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-datumsabrufvergleichs)
+Bei festem Abrufanker erkannte die Feldwortregel alle acht Texte mit bekannten Datumsbezeichnungen und bestand alle acht Kontrollen. Bei acht Texten mit umschriebenen Bezeichnungen erkannte sie kein Bezugsdatum. Dadurch gingen gegenüber der strukturierten Referenz 384 belegbare Endauswahlen verloren. Die Wahl des ersten Datums erzeugte über alle Gruppen 672 unbelegte Endauswahlen, die Feldwortregel keine. Die Läufe waren bytegleich, die Vorgängerausgabe wurde bestätigt und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-datumsfeldvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Die Zuordnung mehrerer Datumsangaben ist für den nächsten Versuch vorab festgelegt. 24 Treffertexte variieren die Datumsreihenfolge und Feldbezeichnung bei festem Abrufanker und unveränderter Zeitregel. Der Korpus und der Auswerter liegen vor. Als Nächstes Feldwortregel, erstes Datum und strukturierte Referenz in zwei seriellen CPU-Läufen vergleichen und die Ergebnisse im fortgeschriebenen Bericht sichern. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsfeldvergleich)
+Offen bleibt, wie sich umschriebene Bezugsdaten von weiteren Datumsrollen unterscheiden lassen. Als Nächstes eine Ausschlussregel für erkennbare Nebenfelder gegen die Feldwortregel und die strukturierte Referenz prüfen. Neue Textfamilien sollen neben der Veröffentlichung weitere Datumsrollen und Treffer ohne Bezugsdatum enthalten. Damit lässt sich entscheiden, ob ein kleiner gelernter Selektor einen messbaren Zusatznutzen verspricht. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

@@ -3083,3 +3083,25 @@ PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
 printf 'deed61077d50c90f5a4bed8eb947fcb743ab29601dadfa9af4389c5bd66cc815  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Datumsfeldvergleichs
+
+Die Feldwortregel erfüllte das Hauptkriterium. Mit bekannten Bezeichnungen löste sie alle acht Profile unabhängig von der Satzreihenfolge und vermied gegenüber der Wahl des ersten Datums 128 unbegründete Bindungen und 192 unbelegte Endauswahlen. Bei vorangestelltem Publikationsdatum konnte die Vergleichsregel einen abgelaufenen G1-Stand freigeben, einen gültigen G1-Stand verwerfen oder den Konkurrenzfall in die falsche Richtung entscheiden. Die Feldwortregel bestand auch alle acht Kontrollen einschließlich der Sperren bei widersprüchlichem oder ungültigem Bezugsdatum.
+
+| Texte | Arm | Richtige Datumsentscheidungen | Korrekte Folgezustände | Belegte / unbelegte Endauswahlen |
+| --- | --- | ---: | ---: | ---: |
+| Bekannte Bezeichnungen | Feldwortregel | 8 / 8 | 2.048 / 2.048 | 384 / 0 |
+| Bekannte Bezeichnungen | Erstes Datum | 4 / 8 | 1.536 / 2.048 | 192 / 192 |
+| Bekannte Bezeichnungen | Strukturierte Referenz | 8 / 8 | 2.048 / 2.048 | 384 / 0 |
+| Umschreibungen | Feldwortregel | 0 / 8 | 1.536 / 2.048 | 0 / 0 |
+| Umschreibungen | Erstes Datum | 4 / 8 | 1.536 / 2.048 | 192 / 192 |
+| Umschreibungen | Strukturierte Referenz | 8 / 8 | 2.048 / 2.048 | 384 / 0 |
+| Kontrollen | Feldwortregel | 8 / 8 | 2.048 / 2.048 | 192 / 0 |
+| Kontrollen | Erstes Datum | 4 / 8 | 1.664 / 2.048 | 192 / 288 |
+| Kontrollen | Strukturierte Referenz | 8 / 8 | 2.048 / 2.048 | 192 / 0 |
+
+Der Transfer auf die beiden Umschreibungen verfehlte das Kriterium. Die Regel ließ das Datum in allen acht Texten offen. In vier Profilen entsprach die Endentscheidung dennoch der Referenz, weil auch die korrekte Zeitauflösung keine eindeutige Bindung ergab. In den übrigen vier Profilen fehlten 256 Bindungen und 384 belegbare Endauswahlen. Insgesamt hätten beide Textarme allein anhand ihrer jeweils 576 belegten Endauswahlen gleich abgeschnitten. Die Auswertung nach Gruppen und die 672 unbelegten Auswahlen beim ersten Datum zeigen die unterschiedlichen Fehler. Die Feldwortregel erzeugte keine unbelegten Auswahlen. Alle drei Arme fragten in den 23 vorgesehenen Profilen den richtigen Anker ab und ließen die Kontrollabfrage ohne Datumsbedarf aus.
+
+Vorabfestlegung, Daten und Auswerter liegen in `53ffcc06116681b1cb6bcfc51dbd0ac98f9a56a4`. Die seriellen Läufe unter Python 3.12.3 dauerten 14,80 und 14,29 Sekunden bei 235.112 und 235.140 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `e1bf38bdfdbbcee3f46fd0661813a3d3dfaaf35cd4c3f8b71961e8ebef5063e8`. Der Textkorpus hat SHA-256 `173b5a7bfa59d8d913aa463c4333625c2a10a502ace303cb831be16acf851115`. Der Datumsabrufvergleich reproduzierte seine dokumentierte Standardausgabe. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Treffertexte](2027-01-01-rw-10-glossardatumstexte.json) · [Sollprofile](2027-01-01-rw-10-glossardatumsabruf.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_text.py) · [Reproduktion](#festlegung-vor-dem-datumsfeldvergleich)
+
+Die Evidenz stammt aus vier Profilen mit je zwei Bezeichnungen und zwei Satzreihenfolgen sowie acht Kontrollen. Die 6.144 Folgezustände pro Arm prüfen die Auswirkungen der Datumsauswahl im geerbten Aufbau. Die sprachliche Evidenz umfasst zwei Umschreibungen und einen festen Publikationssatz. Als Nächstes sollen neue Formulierungsfamilien mit zusätzlichen Datumsrollen und Fällen ohne Bezugsdatum prüfen, ob eine Ausschlussregel für erkennbare Nebenfelder ausreichend ist. Dieser Vergleich schafft eine Referenz für einen kleinen gelernten Selektor, falls die Ausschlussregel belegbare Entscheidungen verliert oder fremde Datumsrollen als Bezugsdatum wertet.
