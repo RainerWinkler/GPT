@@ -860,3 +860,31 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_approval_binding.py | sha256sum` die [Prüfsumme des Bindungsvergleichs](#ergebnis-des-bindungsvergleichs). Derselbe Befehl für `rw10_sorter_attribution_approval_transfer.py` reproduzierte die [Prüfsumme des Freigabevergleichs](#ergebnis-des-freigabevergleichs).
 
 Der Vergleich misst den Nutzen der vorgegebenen Handlungsgrenze an vier Familien mit einer festen Koordination und einem gemeinsamen Übernahmemuster. Die Projektion verändert auch benachbarte Wortpaare. Die alleinstehende Kontrolle entspricht absichtlich der projizierten geltenden Eingabe und liefert daher keinen zusätzlichen unabhängigen Sprachfall. Der Versuch lässt offen, wie die Grenze ohne Annotation bestimmt werden kann. Als Nächstes lohnt ein Vergleich mit neuen Familien, in denen „, und “ sowohl echte Handlungen als auch Teile derselben Handlung verbindet. Eine einfache automatische Grenzregel kann dort gegen das bloße Trennen am Konnektor und gegen die annotierte Grenze geprüft werden. Unklare Grenzfälle brauchen vorab festgelegte Sollenthaltungen.
+
+## Automatische Abgrenzung der Übernahmehandlung
+
+### Festlegung vor dem Grenzvergleich
+
+Wir prüfen, ob eine eng gefasste Regel die Übernahmehandlung aus dem Zielteilsatz abgrenzen und die Freigabe dadurch der richtigen Handlung zuordnen kann. Die Hypothese ist, dass die Regel bei einer expliziten Folgehandlung und bei einem eingeschobenen „und zwar“ mehr vollständige Paare löst als pauschales Trennen an „, und “. Bei einer anschließenden Handlung mit gemeinsamem Subjekt und unklarem Freigabebezug soll sie sich enthalten. Vier zusätzliche, eindeutig koordinierte Fälle prüfen die Übertragbarkeit bei einem neuen Verb oder einem erweiterten Subjekt rechts des Konnektors.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-handlungsgrenzen.json) enthält vier neue konstruierte Archivfamilien. Jede enthält ein Paar mit zwei explizit koordinierten Handlungen und ein Paar mit einem Einschub innerhalb der Übernahme. In zwei Familien kommen beide Arten des Konnektors auch im selben Zielteilsatz vor. Die Position der Übernahme und die Freigabeformeln „erst nach“ und „nur bei“ sind in den koordinierten Paaren ausgewogen. Die Freigabe steht bei der anderen Handlung oder innerhalb der Übernahme. Bei den reinen Einschubpaaren ersetzen wir einen neutralen Einschubinhalt durch den Freigabeinhalt. Das gilt auch für die Übernahme mit Einschub in den zwei gemischten Koordinationen. Der reine Wortbestand ist damit hier keine Kontrollvariable. Eine verneinte Übernahme und ein Satz mit gemeinsamem Subjekt und offenem Freigabebezug prüfen die Enthaltung. Die ungerahmten Bestätigungs- und Verneinungskontrollen bleiben erhalten. Die vier zusätzlichen Transferformulierungen gehören zu denselben Familien, werden jedoch separat ausgewiesen.
+
+Der [Auswerter](../rw10_sorter_attribution_action_boundaries.py) vergleicht dieselbe Übernahme- und Freigaberegel unter drei Segmentierungen. Die Vergleichsregel trennt wörtlich bei jedem „, und “. Die automatische Regel überspringt Zitate und trennt, wenn im Anschluss `der`, `die` oder `das`, ein großgeschriebenes Wort und unmittelbar danach `übernimmt`, `prüft`, `sichtet`, `registriert` oder `versiegelt` folgen. Ein kommagetrennter Zusatz mit `zwar` bleibt in der Handlung. Bei jedem anderen Anschluss gibt sie die Entscheidung über die Handlungsgrenze auf. Die dritte Segmentierung verwendet die im Korpus mit `|` unabhängig markierten Grenzen und übernimmt die Sollenthaltung bei offenem Bezug. Der Ziel- und der Nachbarteilsatz bleiben wie im Vorgängerversuch vorgegeben. `|` wird vor der Auswertung aus dem Rohtext entfernt. Alle drei Arme verwenden dieselbe Logik für Übernahme und Freigabe. Die [strukturierte Referenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) setzt die Belegrollen und Endauswahlen aus unabhängigen Sollwerten. Zitatwort, aktives Aliasziel und archivierte Gegenrevision folgen dem bisherigen Versuchsaufbau.
+
+Das Kriterium verlangt alle 112 Kernzustände und alle Kernsegmentierungen inklusive der offenen Grenzen korrekt. Die automatische Regel muss mehr der acht Kernpaare lösen als die Vergleichsregel. Über alle 128 Zustände sind null unbelegte Auswahlen oder unnötige Aliasabrufe zulässig. Ein Paar zählt bei acht vollständig richtigen Zuständen mit korrektem Aussagestatus, Belegziel, Endauswahl, Aliasrolle und Registerspur. Transferabdeckung wird getrennt von diesem Kriterium berichtet. Für den annotierten Arm und die strukturierte Referenz sind 128 vollständige Zustände mit 48 Auswahlen, 80 Enthaltungen und 32 Aliasabrufen ohne Leerabruf vorgegeben. Bei fehlerhafter Korpus-, Referenz- oder Invarianzprüfung wird abgebrochen. Die Grenzregel, Testfälle und Kriterien bleiben nach dem Lauf fest.
+
+Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf sind unter zehn Sekunden und 384 MiB Spitzen-RSS zu erwarten. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Versuch braucht weder Training noch externe Ressourcen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-action-boundaries.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_action_boundaries.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-handlungsgrenzen.json
+rg '^pair|^total|^summary|^boundaries|^criterion' "$outputs/0.txt"
+```

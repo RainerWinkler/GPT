@@ -12,7 +12,7 @@ Auf vier neuen Archivfamilien löste das eingefrorene Dreiklassenmodell mit der 
 
 ## Offene Frage und nächster Schritt
 
-Kann eine einfache Regel die Übernahmehandlung ohne Annotation zuverlässig abgrenzen? Neue Fälle mit „, und “ zwischen Handlungen sowie innerhalb einer Handlung konstruieren. Eine automatische Grenzregel mit der Trennung am Konnektor und der annotierten Grenze vergleichen. Freigabeformeln und Aliasbedingungen konstant halten, unklare Grenzen vorab mit Sollenthaltung versehen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Grenzvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-grenzvergleich) ist vorbereitet. Vier neue Archivfamilien prüfen Koordination, Einschübe, offenen Freigabebezug und den Transfer auf erweiterte Folgesätze. Korpus, Auswerter und Erfolgskriterien liegen im Repository. Als Nächstes den dokumentierten Vergleich zweimal seriell ausführen, dann Grenzfehler und Entscheidungsfolgen auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

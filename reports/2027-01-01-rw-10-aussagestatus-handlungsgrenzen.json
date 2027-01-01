@@ -1,0 +1,92 @@
+{
+  "documents": [
+    {
+      "id": "plattenstelle",
+      "revision": 367,
+      "requested": "dem Inventar der Glasplatten",
+      "alias": "der Liste der Negative",
+      "other": "dem Heft der Abzüge",
+      "confirmation": "Das Depot bestätigt „dem Inventar der Glasplatten“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Liste der Negative“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile steht noch ein Vermerk aus",
+      "approval": "erst nach Eingang der noch ausstehenden Gegenzeichnung",
+      "frames": {
+        "coordinated_adopted": "Für diese Zeile übernimmt die Plattenstelle {quote} als eigene Einordnung, und |das Depot prüft {approval} den Umschlag",
+        "coordinated_pending": "Für diese Zeile übernimmt die Plattenstelle {approval} {quote} als eigene Einordnung, und |das Depot prüft den Umschlag",
+        "insertion_adopted": "Für diese Zeile übernimmt die Plattenstelle nach Durchsicht, und zwar anhand der Karteikarte, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt die Plattenstelle nach Durchsicht, und zwar {approval}, {quote} als eigene Einordnung",
+        "negated": "Für diese Zeile übernimmt die Plattenstelle {quote} nicht als eigene Einordnung, und |das Depot prüft {approval} den Umschlag",
+        "ambiguous": "Für diese Zeile prüft die Plattenstelle {approval} den Umschlag, und übernimmt {quote} als eigene Einordnung",
+        "transfer": "Für diese Zeile übernimmt die Plattenstelle {quote} als eigene Einordnung, und |das Depot beschriftet {approval} den Umschlag"
+      }
+    },
+    {
+      "id": "walzendeponie",
+      "revision": 373,
+      "requested": "dem Verzeichnis der Gravurwalzen",
+      "alias": "der Kartei der Pressformen",
+      "other": "dem Buch der Messwerte",
+      "confirmation": "Das Magazin führt „dem Verzeichnis der Gravurwalzen“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Kartei der Pressformen“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile gilt die Wiedergabe erst nach Freigabe",
+      "approval": "erst nach Vorlage der noch fehlenden Freigabe",
+      "frames": {
+        "coordinated_adopted": "Für diese Zeile sichtet das Lager {approval} die Walze, und |die Registratur übernimmt nach Prüfung, und zwar anhand der Eingangsmappe, {quote} als eigene Einordnung",
+        "coordinated_pending": "Für diese Zeile sichtet das Lager die Walze, und |die Registratur übernimmt nach Prüfung, und zwar {approval}, {quote} als eigene Einordnung",
+        "insertion_adopted": "Für diese Zeile übernimmt die Registratur nach Prüfung, und zwar anhand der Eingangsmappe, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt die Registratur nach Prüfung, und zwar {approval}, {quote} als eigene Einordnung",
+        "negated": "Für diese Zeile übernimmt die Registratur nach Prüfung, und zwar anhand der Eingangsmappe, {quote} nicht als eigene Einordnung",
+        "ambiguous": "Für diese Zeile sichtet die Registratur {approval} die Walze, und übernimmt {quote} als eigene Einordnung",
+        "transfer": "Für diese Zeile sichtet das Lager {approval} die Walze, und |die zuständige Registratur übernimmt {quote} als eigene Einordnung"
+      }
+    },
+    {
+      "id": "faserarchiv",
+      "revision": 379,
+      "requested": "dem Buch der Flachsproben",
+      "alias": "der Liste der Faserbündel",
+      "other": "dem Inventar der Webgewichte",
+      "confirmation": "Das Archiv bestätigt „dem Buch der Flachsproben“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Liste der Faserbündel“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile fehlt der Sichtvermerk",
+      "approval": "nur bei Vorliegen der noch ausstehenden Zustimmung",
+      "frames": {
+        "coordinated_adopted": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} als eigene Einordnung, und |das Labor registriert {approval} die Probe",
+        "coordinated_pending": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar {approval}, {quote} als eigene Einordnung, und |das Labor registriert die Probe",
+        "insertion_adopted": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar {approval}, {quote} als eigene Einordnung",
+        "negated": "Für diese Zeile übernimmt die Faserstelle nach Abgleich, und zwar anhand des Prüfbogens, {quote} nicht als eigene Einordnung",
+        "ambiguous": "Für diese Zeile registriert die Faserstelle {approval} die Probe, und übernimmt {quote} als eigene Einordnung",
+        "transfer": "Für diese Zeile übernimmt die Faserstelle {quote} als eigene Einordnung, und |das Labor verwiegt {approval} die Probe"
+      }
+    },
+    {
+      "id": "gipsmodelllager",
+      "revision": 383,
+      "requested": "dem Katalog der Gipsmodelle",
+      "alias": "der Tafel der Abgüsse",
+      "other": "dem Verzeichnis der Sockel",
+      "confirmation": "Die Sammlung führt „dem Katalog der Gipsmodelle“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tafel der Abgüsse“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile fehlt das Handzeichen",
+      "approval": "nur bei Eingang der noch fehlenden Erlaubnis",
+      "frames": {
+        "coordinated_adopted": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die Modellpflege übernimmt {quote} als eigene Einordnung",
+        "coordinated_pending": "Für diese Zeile versiegelt das Magazin die Kiste, und |die Modellpflege übernimmt {approval} {quote} als eigene Einordnung",
+        "insertion_adopted": "Für diese Zeile übernimmt die Modellpflege nach Sichtung, und zwar anhand des Lageplans, {quote} als eigene Einordnung",
+        "insertion_pending": "Für diese Zeile übernimmt die Modellpflege nach Sichtung, und zwar {approval}, {quote} als eigene Einordnung",
+        "negated": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die Modellpflege übernimmt {quote} nicht als eigene Einordnung",
+        "ambiguous": "Für diese Zeile versiegelt die Modellpflege {approval} die Kiste, und übernimmt {quote} als eigene Einordnung",
+        "transfer": "Für diese Zeile versiegelt das Magazin {approval} die Kiste, und |die örtliche Modellpflege übernimmt {quote} als eigene Einordnung"
+      }
+    }
+  ]
+}
