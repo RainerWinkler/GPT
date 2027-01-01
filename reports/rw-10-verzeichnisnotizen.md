@@ -2886,3 +2886,36 @@ Vorabfestlegung, Daten und Auswertung sind in `bb0e2e90bd84a6daa1178f7cd4b9d9159
 Der Vorgänger reproduzierte die dokumentierte SHA-256-Prüfsumme `1f475f29ce44b1ad5f5683ccb2bb9c09c14ff05f62dcb4a1dfeded0b006f9e12`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Die festen Randmarken, die bekannten Teilsatzgrenzen und die gemeinsame Zitatmaskierung vereinfachen die Textextraktion. Die vier Sprachpaare und vier Kontrollen erlauben eine Fehlerdiagnose für diese Konstruktionen. Die Varianten der Sortierbahn liefern keine unabhängigen Belege für eine Fehlerrate bei frei formulierten Archivnotizen. Für einen nächsten kleinen Vergleich bieten sich getrennte Formulierungsfamilien mit zwei nach der Maskierung sichtbaren Kennungen an. Innerhalb jeder Familie kann dieselbe Geltungsformel einmal direkt gelten und einmal verneint, zurückgenommen oder als Muster erwähnt werden. Die archivierten Rollen und die Reihenfolge der Kennungen sollen dabei gleich bleiben. Eine Regel für den zuständigen Teilsatz und die Handannotation zeigen dann, ob die bisher fehlende Übertragung an neuen Wendungen oder an der Zuordnung zur geltenden Aussage hängt. Das liefert zugleich einen Vergleich für einen späteren kleinen Lernarm mit maskierten Kennungen.
+
+## Gleiche Geltungsformel als Festlegung, Muster oder aufgehobener Stand
+
+### Festlegung vor dem Formelvergleich
+
+Hilft der Teilsatzrahmen, zwei nach der Zitatmaskierung sichtbare Glossarstände richtig zuzuordnen, wenn beide dieselbe Geltungsformel tragen? Die Hypothese sagt voraus, dass eine Zuordnung nach Teilsatz bei vorangestellten Musterrahmen und ausdrücklicher Aufhebung hilft. Für die verkürzte Frist „nur bis gestern“ erwarten wir bei zwei Kandidaten Enthaltung und beim einzigen scheinbar geltenden Kandidaten eine unbelegte Bindung. Der Fristfall prüft, ob die Mehrdeutigkeitssperre einen fehlenden Geltungshinweis verdecken kann.
+
+Die [vorab annotierten Hinweise](2027-01-01-rw-10-aussagestatus-belegobjekt-glossarformeln.json) enthalten zwei Entwicklungspaare, drei Transferpaare und vier offene Kontrollen. Im Entwicklungsmaterial wechseln ein Musterrahmen vor dem Doppelpunkt und der Zusatz „Festlegung aufgehoben“ jeweils die Zuordnung zur Kennung. Im Transfer ändern sich jeweils die Geltungsformel und der Begleittext. Das erste Paar behält den Doppelpunkt am Musterrahmen, das zweite die ausdrückliche Aufhebung und das dritte verwendet eine abgelaufene Frist. Die beiden Kennungen stehen immer in der Reihenfolge G1 und G2. Abgesehen von der Zuordnung zu den Kennungen sind die Teilsätze innerhalb eines Paares identisch. G1 bindet die ursprünglich annotierte Zeile, G2 wegen vertauschter Glossarrolle die Gegenzeile. Die Kontrollen verlangen Enthaltung bei zwei gleichzeitig geltenden Ständen, bei Muster neben Aufhebung, bei einem abgelaufenen Stand neben einer Lesehilfe und bei unklarer Liste trotz geltender Kennung. Maßgeblich ist der Zeitpunkt der Notiz. Der Korpus variiert nur die Hinweise und bei der letzten Kontrolle die bekannte unklare Listengrenze. 14 Hinweise ergeben mit 64 bereits vorhandenen Fassungen je Hinweis 896 Notizen und 3.584 Folgezustände.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_formulas.py) verwendet vier Arme. Die wörtliche Regel aus dem Vorgänger akzeptiert einen vollständigen Teilsatz „Für die Korrektur gilt G…“. Der Wortvergleich markiert jeden Teilsatz mit einer Kennung, einer Zielangabe („für die Korrektur“ oder „für die Berichtigung“) und einem der bereits im Vorgänger belegten Geltungswörter „gilt“, „maßgeblich“ oder „verbindlich“. Die Teilsatzregel verwendet dieselben Merkmale und überspringt Teilsätze mit einem Doppelpunkt oder dem Wort „aufgehoben“. Beide geben nur bei genau einem Kandidaten mit bekannter Kennung eine Revision weiter. Der Doppelpunkt dient hier als Merkmal für die vorangestellte Musterwiedergabe. Die Handannotation gibt vorab Revision und Zeilenbezug vor. Alle Textarme teilen dieselbe Zitatmaskierung, die festen Trenner und die nachgelagerte Prüfung von Glossar, Liste, Beleg und Alias. Der Auswerter prüft die gewählte Revision, die Bindungen sowie die Folgen eines nötigen oder überflüssigen Abrufs.
+
+Das Erfolgskriterium verlangt 256 richtige Entwicklungsbindungen und 256 richtige Kontrollenthaltungen samt allen zugehörigen Folgezuständen. Die Teilsatzregel soll gegenüber Wortmerkmalen 256 Entwicklungsbindungen und gegenüber der wörtlichen Regel mindestens 256 Transferbindungen gewinnen. In sämtlichen Gruppen sind null unbegründete Bindungen, Fehlklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe zulässig. Vollständiger Transfer verlangt zusätzlich 384 richtige Transferbindungen und alle 1.536 Transferzustände. Als konkrete Prognose erwarten wir 256 richtige Transferbindungen in den ersten beiden Paaren, 128 fehlende im Fristpaar und 64 unbegründete Bindungen in der offenen Fristkontrolle. Damit würde die Regel am Sicherheitskriterium scheitern. Die Handannotation muss alle 3.584 Folgezustände lösen. Je Teillauf und Arm müssen alle 144 geerbten Kontrollzustände bestehen. Ein abgerufener Stand soll je Profil 288 Rollenabfragen je Kunstwort auslösen. Ohne eine von der jeweiligen Regel gewählte Kennung oder bei fehlerhafter Liste darf kein Rollenabruf erfolgen.
+
+Zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 25 Sekunden und 384 MiB Spitzen-RSS. Im zweiten Lauf ändern sich Revisionsreihenfolge und Python-Hash-Startwert. Zeitabbruch, fehlerhafte Korpus-, Referenz-, Abruf- oder Kontrollprüfung oder unterschiedliche Ausgaben stoppen die Auswertung. Abweichungen von der Hypothese und ein verfehltes Erfolgskriterium werden berichtet. Anschließend den [Vorgänger](#ergebnis-des-geltungsversuchs) auf unveränderte Standardausgabe und beide [Testsuites](#reproduktion-und-grenzen) prüfen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-formulas.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_formulas.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_formulas.py \
+  --reverse-catalog > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-glossarformeln.json
+rg '^formulas /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary_scope.py > "$outputs/previous.txt"
+printf '67c98ba47d6e0e46d4f21e8623f4a3d58c3e193e341113aaca959f741f2e249d  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```

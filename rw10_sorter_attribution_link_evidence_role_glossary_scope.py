@@ -49,7 +49,7 @@ def select_revision(notice, arm, revisions):
     return candidate if candidate in revisions else None
 
 
-def prose_release(front, *, arm, revisions, lookups):
+def prose_release(front, *, select, revisions, lookups):
     assert front.startswith(CORRECTION)
     rest = front[len(CORRECTION):]
     if not rest.startswith(NOTICE_START):
@@ -57,7 +57,7 @@ def prose_release(front, *, arm, revisions, lookups):
     notice, separator, correction_text = rest[len(NOTICE_START):].partition(NOTICE_END)
     if not separator:
         return None
-    revision = select_revision(notice, arm, revisions)
+    revision = select(notice, revisions=revisions)
     if revision is None:
         return None
     keyed_front = f"{CORRECTION}[Glossar {revision}] {correction_text}"
@@ -100,13 +100,14 @@ def check_corpus(scenarios, revisions):
         assert Counter(re.findall(r"\w+", a["notice"])) == Counter(re.findall(r"\w+", b["notice"]))
 
 
-def evaluate_scenario(name, spec, *, revisions, aliases, edit, inputs):
+def evaluate_scenario(name, spec, *, revisions, aliases, edit, inputs, selectors, label="scope"):
     fields, states = defaultdict(Counter), defaultdict(Counter)
-    lookups = {arm: {SCOPED: Counter()} for arm in SELECTORS}
+    lookups = {arm: {SCOPED: Counter()} for arm in selectors}
+    arms = (*selectors, REFERENCE)
     scopes = {
         arm: partial(object_scope, changes_release=partial(
-            prose_release, arm=arm, revisions=revisions, lookups=lookups[arm]))
-        for arm in SELECTORS
+            prose_release, select=select, revisions=revisions, lookups=lookups[arm]))
+        for arm, select in selectors.items()
     }
     for predicates, data in inputs:
         audit = partial(
@@ -115,7 +116,7 @@ def evaluate_scenario(name, spec, *, revisions, aliases, edit, inputs):
             base_scope=partial(object_scope, changes_release=structured_release),
         )
         totals, by_profile, _, splits = run_comparison(data, audit)
-        for arm in ARMS:
+        for arm in arms:
             states[arm].update(scenario_states(arm, name, totals, by_profile, splits))
 
     binding = "correct_abstentions" if spec["expected"] == "open" else "correct_rows"
@@ -125,31 +126,26 @@ def evaluate_scenario(name, spec, *, revisions, aliases, edit, inputs):
 
     # Match the quotation masking applied by status_statement in the end-to-end audit.
     visible_notice = QUOTE_SPAN.sub("⟦Zitat⟧", spec["notice"])
-    selected = {arm: select_revision(visible_notice, arm, revisions) for arm in SELECTORS}
+    selected = {arm: select(visible_notice, revisions=revisions) for arm, select in selectors.items()}
     selected[REFERENCE] = spec["revision"]
-    for arm in ARMS:
+    for arm in arms:
         counts = fields[arm, name]
         assert counts["notes"] == sum(counts[key] for key in BINDINGS) == 64
-        reads = lookups[arm][SCOPED] if arm in SELECTORS else {}
+        reads = lookups[arm][SCOPED] if arm in selectors else {}
         expected_reads = {}
-        if arm in SELECTORS and selected[arm] and "text_variant" not in spec:
+        if arm in selectors and selected[arm] and "text_variant" not in spec:
             expected_reads = {(selected[arm], term): 288 for term in aliases.values()}
         assert reads == expected_reads
-        print(f"scope / {name} / {arm}: revision={selected[arm]} fields={dict(counts)} "
+        print(f"{label} / {name} / {arm}: revision={selected[arm]} fields={dict(counts)} "
               f"states={dict(states[arm])} lookup_calls={sorted(reads.items())}")
     return fields, states, selected
 
 
-def main(reverse_catalog):
-    corpus = load(CORPUS)
-    assert CORPUS.with_name(corpus["base_revisions"]) == REVISION_CORPUS
+def comparison_setup(reverse_catalog):
     revisions = load(REVISION_CORPUS)["revisions"]
     aliases = load(BASE_GLOSSARY)["aliases"]
     if reverse_catalog:
         revisions = dict(reversed(tuple(revisions.items())))
-    scenarios = corpus["scenarios"]
-    check_corpus(scenarios, revisions)
-
     variants = {**load(GAP_CORPUS)["variants"], **load(STRUCTURE_CORPUS)["variants"]}
     edit = partial(add_notice, variants=variants, aliases=aliases)
     frames = load(TEST_CORPUS)["frames"]
@@ -162,11 +158,21 @@ def main(reverse_catalog):
         (predicates, test_data(base, frames, predicates, change_first))
         for predicates, change_first in product(families, (True, False))
     ]
+    return revisions, aliases, edit, inputs
+
+
+def main(reverse_catalog):
+    corpus = load(CORPUS)
+    assert CORPUS.with_name(corpus["base_revisions"]) == REVISION_CORPUS
+    revisions, aliases, edit, inputs = comparison_setup(reverse_catalog)
+    scenarios = corpus["scenarios"]
+    check_corpus(scenarios, revisions)
+    selectors = {arm: partial(select_revision, arm=arm) for arm in SELECTORS}
     bindings, decisions = defaultdict(Counter), defaultdict(Counter)
     complete = dict.fromkeys(GROUPS, True)
     for name, spec in scenarios.items():
         fields, states, selected = evaluate_scenario(
-            name, spec, revisions=revisions, aliases=aliases, edit=edit, inputs=inputs,
+            name, spec, revisions=revisions, aliases=aliases, edit=edit, inputs=inputs, selectors=selectors,
         )
         group = spec["group"]
         for arm in ARMS:

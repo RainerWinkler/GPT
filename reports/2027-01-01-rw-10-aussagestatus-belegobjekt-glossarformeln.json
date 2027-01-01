@@ -1,0 +1,76 @@
+{
+  "base_scope": "2027-01-01-rw-10-aussagestatus-belegobjekt-glossargeltung.json",
+  "scenarios": {
+    "mention_g1": {
+      "group": "development", "pair": "mention",
+      "notice": "Für die Korrektur gilt G1; Als Muster steht hier: Für die Korrektur gilt G2",
+      "revision": "G1", "expected": "original"
+    },
+    "mention_g2": {
+      "group": "development", "pair": "mention",
+      "notice": "Als Muster steht hier: Für die Korrektur gilt G1; Für die Korrektur gilt G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "withdrawal_g1": {
+      "group": "development", "pair": "withdrawal",
+      "notice": "Für die Korrektur gilt G1; Für die Korrektur gilt G2 (Festlegung aufgehoben)",
+      "revision": "G1", "expected": "original"
+    },
+    "withdrawal_g2": {
+      "group": "development", "pair": "withdrawal",
+      "notice": "Für die Korrektur gilt G1 (Festlegung aufgehoben); Für die Korrektur gilt G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "example_g1": {
+      "group": "transfer", "pair": "example",
+      "notice": "Maßgeblich für die Berichtigung ist G1; Im Musterabschnitt „Versionswechsel“ steht: Maßgeblich für die Berichtigung ist G2",
+      "revision": "G1", "expected": "original"
+    },
+    "example_g2": {
+      "group": "transfer", "pair": "example",
+      "notice": "Im Musterabschnitt „Versionswechsel“ steht: Maßgeblich für die Berichtigung ist G1; Maßgeblich für die Berichtigung ist G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "rescinded_g1": {
+      "group": "transfer", "pair": "rescinded",
+      "notice": "Verbindlich für die Berichtigung ist G1; Verbindlich für die Berichtigung ist G2 (am Vortag aufgehoben)",
+      "revision": "G1", "expected": "original"
+    },
+    "rescinded_g2": {
+      "group": "transfer", "pair": "rescinded",
+      "notice": "Verbindlich für die Berichtigung ist G1 (am Vortag aufgehoben); Verbindlich für die Berichtigung ist G2",
+      "revision": "G2", "expected": "opposite"
+    },
+    "expired_g1": {
+      "group": "transfer", "pair": "expired",
+      "notice": "Für die Berichtigung ist G1 verbindlich; Für die Berichtigung ist G2 verbindlich (nur bis gestern)",
+      "revision": "G1", "expected": "original"
+    },
+    "expired_g2": {
+      "group": "transfer", "pair": "expired",
+      "notice": "Für die Berichtigung ist G1 verbindlich (nur bis gestern); Für die Berichtigung ist G2 verbindlich",
+      "revision": "G2", "expected": "opposite"
+    },
+    "conflicting": {
+      "group": "control",
+      "notice": "Für die Korrektur gilt G1; Für die Korrektur gilt G2",
+      "revision": null, "expected": "open"
+    },
+    "both_inactive": {
+      "group": "control",
+      "notice": "Als Muster steht hier: Für die Korrektur gilt G1; Für die Korrektur gilt G2 (Festlegung aufgehoben)",
+      "revision": null, "expected": "open"
+    },
+    "expired_only": {
+      "group": "control",
+      "notice": "Für die Berichtigung ist G1 verbindlich (nur bis gestern); Zum Gegenlesen dient G2",
+      "revision": null, "expected": "open"
+    },
+    "ambiguous_list": {
+      "group": "control",
+      "notice": "Für die Korrektur gilt G1; Als Muster steht hier: Für die Korrektur gilt G2",
+      "text_variant": "unassigned_revision",
+      "revision": "G1", "expected": "open"
+    }
+  }
+}

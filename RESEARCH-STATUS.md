@@ -12,7 +12,7 @@ Bei zwei Kennungen im selben Korrektursatz löste die Geltungsregel 128 von 128 
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, welche Merkmale bei neuen Formulierungen eine geltende Revisionsangabe von einer Erwähnung unterscheiden. Als Nächstes getrennte Formulierungsfamilien vorab annotieren, in denen beide Revisionskennungen nach der Zitatmaskierung sichtbar bleiben. Direkte Geltung und bloße Erwähnung oder Aufhebung derselben Formel paaren. Bei festen Glossarständen zuerst eine einfache Teilsatzregel gegen die Handannotation prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, welche Merkmale bei neuen Formulierungen eine geltende Revisionsangabe von einer Erwähnung unterscheiden. Der nächste Versuch paart direkte Geltung mit Muster, Aufhebung und Fristablauf bei zwei sichtbaren Kennungen. Sollreaktionen und Auswertung sind [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-formelvergleich). Als Nächstes Vergleich seriell ausführen, Vorgänger und Tests prüfen und die Fehler je Formulierungsfamilie auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
