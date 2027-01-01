@@ -1746,3 +1746,23 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegtextbindu
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_row.py | sha256sum
 ```
+
+### Ergebnis des Belegtextvergleichs
+
+Vorabfestlegung, Korpus und Auswerter wurden in `6bacd1efd9a96c8516caec38777d6e3745ba3fc4` gesichert. Das Erfolgskriterium und alle vorab festgehaltenen Vorhersagen wurden erfüllt. Vollständigkeit umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur.
+
+| Quelle des Zeilenfelds | Vollständige Zustände / 156 | Belegte Auswahl / 36 | Richtige Enthaltung / 120 | Unbelegte Auswahl | Falsche Statusklärung aus Zweitabruf | Sachverhaltsstatus / 156 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eindeutige Kennung im Rohtext | 108 | 27 | 93 | 27 | 36 | 96 |
+| Kennung im Geltungssatz | 144 | 27 | 120 | 0 | 0 | 132 |
+| Annotiertes Geltungsfeld | 156 | 36 | 120 | 0 | 0 | 144 |
+
+Die Kennungssuche übernahm in je zwölf Zuständen den Status aus einer Antwort mit der gesuchten Kennung in einem Musterzitat, in einem sachfremden Nebensatz oder in einem Musterzitat nach Fehlabruf. In 27 dieser 36 Zustände folgte eine unbelegte Auswahl, in 18 ein unnötiger Aliasabruf. Sobald neben der gültigen Kennung eine fremde beiläufige Erwähnung hinzukam, enthielt sich die Kennungssuche. Die Bindungsregel erhielt dort zwölf gültige Statusklärungen und neun belegte Auswahlen. Bei einem tatsächlich fremden Geltungssatz mit der gesuchten Kennung im Zitat extrahierte sie die fremde Zeile. Die Gleichheitsprüfung wies diese zwölf Antworten zurück. Bei zwölf gültigen Rückbezügen im Folgesatz blieb das Bindungsfeld leer. Dort gelangten die Kennungssuche und das annotierte Feld zu je neun belegten Auswahlen. Alle Arme sperrten die zwölf Antworten mit vertauschtem Zitatfeld und die zwölf Antworten mit ausschließlich zitierter Freigabe.
+
+Alle drei Arme führten in jedem Zustand dieselben Abrufe aus. Zwölf von 144 Vollfassungsabrufen klärten den Status. Von 120 zweiten Abrufen führten 96 zum Ziel und 24 zum falschen Anker. Die Bindungsregel steigerte die Übereinstimmung mit dem Entscheidungssoll durch Prüfung nach dem Abruf. In zwölf Zuständen blieb selbst mit annotierter Geltung der Status offen, obwohl die Antwort laut Szenario sachlich zur gesuchten Zeile gehörte und die Zeilenangabe fehlte.
+
+Zwei serielle Läufe unter Python 3.12.3 dauerten 1,86 s und 1,76 s bei je 234.268 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `198bbab940d3c1fbfd2016f87f0e2a99297a45d231f3612e34ec15851cabca90`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-belegtextbindung.json) lautet `c517417224b7b9607430e3c7e089923d16302971650db14e663bcddf2f87a83e`. Der Vorgänger reproduzierte `afcac221a94ab2e625c437d923d0b9334944463591468523030b91111eb97021`. Die Referenz-, Abrufspur- und Reihenfolgeprüfungen bestanden. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-belegtextvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Vergleich misst die Zuschreibung an einen vorgegebenen Statussatz in drei konstruierten Archivfamilien. Die Satzformen der direkten Geltung waren der Regel vorab bekannt. Die Nebensatzkontrolle lag in einem benachbarten Satz. Offene Formen umfassen Geltung über Satzgrenzen und Nebensätze innerhalb des Statussatzes. Ein nächster Versuch kann eine eng begrenzte Rückbezugsregel auf neue Kontraste mit denselben Zeilenkennungen prüfen. Der entscheidende Unterschied soll sein, ob ein Folgesatz auf die aktuelle Freigabe oder auf einen anderen Vermerk zurückverweist. Dazu eine fremde Freigabe zwischen Status und Rückbezug einfügen und prüfen, wann sich das Geltungsfeld begründet zuordnen lässt.

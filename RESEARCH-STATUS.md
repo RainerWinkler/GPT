@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die Prüfung des expliziten Zeilenbezugs in der Belegantwort steigerte vollständige Zustände von 48 auf 96 von 96. Sie stoppte 48 Statusklärungen ohne hinreichenden Beleg und 36 unbelegte Endauswahlen. Beide Arme hatten dieselben 60 zweiten Abrufe, darunter 24 Fehlabrufe. Bei zwölf sachlich passenden Antworten ohne Zeilenangabe blieb der Status mit Zusatzprüfung offen. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-belegvergleichs)
+Aus freien Belegantworten gewann die Bindung der Zeilenkennung an den Geltungssatz 144 von 156 vollständigen Zuständen. Die Kennungssuche erreichte 108, das annotierte Feld 156. Die Bindung verhinderte 36 falsche Statusklärungen und 27 unbelegte Endauswahlen der Kennungssuche. Bei zwölf gültigen Rückbezügen im Folgesatz fehlte ihr die Klärung. In allen Armen blieben 24 der 120 zweiten Abrufe Fehlabrufe. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-belegtextvergleichs)
 
-## Vorab festgelegter nächster Versuch
+## Offene Frage und nächster Schritt
 
-Kann ein Geltungsfeld aus der Belegantwort selbst gewonnen werden? Neue Texte prüfen direkte Geltung, dieselbe Kennung im Zitat und im sachfremden Nebensatz sowie gültige Geltung in einem Folgesatz. Die Verweisauswahl und die nachgelagerte Gleichheitsprüfung bleiben fest. Als Nächstes Kennungssuche, Bindung an die Statusaussage und annotiertes Feld in zwei seriellen CPU-Läufen vergleichen und den Vorgänger reproduzieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-belegtextvergleich)
+Kann ein Folgesatz seine Zeilenkennung zuverlässig an die gemeinte Freigabe binden? Neue Kontrasttexte mit derselben Kennung vorab festlegen, die auf die aktuelle Freigabe oder auf einen fremden Vermerk zurückverweisen. Eine dazwischenstehende fremde Freigabe als Ablenkung prüfen. Die bisherige Bindungsregel, eine eng begrenzte Rückbezugsregel und das annotierte Feld vergleichen. Verweisauswahl, Schlüssel- und Gleichheitsprüfung bleiben fest. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
