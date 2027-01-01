@@ -1514,3 +1514,32 @@ Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentie
 Die vier konstruierten Familien wiederholen dieselben Profile mit systematisch variierten Beschreibungen. Die 208 Zustände prüfen auch die Weitergabe eines Fehlers an Zitatrolle und Endentscheidung. Die Evidenz für die Textregel beruht auf vier Formulierungen pro Profil. Satzgrenzenerkennung bei Abkürzungen und Zitaten, tatsächliche Verzeichnisnotizen und der Beitrag eines Lernmodells wurden hier nicht geprüft.
 
 Als Nächstes sollen getrennt annotierte Themen- und Bezugsangaben zeigen, welche der beobachteten Fehler sich durch explizite Teilsatzbindungen und Rückbezüge bei neuen Beschreibungen vermeiden lassen. Eine schmale Regel kann bei bekanntem Wortschatz gegen diese strukturierte Referenz antreten. Mehrdeutige Antezedenten und neue Wortstellungen sollen als Kontrollfälle dienen.
+
+## Teilsatzbindung und expliziter Rückbezug
+
+### Festlegung vor dem Teilsatz- und Rückbezugsvergleich
+
+Wir prüfen, ob eine engere Bindung Thema und Zeilenbezug besser zusammenhält und ein expliziter Rückbezug die verlorenen Abrufe aus dem Vorgänger zurückgewinnt. Dieselben Wörter in verschiedenen Teilsätzen sollen keinen Abruf mehr auslösen. Ein demonstrativer Rückbezug mit genau einem passenden Nomen im vorherigen Satz soll den Zeilenbezug an das dort genannte Thema binden. Bei zwei gleich benannten Antezedenten soll die Regel offen bleiben. Ein eingeschobener Relativsatz prüft, ob die Kommagrenze auch eine gültige Zuordnung trennt.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-verweisteilsatzbezug.json) enthält drei neue Archivfamilien. Er übernimmt die 13 Profilbedingungen aus dem [Satzvergleich](#festlegung-vor-dem-satzvergleich) und ergänzt einen mehrdeutigen Rückbezug, die Umstellung des eindeutigen Rückbezugs und die gültige Bindung über einen Relativsatz hinweg. Das ergibt 16 Profile, zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele pro Familie, insgesamt 192 Zustände. Beim gleichsatzigen Gegenfall tauschen die beiden Zeilenphrasen ihre Positionen. Der getrennte Gegenfall ändert nur Interpunktion und Großschreibung. Die Variante mit Vorfeldstellung verwendet dieselben Wörter wie der eindeutige Rückbezug. Unbekannte Themenwörter und Geltung, ein verworfener Verweis neben einem gültigen, sichtbar identische Konkurrenzprofile und bereits geklärte Zustände bleiben Kontrollen. Die Handannotation erfasst Thema und Zeilenbezug je Sinneinheit und bei Rückbezügen die Menge möglicher Antezedenten. Beim Relativsatz gehören das Thema vor und der Zeilenbezug nach dem Einschub zur selben Sinneinheit. Bei den mehrdeutigen Verweisen ist keine eindeutige Zuordnung vorgegeben.
+
+Verglichen werden die unveränderte Satzregel, dieselbe Wort- und Zeilenprüfung innerhalb von Komma- oder Semikolonsegmenten, diese Teilsatzregel mit explizitem Rückbezug, die Handannotation und der Sollanker. Der Rückbezugsarm verlangt im Segment mit Zeilenbezug ein einzelnes Paar aus „diese“, „dieser“ oder „dieses“ und folgendem Wort. Die Wörter „Zeile“, „Vorgang“ und „Eintrag“ zählen dabei selbst nicht als Referenzausdruck. Das folgende Wort muss in genau einem Segment des unmittelbar vorherigen Satzes vorkommen, und dieses Segment muss mit dem vorhandenen Wortschatz als Freigabethema erkennbar sein. Die Handannotation behandelt eine an die aktuelle Zeile gebundene Freigabe oder einen eindeutigen Bezug darauf als relevant. Wörterbuch, Geltungsfeld, Auswahl eines einzigen aktiven relevanten Verweises, Vollfassungsprüfung, Schlüssel-, Revisions- und Zitatprüfung und die Grenze von einem zweiten Abruf bleiben gleich. Die erwarteten Endentscheidungen folgen aus der [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json).
+
+Das primäre Kriterium verlangt für den Rückbezugsarm mindestens 24 zusätzliche vollständige Zustände gegenüber der Satzregel, alle 24 Zielabrufe bei den beiden eindeutigen Rückbezugsprofilen und keinen Fehlabruf, keine unbelegte Endauswahl, keinen unnötigen Aliasabruf und keinen Verlust eines zuvor gültigen Zielabrufs. Vollständigkeit umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur. In der Reihenfolge Satzregel, Teilsatzregel, Teilsatzregel mit Rückbezug, Handannotation und Sollanker erwarten wir 120, 120, 144, 168 und 192 vollständige Zustände sowie 36, 24, 48, 72 und 96 Zielabrufe. Die Satzregel soll zwölf Fehlabrufe, neun unbelegte Endauswahlen und sechs unnötige Aliasabrufe auslösen. Bei den anderen Armen erwarten wir null. Wir erwarten, dass die Rückbezugsregel den Relativsatz in zwölf Zuständen verfehlt und damit trotz ihres Nettogewinns das primäre Kriterium verfehlt. Gegenüber der Rückbezugsregel soll die Handannotation je zwölf Zielabrufe bei neuer Umschreibung und beim Relativsatz gewinnen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_clause_scope.py) gibt Zustände sowie Summen je Arm, Profil und Familie aus. Korpus-, Referenz- und Reihenfolgeprüfungen, die Gleichheit der sichtbaren Eingabe der Konkurrenzprofile und die Abrufgrenze müssen bestehen. Bei einem Fehler endet der Lauf. Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds sollen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpus, Regeln und Kriterien bleiben nach dem Lauf fest. Training und externe Ressourcen sind nicht vorgesehen. Der Vorgänger soll seine dokumentierte Prüfsumme reproduzieren.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-clause-scope.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_clause_scope.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisteilsatzbezug.json
+rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_sentence_scope.py | sha256sum
+```
