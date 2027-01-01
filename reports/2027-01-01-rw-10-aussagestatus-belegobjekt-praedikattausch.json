@@ -1,0 +1,15 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json",
+  "families": {
+    "bezug": {
+      "front": "Berichtigung: Der Bezug auf Zeile {second} wird für die {early} {early_predicate} und nach erneutem Abgleich für die {late} {late_predicate}",
+      "change": "gespeichert",
+      "mention": "nachgelesen"
+    },
+    "registratur": {
+      "front": "Berichtigung: Den Bezug auf Zeile {second} hat die Registratur bei der {early} {early_predicate} und nach der erneuten Sichtung bei der {late} {late_predicate}",
+      "change": "eingetragen",
+      "mention": "kontrolliert"
+    }
+  }
+}

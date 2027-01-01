@@ -2409,3 +2409,32 @@ Bei beiden Lernarmen blieben falsche Klärungen, unbelegte Auswahlen und unnöti
 Die beiden vollständigen CPU-Läufe unter Python 3.12.3 dauerten 2,19 und 2,21 Sekunden bei 234.836 und 234.852 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `27949cd078be7cfa05405196a89ed729ccfd1f017f8ec3c652d49a3b2e835286`. Das Variantenrezept hat SHA-256 `461d6139c7079e7e99f614eaf5db62c97bbe4e1567c0bdda478351d915ce6e84`. Der Ausgangskorpus und die Standardausgabe des Vorgängervergleichs reproduzierten `ea41e4bc0b0fdeeddefb7f4cfe3ee05f788652a58468a9434c3db75b6f5ecb15` und `35f95b67e8051a4f36023f2e7ada3bf88882b8aa2613de63ca5b2e3efcbb1c77`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Variantenrezept](2027-01-01-rw-10-aussagestatus-belegobjekt-begleitkontext.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_context.py) · [Reproduktionsbefehl](#festlegung-vor-dem-zeitangabenvergleich) · [Testbefehle](#reproduktion-und-grenzen)
 
 Der Transfer der lokalen Wortmenge beruhte in dieser Registraturform bei neuem Wortschatz auf zwei Begleitmerkmalen. Der Versuch variiert einen Satzrahmen in einem zurückgehaltenen Archiv. Die Zustandszahl vervielfacht dieselben Sprachformen über Belegrollen, Kennungen und Aliasziele. In der vertrauten Gruppe ändern sich in einer Näheposition zwei bekannte Merkmale gemeinsam. Als Nächstes lohnt ein Kontrast mit identischen linken Kandidatenfenstern, bei dem ein rechts vom Objekt stehendes Prädikat dessen Änderungsrolle umkehrt. So kann ein Vergleich mit einer engen Prädikatregel und der Handannotation prüfen, ob der Beobachtungsbereich der beiden Lernarme den nächsten Fehler erklärt.
+
+## Nachgestellte Prädikate bei identischem linkem Kontext
+
+### Festlegung vor dem Prädikattausch
+
+Wir prüfen, ob der linke Beobachtungsbereich der beiden eingefrorenen Lernarme eine korrekte Zuordnung verhindert, wenn die Änderungsrolle erst nach dem Objekt erkennbar ist. Die Hypothese sagt voraus, dass beide Lernarme auf den zwei Seiten jedes Prädikattauschpaars dieselbe Zeilenbindung liefern oder sich auf beiden Seiten enthalten. Damit können sie keines der acht Paare vollständig lösen. Die Handannotation und eine enge Prädikatregel sollen alle acht Paare und 64 Testzustände lösen, ohne Fehlklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe.
+
+Die [Vorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattausch.json) kombinieren in zwei neuen Satzrahmen `gespeichert` mit `nachgelesen` und `eingetragen` mit `kontrolliert`. Pro Minimalpaar tauschen die beiden nachgestellten Prädikate ihre Plätze. Freigabe und Registerangabe bleiben in derselben Reihenfolge und an derselben Wortdistanz zur Kennung. Zusätzliche Wörter zwischen den Objektphrasen halten das erste Prädikat aus dem linken Vierwortfenster des zweiten Kandidaten. Wortbestand, Kennungen und die ursprüngliche Statusaussage bleiben paarweise gleich. Die Sollzeile stammt aus der vorhandenen Richtungsannotation. Das Änderungsprädikat legt fest, welchem Objekt der neue Zeilenbezug zugeordnet wird. Die vier sprachlichen Paare entstehen aus zwei Rahmen und zwei Objektfolgen. Die zwei Richtungen der Zeilenkorrektur ergeben acht belegbezogene Paare im zurückgehaltenen Archiv. Die 144 Kontrollzustände einschließlich der zitierten Berichtigung bleiben erhalten.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_predicates.py) rekonstruiert beide unveränderten Rangmodelle aus denselben 16 Entwicklungssätzen. Er prüft für jedes Prädikattauschpaar den identischen linken Vierwortkontext an beiden Kandidaten und den ausschließlichen Austausch der beiden Prädikate. Die Prädikatregel betrachtet das unmittelbar folgende Wort. Bei zwei Objektkandidaten verlangt sie ein passendes Paar aus Änderungs- und Leseprädikat. Prüfungen mit unbekanntem, doppeltem und gemischtem Prädikat sollen zur Enthaltung führen. Die Regel ist auf die beiden Wortpaare zugeschnitten. Die bisherigen Vergleichsarme für Abstand und `mit der` bleiben erhalten. Die gemeinsame Auswertung liefert zusätzlich nach Nähe gruppierte Zähler über ihre bisherigen Paare mit vertauschten Objektnamen. Maßgeblich für die Hypothese sind die separat mit `swaps /` ausgegebenen Prädikattauschpaare.
+
+Ein korrektes Prädikattauschpaar verlangt die richtige Zeile auf beiden Seiten und vollständig richtige Folgeentscheidungen in allen acht zugehörigen Zuständen. Wir erfassen falsche und offene Bindungen, gültige und fehlerhafte Klärungen, Endauswahlen und Aliasabrufe. Die vier Zustände pro Textprofil variieren Zitat und aktiven Alias. Alle Arme sollen dieselben Vollfassungs- und Belegabrufe erhalten und die Kontrollen vollständig lösen.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, 30 Sekunden Zeitgrenze und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, unterschiedliche Ausgaben, eine veränderte Vorgängerprüfsumme oder ein Zeitabbruch stoppen die Auswertung. Abweichungen von der Modellhypothese werden als Befund dokumentiert. Die beiden bestehenden Testsuiten folgen den [dokumentierten Befehlen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-predicates.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_predicates.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattausch.json
+rg '^swaps /|^vocabulary /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_context.py | sha256sum
+```
