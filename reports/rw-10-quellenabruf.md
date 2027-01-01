@@ -10,6 +10,8 @@ Ein vollständiger Schlüssel aus Quelle und Revision verhindert, dass ein Archi
 
 Autorität, tatsächliche Vollständigkeit einer lokalen Ablage und sinngemäße Belegstellen sind an eigenständigen Dokumentfällen zu prüfen. Die Versuche mit vorgegebenen Revisionen und synthetischen Ablagen erlauben Aussagen über die geprüften Kontraste.
 
+Bei höchstens zwei Zugriffen klärte die adaptive Erstwahl sieben von zehn Fällen, gegenüber vier bei festem Textbeginn und fünf bei fester erster Auflistung. Als Nächstes prüfen, ob der Nachweis der Vollständigkeit aus Verzeichnisnotizen an den zuständigen Geltungsbereich und die aktive Revision gebunden werden kann. [Reihenfolgevergleich](#ergebnis-des-reihenfolgevergleichs)
+
 ## Versuche
 
 Die verlinkten Detailberichte enthalten die Vorabfestlegung, Auswertung und
@@ -79,3 +81,21 @@ PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
 cmp "$outputs/0.json" "$outputs/1.json"
 sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-abrufreihenfolge.json
 ```
+
+### Ergebnis des Reihenfolgevergleichs
+
+Die Handreferenz entsprach in allen zehn Pfaden der Festlegung. Die adaptive Regel reproduzierte jede Entscheidung und jeden Zugriff der Referenz. Alle Arme erreichten die Zahlen der Vorhersagetabelle. Die adaptive Regel belegte drei Freigaben und vier Widersprüche bei 17 Zugriffen. In drei weiteren Fällen enthielt sie sich richtig. Keine ihrer Freigaben blieb unbelegt.
+
+- **Text zuerst** klärte vier Fälle bei 18 Zugriffen. In A2, C1 und C2 zeigte die Auflistung im zweiten Zugriff die fehlende ID. Zum Lesen des aktiven Gegenbelegs fehlte ein Zugriff. In A1 genügte die zweite Auflistung, weil alle Texte bereits gelesen waren.
+- **Auflistung zuerst** klärte fünf Fälle bei 17 Zugriffen. Die Reihenfolge erkannte in B1 weder die zweite Zustimmung noch in B2 den Gegenbeleg. Das vollständige Verzeichnis war dort bereits unabhängig bestätigt.
+- **Behauptung akzeptieren** kam auf zwölf Zugriffe. Sechs Freigaben hatten keine unabhängig belegte Abdeckung. Bei A2, C1 und C2 widersprach ihnen tatsächlich ein aktiver Gegenbeleg. Bei A1, A3 und A4 passte die Freigabe zum vollständigen Archiv, war aus den gelesenen Informationen aber unbelegt.
+
+Die Auflistung allein unterscheidet A2 und A3 nicht. Beide liefern dieselben drei IDs. Erst der Abruf von p2 belegt den Gegenbeleg in A2. In A3 war nach dem neutralen Nachtrag p1 ungeprüft, weshalb die Regel keine Freigabe erteilte. Bei ausgefallener Auflistung in A4 oder fehlendem Text in B3 blieb die Entscheidung ebenfalls offen.
+
+Der Vergleich verwendet zehn konstruierte Prüfpfade und strukturiert bereitgestellte Textbefunde. Das Ergebnis hängt an der Zuverlässigkeit der passenden unabhängigen Bestätigung und der vollständigen Auflistung bei Erfolg. Die Regel beendet den Pfad bei Ausfall der Auflistung. Ob ein gezielter Textabruf in anderen Fällen dann noch einen Widerspruch aufdecken könnte, wurde hier nicht gemessen. Auflistung und Textzugriff gehen mit je einer Einheit in die Kosten ein. Die Laufzeit misst In-Memory-Zugriffe und liefert keine Schätzung für reale Dokumentablagen. Aus dem Vergleich folgt kein Bedarf für Modelltraining bei gleicher strukturierter Eingabe.
+
+Beide Läufe zur Vorabfestlegung `27f92b8dd5ac68d9f28b7b678c0f53dab386b2b4` verwendeten Python 3.12.3 und dauerten 0,04 und 0,05 Sekunden bei jeweils 15.104 KiB Spitzen-RSS. Die vollständigen Ausgaben mit Zugriffsspuren waren bytegleich, SHA-256 `0eb2c5e8278962d33c8772c9a71c02f63dd4344740595662ec009d1452e7ef28`. Der Korpus hat die SHA-256 `971e2579bfa7e83be6713424a4f70a83f891bbcca0c84c65d9b6f0735a486840`. [Handtabelle](2027-01-01-rw-10-abrufreihenfolge.json) · [Auswerter](../rw10_retrieval_order_audit.py) · [Reproduktion](#festlegung-vor-dem-reihenfolgevergleich)
+
+Alle 23 Sortierbahn-Tests und 14 Wordform-Vorschautests bestanden mit je einem Rechenthread. Die Suiten benötigten 0,07 und 0,05 Sekunden. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen)
+
+**Nächster Versuch.** Kurze lokale Verzeichnisnotizen mit vorgegebenen gültigen und ungültigen Bestätigungen verwenden. Die Vollständigkeitsformel soll einmal das aktive Verzeichnis bestätigen und bei gleicher Wortwahl einmal eine fremde Abteilung oder alte Revision betreffen. Eine Wortregel, eine Regel mit expliziter Bindung an Geltungsbereich und Revision und die strukturierte Referenz vergleichen. Die Dokumentpfade und das Abrufbudget beibehalten, damit falsches Vertrauen und zusätzliche Auflistungen getrennt messbar bleiben.
