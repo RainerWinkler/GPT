@@ -1,0 +1,120 @@
+{
+  "additional_profiles": {
+    "embedded_row_only": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "other", "active", "unresolved"], ["b", "embedded_row_only", "active", "adopted"]]
+    },
+    "embedded_topic_only": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "embedded_topic_only", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "embedded_genitive": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "embedded_genitive", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    }
+  },
+  "documents": [
+    {
+      "source": "folienarchiv",
+      "revision": 919,
+      "note": "huelle-2",
+      "other_note": "huelle-3",
+      "requested": "Kartei der Schutzfolien",
+      "alias": "Register der Klebeproben",
+      "other": "Liste der Trägerbögen",
+      "confirmation": "Die Sammlung bestätigt „Kartei der Schutzfolien“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "die Walze",
+      "verb": "presst",
+      "object": "die Folie",
+      "duration": "einen Vormittag am Stück",
+      "approval": "erst nach Sichtung der Prüfkarte",
+      "anchors": {"a": "z42", "b": "z93"},
+      "descriptions": {
+        "direct": ["Die Freigabe mit Zuordnung gilt für diese Zeile, die Kennung gilt für die vorige Zeile.", [["approval", "current"], ["other", "other"]]],
+        "same_sentence_decoy": ["Die Freigabe mit Zuordnung gilt für die vorige Zeile, die Kennung gilt für diese Zeile.", [["approval", "other"], ["other", "current"]]],
+        "separate_decoy": ["Die Freigabe mit Zuordnung gilt für die vorige Zeile. Die Kennung gilt für diese Zeile.", [["approval", "other"], ["other", "current"]]],
+        "backref": ["Ein Randvermerk enthält die Freigabe mit Zuordnung, ein Kürzel bezeichnet die Foliensorte. Dieser Randvermerk gilt für diese Zeile.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0]]]],
+        "unrelated": ["Ein Randvermerk enthält die Freigabe mit Zuordnung, ein Kürzel bezeichnet die Foliensorte. Dieses Kürzel gilt für diese Zeile.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [1]]]],
+        "ambiguous": ["Ein Randvermerk enthält die Freigabe mit Zuordnung, ein Randvermerk nennt die Foliensorte. Dieser Randvermerk gilt für diese Zeile.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0, 1]]]],
+        "fronted_backref": ["Ein Randvermerk enthält die Freigabe mit Zuordnung, ein Kürzel bezeichnet die Foliensorte. Für diese Zeile gilt dieser Randvermerk.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0]]]],
+        "embedded_scope": ["Die Freigabe mit Zuordnung, die neben der Kennung für die vorige Zeile steht, gilt für diese Zeile.", [["approval", "current"], ["other", "other"]]],
+        "embedded_row_only": ["Die Freigabe mit Zuordnung, die neben der Kennung für diese Zeile steht, gilt für die vorige Zeile.", [["approval", "other"], ["other", "current"]]],
+        "embedded_topic_only": ["Die Kennung, die neben der Freigabe mit Zuordnung für die vorige Zeile steht, gilt für diese Zeile.", [["other", "current"], ["approval", "other"]]],
+        "embedded_genitive": ["Die Freigabe mit Zuordnung, deren Abschrift im Umschlag liegt, gilt für diese Zeile.", [["approval", "current"], ["other", "absent"]]],
+        "novel": ["Für diese Zeile steht hier, wofür die Werkstatt grünes Licht gab.", [["approval", "current"]]],
+        "covered": ["Der Schritt ist für diese Zeile schriftlich genehmigt.", [["approval", "current"]]],
+        "other": ["Angaben zur Dicke der Schutzfolie.", [["other", "absent"]]]
+      }
+    },
+    {
+      "source": "drahtdepot",
+      "revision": 929,
+      "note": "karte-7",
+      "other_note": "karte-8",
+      "requested": "Verzeichnis der Kupferdrähte",
+      "alias": "Sammlung der Wickelproben",
+      "other": "Katalog der Drahtösen",
+      "confirmation": "Die Sammlung bestätigt „Verzeichnis der Kupferdrähte“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Depot{gate} {quote} als eigene Einordnung",
+      "subject": "die Zange",
+      "verb": "biegt",
+      "object": "den Draht",
+      "duration": "eine Stunde ohne Pause",
+      "approval": "nur bei vorliegendem Prüfblatt",
+      "anchors": {"a": "z93", "b": "z20"},
+      "descriptions": {
+        "direct": ["Für diesen Vorgang ist die Freigabe samt Zuordnung vermerkt, für den vorigen Vorgang ist die Chargennummer vermerkt.", [["approval", "current"], ["other", "other"]]],
+        "same_sentence_decoy": ["Für den vorigen Vorgang ist die Freigabe samt Zuordnung vermerkt, für diesen Vorgang ist die Chargennummer vermerkt.", [["approval", "other"], ["other", "current"]]],
+        "separate_decoy": ["Für den vorigen Vorgang ist die Freigabe samt Zuordnung vermerkt. Für diesen Vorgang ist die Chargennummer vermerkt.", [["approval", "other"], ["other", "current"]]],
+        "backref": ["Eine Randnotiz nennt die Freigabe samt Zuordnung, eine Kennzahl bezeichnet die Charge. Diese Randnotiz gilt für diesen Vorgang.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0]]]],
+        "unrelated": ["Eine Randnotiz nennt die Freigabe samt Zuordnung, eine Kennzahl bezeichnet die Charge. Diese Kennzahl gilt für diesen Vorgang.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [1]]]],
+        "ambiguous": ["Eine Randnotiz nennt die Freigabe samt Zuordnung, eine Randnotiz nennt die Charge. Diese Randnotiz gilt für diesen Vorgang.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0, 1]]]],
+        "fronted_backref": ["Eine Randnotiz nennt die Freigabe samt Zuordnung, eine Kennzahl bezeichnet die Charge. Für diesen Vorgang gilt diese Randnotiz.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0]]]],
+        "embedded_scope": ["Für diesen Vorgang hält die Karte, die auf der Ablage neben der Chargennummer für den vorigen Vorgang liegt, die Freigabe samt Zuordnung fest.", [["approval", "current"], ["other", "other"]]],
+        "embedded_row_only": ["Für den vorigen Vorgang hält die Karte, die auf der Ablage neben der Chargennummer für diesen Vorgang liegt, die Freigabe samt Zuordnung fest.", [["approval", "other"], ["other", "current"]]],
+        "embedded_topic_only": ["Für diesen Vorgang hält die Karte, die auf der Ablage neben der Freigabe samt Zuordnung für den vorigen Vorgang liegt, die Chargennummer fest.", [["other", "current"], ["approval", "other"]]],
+        "embedded_genitive": ["Für diesen Vorgang hält die Karte, deren Kopie im Magazin liegt, die Freigabe samt Zuordnung fest.", [["approval", "current"], ["other", "absent"]]],
+        "novel": ["Für diesen Vorgang steht hier, wozu der Meister sein Einverständnis gab.", [["approval", "current"]]],
+        "covered": ["Der Arbeitsschritt mit schriftlicher Zusage ist für diesen Vorgang vermerkt.", [["approval", "current"]]],
+        "other": ["Angaben zum Durchmesser des Drahts.", [["other", "absent"]]]
+      }
+    },
+    {
+      "source": "farbstoffsammlung",
+      "revision": 937,
+      "note": "fach-4",
+      "other_note": "fach-5",
+      "requested": "Inventar der Pigmentmuster",
+      "alias": "Liste der Farbtafeln",
+      "other": "Register der Bindemittel",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Pigmentmuster“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt die Sammlung{gate} {quote} als eigene Einordnung",
+      "subject": "der Läufer",
+      "verb": "zerreibt",
+      "object": "das Pigment",
+      "duration": "eine Schicht ohne Unterbrechung",
+      "approval": "erst nach Durchsicht der Mischkarte",
+      "anchors": {"a": "z20", "b": "z42"},
+      "descriptions": {
+        "direct": ["Zum aktuellen Eintrag gehört die Zuordnung der Freigabe, zum folgenden Eintrag gehört der Farbcode.", [["approval", "current"], ["other", "other"]]],
+        "same_sentence_decoy": ["Zum folgenden Eintrag gehört die Zuordnung der Freigabe, zum aktuellen Eintrag gehört der Farbcode.", [["approval", "other"], ["other", "current"]]],
+        "separate_decoy": ["Zum folgenden Eintrag gehört die Zuordnung der Freigabe. Zum aktuellen Eintrag gehört der Farbcode.", [["approval", "other"], ["other", "current"]]],
+        "backref": ["Ein Nebenblatt enthält die Zuordnung der Freigabe, ein Symbol bezeichnet die Farbstufe. Dieses Nebenblatt gehört zum aktuellen Eintrag.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0]]]],
+        "unrelated": ["Ein Nebenblatt enthält die Zuordnung der Freigabe, ein Symbol bezeichnet die Farbstufe. Dieses Symbol gehört zum aktuellen Eintrag.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [1]]]],
+        "ambiguous": ["Ein Nebenblatt enthält die Zuordnung der Freigabe, ein Nebenblatt nennt die Farbstufe. Dieses Nebenblatt gehört zum aktuellen Eintrag.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0, 1]]]],
+        "fronted_backref": ["Ein Nebenblatt enthält die Zuordnung der Freigabe, ein Symbol bezeichnet die Farbstufe. Zum aktuellen Eintrag gehört dieses Nebenblatt.", [["approval", "absent"], ["other", "absent"], ["reference", "current", [0]]]],
+        "embedded_scope": ["Der Arbeitsschritt mit der Zusage, der in der Spalte neben dem Messpunkt zum nächsten Eintrag steht, gehört zum aktuellen Eintrag.", [["approval", "current"], ["other", "other"]]],
+        "embedded_row_only": ["Der Arbeitsschritt mit der Zusage, der in der Spalte neben dem Messpunkt zum aktuellen Eintrag steht, gehört zum nächsten Eintrag.", [["approval", "other"], ["other", "current"]]],
+        "embedded_topic_only": ["Der Messpunkt, der in der Spalte neben dem Arbeitsschritt mit der Zusage zum nächsten Eintrag steht, gehört zum aktuellen Eintrag.", [["other", "current"], ["approval", "other"]]],
+        "embedded_genitive": ["Der Arbeitsschritt mit der Zusage, dessen Kurzfassung am Rand steht, gehört zum aktuellen Eintrag.", [["approval", "current"], ["other", "absent"]]],
+        "novel": ["Zum aktuellen Eintrag führt die Karte auf, welche Arbeiten die Leitung gebilligt hat.", [["approval", "current"]]],
+        "covered": ["Zum aktuellen Eintrag ist die Handlung ausdrücklich erlaubt.", [["approval", "current"]]],
+        "other": ["Angaben zur Körnung des Pigments.", [["other", "absent"]]]
+      }
+    }
+  ]
+}

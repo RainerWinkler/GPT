@@ -12,7 +12,7 @@ Bei festem Geltungsfeld lösten Satzregel, Teilsatzregel, Teilsatzregel mit Rüc
 
 ## Offene Frage und nächster Schritt
 
-Auf neuen Kontrastpaaren prüfen, ob eine eng begrenzte Erkennung von Relativsatzeinschüben die Hauptsatzbindung zurückgewinnt. Thema und Zeilenbezug, die jeweils nur im Einschub stehen, als Gegenfälle annotieren. Die gültigen und mehrdeutigen Rückbezüge, das Geltungsfeld und das Abrufbudget als Kontrollen beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Relativsatzvergleich ist vorab festgelegt. Er vergleicht auf drei neuen Archivfamilien eine begrenzte Einschubregel mit der bestehenden Rückbezugsregel. Zwei Kontraste prüfen den Zeilenbezug und das Thema jeweils nur im Einschub. Gültige Genitiveinschübe prüfen die erwartete Reichweitengrenze. Nächster Schritt sind die zwei seriellen CPU-Läufe und die Prüfung des Vorgängers. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-relativsatzvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

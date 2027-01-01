@@ -1565,3 +1565,34 @@ Die zwei CPU-Läufe unter Python 3.12.3 dauerten 1,72 s und 1,84 s bei 234.572 u
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
 
 Die 192 Zustände prüfen auch die Weitergabe von Abruffehlern an Status, Aliasabruf und Endentscheidung. Für die Textregel beruht der Vergleich auf drei konstruierten Formulierungen je Profil. Geprüft wurde der exakte Nomenrückbezug im unmittelbar vorherigen Satz. Ob die Regeln auf tatsächlich verfasste Notizen, Flexionswechsel oder anders formulierte Rückbezüge übertragbar sind, bleibt offen. Nächster Schritt ist ein Kontrastversuch zu Relativsätzen. Eine Regel, die Hauptsatzteile über einen erkennbaren Einschub hinweg verbindet, soll die gültige Bindung wiederherstellen und bei einem nur im Einschub vorkommenden Thema oder Zeilenbezug eine falsche Bindung vermeiden.
+
+## Hauptsatzbindung über Relativsatzeinschübe
+
+### Festlegung vor dem Relativsatzvergleich
+
+Wir prüfen, ob eine eng begrenzte Erkennung von Relativsatzeinschüben die im Vorgänger verlorenen Abrufe wiederherstellt. Wenn Thema und Zeilenbezug in den verbliebenen Hauptsatzteilen stehen, soll die Regel beide Merkmale zusammenführen. Wenn eines der beiden Merkmale ausschließlich im Einschub steht, darf diese Zusammenführung keinen Abruf auslösen. Bei einem Einschub mit „deren“ oder „dessen“ erwarten wir weiterhin verlorene Abrufe.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-verweisrelativsatz.json) enthält drei neue Archivfamilien. Er übernimmt die 16 Profilbedingungen des [Vorgängers](#festlegung-vor-dem-teilsatz--und-rückbezugsvergleich) mit neu formulierten Beschreibungen und ergänzt drei Profile. Aus 19 Profilen, zwei Zitatrollen und zwei gegensätzlichen aktiven Aliaszielen pro Familie ergeben sich 228 Zustände. Je Familie bilden drei Beschreibungen mit demselben Wortbestand einen Kontrast. In der gültigen Fassung stehen Thema und aktueller Zeilenbezug auf verschiedenen Seiten des Einschubs. In der ersten Ablenkung tauschen aktueller und fremder Zeilenbezug ihre Positionen. In der zweiten tauschen Freigabethema und Nebenangabe ihre Positionen. Im vierten Einschubprofil bleiben die Hauptsatzteile gleich, während ein Einschub mit „deren“ oder „dessen“ die Grenze des erkannten Musters prüft. Bei beiden aktiven Ablenkungen kann ein Fehlabruf alle Dokumentprüfungen bestehen und einen unzutreffenden Status auslösen. Die Handannotation ordnet den Sinneinheiten jeweils Thema und Bezugszeile zu. Sollstatus und Sollanker stehen in den Profilen und die erwartete Endentscheidung folgt aus der [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json).
+
+Verglichen werden Satzregel, Teilsatzregel mit Rückbezug, dieselbe Regel mit Einschuberkennung, annotierte Bindung und vorgegebener Sollanker. Die Erweiterung greift zusätzlich zur bestehenden Rückbezugsregel. Sie prüft Sätze mit genau zwei Kommas ohne Semikolon. Beginnt das mittlere Segment mit „der“, „die“ oder „das“ und direkt danach mit „auf“, „bei“, „für“, „in“, „neben“ oder „unter“, prüft sie die Themenwörter auf den zusammengesetzten Außensegmenten. Der Zeilenhinweis muss vollständig in einem der Außensegmente vorkommen. Die Marke ist ein Oberflächenmerkmal für einen möglichen Relativsatz. Die Regel führt keine syntaktische Analyse durch. Der bestehende Rückbezug arbeitet auf der ursprünglichen Beschreibung. Geltungsfeld, Auswahl eines einzigen aktiven relevanten Verweises, Vollfassungsprüfung, Schlüssel-, Revisions- und Zitatprüfung und die Grenze von einem zweiten Abruf bleiben gleich. Alle drei Konkurrenzwelten behalten dieselbe sichtbare Eingabe.
+
+Das primäre Kriterium verlangt gegenüber der Teilsatzregel mit Rückbezug mindestens zwölf zusätzliche vollständige Zustände und keinen Verlust eines zuvor gültigen Abrufs je Profil und Familie. Die Erweiterung soll alle zwölf Zielabrufe des erkannten Einschubmusters und je zwölf der beiden gültigen Rückbezugsprofile auflösen. Sie muss in beiden Einschubablenkungen und bei den sachfremden und mehrdeutigen Rückbezügen vollständig richtig bleiben. Über alle Profile sind null Fehlabrufe, null unbelegte Endauswahlen und null unnötige Aliasabrufe erforderlich. Vollständigkeit umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur.
+
+In der genannten Armreihenfolge erwarten wir 132, 168, 180, 204 und 228 vollständige Zustände und 48, 48, 60, 84 und 108 Zielabrufe. Die Satzregel soll 36 Fehlabrufe, 27 unbelegte Endauswahlen und 18 unnötige Aliasabrufe erzeugen. Für die anderen Arme erwarten wir jeweils null. Die Einschubregel soll das primäre Kriterium erfüllen und alle zwölf Zielabrufe des Genitivprofils auslassen. Gegenüber ihr soll die annotierte Bindung je zwölf Zielabrufe im Genitivprofil und bei neuen Themenumschreibungen gewinnen. Pro Arm sollen zwölf von 216 Vollfassungsabrufen den Status klären.
+
+Der [Auswerter](../rw10_sorter_attribution_link_relative_scope.py) protokolliert je Zustand Regelarm, beobachteten und erwarteten Status, Belegrolle, Endentscheidung und Abrufe. Er summiert je Arm, Profil und Familie. Bei einer verletzten Korpus-, Referenz- oder Reihenfolgeprüfung oder einer Überschreitung der Abrufgrenze endet der Lauf. Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds sollen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpus, Regeln und Kriterien bleiben nach dem Lauf fest. Training und externe Ressourcen sind nicht vorgesehen. Der Vorgänger soll seine dokumentierte Prüfsumme reproduzieren.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-relative-scope.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_relative_scope.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisrelativsatz.json
+rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_clause_scope.py | sha256sum
+```
