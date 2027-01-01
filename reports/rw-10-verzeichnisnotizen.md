@@ -2438,3 +2438,22 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-pr
 rg '^swaps /|^vocabulary /' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_context.py | sha256sum
 ```
+
+### Ergebnis des Prädikattauschs
+
+Plan, Vorlagen und Auswerter lagen vor der Ausführung in `d88be72c31951eb910d8287cbfe7aa90422297f5`. Beide Lernarme lieferten innerhalb jedes Paars dieselbe Bindung oder enthielten sich auf beiden Seiten. Die lokale Wortmenge band in beiden Rahmen das nähere Objekt und lag dadurch in jedem Paar auf einer Seite falsch. Der geordnete Kontext tat das im Rahmen `bezug` ebenfalls. In der Registratur enthielt er sich durchgehend. Die feste Prädikatregel und die Handannotation trafen auf beiden Seiten aller acht Paare die richtige Zeile.
+
+| Arm | Richtige Prädikattauschpaare / 8 | Vollständige Zustände / 64 | Offene Bindungen | Falsche Klärungen | Fehlende gültige Klärungen | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lokale Wortmenge | 0 | 32 | 0 | 16 | 16 | 12 / 12 | 8 / 8 |
+| Geordneter Kontext | 0 | 32 | 32 | 8 | 24 | 6 / 6 | 12 / 4 |
+| Abstandsregel | 0 | 32 | 0 | 16 | 16 | 12 / 12 | 8 / 8 |
+| Regel für `mit der` | 0 | 32 | 64 | 0 | 32 | 0 / 0 | 16 / 0 |
+| Prädikatregel | 8 | 64 | 0 | 0 | 0 | 24 / 0 | 0 / 0 |
+| Handannotation | 8 | 64 | 0 | 0 | 0 | 24 / 0 | 0 / 0 |
+
+Die identische Zahl vollständiger Zustände verdeckt verschiedene Fehler. In der Registratur verhindern die Enthaltungen des geordneten Kontexts Fehlklärungen, lassen aber auch berechtigte Klärungen und Auswahlen offen. Der Auswerter bestätigt für alle acht Primärpaare die identischen linken Vierwortfenster und den ausschließlichen Prädikattausch. Die enge Regel enthielt sich bei den drei isolierten Prüfungen mit unbekanntem, doppeltem oder gemischtem Prädikat. Je Arm waren alle 144 Kontrollzustände vollständig. Zwölf von je 196 Vollfassungsabrufen klärten den Status. 160 von je 172 Belegabrufen führten zum Sollanker, darunter alle 64 Testabrufe. Die Prüfung mit umgekehrter Antwort- und Aliasreihenfolge bestand.
+
+Die beiden seriellen Läufe unter Python 3.12.3 benötigten jeweils 1,78 Sekunden bei 234.920 und 234.784 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `3f842c671cabbe925a39f95c436bfff589c0d06bcaf322be4fc4bddf0962487b`. Die Vorlagen haben SHA-256 `76220f18aaefb5107ff7d6a3491345701427e5c976840c0769b75adaed7c4423`. Der Vorgängerlauf reproduzierte `27949cd078be7cfa05405196a89ed729ccfd1f017f8ec3c652d49a3b2e835286`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Vorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattausch.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_predicates.py) · [Reproduktionsbefehl](#festlegung-vor-dem-prädikattausch) · [Testbefehle](#reproduktion-und-grenzen)
+
+Der Versuch isoliert eine Grenze der Eingabedarstellung. Beide Lernarme können bei unverändertem linkem Kontext auf keinen Prädikattausch reagieren. Der vollständige Erfolg der Regel gilt für die zwei von ihr erfassten Prädikatpaare und zwei Satzrahmen. Die Prüfungen mit unbekanntem Prädikat messen Enthaltung am Kandidaten, ohne die Folgeentscheidungen in der Sortierbahn auszuwerten. Offen ist, ob ein Lernarm mit zusätzlichem rechtem Kontext Änderungs- und Leseprädikate in einer gemeinsam zurückgehaltenen Wortfamilie unterscheiden kann.
