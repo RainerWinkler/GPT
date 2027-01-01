@@ -1896,3 +1896,22 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegberichtig
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_conflict.py | sha256sum
 ```
+
+### Ergebnis des Formulierungsvergleichs
+
+Vorabfestlegung, Korpus und Auswerter liegen in Commit `6e7507300004083cc0c05ab5662cc458ab7a6443`. Das Kriterium zum Nachweis der Schwäche war erfüllt. Alle quantitativen Vorhersagen traten ein. Vollständigkeit umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur.
+
+| Prüfung | Vollständige Zustände / 192 | Belegte Auswahl / 63 | Richtige Enthaltung / 129 | Unbelegte Auswahl | Falsche Statusklärung | Fehlender / unnötiger Aliasabruf |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene differenzierende Prüfung | 108 | 27 | 102 | 27 | 36 | 24 / 18 |
+| Annotiertes Geltungsfeld | 192 | 63 | 129 | 0 | 0 | 0 / 0 |
+
+Die beiden bekannten Fassungen ergaben jeweils zwölf vollständige Zustände. Bei Berichtigungen auf die fremde Zeile blieben die früheren Bindungen fälschlich bestehen, sobald allein der Hinweis, allein der zweite Geltungssatz oder beides neu formuliert war. Jede Variante führte zu zwölf falschen Klärungen, neun unbelegten Auswahlen und sechs unnötigen Aliasabrufen. In Gegenrichtung gingen je zwölf gültige Klärungen verloren. Die Regel hielt jeweils am ersten erkannten Geltungssatz fest. Steht der unbekannte Hinweis in einem eigenen Satz und bleibt die zweite Geltungsangabe in der bekannten Form, erkannte sie beide Zeilen als konkurrierend und enthielt sich in beiden Richtungen. Dadurch unterblieben zwölf weitere gültige Klärungen in Richtung der gesuchten Zeile.
+
+In jedem Arm klärten zwölf von 180 Vollfassungen den Status. Von 156 zweiten Abrufen führten 144 zum annotierten Anker und zwölf zum falschen Anker. Alle 36 falschen Klärungen folgten auf Abrufe des richtigen Ankers. Das vertauschte Zitat sperrte zwölf Antworten je Arm. Die Prüfungen der Abrufspuren und der Reihenfolgeinvarianz bestanden.
+
+Die zwei Läufe mit je einem Thread dauerten 1,84 und 1,74 Sekunden bei 234.508 und 234.540 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `a8384fd5e257a87ac609522106f9f78bbe2196254c72866e564023b896b51dca`. Der [Korpus](2027-01-01-rw-10-aussagestatus-belegberichtigung.json) hat SHA-256 `d5cb52cd4a2d22126243655519749af6283c8385f7ead3755f56e80db1f680ca`. Der Vorgänger reproduzierte `24fdd8d3fca2bb88777007d8a557c1792ba4152f11b98d0af2f03e530cf482e6`. [Auswerter](../rw10_sorter_attribution_link_evidence_correction.py) · [Reproduktionsbefehl](#festlegung-vor-dem-formulierungsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Vergleich belegt den Fehlermechanismus für drei konstruierte Archivfamilien. Die Häufigkeit in freien Belegtexten ist offen. Der nächste Kontrast kann prüfen, ob eine Sperre bei einer weiteren Zeilenkennung in einem unzugeordneten Folgesatz falsche Klärungen verhindert. Dazu Berichtigungen und sachfremde Erwähnungen mit derselben zweiten Kennung paaren. Beide Korrekturrichtungen, zitierte Angaben und ausdrücklich getrennte Freigaben als Kontrollen aufnehmen. Der Vergleich mit der Annotation soll die vermiedenen Fehlklärungen und die verlorenen gültigen Klärungen getrennt messen.

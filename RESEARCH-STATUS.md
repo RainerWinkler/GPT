@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die differenzierende Konfliktprüfung erfüllte das Kriterium mit 204 von 216 vollständigen Zuständen. Die Nachbarsatzregel erreichte 144, die pauschale Sperre 180 und die Annotation 216. Beide Sperren verhinderten alle 48 falschen Klärungen der Nachbarsatzregel. Die differenzierende Prüfung gewann 24 gültige Klärungen gegenüber der pauschalen Sperre und ließ zwölf neu formulierte Berichtigungen offen. Zwölf von 180 zweiten Abrufen führten in jedem Arm zum falschen Anker. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-konfliktvergleichs)
+Bei Berichtigungen auf die fremde Zeile hielt die eingefrorene Regel fälschlich an der ersten Bindung fest. Ein neuer Hinweis, ein neu formulierter Geltungssatz und die Kombination führten zu je zwölf falschen Klärungen. Insgesamt gab es 27 unbelegte Auswahlen. Die Regel erreichte 108 von 192 vollständigen Zuständen, die annotierte Referenz 192. Alle 36 Fehlklärungen folgten auf Abrufe am richtigen Anker. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-formulierungsvergleichs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Kann eine unbekannt formulierte Berichtigung auf die fremde Zeile eine falsche Freigabe bestehen lassen? Der gekreuzte Vergleich der beiden Textbestandteile in beiden Korrekturrichtungen ist festgelegt. Korpus und Auswerter liegen vor. Als Nächstes zwei serielle Reproduktionsläufe ausführen und die Klärungen sowie die vollständigen Zustände auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-formulierungsvergleich)
+Kann eine Sperre bei einer weiteren Zeilenkennung in einem unzugeordneten Folgesatz die Fehlklärungen verhindern, ohne zu viele gültige Klärungen zu verlieren? Als Nächstes unbekannte Berichtigungen und bloße Erwähnungen mit derselben zweiten Kennung paaren. Die eingefrorene Regel, eine solche Sperre und die Annotation vergleichen. Beide Korrekturrichtungen sowie zitierte und ausdrücklich getrennte Geltungsangaben einbeziehen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
