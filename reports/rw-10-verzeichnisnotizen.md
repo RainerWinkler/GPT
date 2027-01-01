@@ -1454,3 +1454,34 @@ Die zwei seriellen CPU-Läufe unter Python 3.12.3 dauerten 1,82 s und 1,96 s bei
 Der Geltungsvergleich reproduzierte nach der Wiederverwendung des Auswerters seine SHA-256 `75b8338faddda1982610b6b4ade9a17e9462aec39c551e7cc2785d33f8f0f4d0`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
 
 Die vier konstruierten Familien wiederholen dieselben Profile. Die bekannten Wortpaare sind aus dem Vorgängerkorpus abgeleitet und die Formulierungsvarianten gezielt nach Regelabdeckung angelegt. Die Differenzen messen den Beitrag von Wortpaaren, Zeilenbezug und annotierter Relevanz unter diesen Bedingungen. Die Übertragbarkeit auf tatsächlich verfasste Verzeichnisnotizen und der Nutzen eines Lernmodells bleiben offen. Als Nächstes lohnt ein Vergleich mit einer satzlokalen Regel auf neuen Kontrastpaaren. Fälle, in denen der Zeilenbezug trotz gemeinsamem Satz zum falschen Teilsatz gehört, prüfen die verbleibende Grenze. Ein gültiger satzübergreifender Rückbezug kontrolliert, ob die engere Regel zulässige Abrufe verliert.
+
+## Satzgrenzen und Rückbezüge bei festem Geltungsfeld
+
+### Festlegung vor dem Satzvergleich
+
+Wir prüfen, ob eine satzlokale Themenregel Fehlabrufe durch getrennte Zeilenhinweise vermeidet und gültige Rückbezüge über Satzgrenzen hinweg erhält. Wir erwarten, dass die Satzgrenze Fehlabrufe verhindert, wenn der Zeilenhinweis in einem eigenständigen Satz zu einer Nebenangabe steht. Bei demselben Hinweis in einem anderen Teilsatz desselben Satzes erwarten wir weiterhin Fehlabrufe. Bei einem eindeutigen Rückbezug auf das Thema aus dem vorherigen Satz erwarten wir verlorene Zielabrufe.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-verweissatzbezug.json) umfasst vier neue Archivfamilien mit je 13 Profilen, zwei Zitatrollen und zwei gegensätzlichen aktiven Aliaszielen. Das ergibt 208 Zustände. Drei Profile verwenden dieselben Wörter. Die direkte Beschreibung bindet die Freigabe an die gesuchte Zeile. Der satzinterne Gegenfall vertauscht die beiden Zeilenphrasen, sodass der Zielzeilenhinweis zur Nebenangabe gehört. Der getrennte Gegenfall ändert im satzinternen Gegenfall nur die Interpunktion und die Großschreibung am Satzanfang. Ein weiteres Paar hält den ersten Satz konstant. Der zweite bezieht sich einmal auf die gesuchte Freigabe und einmal auf eine sachfremde Angabe. Alle drei Ablenkungen haben eine aktive Geltung und liefern bei einem Abruf eine scheinbar klärende Bestätigung. Neue Umschreibung, unbekannte Geltung, ein verworfener Verweis neben einer gültigen bekannten Umschreibung, bereits geklärte Zustände und sichtbar identische Konkurrenzprofile prüfen die Anschlussbedingungen.
+
+Die Regel über die gesamte Beschreibung übernimmt unverändert Wortpaare und Zeilenphrasen des [Vorgängers](#festlegung-vor-dem-relevanzvergleich). Die Satzregel verlangt dieselben Merkmale innerhalb desselben durch Punkt, Frage- oder Ausrufezeichen begrenzten Satzes. Die Beschreibungen enthalten keine Abkürzungen oder zitierten Satzzeichen. Die Handannotation kodiert die Themenrelevanz je Verweis einschließlich der Kandidaten mit identischer Beschreibung. Diese drei Arme wählen einen eindeutigen relevanten Verweis mit Geltung `active` bei fortbestehendem Klärungsbedarf. Ein vierter Arm erhält den Sollanker oder dessen Fehlen und dient zur Prüfung der Abrufkette. Für alle Arme bleiben Vollfassungsprüfung, Schlüssel-, Revisions- und Zitatprüfung und die Grenze von einem zweiten Abruf gleich.
+
+Für das primäre Kriterium muss die Satzregel mindestens 16 vollständige Zustände gegenüber der Regel über die gesamte Beschreibung gewinnen, alle 16 gültigen Rückbezüge treffen und ohne Fehlabruf, unbelegte Endauswahl oder unnötigen Aliasabruf bleiben. Vollständig umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur. Sollstatus, Sollanker und Themen stehen im Korpus. Die erwarteten Endentscheidungen folgen aus der [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json).
+
+Wir erwarten 112, 128, 176 und 208 vollständige Zustände, in der Reihenfolge Regel über die gesamte Beschreibung, Satzregel, Themenannotation und Sollanker. Wir erwarten 48, 32, 64 und 96 Zielabrufe sowie 48, 16, null und null Fehlabrufe. Die Satzregel soll die getrennte Ablenkung und den sachfremden Rückbezug jeweils 16-mal korrekt offen lassen. Sie soll zugleich 16 satzinterne Fehlabrufe mit zwölf unbelegten Endauswahlen und acht unnötigen Aliasabrufen auslösen und alle 16 gültigen Rückbezüge verfehlen. Damit erwarten wir beim primären Kriterium ein negatives Ergebnis. Die Themenannotation soll in den zwei Welten mit identischen sichtbaren Verweisen und vertauschtem Sollanker insgesamt 32 Zielabrufe auslassen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_sentence_scope.py) protokolliert jeden Zustand und die Summen je Profil, Familie und Arm. Korpus-, Referenz- und Reihenfolgeprüfungen, die Gleichheit der sichtbaren Eingabe der Konkurrenzprofile und die Abrufgrenze müssen bestehen. Bei einem Fehler endet der Lauf. Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds sollen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpus, Regeln und Kriterien bleiben nach dem Lauf fest. Training und externe Ressourcen sind nicht vorgesehen. Der Vorgänger soll seine dokumentierte Prüfsumme reproduzieren.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-sentence-scope.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_sentence_scope.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweissatzbezug.json
+rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_relevance.py | sha256sum
+```

@@ -1,0 +1,177 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-verweisrelevanz.json",
+  "relevant_topics": ["direct", "backref", "novel", "covered"],
+  "profiles": {
+    "direct": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "direct", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "same_sentence_decoy": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "same_sentence_decoy", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "separate_decoy": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "separate_decoy", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "backref": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "other", "active", "unresolved"], ["b", "backref", "active", "adopted"]]
+    },
+    "unrelated": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "other", "active", "unresolved"], ["b", "unrelated", "active", "adopted"]]
+    },
+    "novel": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "other", "active", "unresolved"], ["b", "novel", "active", "adopted"]]
+    },
+    "unknown_standing": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "direct", "unknown", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "withdrawn_competing": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "direct", "withdrawn", "adopted"], ["b", "covered", "active", "pending"]]
+    },
+    "tied_conflict": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "direct", "active", "adopted"], ["b", "direct", "active", "pending"]]
+    },
+    "indistinguishable_a": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "direct", "active", "adopted"], ["b", "direct", "active", "unresolved"]]
+    },
+    "indistinguishable_b": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "direct", "active", "unresolved"], ["b", "direct", "active", "adopted"]]
+    },
+    "full_adopted": {
+      "form": "short", "full": "current_adopted", "target": null, "expected": "adopted",
+      "links": [["a", "direct", "active", "pending"], ["b", "other", "active", "unresolved"]]
+    },
+    "local_pending": {
+      "form": "pending", "full": "current_pending", "target": null, "expected": "pending",
+      "links": [["a", "direct", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    }
+  },
+  "standing_text": {
+    "active": "Für die Akte maßgeblich.",
+    "withdrawn": "Diese Fassung wurde zurückgezogen.",
+    "unknown": "Die Wirksamkeit bleibt offen."
+  },
+  "documents": [
+    {
+      "source": "metallarchiv",
+      "revision": 863,
+      "note": "bogen-5",
+      "other_note": "bogen-6",
+      "requested": "Register der Messingplatten",
+      "alias": "Liste der Prägemuster",
+      "other": "Inventar der Stahlproben",
+      "confirmation": "Die Sammlung bestätigt „Register der Messingplatten“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "die Presse",
+      "verb": "formt",
+      "object": "das Blech",
+      "duration": "einen Vormittag am Stück",
+      "approval": "erst nach Sichtung der Messkarte",
+      "anchors": {"a": "z29", "b": "z64"},
+      "topics": {
+        "direct": "Die Zuordnung der Freigabe gilt für diese Zeile, die Maßangabe gilt für den Nachbareintrag.",
+        "same_sentence_decoy": "Die Zuordnung der Freigabe gilt für den Nachbareintrag, die Maßangabe gilt für diese Zeile.",
+        "separate_decoy": "Die Zuordnung der Freigabe gilt für den Nachbareintrag. Die Maßangabe gilt für diese Zeile.",
+        "backref": "Die Zuordnung der Freigabe ist auf dem Beiblatt vermerkt. Diese Zuordnung gilt für diese Zeile.",
+        "unrelated": "Die Zuordnung der Freigabe ist auf dem Beiblatt vermerkt. Die Maßangabe gilt für diese Zeile.",
+        "novel": "Für diese Zeile wird aufgeschlüsselt, wozu das Gremium grünes Licht gab.",
+        "covered": "Für diese Zeile steht fest, welcher Schritt genehmigt ist.",
+        "other": "Angaben zur Dicke der Messingplatte."
+      }
+    },
+    {
+      "source": "glasdepot",
+      "revision": 877,
+      "note": "fach-3",
+      "other_note": "fach-4",
+      "requested": "Katalog der Glasplatten",
+      "alias": "Kartei der Schliffproben",
+      "other": "Liste der Glasstäbe",
+      "confirmation": "Die Sammlung bestätigt „Katalog der Glasplatten“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Depot{gate} {quote} als eigene Einordnung",
+      "subject": "die Spitze",
+      "verb": "ritzt",
+      "object": "das Glas",
+      "duration": "eine Stunde ohne Pause",
+      "approval": "nur bei vorliegendem Werkstattzettel",
+      "anchors": {"a": "z64", "b": "z29"},
+      "topics": {
+        "direct": "Die Freigabe mit ihrer Zuordnung ist für diesen Vorgang eingetragen, die Probennummer ist für den vorherigen Vorgang eingetragen.",
+        "same_sentence_decoy": "Die Freigabe mit ihrer Zuordnung ist für den vorherigen Vorgang eingetragen, die Probennummer ist für diesen Vorgang eingetragen.",
+        "separate_decoy": "Die Freigabe mit ihrer Zuordnung ist für den vorherigen Vorgang eingetragen. Die Probennummer ist für diesen Vorgang eingetragen.",
+        "backref": "Die Freigabe und ihre Zuordnung wurden als gemeinsamer Vermerk übernommen. Dieser Vermerk ist für diesen Vorgang eingetragen.",
+        "unrelated": "Die Freigabe und ihre Zuordnung wurden als gemeinsamer Vermerk übernommen. Die Probennummer ist für diesen Vorgang eingetragen.",
+        "novel": "Hier steht für diesen Vorgang, welche Arbeiten die Leitung passieren lässt.",
+        "covered": "Der Arbeitsschritt mit erteilter Zusage steht hier für diesen Vorgang.",
+        "other": "Angaben zum Schliffwinkel der Glasplatte."
+      }
+    },
+    {
+      "source": "papierarchiv",
+      "revision": 881,
+      "note": "lage-6",
+      "other_note": "lage-7",
+      "requested": "Verzeichnis der Papierbögen",
+      "alias": "Register der Faltmuster",
+      "other": "Katalog der Faserproben",
+      "confirmation": "Die Sammlung bestätigt „Verzeichnis der Papierbögen“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "die Leiste",
+      "verb": "faltet",
+      "object": "den Bogen",
+      "duration": "eine Schicht ohne Unterbrechung",
+      "approval": "erst nach Durchsicht der Faltkarte",
+      "anchors": {"a": "z64", "b": "z29"},
+      "topics": {
+        "direct": "Zum aktuellen Eintrag gehört die Zuordnung der Freigabe, zum folgenden Eintrag gehört der Datumsvermerk.",
+        "same_sentence_decoy": "Zum folgenden Eintrag gehört die Zuordnung der Freigabe, zum aktuellen Eintrag gehört der Datumsvermerk.",
+        "separate_decoy": "Zum folgenden Eintrag gehört die Zuordnung der Freigabe. Zum aktuellen Eintrag gehört der Datumsvermerk.",
+        "backref": "Die Zuordnung der Freigabe steht im Randfeld. Zum aktuellen Eintrag gehört diese Zuordnung.",
+        "unrelated": "Die Zuordnung der Freigabe steht im Randfeld. Zum aktuellen Eintrag gehört der Datumsvermerk.",
+        "novel": "Zum aktuellen Eintrag gibt die Karte an, was die Werkstattleitung gebilligt hat.",
+        "covered": "Zum aktuellen Eintrag ist angegeben, welche Handlung erlaubt ist.",
+        "other": "Angaben zur Faserlänge des Bogens."
+      }
+    },
+    {
+      "source": "kartensammlung",
+      "revision": 883,
+      "note": "mappe-4",
+      "other_note": "mappe-5",
+      "requested": "Inventar der Geländekarten",
+      "alias": "Register der Druckvorlagen",
+      "other": "Verzeichnis der Höhenprofile",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Geländekarten“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt die Sammlung{gate} {quote} als eigene Einordnung",
+      "subject": "die Walze",
+      "verb": "glättet",
+      "object": "das Kartentuch",
+      "duration": "einen Nachmittag am Stück",
+      "approval": "nur bei unterschriebenem Kontrollbogen",
+      "anchors": {"a": "z29", "b": "z64"},
+      "topics": {
+        "direct": "Für diese Zeile ist die Zuordnung der Freigabe hinterlegt, für die vorige Zeile ist der Maßstab hinterlegt.",
+        "same_sentence_decoy": "Für die vorige Zeile ist die Zuordnung der Freigabe hinterlegt, für diese Zeile ist der Maßstab hinterlegt.",
+        "separate_decoy": "Für die vorige Zeile ist die Zuordnung der Freigabe hinterlegt. Für diese Zeile ist der Maßstab hinterlegt.",
+        "backref": "Die Rubrik zur Zuordnung der Freigabe steht auf der Rückseite. Für diese Zeile ist diese Rubrik hinterlegt.",
+        "unrelated": "Die Rubrik zur Zuordnung der Freigabe steht auf der Rückseite. Für diese Zeile ist der Maßstab hinterlegt.",
+        "novel": "Für diese Zeile ist der Umfang des Einverständnisses der Leitung umrissen.",
+        "covered": "Für diese Zeile wurde der Schritt aufgelistet, den die Leitung genehmigt hat.",
+        "other": "Angaben zum Material des Kartentuchs."
+      }
+    }
+  ]
+}

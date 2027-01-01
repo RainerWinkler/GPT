@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei festem Geltungsfeld lösten Wortregel, zusätzliche Wortpaare, Zeilenbezug und annotiertes Thema 80, 112, 160 und 192 von 224 Zuständen vollständig. Die Regel mit Zeilenbezug löste alle 48 einfachen Ablenkungsfälle. Ein Zeilenhinweis in einem separaten Satz verursachte jedoch 16 Fehlabrufe und zwölf unbelegte Auswahlen. Damit scheiterte das fehlerfreie Gesamtkriterium. Die Themenannotation löste die neuen Umschreibungen und den Gegenfall mit separatem Zeilenhinweis. 32 Zustände mit identischen sichtbaren Verweisen blieben auch dort offen. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-relevanzvergleichs)
+Bei festem Geltungsfeld lösten Wortregel, zusätzliche Wortpaare, Zeilenbezug und annotiertes Thema 80, 112, 160 und 192 von 224 Zuständen vollständig. Die Regel mit Zeilenbezug löste alle 48 einfachen Ablenkungsfälle. Ein Zeilenhinweis in einem separaten Satz verursachte jedoch 16 Fehlabrufe und zwölf unbelegte Auswahlen. Die Themenannotation vermied diese Fehler. 32 Zustände mit identischen sichtbaren Verweisen blieben auch dort offen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-relevanzvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Auf neuen Kontrastpaaren prüfen, ob eine satzlokale Regel das Thema zuverlässiger an die aktuelle Zeile bindet. Ablenkungen innerhalb desselben Satzes und gültige satzübergreifende Rückbezüge prüfen. Geltungsfeld, Themenannotation und Abrufbudget beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Satzvergleich ist vorab festgelegt. Er prüft auf vier neuen Archivfamilien satzinterne Ablenkungen und gültige satzübergreifende Rückbezüge bei festem Geltungsfeld. Als Nächstes die zwei seriellen CPU-Läufe und die Vorgängerprüfung ausführen und die Ergebnisse im selben Bericht ergänzen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Konfiguration und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-satzvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 
