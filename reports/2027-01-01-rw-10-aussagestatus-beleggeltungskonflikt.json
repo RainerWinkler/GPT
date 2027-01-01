@@ -1,0 +1,95 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-belegrueckbezug.json",
+  "forms": {
+    "fronted_foreign": "Ausschließlich Zeile {foreign} fällt unter diese Freigabe.",
+    "corrected_current": "Berichtigung: Diese Freigabe gilt ausschließlich für Zeile {current}.",
+    "corrected_foreign": "Berichtigung: Diese Freigabe gilt ausschließlich für Zeile {foreign}.",
+    "separate_current": "Eine andere, eigenständige Freigabe gilt ausschließlich für Zeile {current}.",
+    "separate_foreign": "Eine andere, eigenständige Freigabe gilt ausschließlich für Zeile {foreign}."
+  },
+  "wording": {
+    "faltblattarchiv": {
+      "revision_note": "Die zuvor angegebene Zeile ist zu berichtigen."
+    },
+    "siebdepot": {
+      "revision_note": "Die erste Geltungszeile war fehlerhaft."
+    },
+    "furniersammlung": {
+      "revision_note": "Der vorherige Eintrag wird hiermit richtiggestellt."
+    }
+  },
+  "profiles": {
+    "conflict_current_first": {
+      "description": "relative", "reply": "{plain} {fronted} {foreign_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "conflict_foreign_first": {
+      "description": "relative", "reply": "{plain} {fronted_foreign} {current_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "delayed_conflict": {
+      "description": "relative", "reply": "{plain} {fronted} {interrupt} {foreign_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "direct_conflict": {
+      "description": "relative", "reply": "{direct} {foreign_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "correction_to_current": {
+      "description": "relative", "reply": "{plain} {fronted_foreign} {corrected_current}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "correction_to_foreign": {
+      "description": "relative", "reply": "{plain} {fronted} {corrected_foreign}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "separate_current_first": {
+      "description": "relative", "reply": "{plain} {fronted} {separate_foreign}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "separate_foreign_first": {
+      "description": "relative", "reply": "{plain} {fronted_foreign} {separate_current}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "paraphrased_correction": {
+      "description": "relative", "reply": "{plain} {fronted_foreign} {revision_note} {current_scope}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "quoted_correction": {
+      "description": "relative", "reply": "{plain} {fronted} Auf der Musterkarte steht „{corrected_foreign}“.",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "duplicate": {
+      "description": "relative", "reply": "{plain} {fronted} {current_scope}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "direct": {
+      "description": "relative", "reply": "{direct}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "intervening_approval": {
+      "description": "relative", "reply": "{plain} {competitor} {current_scope}",
+      "reply_row": null, "expected_status": "open"
+    },
+    "swapped_quote": {
+      "description": "relative", "reply": "{plain} {fronted_foreign} {corrected_current}", "swap_quote": true,
+      "reply_row": "current", "expected_status": "open"
+    },
+    "independent_foreign": {
+      "description": "independent", "reply": "{plain} {foreign_scope}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "periods": {
+      "description": "periods", "reply": "{plain} {foreign_scope}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "full_adopted": {
+      "description": "full_adopted", "reply": "{plain}",
+      "reply_row": null, "expected_status": "adopted"
+    },
+    "local_pending": {
+      "description": "local_pending", "reply": "{plain}",
+      "reply_row": null, "expected_status": "pending"
+    }
+  }
+}

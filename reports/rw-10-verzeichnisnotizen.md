@@ -1815,3 +1815,32 @@ Die Läufe mit je einem Thread dauerten 1,70 s und 1,58 s bei 234.548 und 234.54
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 In den drei konstruierten Familien entkräftet eine spätere widersprüchliche Angabe die lokal passende Zeilenbindung. Die beiden erkannten Formulierungen waren vorab bekannt. Die Häufigkeit dieses Fehlers in frei verfassten Archivtexten bleibt offen. Als Nächstes sollen dieselben Zeilenpaare in neuen Antworttexten einen ungelösten Widerspruch, eine ausdrückliche Korrektur und getrennte Freigaben bilden. Damit lässt sich prüfen, ob eine Konfliktsperre unbelegte Klärungen verhindert und zugleich gültige Korrekturen und getrennte Geltungsbereiche zulässt. Abrufe und Gleichheitsprüfung bleiben dabei fest.
+
+## Widerspruch, Berichtigung und getrennte Freigaben in Belegantworten
+
+### Festlegung vor dem Konfliktvergleich
+
+Eine Suche über den Nachbarsatz hinaus soll widersprüchliche Zeilenangaben abfangen. Unsere Hypothese ist, dass eine pauschale Sperre gültige Bindungen verliert. Wenn die zweite Angabe ausdrücklich berichtigt, soll sie die erste ersetzen. Wenn die zweite Angabe ausdrücklich eine eigenständige Freigabe bezeichnet, soll die erste für die gesuchte Freigabe erhalten bleiben.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-beleggeltungskonflikt.json) verwendet die drei Archivfamilien und Zeilenpaare des Vorgängers. Der jeweils erste Rückbezug ist vorangestellt formuliert. Der zweite Satz variiert zwischen einer weiteren exklusiven Angabe, einer mit „Berichtigung“ markierten Angabe und der Angabe für eine ausdrücklich eigenständige Freigabe. Jeder Kontrast enthält beide Reihenfolgen der Zeilen. Weitere Profile prüfen einen verspäteten Widerspruch, einen Konflikt mit direkter Zeilenbindung, eine Berichtigung im Zitat, übereinstimmende Angaben und eine familienweise neue Formulierung des Korrekturhinweises im separaten Satz. Korpusfelder halten den Sollbezug und Sollstatus unabhängig von der Regel fest. Sieben Kontrollen prüfen direkte Bindung, fremde Freigabe vor dem ersten Rückbezug, vertauschtes Zitatfeld, falschen Verweis und die drei Fälle ohne zweiten Abruf.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_conflict.py) vergleicht die eingefrorene Nachbarsatzregel, eine pauschale Konfliktsperre, dieselbe Prüfung mit Auswertung ausdrücklicher Berichtigungen und eigenständiger Freigaben sowie das annotierte Feld. Beide Sperren brauchen eine direkte Bindung oder einen erkannten ersten Nachbarsatz. Sie suchen danach in den übrigen vollständigen Sätzen außerhalb von Zitaten nach bekannten Geltungsformen. Die pauschale Sperre wertet alle erkannten Zeilen als konkurrierend. Die differenzierende Prüfung behandelt den festgelegten Marker als Berichtigung der bisherigen Angabe und lässt den ausdrücklich eigenständigen Geltungssatz bei der Zeilenbindung aus. Abrufe sowie Schlüssel-, Revisions-, Zitat- und Zeilengleichheitsprüfung sind in allen Armen dieselben.
+
+18 Profile, drei Familien, zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele ergeben 216 Zustände je Arm. Das primäre Kriterium verlangt in der differenzierenden Prüfung null falsche Statusklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe, 48 vollständige Zustände in den vier Profilen mit bekannter Berichtigung oder getrennten Freigaben und Erhalt aller vollständigen Zustände der Nachbarsatzregel. Gegenüber der pauschalen Sperre erwarten wir je zwölf zurückgewonnene Klärungen nach Berichtigung auf die gesuchte Zeile und bei einer separaten Freigabe für die fremde Zeile. Für den neuen Korrekturhinweis erwarten wir zwölf ausgelassene Klärungen. In Armreihenfolge erwarten wir 144, 180, 204 und 216 vollständige Zustände sowie 45, 36, 54 und 63 belegte Auswahlen. Für die Nachbarsatzregel erwarten wir 48 falsche Statusklärungen, 36 unbelegte Auswahlen und 24 unnötige Aliasabrufe. Je Arm erwarten wir 204 Vollfassungsabrufe mit zwölf Klärungen und 180 zweite Abrufe mit 168 Ziel- und zwölf Fehlabrufen.
+
+Zwei serielle CPU-Läufe mit einem Thread, Hash-Seeds 0 und 1, je höchstens 30 Sekunden mit zwei Sekunden Nachfrist. Erwartet sind je weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Korpusfehler, eine falsche annotierte Referenz, abweichende Abrufspuren oder Wiederholungsausgaben und eine geänderte Prüfsumme des Vorgängers stoppen die Auswertung. Abweichungen von den Hypothesen werden als Befund berichtet. Der Versuch erfordert kein Training.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-conflict.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_conflict.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-beleggeltungskonflikt.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_reference.py | sha256sum
+```

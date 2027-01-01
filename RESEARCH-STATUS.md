@@ -10,9 +10,9 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 Die Nachbarsatzregel gewann 36 gültige Klärungen zurück. Bei widersprüchlichen Geltungsangaben mit passender erster Zeile erzeugte sie zwölf falsche Klärungen, neun unbelegte Auswahlen und sechs unnötige Aliasabrufe. Sie verfehlte das primäre Kriterium. Direkte Bindung, Rückbezugsregel und Annotation erreichten 132, 156 und 192 von 192 vollständigen Zuständen. In allen Armen blieben zwölf von 156 zweiten Abrufen Fehlabrufe. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-rückbezugsvergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufender Vergleich und nächster Schritt
 
-Kann eine Konfliktsperre widersprüchliche Zeilenangaben abweisen und explizite Korrekturen oder Angaben zu getrennten Freigaben erhalten? Neue Kontraste mit denselben Zeilenpaaren und vorab annotierter Zuordnung vorbereiten. Nachbarsatzregel, Konfliktprüfung und annotiertes Geltungsfeld vergleichen. Verweisauswahl und Gleichheitsprüfung festhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Konfliktvergleich ist vorbereitet. 216 Zustände je Arm prüfen ungelösten Widerspruch, ausdrückliche Berichtigung und getrennte Freigaben bei festen Abrufen. Nachbarsatzregel, pauschale Sperre, differenzierende Prüfung und annotiertes Geltungsfeld stehen zur Ausführung bereit. Nächster Schritt sind die zwei seriellen CPU-Läufe, der Vergleich ihrer Standardausgaben und die Reproduktion des Vorgängers. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-konfliktvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

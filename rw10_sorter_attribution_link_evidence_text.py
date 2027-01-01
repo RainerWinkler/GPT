@@ -24,7 +24,7 @@ STATUS_SENTENCE = re.compile(
 )
 
 
-def status_statement(body, *, following_row=None):
+def status_statement(body, *, following_row=None, resolve_scope=None):
     sentences = [sentence.strip() for sentence in QUOTE_SPAN.sub("⟦Zitat⟧", body).split(".")[:-1]]
     matches = [(index, match) for index, sentence in enumerate(sentences)
                if (match := STATUS_SENTENCE.fullmatch(sentence))]
@@ -32,7 +32,9 @@ def status_statement(body, *, following_row=None):
         return "", None
     (index, match), = matches
     row = match["front"] or match["inside"]
-    if row is None and following_row is not None and index + 1 < len(sentences):
+    if resolve_scope is not None:
+        row = resolve_scope(row, sentences[index + 1:])
+    elif row is None and following_row is not None and index + 1 < len(sentences):
         row = following_row(sentences[index + 1])
     return f"Die Freigabe gilt für die {match['action']}.", row
 
@@ -42,10 +44,10 @@ def unique_id(body):
     return next(iter(rows)) if len(rows) == 1 else None
 
 
-def text_check(key, quote, replies, *, arm, expected_row, following_row=None):
+def text_check(key, quote, replies, *, arm, expected_row, following_row=None, resolve_scope=None):
     fields = []
     for reply_key, cited, body, annotated in replies:
-        statement, bound = status_statement(body, following_row=following_row)
+        statement, bound = status_statement(body, following_row=following_row, resolve_scope=resolve_scope)
         if arm == "unique_id":
             row = unique_id(body)
         elif arm == "bound_id":
