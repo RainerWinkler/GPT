@@ -23,3 +23,39 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_subject_boundary_audit.py
 done
 ```
+
+## Hauptlauf auf KEKS
+
+Versuchsaufbau, Korpus und Auswerter wurden vor dem Lauf in `0ed0978` festgehalten. Der Hauptlauf dauerte 1,84 s bei 234.204 KiB Spitzen-RSS. Korpus-SHA-256 `899c47751e3bef4b675b97efbf35c0e11db55bf134ea655682f49389abf10bc0`. Die Satzbeginnregel verpasste beide Entwicklungsfestlegungen. Die Hilfsverbsuche und die vorgegebene Grenze erkannten jeweils beide.
+
+Der Transfer umfasst 14 Profile mit 28 Rahmen und 896 Fassungen je Vergleichsarm. Jede Fassung verwendet denselben gezielten Klarstellungsabruf. Ein Profil liefert 32 Fassungenpaare. Die Paarzahlen vor und nach Titelprüfung stimmen für alle Arme überein.
+
+| Arm | Festlegungspaare / 192 | Enthaltungspaare / 256 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen | Entgangene belegbare Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handannotation | 192 | 256 | 768 | 0 | 0 | 0 |
+| Konservative Satzbeginnregel | 64 | 256 | 256 | 0 | 0 | 512 |
+| Nächstes Hilfsverb | 192 | 192 | 768 | 64 | 256 | 0 |
+| Vorgegebene Satzgliedgrenze | 192 | 256 | 768 | 0 | 0 | 0 |
+
+Mit vorgegebener Satzgliedgrenze stimmten 28/28 Rahmenstatus. Alle vier Minimalpaare gelangen, mit und ohne Relativsatz je 2/2. Der Gewinn gegenüber der Satzbeginnregel betrug 128 Festlegungspaare und 512 belegte Endauswahlen. Damit ist das vorab festgelegte Erfolgskriterium erfüllt.
+
+Die Suche nach dem nächsten Hilfsverb traf 26/28 Rahmenstatus. Ohne Relativsatz gelangen beide Minimalpaare. In den beiden offenen Zeitangaben mit Relativsatz behandelte die Suche `ist` in der Messrunde und `hat` in der Beckenrunde als finites Verb der Zeitangabe. Die Hilfsverben der Zeitangabe, `wurde` und `war`, standen dort jeweils am Ende. Die konservative Regel traf 24/28 Rahmenstatus und verpasste die Festlegungsseite aller vier langen Minimalpaare. Alle drei Regeln behandelten die zwei kurzen Festlegungen, die zwei gemeinsamen Bedingungen und die zwei direkten Fragen korrekt.
+
+Die vorgegebene Grenze isoliert den Nutzen der Satzgliedstruktur in diesen Fällen. Die Fallzahl für den sprachlichen Transfer sind vier Minimalpaare in zwei synthetischen Szenarien. Abruf und Zeitrichtung waren vorgegeben und die Fälle enthalten höchstens einen eingeschobenen Relativsatz. Die automatische Grenzerkennung bleibt offen.
+
+## Reproduzierbarkeit
+
+Die seriellen Läufe unter `PYTHONHASHSEED=0` und `PYTHONHASHSEED=1` ergaben identische Standardausgaben mit SHA-256 `e1c29415db0ae4465294a374e79a0c307121b839a2ffe07924a21052914cbf4e`. Der zweite Lauf dauerte 1,97 s bei 234.156 KiB Spitzen-RSS.
+
+Das Vorgängeraudit reproduzierte unter Seed 0 seinen dokumentierten Ausgabewert `a2865cb5d5a37194312d016a7a5284c5e7b0645f26d20f19708c6b8a00a05f1a`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden.
+
+```bash
+set -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_temporal_coordination_audit.py | sha256sum
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
