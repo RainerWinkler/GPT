@@ -10,7 +10,7 @@ Ein vollständiger Schlüssel aus Quelle und Revision verhindert, dass ein Archi
 
 Autorität, tatsächliche Vollständigkeit einer lokalen Ablage und sinngemäße Belegstellen sind an eigenständigen Dokumentfällen zu prüfen. Die Versuche mit vorgegebenen Revisionen und synthetischen Ablagen erlauben Aussagen über die geprüften Kontraste.
 
-Bei höchstens zwei Zugriffen klärte die adaptive Erstwahl sieben von zehn Fällen, gegenüber vier bei festem Textbeginn und fünf bei fester erster Auflistung. Die anschließende Bindungsregel erreichte mit kompakter Prüfzeile auch bei einem irreführenden Kopf die strukturierte Referenz. Beim umgestellten Satzbau kostete die enge Regel vier zusätzliche Auflistungen und ließ zwei erreichbare Klärungen offen. [Reihenfolgevergleich](#ergebnis-des-reihenfolgevergleichs) · [Bindungsvergleich](#ergebnis-des-bindungsvergleichs)
+Bei höchstens zwei Zugriffen klärte die adaptive Erstwahl sieben von zehn Fällen, gegenüber vier bei festem Textbeginn und fünf bei fester erster Auflistung. Mit kompakter Prüfzeile erreichte die enge Bindungsregel auch bei irreführendem Kopf die strukturierte Referenz. Beim umgestellten Satzbau kostete sie vier zusätzliche Auflistungen und ließ zwei erreichbare Klärungen offen. Für Listen expliziter Felder erreichte die zeilenlokale Regel die Handpfade auch bei freier Reihenfolge und konkurrierenden Nachbarzeilen. [Reihenfolgevergleich](#ergebnis-des-reihenfolgevergleichs) · [Bindungsvergleich](#ergebnis-des-bindungsvergleichs) · [Prüfzeilenvergleich](#ergebnis-des-prüfzeilenvergleichs)
 
 ## Versuche
 
@@ -186,3 +186,24 @@ PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
 cmp "$outputs/0.json" "$outputs/1.json"
 sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-pruefzeilenfelder.json
 ```
+
+### Ergebnis des Prüfzeilenvergleichs
+
+Die Feldregel reproduzierte in allen 40 Durchläufen die Bestätigungsentscheidungen, Endentscheidungen und Zugriffsspuren der Handreferenz. Alle Arme erreichten je Layout die Vorhersage. Die drei neuen Layouts und die kompakte Kontrolle verwenden dieselben zehn synthetischen Archivlagen.
+
+| Arm über alle vier Layouts | Falsche / übersehene Bestätigungen | Belegte Freigaben | Erkannte Widersprüche | Richtige Enthaltungen | Unbelegte Freigaben, davon mit Gegenbeleg | Auflistungen, davon zusätzlich | Textabrufe | Zugriffe gesamt |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handreferenz und Feldregel | 0 / 0 | 12 | 16 | 12 | 0 / 0 | 24 / 0 | 44 | 68 |
+| Enge Regel | 0 / 12 | 9 | 13 | 12 | 0 / 0 | 36 / 12 | 35 | 71 |
+
+Die Feldregel gewann in jedem neuen Layout eine belegte Freigabe und einen erkannten Widerspruch. In B1 und B2 erlaubte die passende Bestätigung zwei Textabrufe. Der zweite Text stützte die Freigabe beziehungsweise belegte den Widerspruch. In B3 versuchte die Regel nach derselben Abrufwahl auch den zweiten Text zu lesen. Der Ausfall führte zur richtigen Enthaltung. In D1 machten der vorhandene Text im Cache und die passende Bestätigung die Auflistung überflüssig. Die zwölf eingesparten Auflistungen gingen mit neun zusätzlichen Textabrufen und drei eingesparten Zugriffen einher.
+
+Der aktive Kopf reichte weder zur Ergänzung des fehlenden Geltungsbereichs noch zur Ersetzung der alten Revision. Die Feldregel übertrug auch keine Bestätigungsformel von der Selbstauskunft auf die unabhängige Zeile. Zwei vollständige Prüfzeilen, von denen jeweils eine Zielrevision oder Zielbereich teilte, bewirkten keine gültige Zielbestätigung. Bei vollständiger Zielzeile und vollständiger Nachbarzeile zu einem anderen Schlüssel blieb die gültige Bestätigung verwendbar.
+
+Der Befund gilt für explizite Feldnamen und ein festes Listenformat. Die bestehende Freitextumstellung mit anderen Bindewörtern, widersprüchliche Aussagen zum selben Schlüssel, die Autorität der Prüfstelle und die reale Vollständigkeit des Archivs bleiben offen. Der Versuch verwendete keinen Lernarm. Er zeigt für diese Eingabestruktur den Beitrag der Regel zur Werkzeugwahl.
+
+Beide Läufe zur Vorabfestlegung `f2d7e514fc2b31af8332dcecc119b0a2794e1aed` verwendeten Python 3.12.3 und dauerten je 0,04 Sekunden bei je 15.616 KiB Spitzen-RSS. Die vollständigen Ausgaben mit Zugriffsspuren waren bytegleich, SHA-256 `56daa87ba031d1e3aee1a55a94effe74a06e7a679e8d236e2c836c942f7af061`. Die neuen Notizen haben SHA-256 `5f88004a03a07fd1805943afed08f0fec08c9a9c4592026fe8a6b70d4cc948f9`. [Festlegung und Reproduktion](#festlegung-vor-dem-prüfzeilenvergleich) · [Notizen](2027-01-01-rw-10-pruefzeilenfelder.json) · [Auswerter](../rw10_retrieval_attestation_fields_audit.py)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Der Vorgängerauswerter reproduzierte bei `PYTHONHASHSEED=0` die dokumentierte Prüfsumme `da6ebb5ea7b56e635c6eb94f7df4232d5d8a5b8948c3f730ab21c407c926f64f`. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Reproduktion des Vorgängers](#festlegung-vor-dem-bindungsvergleich)
+
+**Nächster Versuch.** Nach einer fehlgeschlagenen Auflistung bricht die bisherige Steuerung ab. Ein bekannter, noch ungelesener Text könnte im verbleibenden Zugriff einen aktiven Gegenbeleg liefern. Den Abbruch mit einem gezielten Textabruf und einer Handreferenz vergleichen. Identische Eingaben mit Gegenevidenz, Zustimmung, neutralem Text und Textausfall sowie ein Fall mit einem Gegenbeleg nur unter einer unbekannten ID sollen zeigen, wann der zusätzliche Aufwand einen belegten Widerspruch gewinnt. Die Archivabdeckung bleibt nach Auflistungsausfall offen. Freigaben, Widersprüche, Enthaltungen und Zusatzabrufe getrennt ausweisen.
