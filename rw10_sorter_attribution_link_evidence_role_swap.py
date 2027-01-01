@@ -20,6 +20,7 @@ from rw10_sorter_attribution_link_evidence_object import (
     object_replies,
     render,
     status_statement,
+    text_check,
 )
 from rw10_sorter_attribution_link_evidence_role import (
     ARMS,
@@ -58,7 +59,8 @@ def experiment_data():
 
 
 def audit_document(doc, data, controls, wording, row_ids, base, followup, descriptions,
-                   quoted_words, totals, by_profile, paired, splits):
+                   quoted_words, totals, by_profile, paired, splits, *, extra_scopes=None):
+    extra_scopes = extra_scopes or {}
     archive_split = data["archive_splits"][doc["source"]]
     archive_frames = {name: form for name, form in data["frames"].items()
                       if form["split"].startswith(f"{archive_split}-cue-")}
@@ -93,8 +95,20 @@ def audit_document(doc, data, controls, wording, row_ids, base, followup, descri
         fields[name] = (nearest, role, annotated)
         print(f"field / {doc['source']} / {name}: nearest={nearest} role={role} "
               f"annotated_object={annotated} expected={expected} text={body}")
+        if extra_scopes:
+            extra_rows = {arm: status_statement(body, resolve_scope=scope)[1]
+                          for arm, scope in extra_scopes.items()}
+            fields[name] += tuple(extra_rows.values())
+            print(f"learned field / {doc['source']} / {name}: {extra_rows}")
     paired.update(check_contrasts(doc["source"], pairs, bodies, data["objects"],
-                                  row_ids, fields, arms=ARMS))
+                                  row_ids, fields, arms=(*ARMS, *extra_scopes)))
+
+    def all_checks(expected_row):
+        return {
+            **checks(expected_row),
+            **{arm: partial(text_check, arm="bound_id", expected_row=expected_row,
+                            resolve_scope=scope) for arm, scope in extra_scopes.items()},
+        }
 
     fixture = {
         **doc,
@@ -104,7 +118,7 @@ def audit_document(doc, data, controls, wording, row_ids, base, followup, descri
     cases = {name: {**spec, "underlying_status": spec["expected_status"]}
              for name, spec in profiles.items()}
     evaluate(fixture, {"profiles": cases, "row_ids": {doc["source"]: row_ids}}, descriptions,
-             quoted_words, followup["evidence_text"], totals, by_profile, make_checks=checks,
+             quoted_words, followup["evidence_text"], totals, by_profile, make_checks=all_checks,
              make_replies=partial(object_replies, wording=wording), read_profiles=read_profiles)
 
 

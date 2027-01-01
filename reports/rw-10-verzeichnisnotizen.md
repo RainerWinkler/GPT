@@ -2158,3 +2158,32 @@ Die zwei Läufe mit je einem Thread dauerten 1,82 und 1,79 Sekunden bei 234.712 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
 
 Der Transfer variiert Satzrahmen und Archiv gemeinsam. Zwei Testrahmen in einem Archiv erlauben keine Aussage über freie Archivsprache. Prädikate und Phrasenformen liefern zudem weitere Hinweise, die ein Lernmodell ausnutzen könnte. Der nächste Pilot sollte bei vorgegebenen Objektkandidaten geordneten Kontext mit einer Wortmengenreferenz und beiden eingefrorenen Regeln vergleichen. Eine korrekte Zeilenbindung auf beiden Seiten jedes Paars bleibt dabei ein separates Maß neben dem Endergebnis.
+
+## Lernpilot zur Änderungsrolle
+
+### Festlegung vor dem Lernlauf
+
+Wir prüfen, ob ein kleiner Kandidatenklassifikator die Änderungsrolle bei zwei neuen Satzrahmen im zurückgehaltenen Archiv besser erkennt als die Abstandsregel und die Regel für `mit der`. Die Hypothese lautet, dass Wortpositionen direkt vor dem Objekt den Transfer verbessern. Die globale Wortmenge liefert eine Kontrolle für fehlende Objektzuordnung. Eine Wortmenge aus demselben lokalen Fenster prüft, welchen Beitrag die Wortposition innerhalb des Fensters leistet.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_pilot.py) verwendet den unveränderten [Rollentauschkorpus](2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json). Nur die Rahmen `archiv` und `eintrag` aus Faltblattarchiv und Siebdepot liefern Trainingsdaten. Nach Maskierung der Zeilenkennungen gehen 16 eindeutige erste Berichtigungsteilsätze mit je einem geänderten und einem beiläufig genannten Objekt ein. Beide Korrekturrichtungen und Archive wiederholen diese Sprachbeispiele. Der Test umfasst `leitung` und `zuordnung` aus der Furniersammlung mit 16 Paaren, 128 Zuständen und vier Lagen aus Hinweisrolle und Nähe. Die 144 Kontrollzustände einschließlich der zitierten Berichtigung bleiben außerhalb des Trainings. Satzrahmen, Prädikate und Testarchiv wurden bereits für die Konstruktion und Prüfung des Korpus eingesehen. Die Pilotkonfiguration wird vor dem ersten Lernlauf eingefroren.
+
+Alle drei Lernarme verwenden denselben multinomialen Naive-Bayes-Schätzer mit gleichen Klassenprioren und additiver Glättung von eins. Die globale Variante nimmt die Wortmenge des ersten Berichtigungsteilsatzes. Die lokale Variante nimmt die Wörter der vier Tokens links vom jeweiligen Kandidaten als Menge. Die geordnete Variante markiert jedes dieser Tokens mit seiner Position relativ zum Kandidaten. Objektbezeichnungen und Zeilenkennungen werden durch je eine gemeinsame Marke ersetzt. Unbekannte Merkmale tragen den Faktor eins bei. Pro Kandidat wird das Likelihood-Verhältnis für Änderung gegenüber Erwähnung aus den bekannten Merkmalen gebildet. Bei Gleichstand bleibt die Bindung offen. Außerhalb des Kontrasts mit zwei eindeutigen Objektkandidaten verwenden die Lernarme bei weniger als zwei Treffern die Wortprüfung der eingefrorenen Regeln. Die Struktur der Berichtigung, die Prüfung des Zitats sowie Abruf, Aliasauflösung und Endentscheidung übernimmt der vorhandene Auswerter.
+
+Der geordnete Arm soll mindestens zehn von 16 Testpaaren auf beiden Seiten korrekt binden, mehr als beide eingefrorenen Regeln und die lokale Wortmenge. Mindestens zwei der vier Paare mit `mit der` am geänderten Objekt und näherer Erwähnung müssen vollständig gelöst werden. Zudem muss der Arm im Test weniger Fehlklärungen und unnötige Aliasabrufe als jede der eingefrorenen Regeln erzeugen. Berichtet werden auch vollständige Zustände, unbelegte und ausgebliebene Auswahlen, benötigte fehlende Aliasabrufe sowie die Ergebnisse je Rahmen und Lage. Alle Arme müssen die 144 Kontrollen erhalten und je Zustand dieselbe Abrufspur liefern. Die Annotation muss alle 528 Zustände lösen. Der globale Arm muss wegen identischer Merkmale beider Kandidaten in allen Kontrastpaaren auf die Bindung verzichten.
+
+Geplant sind zwei serielle CPU-Läufe mit je einem Thread und einer Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Unterschiedliche Ausgaben, fehlerhafte Korpus-, Referenz- oder Abrufprüfungen, eine veränderte Ausgabe des Vorgängers oder ein Zeitabbruch stoppen die Auswertung. Ein verfehltes Transferkriterium bleibt als Befund stehen. Die Testsuiten verwenden die [dokumentierten Befehle](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-role-pilot.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_pilot.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-rollentausch.json
+rg '^fit|^held-out|^pairs / .* / test|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_swap.py | sha256sum
+```

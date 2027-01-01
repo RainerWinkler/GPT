@@ -12,7 +12,7 @@ Der neue Kontrastkorpus kreuzt die Rolle von `mit der` mit der Nähe zur neuen Z
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob ein kleines Lernmodell die Änderungsrolle auf die zwei zurückgehaltenen Satzrahmen und die Furniersammlung überträgt. Als Nächstes einen kleinen CPU-Lernpilot mit Objektkandidaten und geordnetem Textkontext vorab festlegen. Vergleich mit globaler Wortmenge, beiden eingefrorenen Regeln und der Objektannotation. Nur die beiden Entwicklungsrahmen und deren Archive zum Lernen verwenden, Kontrollen aussparen und im Test richtige Paarbindungen, Fehlklärungen und Aliasabrufe messen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob ein kleines Lernmodell die Änderungsrolle auf zwei zurückgehaltene Satzrahmen und die Furniersammlung überträgt. Der [Lernpilot](reports/rw-10-verzeichnisnotizen.md#lernpilot-zur-änderungsrolle) ist vorab festgelegt. Als Nächstes die zwei seriellen CPU-Läufe mit dem dokumentierten Befehl ausführen, Prüfsummen vergleichen und Paarbindungen, Fehlklärungen und Aliasabrufe auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
