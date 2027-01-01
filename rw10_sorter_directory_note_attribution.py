@@ -36,22 +36,30 @@ REPORT_FRAME = re.compile(
 )
 
 
-def clause_role(aside, note, *, track_carrier):
+def named_clause(note, *, track_carrier):
     sentences = SENTENCES.findall(note)
     if "".join(sentences) != note or len(QUOTE.findall(note)) != 1:
-        return "unknown"
+        return None
     sentence = next(sentence.strip() for sentence in sentences if QUOTE.search(sentence))
     if not sentence.endswith("."):
-        return "unknown"
+        return None
     prefix, opening_quote, rest = sentence[:-1].partition("„")
     frame, separator, lead = prefix.partition(":")
     clause = (lead.lstrip() if separator else prefix) + opening_quote + rest
     match = NAME_CLAUSE.fullmatch(clause)
-    if match is None or words(match["name"]) != aside[1:]:
-        return "unknown"
+    if match is None:
+        return None
+    name = words(match["name"])
     if separator and track_carrier:
-        return "reported" if REPORT_FRAME.fullmatch(frame) else "unknown"
-    return "denied" if match["negation"] else "name"
+        return ("reported", name) if REPORT_FRAME.fullmatch(frame) else None
+    return ("denied" if match["negation"] else "name"), name
+
+
+def clause_role(aside, note, *, track_carrier):
+    claim = named_clause(note, track_carrier=track_carrier)
+    if claim is not None and claim[1] == aside[1:]:
+        return claim[0]
+    return "unknown"
 
 
 def clause_reading(aside, notes, *, track_carrier, block_denial=False):

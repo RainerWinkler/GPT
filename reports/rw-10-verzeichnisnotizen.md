@@ -197,3 +197,26 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit denselben Umgebungsvariablen reproduzierten beide Vorgängeraudits ihre dokumentierte Standardausgabe. Für `rw10_sorter_directory_note_audit.py` lautet die SHA-256 `a6f66e4bd41ecb67e58180d5062e69a37904027861ca8362881c2833fe900159`, für `rw10_sorter_directory_note_attribution.py` `986c1355f6ea18b70d1a994ed88181452025999a472eb4518d3f74319e2e15b5`. Der Prüfbefehl lautet jeweils `timeout -k 2s 30s .venv/bin/python -Bu "$script" | sha256sum`.
 
 Die vier Paare verwenden zwei konstruierte Szenarien und bekannte Satzrahmen mit festen Abrufschlüsseln. Alle geltenden Verneinungen betreffen genau den bestätigten Namen. Die Regel behandelt abweichende Namen zurzeit als unbekannt. Ein nächster Kontrast kann bei identischer Bestätigung, Klausel und Aussageträgerschaft ausschließlich den verneinten Namen wechseln. Zu prüfen ist, ob eine eng begrenzte Zielzuordnung eine Verneinung zu einem ähnlich benannten anderen Eintrag sicher ausklammert. Eine unklare Namensgleichheit sollte dabei eine eigene Enthaltungskontrolle bilden.
+
+## Kontrastversuch zum Ziel der Verneinung
+
+### Festlegung vor der Ausführung
+
+Ein lokales Namensregister soll eine geltende Verneinung genau dann ausklammern, wenn der verneinte Name eindeutig zu einem anderen Eintrag gehört. Die bisherige Widerspruchssperre wird bei jeder abweichenden Schreibweise voraussichtlich auch belegbare Entscheidungen offenlassen. Eine Regel, die alle abweichenden Namen ausklammert, dürfte hingegen bei einem Alias des bestätigten Eintrags, bei einem mehrdeutigen Alias und bei einem fehlenden Registereintrag unbelegte Entscheidungen liefern.
+
+Der [Korpus](2027-01-01-rw-10-sortierbahn-notiznamensbezug.json) legt vier Satzrahmen in zwei neuen Szenarien fest. Bestätigung, Aussageträger, Klausel, Zeitrichtung und Abrufschlüssel bleiben je Rahmen fest. Die geltende Verneinung benennt den bestätigten Titel, einen um ein Wort erweiterten anderen Titel oder einen Alias. Bei unveränderter Aliasnotiz enthält das Namensregister je einen Verweis auf den anderen oder den bestätigten Eintrag, beide Verweise oder keinen Verweis. Die kanonischen Titel dienen als Eintragsschlüssel. Das Register wird als zusätzliche Eingabe pro Verzeichnisstand vorgegeben. Weitere Kontrollen sind die Bestätigung allein, die Verneinung allein, die Bestätigung neben einer zitierten Verneinung, eine widersprechende Bedingung sowie der fehlende Eintrag bei gleichlautender Bestätigung in fremder Klausel.
+
+Der [Auswerter](../rw10_sorter_directory_note_target.py) vergleicht die bisherige Widerspruchssperre, das pauschale Ausklammern abweichender Verneinungsziele, die Sperre mit lokaler Namenszuordnung und die strukturierte Verzeichnisreferenz. Alle Textarme nutzen dieselbe enge Grammatik mit Aussageträger. Nur bei einer erkannten direkten Verneinung mit abweichendem Namen schlägt der Registerarm den Namen nach. Ein Treffer mit genau einem anderen Eintrag erlaubt das Ausklammern. Gleiche, unklare und unauffindbare Ziele führen zur Enthaltung. Die strukturierte Referenz erhält die von Hand festgelegten Rollen und wird unabhängig davon gegen die Sollentscheidungen der Profile geprüft.
+
+Das Erfolgskriterium verlangt in allen 24 Zielkontrasten korrekte Rollen und Endentscheidungen, mindestens eine zusätzliche belegte Endauswahl gegenüber der bisherigen Sperre, den Erhalt ihrer belegten Entscheidungen und null unbelegte Bindungen oder Endauswahlen. Die strukturierte Referenz muss alle 576 Festlegungs- und 2.368 Enthaltungspaare in 92 Profilen lösen. Die 32 Paare je Profil wiederholen dieselbe Notizbedingung. Die sichtbaren Eingaben werden über elf Stände abgeglichen. Die Regel muss bei umgekehrter Notizreihenfolge dieselben Entscheidungen und Abrufzahlen liefern. Erwartet werden je Arm 40 Treffer und vier erfolglose Verzeichnisabrufe sowie zusätzlich im Registerarm 16 Treffer und vier erfolglose Namensabfragen auf Satzrahmenebene.
+
+Es gibt kein Training. Zwei aufeinanderfolgende Läufe mit je einem CPU-Thread und unterschiedlichen Python-Hash-Seeds prüfen die Reproduzierbarkeit. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Bei verletzter Fall-, Abruf- oder Referenzprüfung wird abgebrochen. Die Grammatik, Registervarianten und Annotationen bleiben nach Sichtung der Ergebnisse fest.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_target.py
+done
+```

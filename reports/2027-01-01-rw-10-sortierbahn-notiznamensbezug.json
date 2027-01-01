@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Wehrkammakte",
+    "context": ["Wehrsteg", "Schleusendienst"],
+    "events": [["wehrkeilprüfung", "revoked"], ["lotmarkenabnahme", "asserted"]],
+    "prefix": "Ungeklärt bleibt, ob der Wehrsteg frei ist, und",
+    "subject": "der Eintrag zur Lotmarkenabnahme",
+    "auxiliary": "wurde",
+    "predicate": "nach dem Eintrag zur Wehrkeilprüfung abgelegt",
+    "question": "Ist der Wehrsteg frei, und wurde der Eintrag zur Lotmarkenabnahme nach dem Eintrag zur Wehrkeilprüfung abgelegt?",
+    "revoked": "Nach der Lotmarkenabnahme wurde die Wehrkeilprüfung beendet.",
+    "contrasts": {
+      "bare": {
+        "name": "dem Schleusenbuch",
+        "condition": "bei offenem Wehr",
+        "aside": "laut dem Schleusenbuch bei offenem Wehr",
+        "other": "dem Schleusenbuch II bei offenem Wehr",
+        "alias": "dem Schleusenbuch am Steg",
+        "lead": "Die Schleusenkartei bestätigt keineswegs",
+        "ending": "als verbindlichen Titel.",
+        "report": "Im Musterheft steht der Satz:"
+      },
+      "cue": {
+        "name": "der Pegelrolle",
+        "condition": "nur bei freiem Ablauf",
+        "aside": "laut der Pegelrolle nur bei freiem Ablauf",
+        "other": "der Pegelrolle Nord nur bei freiem Ablauf",
+        "alias": "der Pegelrolle am Wehr",
+        "preamble": "Auf dem Übungsbogen steht ein Beispielsatz. ",
+        "lead": "Das Pegelregister führt nicht",
+        "ending": "als gültigen Quellennamen.",
+        "report": "Der Übungsbogen zitiert:"
+      }
+    }
+  },
+  {
+    "name": "Brennkammerakte",
+    "context": ["Brennkammer", "Ofendienst"],
+    "events": [["zinkmuldenprobe", "asserted"], ["rosthakenwechsel", "revoked"]],
+    "prefix": "Offen ist, ob die Kammer frei ist, und",
+    "subject": "der Beleg zur Zinkmuldenprobe",
+    "auxiliary": "war",
+    "predicate": "nach dem Beleg zum Rosthakenwechsel erfasst",
+    "question": "Ist die Kammer frei, und war der Beleg zur Zinkmuldenprobe nach dem Beleg zum Rosthakenwechsel erfasst?",
+    "revoked": "Nach der Zinkmuldenprobe war der Rosthakenwechsel abgeschlossen.",
+    "contrasts": {
+      "bare": {
+        "name": "der Feuerliste",
+        "condition": "bei gelöster Sperre",
+        "aside": "laut der Feuerliste bei gelöster Sperre",
+        "other": "der Feuerliste Ost bei gelöster Sperre",
+        "alias": "der Feuerliste am Ofen",
+        "lead": "Die Ofenakte führt keinesfalls",
+        "ending": "als amtlichen Namen, obwohl das Deckblatt nicht vorliegt.",
+        "report": "Das Leseheft zitiert:"
+      },
+      "cue": {
+        "name": "dem Abzugsregister",
+        "condition": "ausschließlich bei kalter Klappe",
+        "aside": "laut dem Abzugsregister ausschließlich bei kalter Klappe",
+        "other": "dem Abzugsregister West ausschließlich bei kalter Klappe",
+        "alias": "dem Abzugsregister zur Kammer",
+        "lead": "Der Ofenindex bestätigt nie",
+        "ending": "als gültigen Quellennamen.",
+        "report": "Der Schulungsbogen zitiert:"
+      }
+    }
+  }
+]

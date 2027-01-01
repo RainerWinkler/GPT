@@ -12,7 +12,7 @@ Die Widerspruchssperre mit Aussageträger löste alle vier neuen Kontrastpaare. 
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob die Regel eine geltende Verneinung eines ähnlich benannten anderen Eintrags sicher ausklammern kann. Dazu die Bestätigung und den Aussageträger beibehalten, nur den verneinten Namen wechseln und einen Fall mit unklarer Namensgleichheit als Enthaltungskontrolle aufnehmen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Ergebnis und Grenzen](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-widerspruchssperre)
+Die Vorabfestlegung und der neue Korpus prüfen, ob ein lokales Namensregister die Verneinung eines anderen Eintrags sicher ausklammern kann. Dieselbe Aliasnotiz wird mit Zuordnung zum bestätigten Eintrag, zum anderen Eintrag, zu beiden und ohne Zuordnung geprüft. Als Nächstes den festgelegten Versuch zweimal ausführen, die Vorgänger prüfen und die Ergebnisse dokumentieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-ziel-der-verneinung)
 
 ## Fortgeschriebene Forschungsberichte
 
