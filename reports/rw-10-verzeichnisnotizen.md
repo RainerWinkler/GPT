@@ -2013,3 +2013,32 @@ Die Läufe mit je einem Thread dauerten 1,65 und 1,67 Sekunden bei 234.952 und 2
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
 
 Die drei Archivfamilien instanziieren dieselben drei Satzrahmen mit anderen Kennungen. Die zwölf Testpaare entsprechen vier Kombinationen aus Satzrahmen und Änderungsrichtung. Der Versuch isoliert den Beitrag eines vorgegebenen Berichtigungsobjekts. Wie zuverlässig ein Modell oder eine Regel dieses Objekt aus freiem Text gewinnt, bleibt offen. Ein nächster Versuch kann die Entfernung einer beiläufig genannten Freigabe von der geänderten Zeile gegen ihre grammatische Rolle kreuzen. Ein Vergleich mit einer festen Regel für die nächstgelegene Objektbezeichnung und der Objektannotation prüft, ob die Bindung an die eigentliche Änderung über getrennte Satzrahmen hinweg trägt.
+
+## Abstand und Änderungsrolle bei Berichtigungen
+
+### Festlegung vor dem Abstandsvergleich
+
+Wir prüfen, ob der Abstand zur neuen Zeilenkennung die Zuordnung einer Berichtigung verbessert, wenn Freigabe und Registerangabe im selben Teilsatz stehen. Wir erwarten, dass die Abstandsregel richtig bindet, solange das grammatisch geänderte Objekt näher liegt. Steht die beiläufige Erwähnung näher, soll dieselbe Regel die Bindung in beiden Korrekturrichtungen umkehren. Die Objektannotation soll diesen Abstandseffekt aufheben.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegobjektabstand.json) enthält einen Entwicklungsrahmen im Passiv mit neuer Kennung am Ende und zwei getrennte Testrahmen im Aktiv bzw. im Passiv mit neuer Kennung am Anfang. In jedem Rahmen bleibt die grammatische Funktion der beiden Positionen fest. Der Wechsel der Änderungsrolle vertauscht die Objektwörter. Für den Wechsel der Nähe verschiebt sich der Zusatz mit der beiläufigen Erwähnung relativ zur neuen Kennung. Jede Vierergruppe teilt Wortbestand, Berichtigungshinweis, Kennungsfolge und bisherigen Geltungssatz. Beide Änderungsrichtungen und drei Archivfamilien ergeben 36 Sprachpaare, davon 24 im Test. Darin stecken acht Testkombinationen aus Satzrahmen, Nähe und Richtung. Die Annotation trägt das geänderte Objekt sowie die daraus erwartete Zeile und den erwarteten Status. Elf Kontrollen stammen aus dem Objektvergleich. Eine weitere Kontrolle zitiert einen der neuen Änderungssätze.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_distance.py) vergleicht die unveränderte Wortregel, eine am Entwicklungsrahmen festgelegte Abstandsregel und das annotierte Änderungsobjekt. Die Abstandsregel zählt die Worttokens zwischen jeder Objektbezeichnung und der neuen Zeilenangabe im ersten Teilsatz. Sie übernimmt die Änderung bei eindeutig nächstgelegener Freigabe. Bei Gleichstand oder fehlender Alternative greift sie auf die Wortregel zurück. Im Kontrastkorpus kommen solche Rückfälle nicht vor. Alle drei Arme verwenden dieselbe Kennungserkennung, Zitatprüfung und Abrufsteuerung. Der Auswerter prüft die Lage der Objektwörter, Wortbestände und Kennungsfolgen und misst die ermittelte Zeile unabhängig vom Endergebnis.
+
+Die Abstandsregel besteht den Transfervergleich bei vollständiger Testlösung, erhaltenen Kontrollen und null falschen Klärungen, unbelegten Auswahlen oder unnötigen Aliasabrufen. Der erwartete Abstandseffekt liegt vor, wenn die Abstandsregel beide Seiten aller Testpaare bei näherem Änderungsobjekt korrekt bindet und beide Seiten aller Testpaare bei näherer beiläufiger Erwähnung falsch bindet. Die Annotation muss sämtliche Zustände lösen. Je Testlage erwarten wir für die Wortregel 48 von 96 vollständige Zustände. Für die Abstandsregel erwarten wir 96 bzw. null. Wenn die beiläufige Erwähnung näher steht, erwarten wir je 48 falsche und 48 ausgebliebene gültige Klärungen in den Testzuständen der Abstandsregel. Insgesamt erwarten wir für Wortregel, Abstandsregel und Annotation 288, 288 und 432 vollständige Zustände sowie 108, 108 und 162 belegte Auswahlen. Für die beiden Textarme erwarten wir je 72 falsche Klärungen, 54 unbelegte Auswahlen und je 36 fehlende und unnötige Aliasabrufe. Die vier Varianten für Zitatrolle und Aliasziel pro Sprachbeispiel zählen als Entscheidungspfade.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, Hash-Seeds 0 und 1 und einer Zeitgrenze von jeweils 30 Sekunden mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Pro Arm erwarten wir 420 Vollfassungsabrufe mit zwölf Klärungen sowie 396 zweite Abrufe mit 384 Ziel- und zwölf Fehlabrufen. Abbruch bei Korpusfehlern, unvollständiger annotierter Referenz, abweichenden Abrufspuren oder Wiederholungsausgaben oder veränderter Prüfsumme des Vorgängers. Abweichungen von den Vorhersagen werden berichtet. Der Versuch erfordert kein Training.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-distance.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_distance.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjektabstand.json
+rg '^total|^split|^pairs|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_object.py | sha256sum
+```

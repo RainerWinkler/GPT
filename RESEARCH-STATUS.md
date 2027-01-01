@@ -12,7 +12,7 @@ Bei gleichem Berichtigungshinweis, Wortbestand und gleicher Kennungsfolge löste
 
 ## Offene Frage und nächster Schritt
 
-Kann die Zuordnung zur eigentlichen Änderung gelingen, wenn eine beiläufig genannte Freigabe näher an der geänderten Zeile steht? Als Nächstes Nähe und grammatische Rolle in neuen Satzpaaren getrennt variieren, die Satzrahmen trennen und die nächstgelegene Objektbezeichnung mit der annotierten Referenz vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Kann die Zuordnung zur eigentlichen Änderung gelingen, wenn eine beiläufig genannte Freigabe näher an der geänderten Zeile steht? Der Abstandsvergleich ist vorab festgelegt. Als Nächstes die Satzkontraste mit der eingefrorenen Wortregel, dem Abstand zur neuen Kennung und der annotierten Objektrolle auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-abstandsvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

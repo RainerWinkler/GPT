@@ -1,0 +1,30 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-beleggeltungsobjekt.json",
+  "frames": {
+    "passive_change_near": {
+      "split": "development_change_near",
+      "sentence": "Berichtigung: Im Abgleich mit der {other} wird die {object} für den nächsten Lauf auf Zeile {second} umgestellt, beim unveränderten Eintrag bleibt Zeile {first} vermerkt."
+    },
+    "passive_mention_near": {
+      "split": "development_mention_near",
+      "sentence": "Berichtigung: Für den nächsten Lauf wird die {object} im Abgleich mit der {other} auf Zeile {second} umgestellt, beim unveränderten Eintrag bleibt Zeile {first} vermerkt."
+    },
+    "active_change_near": {
+      "split": "test_change_near",
+      "sentence": "Berichtigung: Im Vergleich mit der {other} setzt das Archiv die {object} für den nächsten Umlauf auf Zeile {second}, beim unveränderten Eintrag bleibt Zeile {first} vermerkt."
+    },
+    "active_mention_near": {
+      "split": "test_mention_near",
+      "sentence": "Berichtigung: Für den nächsten Umlauf setzt das Archiv die {object} im Vergleich mit der {other} auf Zeile {second}, beim unveränderten Eintrag bleibt Zeile {first} vermerkt."
+    },
+    "line_first_change_near": {
+      "split": "test_change_near",
+      "sentence": "Berichtigung: Auf Zeile {second} wird die {object} in der nächsten Ausgabe nach Abgleich mit der {other} umgestellt, beim unveränderten Eintrag bleibt Zeile {first} vermerkt."
+    },
+    "line_first_mention_near": {
+      "split": "test_mention_near",
+      "sentence": "Berichtigung: Auf Zeile {second} wird nach Abgleich mit der {other} in der nächsten Ausgabe die {object} umgestellt, beim unveränderten Eintrag bleibt Zeile {first} vermerkt."
+    }
+  },
+  "quoted_frame": "line_first_mention_near"
+}
