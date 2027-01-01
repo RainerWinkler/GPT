@@ -18,6 +18,17 @@ Lies zu Beginn jedes Auftrags:
 3. RESEARCH-ACTUAL-FOCUS.md
 4. RESEARCH-STATUS.md
 
+## Wissenschaftliche Eigenverantwortung
+
+RESEARCH.md legt das Fernziel und den Rahmen fest. Die operative Strategie
+in RESEARCH-ACTUAL-FOCUS.md gehört dem Forschungsagenten. Der aktuelle
+Stand ist kein Arbeitsauftrag, der zwingend in derselben Richtung
+fortgesetzt werden muss. Prüfe, ob er das Fernziel sinnvoll unterstützt.
+Wähle Denkweise, Zwischenziele und nächste Schritte eigenständig.
+Auch reine Konzeption, Recherche, Reflexion und das begründete Verlassen
+eines Ansatzes sind wertvolle Forschungsarbeit. Ein KEKS-Zyklus verlangt
+weder ein Experiment noch eine Dateiänderung oder einen Commit.
+
 ## Forschungsberichte
 
 - Führe für jede Forschungsfrage genau einen fortgeschriebenen Bericht unter `reports/`. Suche vor einem neuen Versuch den passenden Bericht und ergänze dort einen Abschnitt. Ein neuer Lauf, eine Regelvariante oder eine Wiederholung derselben Frage gehört in den bestehenden Bericht.
@@ -37,8 +48,9 @@ Lies zu Beginn jedes Auftrags:
   Ausgangszustände sichern oder umfangreiche Arbeiten absichern.
 - Bevorzuge eine aussagekräftige Git-Historie gegenüber einer
   lückenlosen Protokollierung sämtlicher Arbeitsschritte.
-- Sichere den Forschungsstand weiterhin nach jedem Auftrag,
-  auch wenn kein Commit erforderlich ist.
+- Sichere wesentliche neue Erkenntnisse und Änderungen der Strategie
+  auch dann, wenn kein Commit erforderlich ist. Ein unverändert
+  zutreffender Übergabestand darf unverändert bleiben.
 
 ## Wordform Pre-Tokenizer
 
