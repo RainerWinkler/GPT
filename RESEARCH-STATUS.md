@@ -12,7 +12,7 @@ Die Einschubregel gewann gegenüber der bestehenden Rückbezugsregel zwölf voll
 
 ## Offene Frage und nächster Schritt
 
-Kann das Oberflächenmuster einen selbstständigen Teilsatz für einen Relativsatz halten und dadurch fremde Hinweise verbinden? Neue Paare mit gleicher Kommastruktur und gleichem Segmentbeginn vorab annotieren und die eingefrorene Regel gegen die annotierte Bindung prüfen. Passende Relativsätze und Genitivformen dienen als Kontrollen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Kann das Oberflächenmuster einen selbstständigen Teilsatz für einen Relativsatz halten und dadurch fremde Hinweise verbinden? Drei neue Archivfamilien mit passenden Relativsätzen, selbstständigen Teilsätzen und Punkt- und Genitivkontrollen sind annotiert. Korpus, Hypothese und Erfolgskriterium stehen in der [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-kommagrenzenvergleich). Nächster Schritt ist der serielle Lauf der eingefrorenen Regeln gegen die annotierte Bindung und den Sollanker sowie die Prüfung des Vorgängers. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

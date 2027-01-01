@@ -1,0 +1,100 @@
+{
+  "profiles": {
+    "relative": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "other", "active", "unresolved"], ["b", "relative", "active", "adopted"]]
+    },
+    "independent": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "other", "active", "unresolved"], ["b", "independent", "active", "adopted"]]
+    },
+    "periods": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "other", "active", "unresolved"], ["b", "periods", "active", "adopted"]]
+    },
+    "genitive": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "other", "active", "unresolved"], ["b", "genitive", "active", "adopted"]]
+    }
+  },
+  "documents": [
+    {
+      "source": "faltblattarchiv",
+      "revision": 941,
+      "note": "huelle-5",
+      "other_note": "huelle-6",
+      "requested": "Verzeichnis der Falzbögen",
+      "alias": "Register der Papierproben",
+      "other": "Liste der Vorsatzblätter",
+      "confirmation": "Die Sammlung bestätigt „Verzeichnis der Falzbögen“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "die Presse",
+      "verb": "falzt",
+      "object": "den Bogen",
+      "duration": "einen Vormittag am Stück",
+      "approval": "erst nach Sichtung der Prüfkarte",
+      "anchors": {"a": "z18", "b": "z56"},
+      "descriptions": {
+        "relative": ["Die Freigabe mit Zuordnung, die auf dem grünen Deckblatt steht, gilt für diese Zeile.", [["approval", "current"], ["other", "absent"]]],
+        "independent": ["Die Freigabe mit Zuordnung gilt für die vorige Zeile, die auf dem grünen Deckblatt vermerkte Signatur ist verblasst, die Kennung gilt für diese Zeile.", [["approval", "other"], ["other", "absent"], ["other", "current"]]],
+        "periods": ["Die Freigabe mit Zuordnung gilt für die vorige Zeile. Die auf dem grünen Deckblatt vermerkte Signatur ist verblasst. Die Kennung gilt für diese Zeile.", [["approval", "other"], ["other", "absent"], ["other", "current"]]],
+        "genitive": ["Die Freigabe mit Zuordnung, deren Abschrift im Fach liegt, gilt für diese Zeile.", [["approval", "current"], ["other", "absent"]]],
+        "direct": ["Die Freigabe mit Zuordnung gilt für diese Zeile.", [["approval", "current"]]],
+        "other": ["Angaben zur Faserlänge des Papiers.", [["other", "absent"]]]
+      }
+    },
+    {
+      "source": "siebdepot",
+      "revision": 947,
+      "note": "mappe-2",
+      "other_note": "mappe-7",
+      "requested": "Kartei der Prüfsiebe",
+      "alias": "Register der Gitterrahmen",
+      "other": "Liste der Maschenproben",
+      "confirmation": "Die Sammlung bestätigt „Kartei der Prüfsiebe“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Depot{gate} {quote} als eigene Einordnung",
+      "subject": "das Sieb",
+      "verb": "trennt",
+      "object": "das Granulat",
+      "duration": "eine Stunde ohne Pause",
+      "approval": "nur bei vorliegendem Prüfblatt",
+      "anchors": {"a": "z56", "b": "z71"},
+      "descriptions": {
+        "relative": ["Für diesen Vorgang führt das Blatt, das bei der Station hängt, die Freigabe samt Zuordnung auf.", [["approval", "current"], ["other", "absent"]]],
+        "independent": ["Für diesen Vorgang gilt die Kennzahl, das bei der Station aufgehängte Blatt ist beschädigt, zum früheren Vorgang gehört die Freigabe samt Zuordnung.", [["other", "current"], ["other", "absent"], ["approval", "other"]]],
+        "periods": ["Für diesen Vorgang gilt die Kennzahl. Das bei der Station aufgehängte Blatt ist beschädigt. Zum früheren Vorgang gehört die Freigabe samt Zuordnung.", [["other", "current"], ["other", "absent"], ["approval", "other"]]],
+        "genitive": ["Für diesen Vorgang führt das Blatt, dessen Kopie im Magazin liegt, die Freigabe samt Zuordnung auf.", [["approval", "current"], ["other", "absent"]]],
+        "direct": ["Für diesen Vorgang führt das Blatt die Freigabe samt Zuordnung auf.", [["approval", "current"]]],
+        "other": ["Angaben zur Maschenweite des Siebs.", [["other", "absent"]]]
+      }
+    },
+    {
+      "source": "furniersammlung",
+      "revision": 953,
+      "note": "fach-3",
+      "other_note": "fach-5",
+      "requested": "Inventar der Furnierstreifen",
+      "alias": "Kartei der Holzproben",
+      "other": "Register der Maserungsmuster",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Furnierstreifen“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt die Sammlung{gate} {quote} als eigene Einordnung",
+      "subject": "die Klinge",
+      "verb": "schneidet",
+      "object": "den Streifen",
+      "duration": "eine Schicht ohne Unterbrechung",
+      "approval": "erst nach Durchsicht der Prüfkarte",
+      "anchors": {"a": "z71", "b": "z18"},
+      "descriptions": {
+        "relative": ["Der Vermerk zur Freigabe, der unter der Kennzahl abgelegt ist, enthält die Zuordnung zum aktuellen Eintrag.", [["approval", "current"], ["other", "absent"]]],
+        "independent": ["Der Vermerk zur Freigabe gilt für den vorigen Eintrag, der unter der Kennzahl abgelegte Zettel ist beschädigt, die Zuordnung zum aktuellen Eintrag betrifft das Farbmuster.", [["approval", "other"], ["other", "absent"], ["other", "current"]]],
+        "periods": ["Der Vermerk zur Freigabe gilt für den vorigen Eintrag. Der unter der Kennzahl abgelegte Zettel ist beschädigt. Die Zuordnung zum aktuellen Eintrag betrifft das Farbmuster.", [["approval", "other"], ["other", "absent"], ["other", "current"]]],
+        "genitive": ["Der Vermerk zur Freigabe, dessen Abschrift im Umschlag liegt, enthält die Zuordnung zum aktuellen Eintrag.", [["approval", "current"], ["other", "absent"]]],
+        "direct": ["Der Vermerk zur Freigabe enthält die Zuordnung zum aktuellen Eintrag.", [["approval", "current"]]],
+        "other": ["Angaben zur Dicke des Furniers.", [["other", "absent"]]]
+      }
+    }
+  ]
+}

@@ -1618,3 +1618,34 @@ Die beiden CPU-Läufe unter Python 3.12.3 dauerten 2,05 s und 1,81 s bei 234.772
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Die vier Zustände je Familienformulierung prüfen nachgelagerte Folgen für unterschiedliche Zitatrollen und aktive Aliasziele. Für den sprachlichen Vergleich stehen drei konstruierte Formulierungen je Profil zur Verfügung. Die geprüften Ablenkungen testen, ob die Regel Hinweise aus einem korrekt abgegrenzten Einschub vermischt. Offen bleibt, ob dieselbe Regel einen selbstständigen Teilsatz fälschlich als Einschub entfernt und dadurch fremde Hinweise verbindet. Der nächste Vergleich soll die eingefrorene Regel auf neuen Kontrastpaaren mit derselben Kommastruktur und demselben Segmentbeginn anwenden. Annotierte selbstständige Teilsätze prüfen falsche Brücken, passende Relativsätze und Genitivformen die Abdeckung.
+
+## Selbstständige Teilsätze mit gleichem Segmentbeginn
+
+### Festlegung vor dem Kommagrenzenvergleich
+
+Wir erwarten, dass die eingefrorene Einschubregel bei einem selbstständigen Mittelsatz denselben Abruf auslöst wie bei einem echten Relativsatz mit demselben Segmentbeginn. Im selbstständigen Satz leitet der Artikel eine Nominalgruppe mit vorangestelltem Attribut ein. Die Freigabe und der aktuelle Zeilenbezug stehen in verschiedenen Aussagen. Wird der Mittelsatz wie ein Relativsatz behandelt, kann der falsche Abruf die bestehenden Dokumentprüfungen bestehen und eine unbelegte Auswahl auslösen.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-verweiskommagrenze.json) enthält drei neue Archivfamilien. In jeder Familie enthalten der passende Relativsatz und die selbstständigen Teilsätze genau zwei Kommas. Die ersten vier Wörter des Mittelsegments stimmen jeweils überein. In zwei Familien steht die Freigabe vor dem Zeilenbezug und in einer dahinter. In einer Familie sind zusätzlich die beiden Themenwörter auf die Außensegmente verteilt. Eine Fassung mit Punkten und unveränderter Wortfolge prüft die Wirkung der Kommas bei den selbstständigen Teilsätzen. Der Genitivrelativsatz prüft die Abdeckung mit identischen Hauptsatzteilen. In allen vier neuen Profilen stehen dieselben Geltungsfelder, Abrufplätze und Belegantworten. Die unabhängig von der Textregel festgelegte Handannotation ordnet jeder Sinneinheit Thema und Bezugszeile zu. Die Sollanker stehen getrennt davon im Profil. In der Ablenkung gilt der Beleg weiterhin für einen fremden Eintrag, obwohl die Antwort für den verwendeten Schlüssel die aktuelle Revision und das abgefragte Zitat enthält. Dieses kontrollierte Merkmal prüft die Folgen eines Fehlabrufs, der durch die späteren Prüfungen unentdeckt bleibt.
+
+Der [Auswerter](../rw10_sorter_attribution_link_comma_scope.py) verwendet Satzregel, Rückbezugsregel, Einschubregel, annotierte Bindung und Sollanker aus dem [Vorgänger](#festlegung-vor-dem-relativsatzvergleich) unverändert. Hinzu kommen sechs Bedingungen aus dem [Satzvergleich](2027-01-01-rw-10-aussagestatus-verweissatzbezug.json) mit neuen Verweistexten. Sie prüfen den direkten Verweis, drei sichtgleiche Konkurrenzwelten und zwei bereits geklärte Zustände. Zehn Profile, drei Familien, zwei Zitatrollen und zwei gegensätzliche aktive Aliasziele ergeben 120 Zustände pro Arm. Die Endentscheidung folgt aus der vorgegebenen [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json).
+
+Das primäre Kriterium für den Nachweis der Schwäche ist mindestens ein Fehlabruf der Einschubregel mit falscher Statusklärung beim selbstständigen Mittelsatz. Zugleich muss sie alle zwölf passenden Relativsätze zum Ziel führen. Rückbezugsregel und annotierte Bindung müssen in allen zwölf Zuständen mit selbstständigen Teilsätzen korrekt bleiben. In der Punktfassung müssen alle fünf Arme vollständig richtig bleiben. Vollständigkeit umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur.
+
+In der genannten Armreihenfolge erwarten wir 84, 72, 72, 96 und 120 vollständige Zustände sowie 36, 12, 24, 36 und 60 Zielabrufe. Bei Satz- und Einschubregel erwarten wir je zwölf Fehlabrufe mit falscher Statusklärung, neun unbelegte Auswahlen und sechs unnötige Aliasabrufe. Diese Fehler sollen ausschließlich in den kommagetrennten selbstständigen Teilsätzen auftreten. Die Einschubregel soll gegenüber der annotierten Bindung sämtliche zwölf Zielabrufe bei Genitivrelativsätzen auslassen. Pro Arm sollen zwölf von 108 Vollfassungsabrufen den Status klären. Der Auswerter prüft zusätzlich die Abrufgrenze, die Reihenfolgeinvarianz, die Sollankerreferenz und die drei sichtgleichen Konkurrenzwelten.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet sind pro Lauf weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpus-, Referenz- oder Reihenfolgefehler, Überschreiten der Abrufgrenze oder abweichende Wiederholungsausgaben brechen den Vergleich ab. Korpus, Regeln und Kriterien bleiben nach dem Lauf fest. Training und externe Ressourcen sind nicht vorgesehen. Der Vorgänger soll seine dokumentierte Prüfsumme reproduzieren.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-comma-scope.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_comma_scope.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweiskommagrenze.json
+rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_relative_scope.py | sha256sum
+```
