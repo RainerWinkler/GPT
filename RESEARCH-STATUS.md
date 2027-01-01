@@ -10,9 +10,11 @@ In RW‑10 geht es um die Geltung konkurrierender Glossarverweise vor dem Rollen
 
 Der lineare Selektor verfehlte das Hauptkriterium. Ein negativer Satz mit ausdrücklich ausgeschlossener Geltung erhielt einen höheren Score als alle vier positiven Kalibrierungssätze. Auf vier neuen Testfamilien traf der Selektor 8 von 16 positiven Datumsprofilen, gewann 384 belegte Auswahlen gegenüber der Feldwortregel und enthielt sich bei allen zwölf Treffern ohne Bezugsdatum korrekt. Die Ausschlussregel traf ebenfalls 8 von 16 positiven Datumsprofilen, erzeugte ohne Bezug aber 768 unbelegte Endauswahlen. Die zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine historische Ausgabe und alle 37 Tests bestanden. [Befund, Grenzen und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-selektorvergleichs)
 
-## Nächster Schritt
+## Laufender Versuch und nächster Schritt
 
-Neue Satzpaare mit gleichem Datumswert und gleichem Wortbestand, aber verschiedenem Geltungsbereich der Verneinung festlegen. Am eingefrorenen Selektor prüfen, ob er beide Lesarten gleich bewertet. Wortreihenfolge im Lernarm und eine kleine Satzregel vergleichen. Trainings-, Kalibrierungs- und Testfamilien vorab trennen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Vergleich an wortgleichen Satzpaaren mit wanderndem „nicht“ ist vorab festgelegt. Der neue Korpus trennt Trainings-, Kalibrierungs- und Testfamilien. Ausstehen die zwei seriellen CPU-Läufe, der Vergleich von Fehlannahmen und belegten Auswahlen sowie die Überprüfung des Vorgängers und der Testsuites. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-negationsvergleich)
+
+Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

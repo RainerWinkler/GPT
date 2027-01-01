@@ -59,10 +59,10 @@ def split_examples(corpus):
     return train, calibration
 
 
-def fit(train, calibration):
-    features = sorted(set().union(*(sentence_features(text) for text, _ in train)))
+def fit(train, calibration, *, extract_features=sentence_features, label="date_selector_fit"):
+    features = sorted(set().union(*(extract_features(text) for text, _ in train)))
     vocabulary = {feature: index for index, feature in enumerate(features)}
-    inputs = encode([text for text, _ in train], sentence_features, vocabulary)
+    inputs = encode([text for text, _ in train], extract_features, vocabulary)
     targets = torch.tensor([float(gold) for _, gold in train])
     model = torch.nn.Linear(len(vocabulary), 1)
     torch.nn.init.zeros_(model.weight)
@@ -76,19 +76,21 @@ def fit(train, calibration):
 
     @torch.inference_mode()
     def scores(sentences):
-        return model(encode(sentences, sentence_features, vocabulary)).flatten().sigmoid().tolist()
+        return model(encode(sentences, extract_features, vocabulary)).flatten().sigmoid().tolist()
 
     cal_scores = list(zip(scores([text for text, _ in calibration]),
                           [gold for _, gold in calibration], strict=True))
     threshold = max(0.5, max(score for score, gold in cal_scores if not gold))
     cal_accepted = Counter(gold for score, gold in cal_scores if score > threshold)
+    cal_total = Counter(gold for _, gold in cal_scores)
     train_correct = sum((score > 0.5) == gold for score, (_, gold)
                         in zip(scores([text for text, _ in train]), train, strict=True))
-    print(f"date_selector_fit / features={len(vocabulary)} parameters={len(vocabulary) + 1} "
+    print(f"{label} / features={len(vocabulary)} parameters={len(vocabulary) + 1} "
           f"train_correct={train_correct}/{len(train)} threshold={threshold:.9f} "
-          f"cal_positive={cal_accepted[True]}/4 cal_negative={cal_accepted[False]}/6")
+          f"cal_positive={cal_accepted[True]}/{cal_total[True]} "
+          f"cal_negative={cal_accepted[False]}/{cal_total[False]}")
     for number, (score, gold) in enumerate(cal_scores, 1):
-        print(f"date_selector_fit / calibration={number} score={score:.9f} "
+        print(f"{label} / calibration={number} score={score:.9f} "
               f"reference={gold} accepted={score > threshold}")
     return scores, threshold, cal_accepted[True]
 

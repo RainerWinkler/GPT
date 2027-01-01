@@ -1,0 +1,116 @@
+{
+  "train": {
+    "lastenliste": {
+      "role": "reference",
+      "dated": "Der Stand der Lastenliste vom {date} gilt{neg} für die Fristprüfung",
+      "other": "das Beiblatt dient{neg} als Lesemuster",
+      "join": ", und "
+    },
+    "freigabeakte": {
+      "role": "reference",
+      "dated": "Die Freigabeakte vom {date} zählt{neg} beim Abgleich",
+      "other": "der Begleittext erläutert{neg} den Ablauf",
+      "join": ", doch "
+    },
+    "planungsstand": {
+      "role": "reference",
+      "dated": "Bei der Bewertung ist der Planungsstand vom {date}{neg} maßgeblich",
+      "other": "die Übersicht gehört{neg} in den Anhang",
+      "join": ", und "
+    },
+    "revisionsbuch": {
+      "role": "reference",
+      "dated": "Der Eintrag im Revisionsbuch vom {date} entscheidet{neg} über die Wirksamkeit",
+      "other": "die Kopie bleibt{neg} im Büro",
+      "join": ", doch "
+    },
+    "umlaufmappe": {
+      "role": "other",
+      "dated": "Die Umlaufmappe wurde{neg} am {date} verteilt",
+      "other": "die Vorlage ist{neg} vollständig",
+      "join": ", und "
+    },
+    "registratur": {
+      "role": "other",
+      "dated": "Der Ausdruck liegt{neg} seit dem {date} in der Registratur",
+      "other": "die Bearbeitung ruht{neg} weiter",
+      "join": ", doch "
+    }
+  },
+  "calibration": {
+    "freigabeblatt": {
+      "role": "reference",
+      "dated": "Bei der Zuordnung zählt{neg} das Freigabeblatt vom {date}",
+      "other": "der Vermerk erscheint{neg} in der Übersicht",
+      "join": ", und "
+    },
+    "abnahmeprotokoll": {
+      "role": "reference",
+      "dated": "Für die Bestimmung der Geltung ist das Abnahmeprotokoll vom {date}{neg} maßgeblich",
+      "other": "der Kurzhinweis bleibt{neg} sichtbar",
+      "join": ", doch "
+    },
+    "entwurfsstand": {
+      "role": "reference",
+      "dated": "Für den Fristenvergleich gilt{neg} der Entwurfsstand vom {date}",
+      "other": "der Absatz dient{neg} der Einführung",
+      "join": ", und "
+    },
+    "lesefassung": {
+      "role": "other",
+      "dated": "Die Lesefassung wurde{neg} am {date} ausgehängt",
+      "other": "das Muster liegt{neg} bereit",
+      "join": ", doch "
+    },
+    "nachtrag": {
+      "role": "other",
+      "dated": "Am {date} hat die Redaktion den Nachtrag{neg} eingearbeitet",
+      "other": "die Anlage bleibt{neg} zugänglich",
+      "join": ", und "
+    }
+  },
+  "test": {
+    "pruefbogen": {
+      "role": "reference",
+      "dated": "Der Prüfbogen vom {date} gilt{neg} für die zeitliche Zuordnung",
+      "other": "die Randnotiz dient{neg} als Arbeitshilfe",
+      "join": ", doch ",
+      "profiles": ["g1_on", "g1_after"]
+    },
+    "bestandsblatt": {
+      "role": "reference",
+      "dated": "Bei der Geltungsprüfung zählt{neg} das Bestandsblatt vom {date}",
+      "other": "der Entwurf bleibt{neg} im Ordner",
+      "join": ", aber ",
+      "profiles": ["competing_after", "competing_before"]
+    },
+    "arbeitsfassung": {
+      "role": "reference",
+      "dated": "Als Grundlage der Auswertung dient{neg} die Arbeitsfassung vom {date}",
+      "other": "die Zusammenfassung erscheint{neg} im Register",
+      "join": ", und ",
+      "profiles": ["g1_on", "g1_after"]
+    },
+    "sitzungsstand": {
+      "role": "reference",
+      "dated": "Der Geltungsabgleich richtet sich{neg} nach dem Sitzungsstand vom {date}",
+      "other": "der Verfahrenshinweis gehört{neg} zur Beilage",
+      "join": ", aber ",
+      "profiles": ["competing_after", "competing_before"]
+    },
+    "leseprobe": {
+      "role": "other",
+      "dated": "Die Fassung vom {date} gilt{neg} als unverbindliche Leseprobe",
+      "other": "der Anhang wurde{neg} genehmigt",
+      "join": ", doch ",
+      "profiles": ["g1_on"]
+    },
+    "ablagebuch": {
+      "role": "other",
+      "dated": "Der Ablagetag {date} zählt{neg} in der Monatsstatistik",
+      "other": "der Sachverhalt wird{neg} weiter untersucht",
+      "join": ", aber ",
+      "profiles": ["competing_after"]
+    }
+  }
+}

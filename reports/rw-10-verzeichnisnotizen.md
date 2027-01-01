@@ -3224,3 +3224,36 @@ Die Vorabfestlegung samt Daten und Auswerter liegt in `e7b7f78677fa02661e31f6063
 Der Nebenfeldvergleich reproduzierte seine historische Standardausgabe. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Das Ergebnis stützt in diesem Korpus die Verwendung positiver Satzmerkmale gegenüber der Annahme eines einzelnen verbliebenen Datums. Die vier neuen Familien und sechs negativen Kalibrierungssätze erlauben keine Aussage über die Fehlannahmerate bei freier Sprache. Insbesondere gewichtete das Modell einen Satz mit ausdrücklich ausgeschlossener Geltung höher als sämtliche positiven Kalibrierungssätze. Die Satzreihenfolge zwischen Sätzen und die Werte waren kontrolliert. Die Wirkung der Wortreihenfolge innerhalb des Satzes bleibt offen. Als Nächstes sollen neue Satzpaare mit denselben Wörtern und demselben Datum, aber verschiedenem Geltungsbereich der Verneinung prüfen, ob positionsabhängige Wortmerkmale oder eine kleine Satzregel die Trennung verbessern. Den eingefrorenen Selektor als Referenz behalten, Trainings- und Kalibrierungsfamilien separat festlegen und Wiedergewinn sowie Fehlannahmen vorab begrenzen.
+
+## Bezugsdatum und Geltungsbereich von „nicht“
+
+### Festlegung vor dem Negationsvergleich
+
+Wir erwarten identische Scores auf beiden Seiten jedes wortgleichen Paars beim eingefrorenen Selektor und beim neu trainierten Satzmodell ohne Positionsmerkmale. Wir prüfen, ob ein linearer Selektor mit zusätzlichen Wortmerkmalen aus dem datierten Teilsatz die Paare auch bei neuen Formulierungen trennt und Nebendaten zuverlässig zurückweist. Der frühere [Negationsversuch zu Quellennamen](#kontrastversuch-zum-bezug-der-negation) untersuchte die Zuschreibung von Zitaten. Hier bleibt der Wortbestand einschließlich „nicht“ gleich, und die veränderte Geltung wirkt auf die kalendarische Auswahl eines Glossarstands.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-glossardatumsnegation.json) legt die Sollrolle, zwei Teilsätze und die möglichen Positionen von „nicht“ je Familie fest. Beide Teilsatzreihenfolgen erscheinen in jedem Split. Vier Bezugs- und zwei Nebenfeldfamilien liefern 24 Trainingssätze (8 mit Bezug). Drei Bezugs- und zwei Nebenfeldfamilien liefern 20 Kalibrierungssätze (6 mit Bezug). In vier neuen Testfamilien steht das Datum jeweils auf beiden Seiten der Glossarfrist. Pro Testdatum gibt es beide Teilsatzreihenfolgen und beide Negationspositionen. Die zwei zusätzlichen Testfamilien enthalten Nebendaten bei aktiver Glossarfrist und verwenden die Geltungswörter „gilt“ und „zählt“. Sie prüfen, ob eine bejahte Aussage mit einem solchen Wort vorschnell als Zeitbezug gilt. Das ergibt 16 positive, 16 negierte und acht reine Nebenfeldprofile. Die Testfamilien bleiben vollständig aus Training und Kalibrierung heraus. „Aber“ kommt als verbindende Konjunktion nur im Test vor. Der Auswerter prüft unter anderem die Gleichheit der Wortmultimengen und Datumswerte in jedem Paar. Die Sollauswahl stammt aus den [strukturierten Zeitprofilen](2027-01-01-rw-10-glossardatumsabruf.json), bei fehlendem Bezug mit dem leeren Anker M08 und dem jeweiligen ursprünglichen Glossarhinweis.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_negation.py) vergleicht den Selektor des [Vorgängers](#gelernte-auswahl-des-bezugsdatums), denselben Selektor neu trainiert auf dem Kontrastkorpus, den neuen Lernarm mit Teilsatzmerkmalen, eine Satzregel und die strukturierte Referenz. Die beiden neuen Lernarme nutzen dieselben Sätze und dieselbe Rezeptur mit Nullinitialisierung und 100 Vollbatch-Schritten AdamW bei Lernrate 0,03. Ein Satz wird nur bei einem Score strikt über 0,5 und über allen Negativscores seiner Kalibrierung angenommen. Alle Lernarme maskieren den Kalenderwert. Der Teilsatzarm ergänzt Wortmerkmale aus der Hälfte mit dem Datum bei genau einem Komma und einem Datum. Die Satzregel setzt dieselbe Teilung ein und verlangt „gilt“, „zählt“, „maßgeblich“ oder „entscheidet“ im datierten Teilsatz ohne „nicht“. Diese vier Wörter stammen aus den vier positiven Trainingsfamilien. Für die Funktionsprüfung verwenden alle Arme denselben gezielten Abruf und dieselbe Kalender-, Konflikt- und Folgebewertung. Scores und Annahmen werden auf Ebene der Satzpaare ausgewiesen. Die 10.240 Folgezustände je Arm messen die Auswirkungen auf das Verhalten der Sortierbahn. Für Sprachtransfer zählen die vier Bezugs- und zwei Nebenfeldfamilien.
+
+Das Erfolgskriterium fordert beim Teilsatzarm mindestens zwei der sechs angenommenen positiven Kalibrierungssätze, korrekte Trennung in beiden Teilsatzreihenfolgen für mindestens zwei der vier Bezugsfamilien, mindestens acht der 16 exakten Datumsentscheidungen und acht vollständige Folgeprofile bei vorhandenem Bezug sowie mindestens 192 zusätzliche belegte Endauswahlen gegenüber dem eingefrorenen Selektor. Alle 24 Profile ohne Bezug müssen auf Datums- und Folgeebene korrekt offenbleiben. Dort darf kein Datumswert angenommen werden. In allen 40 Profilen sind null falsche Datumswerte, unbegründete Bindungen, Fehlklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe zulässig. Die strukturierte Referenz muss in sämtlichen Profilen und Folgezuständen mit der Sollentscheidung übereinstimmen. Jeder Arm muss genau einmal je Profil am vorgesehenen Anker lesen. Die geerbten Rollen-, Beleg- und Kontrollprüfungen müssen bestehen. Dieselben fachlichen Kriterien gelten auch für die verglichenen Lernarme und die Satzregel, bei der die Kalibrierung entfällt.
+
+Zwei serielle CPU-Läufe mit einem Thread, höchstens 100 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 65 Sekunden und höchstens 512 MiB Spitzen-RSS. Im zweiten Lauf ändern sich Datensatzreihenfolge, Glossarreihenfolge und Python-Hash-Startwert. Zeitabbruch, fehlerhafte Korpus-, Referenz- oder Kontrollprüfung oder unterschiedliche Ausgaben unterbrechen die reguläre Auswertung. Ein verfehltes Erfolgskriterium wird als Befund berichtet. Der Vorgänger muss nach der gemeinsamen Verwendung seiner Fit-Funktion die bisherige Ausgabe bytegleich reproduzieren. Anschließend beide [Testsuites](#reproduktion-und-grenzen) prüfen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-date-negation.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 100s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_negation.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 100s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_negation.py \
+  --reverse-records > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-glossardatumsnegation.json
+rg '^date_negation_(fit|pair|summary) /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 100s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary_date_selector.py > "$outputs/previous.txt"
+printf '29ea177166d5a88413588ab02188afabc5642e6c8ca157bbd9e0b0e6ee8238a6  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```
