@@ -1336,3 +1336,34 @@ Die zwei seriellen CPU-Läufe mit Python 3.12.3 dauerten 1,91 s und 1,80 s bei 2
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
 
 Die vier neuen Familien wiederholen Sprachmuster und dieselben gezielten Gegenfälle. Belegantworten stammen aus einem lokalen Testspeicher mit festen Schlüsseln und festem Wortlaut. Suchqualität, Speicherlatenz und die Leistung eines Lernmodells wurden nicht gemessen. Der nächste Vergleich kann auf neuen Formulierungen die Relevanz einer Belegstelle und ihre Geltung unabhängig variieren. Verglichen werden Enthaltung, eine feste Regel für die frei beschriebenen Verweise und dieselbe Entscheidung mit einem separat strukturierten Geltungsfeld. Bei gleicher sichtbarer Eingabe bleiben Konfliktkontrollen erhalten. So lässt sich messen, welche Fehler bereits die Wissensrepräsentation beseitigt und welche beim Verstehen der Beschreibungen verbleiben.
+
+## Separates Geltungsfeld für Freigabeverweise
+
+### Festlegung vor dem Geltungsvergleich
+
+Ein separat geliefertes Geltungsfeld soll bei gleichbleibender Relevanzregel klärende Verweise freigeben und die Übernahme verworfener Belege verhindern. Die Freitextregel soll bei vertrauten Geltungswörtern dieselbe Auswahl treffen. Bei unbekannten Formulierungen erwarten wir ausgelassene Abrufe und bei der negierten Form „nicht mehr geltend“ eine falsche Freigabe durch den Worttreffer. Ein Geltungsfeld soll weder Umschreibungen des gesuchten Themas erkennen noch gleich beschriebene und gleich geltende Verweise trennen.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-verweisgeltung.json) umfasst vier neue Archivfamilien mit je zwölf Profilen, zwei Zitatrollen und zwei gegensätzlichen aktiven Aliaszielen. Das ergibt 192 Zustände. In vier gekreuzten Profilen bleibt der erste Verweis thematisch passend. Er gilt oder wurde verworfen, während ein geltender zweiter Verweis entweder ebenfalls zum Thema passt oder ein anderes Thema betrifft. Zwei weitere Profile bieten einen geltenden relevanten Verweis, dessen Thema ohne die beiden Suchwörter beschrieben ist, einmal mit einem verworfenen wörtlichen Treffer als Ablenkung. Ein passender Verweis mit unbekannter Geltung liefert eine scheinbar klärende Aussage. Drei Profile verwenden identische sichtbare Verweise, einschließlich Geltungsfeld. Nur der Testspeicher wechselt zwischen widersprüchlichen Antworten und einer jeweils anderen auflösenden Adresse. Zwei bereits geklärte Zustände prüfen die Abrufschwelle. Die frühere Schlüssel-, Revisions- und Zitatprüfung bleibt Teil der Abrufkette. Auch verworfene und ungeklärte Verweise können bei einem Abruf alle drei Prüfungen bestehen.
+
+Wir vergleichen Enthaltung, eine Freitextregel, dieselbe Auswahlregel mit Geltungsfeld und einen annotierten Abruf als Obergrenze. In beiden Regeln müssen die Einzelwörter „Freigabe“ und „Zuordnung“ in der Beschreibung vorkommen. Die Freitextregel fordert zusätzlich „geltend“ und sperrt „verworfen“. Zwei Familien verwenden beide Wörter in direkten Geltungsaussagen, eine dritte verwendet keines davon bei geltenden und „nicht mehr geltend“ bei verworfenen Verweisen. Die vierte verwendet Umschreibungen ohne beide Geltungswörter. Im Feldarm ist ausschließlich der Wert `active` zulässig. Die Freitextbeschreibung ist in beiden Armen wortgleich. Das Feld kodiert die dort ausgedrückte Geltung und enthält keine Angabe zur Themenrelevanz oder zum Sollanker. Bei null oder mehreren zulässigen Treffern enthalten sich beide Regeln. Ein zweiter Abruf ist nur bei fortbestehendem Klärungsbedarf zulässig und auf einen Verweis beschränkt. Der annotierte Arm erhält den Sollanker oder dessen Fehlen und führt dieselbe Abrufprüfung aus.
+
+Das primäre Kriterium verlangt, dass der Feldarm beide eindeutig anhand der Suchwörter und Geltung lösbaren Profile in allen Familien vollständig klärt, mehr vollständige Zustände als die Freitextregel erzielt und null unbelegte Endauswahlen, unnötige Aliasabrufe oder Abrufe an einem anderen als dem Sollanker erzeugt. Vollständig umfasst Status, Belegrolle, Endentscheidung und passende Aliasabrufspur. Als Maß für die verbleibende Lücke berichten wir den Gewinn jeder Regel gegenüber Enthaltung relativ zum Gewinn des annotierten Abrufs. Der Sollstatus ist im Korpus annotiert. Belegrolle und Auswahl leiten sich aus der [Zitatreferenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) ab.
+
+Wir erwarten 96, 108, 128 und 192 vollständige Zustände sowie 12, 18, 24 und 48 belegte Auswahlen in der Reihenfolge Enthaltung, Freitext, Feld und annotierter Abruf. Die Freitextregel soll 16 der 28 abgerufenen Sollanker treffen. Die zwölf weiteren Abrufe sollen einen falschen Status, neun unbelegte Auswahlen und sechs unnötige Aliasabrufe ergeben. Der Feldarm soll 32 klärende Abrufe ausführen und sich in allen unauflösbaren, umschriebenen oder bereits geklärten Profilen eines weiteren Abrufs enthalten. Alle Arme sollen 176 Vollfassungen abrufen, von denen 16 den Status klären.
+
+Der [Auswerter](../rw10_sorter_attribution_link_validity.py) protokolliert die Soll- und Istentscheidung jedes Arms, die Quellen- und Aliasabrufe sowie die Ergebnisse nach Profil und Familie. Korpus-, Referenz- und Reihenfolgeprüfungen, die Gleichheit der sichtbaren Eingabe der drei Konkurrenzprofile und die Abrufgrenze müssen bestehen. Bei einem Fehler in diesen Prüfungen endet der Lauf. Zwei serielle CPU-Läufe mit je einem Thread und verschiedenen Python-Hash-Seeds sollen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der direkte Vorgänger soll seine dokumentierte Prüfsumme reproduzieren. Training und externe Ressourcen sind nicht vorgesehen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-validity.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_validity.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisgeltung.json
+rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_selection.py | sha256sum
+```

@@ -10,9 +10,9 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 Bei höchstens einem zweiten Abruf löste die Wortregel 96/176 Zustände vollständig, gegenüber 64/176 bei Enthaltung und 176/176 mit annotiertem Verweis. Nur 32 ihrer 80 zweiten Abrufe trafen den Sollverweis. 16 verworfene Entwürfe bestanden die Prüfung von Schlüssel, Revision und Zitat und verursachten zwölf unbelegte Auswahlen sowie acht unnötige Aliasabrufe. Die Wortregel verfehlte das Erfolgskriterium. Identisch beschriebene Verweise mit vertauschtem Ziel begrenzen die Auswahl anhand der sichtbaren Eingabe. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-verweisvergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufender Vergleich und nächster Schritt
 
-Wie viel gewinnt ein separat strukturiertes Geltungsfeld für Verweise? Auf neuen Formulierungen Geltung und Relevanz unabhängig variieren. Enthaltung, eine feste Regel für frei beschriebene Verweise und dieselbe Entscheidung mit strukturiertem Geltungsfeld vergleichen. Höchstens einen zweiten Abruf sowie Kontrollen mit widersprüchlichen und nicht unterscheidbaren Verweisen beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der [Geltungsvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-geltungsvergleich) ist vorab festgelegt. Er vergleicht dieselbe Relevanzregel mit Freitext oder strukturiertem Geltungsfeld bei höchstens einem zweiten Abruf. Thema und Geltung werden gekreuzt, Konflikt- und Gleichheitskontrollen bleiben erhalten. Als Nächstes den festgelegten Korpus und Auswerter sichern, dann zwei serielle CPU-Läufe und die Vorgängerprüfung ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

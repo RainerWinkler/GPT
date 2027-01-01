@@ -1,0 +1,175 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-verweisauswahl.json",
+  "profiles": {
+    "active_single": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "literal_first", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "active_competing": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "literal_first", "active", "adopted"], ["b", "literal_second", "active", "pending"]]
+    },
+    "withdrawn_single": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "literal_first", "withdrawn", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "withdrawn_competing": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "literal_first", "withdrawn", "adopted"], ["b", "literal_second", "active", "pending"]]
+    },
+    "paraphrase": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "other", "active", "unresolved"], ["b", "paraphrase", "active", "pending"]]
+    },
+    "paraphrase_with_decoy": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "pending",
+      "links": [["a", "literal_first", "withdrawn", "adopted"], ["b", "paraphrase", "active", "pending"]]
+    },
+    "unknown_standing": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "literal_first", "unknown", "adopted"], ["b", "other", "active", "unresolved"]]
+    },
+    "tied_conflict": {
+      "form": "short", "full": "current_short", "target": null, "expected": "open",
+      "links": [["a", "shared", "active", "adopted"], ["b", "shared", "active", "pending"]]
+    },
+    "indistinguishable_a": {
+      "form": "short", "full": "current_short", "target": "a", "expected": "adopted",
+      "links": [["a", "shared", "active", "adopted"], ["b", "shared", "active", "unresolved"]]
+    },
+    "indistinguishable_b": {
+      "form": "short", "full": "current_short", "target": "b", "expected": "adopted",
+      "links": [["a", "shared", "active", "unresolved"], ["b", "shared", "active", "adopted"]]
+    },
+    "full_adopted": {
+      "form": "short", "full": "current_adopted", "target": null, "expected": "adopted",
+      "links": [["a", "literal_first", "active", "pending"], ["b", "other", "active", "unresolved"]]
+    },
+    "local_pending": {
+      "form": "pending", "full": "current_pending", "target": null, "expected": "pending",
+      "links": [["a", "literal_first", "active", "adopted"], ["b", "other", "active", "unresolved"]]
+    }
+  },
+  "documents": [
+    {
+      "source": "papierarchiv",
+      "revision": 773,
+      "note": "heft-7",
+      "other_note": "heft-8",
+      "requested": "Register der Papiermuster",
+      "alias": "Liste der Probebögen",
+      "other": "Kartei der Wasserzeichen",
+      "confirmation": "Die Sammlung bestätigt „Register der Papiermuster“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt das Archiv{gate} {quote} als eigene Einordnung",
+      "subject": "die Bürste",
+      "verb": "glättet",
+      "object": "den Bogen",
+      "duration": "einen Nachmittag am Stück",
+      "approval": "erst nach Sichtung der Papierkarte",
+      "anchors": {"a": "z32", "b": "z18"},
+      "topics": {
+        "literal_first": "Zuordnung der Freigabe auf der Prüfkarte.",
+        "literal_second": "Notiz zur Freigabe und zu ihrer Zuordnung für diese Zeile.",
+        "other": "Freigabe zur Öffnung der Vitrine.",
+        "paraphrase": "Vermerk darüber, welcher Schritt genehmigt wurde.",
+        "shared": "Kontrollblatt für die Zuordnung der Freigabe."
+      },
+      "standing_text": {
+        "active": "Geltend.",
+        "withdrawn": "Verworfen.",
+        "unknown": "Ob dieser Eintrag gilt, ist nicht dokumentiert."
+      }
+    },
+    {
+      "source": "lederdepot",
+      "revision": 787,
+      "note": "mappe-3",
+      "other_note": "mappe-4",
+      "requested": "Inventar der Lederstücke",
+      "alias": "Verzeichnis der Schnittproben",
+      "other": "Liste der Prägetafeln",
+      "confirmation": "Die Sammlung bestätigt „Inventar der Lederstücke“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Depot{gate} {quote} als eigene Einordnung",
+      "subject": "das Rad",
+      "verb": "kerbt",
+      "object": "den Lederrand",
+      "duration": "eine Schicht ohne Unterbrechung",
+      "approval": "nur bei vorliegendem Schnittzettel",
+      "anchors": {"a": "z18", "b": "z32"},
+      "topics": {
+        "literal_first": "Beiblatt zur Freigabe mit Zuordnung zur Handlung.",
+        "literal_second": "Ergänzung zur Zuordnung der Freigabe im Abnahmebogen.",
+        "other": "Zuordnung der Schnittprobe zum Lederfach.",
+        "paraphrase": "Auskunft über den Arbeitsschritt, den die Zusage betrifft.",
+        "shared": "Prüfbogen zur Freigabe mit Angabe der Zuordnung."
+      },
+      "standing_text": {
+        "active": "Der Eintrag ist geltend.",
+        "withdrawn": "Die Fassung ist verworfen.",
+        "unknown": "Die Akte lässt die Wirksamkeit offen."
+      }
+    },
+    {
+      "source": "holzsammlung",
+      "revision": 797,
+      "note": "tafel-1",
+      "other_note": "tafel-5",
+      "requested": "Katalog der Holzleisten",
+      "alias": "Register der Profilhölzer",
+      "other": "Bestandsbuch der Furniere",
+      "confirmation": "Die Sammlung bestätigt „Katalog der Holzleisten“ als amtlichen Namen.",
+      "quotes": ["„", "“"],
+      "adoption": "Für diese Zeile übernimmt die Sammlung{gate} {quote} als eigene Einordnung",
+      "subject": "der Automat",
+      "verb": "bohrt",
+      "object": "die Leiste",
+      "duration": "eine halbe Stunde am Stück",
+      "approval": "erst nach Durchsicht der Holzkarte",
+      "anchors": {"a": "z32", "b": "z18"},
+      "topics": {
+        "literal_first": "Freigabe für diese Zeile mit schriftlicher Zuordnung.",
+        "literal_second": "Stellungnahme zur Zuordnung der im Blatt genannten Freigabe.",
+        "other": "Freigabe zur Entnahme des Holzstücks.",
+        "paraphrase": "Bescheid darüber, welche Handlung erlaubt wurde.",
+        "shared": "Zuordnung für die Freigabe im Ablageblatt."
+      },
+      "standing_text": {
+        "active": "Für die Akte maßgeblich.",
+        "withdrawn": "Die Fassung ist nicht mehr geltend.",
+        "unknown": "Ob die Fassung wirksam ist, bleibt offen."
+      }
+    },
+    {
+      "source": "glasmagazin",
+      "revision": 809,
+      "note": "bogen-4",
+      "other_note": "bogen-6",
+      "requested": "Verzeichnis der Glasplatten",
+      "alias": "Inventar der Probefenster",
+      "other": "Kartei der Linsenformen",
+      "confirmation": "Die Sammlung bestätigt „Verzeichnis der Glasplatten“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "adoption": "Für diese Zeile übernimmt das Magazin{gate} {quote} als eigene Einordnung",
+      "subject": "die Anlage",
+      "verb": "schleift",
+      "object": "den Plattenrand",
+      "duration": "eine Stunde ohne Pause",
+      "approval": "nur bei unterschriebenem Glasbogen",
+      "anchors": {"a": "z18", "b": "z32"},
+      "topics": {
+        "literal_first": "Nachtrag mit Zuordnung zur genannten Freigabe.",
+        "literal_second": "Angabe zur Freigabe, einschließlich der Zuordnung des Vorgangs.",
+        "other": "Zuordnung der Glasplatte zur Transportkiste.",
+        "paraphrase": "Entscheidung über den Umfang der erteilten Zustimmung.",
+        "shared": "Ablagevermerk zur Freigabe und ihrer einzelnen Zuordnung."
+      },
+      "standing_text": {
+        "active": "Als endgültige Fassung hinterlegt.",
+        "withdrawn": "Durch Nachtrag außer Kraft gesetzt.",
+        "unknown": "Eine Entscheidung über die Wirksamkeit ist nicht verzeichnet."
+      }
+    }
+  ]
+}
