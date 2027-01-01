@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 ## Letztes Ergebnis
 
-Die Widerspruchssperre mit Aussageträger löste alle vier neuen Kontrastpaare. Sie verhinderte 512 unbelegte Endauswahlen aus geltender Verneinung und erhielt alle 1.280 belegten Endauswahlen. Die Sperre ohne Aussageträger ließ bei zitierter Verneinung 512 belegbare Auswahlen offen. Zwei Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und beide Vorgängeraudits reproduzierten ihre bisherigen Ergebnisse. [Kontrastversuch zu geltender Gegeninformation](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zu-geltender-gegeninformation)
+Ein vorgegebenes Namensregister löste alle 24 Zielkontraste und ermöglichte 1.024 zusätzliche belegte Endauswahlen bei null unbelegten Bindungen oder Auswahlen. Pauschales Ausklammern abweichender Namen erzeugte 1.536 unbelegte Endauswahlen. Zwei Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und drei Vorgängeraudits reproduzierten ihre Prüfsummen. [Ergebnis der Namenszuordnung](reports/rw-10-verzeichnisnotizen.md#ergebnis-der-namenszuordnung)
 
 ## Offene Frage und nächster Schritt
 
-Die Vorabfestlegung und der neue Korpus prüfen, ob ein lokales Namensregister die Verneinung eines anderen Eintrags sicher ausklammern kann. Dieselbe Aliasnotiz wird mit Zuordnung zum bestätigten Eintrag, zum anderen Eintrag, zu beiden und ohne Zuordnung geprüft. Als Nächstes den festgelegten Versuch zweimal ausführen, die Vorgänger prüfen und die Ergebnisse dokumentieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-ziel-der-verneinung)
+Offen ist, ob der Registerabruf einen scheinbar eindeutigen Archivtreffer sicher aussondert. Als Nächstes bei unveränderter Bestätigung und Aliasverneinung denselben Fremdverweis einmal in der aktiven Revision und einmal im Archiv anbieten. Einen aktuellen Verweis auf den bestätigten Eintrag und einen fehlenden aktiven Nachweis als Kontrollen aufnehmen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsbedingungen und Grenzen](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zum-ziel-der-verneinung)
 
 ## Fortgeschriebene Forschungsberichte
 

@@ -8,7 +8,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 ## Offene Frage und Weiterarbeit
 
-Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Sie erhielt sämtliche 1.280 belegten Endauswahlen. Offen ist, ob sich eine geltende Verneinung eines ähnlich benannten anderen Eintrags zuverlässig von einem Widerspruch unterscheiden lässt.
+Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Offen ist, ob der Nachweis der Namensgleichheit auch aus widersprüchlichen oder veralteten Registerständen gelingt.
 
 ## Versuche
 
@@ -220,3 +220,22 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_target.py
 done
 ```
+
+### Ergebnis der Namenszuordnung
+
+Vorabfestlegung, Auswerter und Korpus wurden vor dem ersten Lauf in `07fabc690ebd3a34d1a73e2ef043f54bc00a788d` gesichert. Die Prüfung identischer sichtbarer Eingaben über elf Stände, die Umkehr der Notizreihenfolge und die unabhängige Statusreferenz bestanden. Jeder Arm machte 40 erfolgreiche und vier erfolglose Verzeichnisabrufe. Der Registerarm benötigte zusätzlich 20 Namensabfragen, darunter vier erfolglose. Bei einem eindeutigen Treffer auf den bestätigten Eintrag und bei einem Treffer mit zwei möglichen Einträgen blieb die Entscheidung offen.
+
+| Arm | Zielkontraste / 24 | Festlegungspaare / 576 | Enthaltungspaare / 2.368 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bisherige Widerspruchssperre | 16 | 320 | 2.368 | 1.280 | 0 | 0 |
+| Abweichende Namen pauschal ausklammern | 12 | 576 | 1.984 | 2.304 | 384 | 1.536 |
+| Widerspruchssperre mit Namensregister | 24 | 576 | 2.368 | 2.304 | 0 | 0 |
+| Strukturierte Verzeichnisreferenz | 24 | 576 | 2.368 | 2.304 | 0 | 0 |
+
+Der Registerarm erfüllte das Kriterium und ordnete die Rolle der Verneinung in allen 24 Zielkontrasten richtig zu. Er erhielt die 1.280 belegten Endauswahlen der bisherigen Sperre. Eindeutig fremde kanonische Titel ermöglichten 512 zusätzliche Endauswahlen. Eindeutig fremde Aliase ermöglichten weitere 512. Das pauschale Ausklammern traf dieselben zusätzlichen belegten Auswahlen und erzeugte je 512 unbelegte Endauswahlen bei Aliasen des bestätigten Eintrags, mehrdeutigen Aliasen und fehlender Aliaszuordnung. Dieselbe Aliasnotiz führte je nach Registereintrag zur belegten Auswahl oder zur korrekten Enthaltung.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `a32a138a51b8452cd3f429bf639492679cbdfeb81dfe05bf14e7f8ec6f139784`. Sie dauerten 3,14 s und 3,19 s bei 240.728 und 240.824 KiB Spitzen-RSS. Die SHA-256 des Korpus lautet `f16b492c4fc67f83474f8ff17b353f6be068ff3f79287456f96d360e621c1c9b`.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen und `timeout -k 2s 30s .venv/bin/python -Bu "$script" | sha256sum` reproduzierten `rw10_sorter_directory_note_audit.py`, `rw10_sorter_directory_note_attribution.py` und `rw10_sorter_directory_note_conflict.py` ihre [dokumentierten Ausgabewerte](#ergebnis-der-widerspruchssperre).
+
+Die Prüfung umfasst vier konstruierte Freitextrahmen und ein vorgegebenes Register. Der Gewinn belegt den Beitrag der Namenszuordnung unter diesen Bedingungen. Der nächste Versuch kann Bestätigung und Aliasverneinung konstant halten und einen eindeutigen Fremdverweis aus der aktiven Revision einem identischen Archivtreffer gegenüberstellen. Als Kontrollen dienen ein aktueller Verweis auf den bestätigten Eintrag und ein fehlender aktiver Nachweis. Die frühere [Revisionsprüfung](rw-10-quellenabruf.md) betraf die Vollständigkeit von Beleg-IDs. Hier entscheidet die Revision über die Identität des verneinten Eintrags.
