@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Ventilnachweis",
+    "context": ["Nordwerk", "Anlagendienst"],
+    "events": [["ventilrunde", "asserted"], ["filterrunde", "revoked"]],
+    "prefix": "Zu klären ist, ob der Nachtrag angekommen ist, und",
+    "subject": "die handschriftliche Abnahme aus der Ventilrunde",
+    "relative": "die im Laufzettel nachgetragen wurde",
+    "parenthetical": "der Anlagenwart hat das ausdrücklich vermerkt",
+    "condition": "sofern der Laufzettel vollständig ist",
+    "auxiliary": "wurde",
+    "predicate": "nach der handschriftlichen Abnahme aus der Filterrunde erteilt",
+    "question": "Kam der Nachtrag an, und wurde die handschriftliche Abnahme aus der Ventilrunde nach der handschriftlichen Abnahme aus der Filterrunde erteilt?",
+    "revoked": "Die Filterrunde wurde nach der Ventilrunde abgeschlossen."
+  },
+  {
+    "name": "Kranprotokoll",
+    "context": ["Hallenkran", "Hebedienst"],
+    "events": [["lastprobe", "revoked"], ["seilprobe", "asserted"]],
+    "prefix": "Unklar bleibt, ob die Skizze vorliegt, und",
+    "subject": "der letzte Prüfvermerk zur Seilprobe",
+    "relative": "deren Beiblatt im Schrank war",
+    "parenthetical": "laut Randnotiz",
+    "condition": "sofern der Hebedienst die Skizze bestätigt",
+    "auxiliary": "war",
+    "predicate": "nach dem letzten Prüfvermerk zur Lastprobe eingetragen",
+    "question": "Liegt die Skizze vor, und war der letzte Prüfvermerk zur Seilprobe nach dem letzten Prüfvermerk zur Lastprobe eingetragen?",
+    "revoked": "Nach der Seilprobe war die Lastprobe beendet."
+  }
+]

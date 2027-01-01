@@ -10,9 +10,9 @@ RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Info
 
 Bei der [Satzgliedgrenze](reports/2027-01-01-rw-10-sortierbahn-satzgliedgrenze.md) löste die vorgegebene Grenze 4/4 Minimalpaare, 192/192 Festlegungs- und 256/256 Enthaltungspaare. Gegenüber der konservativen Satzbeginnregel kamen 512 belegte Endauswahlen hinzu. Unbelegte Bindungen und unbelegte Endauswahlen blieben bei null. Die Suche nach dem nächsten Hilfsverb erreichte ebenfalls 192/192 Festlegungspaare, löste aber in beiden offenen Relativsatzfällen insgesamt 64 unbelegte Bindungen und 256 unbelegte Endauswahlen aus. Der Transfer umfasst zwei synthetische Szenarien mit konstantem Abruf und handannotierter Richtung. Hauptlauf 1,84 s bei 234.204 KiB Spitzen-RSS. Beide Hash-Seeds erzeugten dieselbe Ausgabe. Vorgängeraudit, 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden.
 
-## Nächster konkreter Schritt
+## Laufender Versuch und nächster konkreter Schritt
 
-Die vier Minimalpaare aus dem Satzgliedgrenzenversuch als Entwicklungsfälle verwenden. Prüfe an frischen Kontrasten, ob eine einfache Regel für einen kommagestützten Relativsatz vor der Zeitangabe die Satzgliedgrenze automatisch erkennt. Vergleiche Hilfsverbsuche, pauschales Überspringen kommapaariger Einschübe, eine Regel mit Relativpronomen und die vorgegebene Grenze. Verwende Einschübe ohne Relativpronomen und kommahaltige Anschlüsse außerhalb des Satzglieds als Kontrollen. Halte Abruf und Richtung fest. Erfolg sind zusätzliche belegte Auswahlen gegenüber der konservativen Satzbeginnregel bei null unbelegten Bindungen und Endauswahlen.
+Der [Relativsatzversuch](reports/2027-01-01-rw-10-sortierbahn-relativsatzgrenze.md) ist definiert. [Korpus](reports/2027-01-01-rw-10-sortierbahn-relativsatzgrenze.json) und [Auswerter](rw10_sorter_relative_subject_audit.py) liegen vor, Lauf und Ergebnis stehen aus. Die vier alten Minimalpaare dienen der Entwicklung. Zwei frische Szenarien vergleichen die konservative Satzbeginnregel, Hilfsverbsuche, zwei Regeln zum Überspringen kommapaariger Einschübe und eine vorgegebene Grenze bei festem Abruf und fester Richtung. Als Nächstes die dokumentierten Läufe unter beiden Hash-Seeds seriell starten. Erfolg sind zusätzliche belegte Auswahlen bei null unbelegten Bindungen und Auswahlen.
 
 ## Vergleichsgrundlage und offene Fragen
 
