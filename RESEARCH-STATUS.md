@@ -12,7 +12,7 @@ Bei Berichtigungen auf die fremde Zeile hielt die eingefrorene Regel fälschlich
 
 ## Offene Frage und nächster Schritt
 
-Kann eine Sperre bei einer weiteren Zeilenkennung in einem unzugeordneten Folgesatz die Fehlklärungen verhindern, ohne zu viele gültige Klärungen zu verlieren? Als Nächstes unbekannte Berichtigungen und bloße Erwähnungen mit derselben zweiten Kennung paaren. Die eingefrorene Regel, eine solche Sperre und die Annotation vergleichen. Beide Korrekturrichtungen sowie zitierte und ausdrücklich getrennte Geltungsangaben einbeziehen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Kann eine Sperre bei einer weiteren Zeilenkennung Fehlklärungen verhindern und gültige Klärungen erhalten? Korpus, Vergleich und Erfolgskriterium stehen fest. Neue Berichtigungen und bloße Erwähnungen teilen die Reihenfolge der Kennungen. Als Nächstes die eingefrorene Regel, die Sperre und die Annotation mit zwei seriellen CPU-Läufen vergleichen und Gewinne und Verluste je Paar auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-versuch-mit-kennungssperre)
 
 ## Fortgeschriebene Forschungsberichte
 

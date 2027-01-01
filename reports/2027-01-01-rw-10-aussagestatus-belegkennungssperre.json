@@ -1,0 +1,49 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-beleggeltungskonflikt.json",
+  "wording": {
+    "faltblattarchiv": {
+      "correction": "An die Stelle der zuerst genannten Geltungszeile tritt Zeile {row}.",
+      "mention": "Neben der zuerst genannten Geltungszeile verzeichnet die Ablagenotiz auch Zeile {row}."
+    },
+    "siebdepot": {
+      "correction": "Unter diese Freigabe fällt von jetzt an einzig die unter {row} geführte Zeile.",
+      "mention": "Für die spätere Ablage ist auch die unter {row} geführte Zeile im Suchindex vermerkt."
+    },
+    "furniersammlung": {
+      "correction": "Der Geltungsbereich der Freigabe beschränkt sich fortan auf Zeile {row}.",
+      "mention": "Das Papierregister enthält außerdem einen Querverweis auf Zeile {row}."
+    }
+  },
+  "inherited_controls": [
+    "correction_to_current", "correction_to_foreign",
+    "separate_current_first", "separate_foreign_first",
+    "swapped_quote", "independent_foreign", "periods", "full_adopted", "local_pending",
+    "duplicate", "direct"
+  ],
+  "profiles": {
+    "replacement_foreign_second": {
+      "description": "relative", "reply": "{plain} {fronted} {correction_foreign}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "mention_foreign_second": {
+      "description": "relative", "reply": "{plain} {fronted} {mention_foreign}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "replacement_current_second": {
+      "description": "relative", "reply": "{plain} {fronted_foreign} {correction_current}",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "mention_current_second": {
+      "description": "relative", "reply": "{plain} {fronted_foreign} {mention_current}",
+      "reply_row": "foreign", "expected_status": "open"
+    },
+    "quoted_replacement": {
+      "description": "relative", "reply": "{plain} {fronted} Auf der Musterkarte steht „{correction_foreign}“.",
+      "reply_row": "current", "expected_status": "adopted"
+    },
+    "mention_same_row": {
+      "description": "relative", "reply": "{plain} {fronted} {mention_current}",
+      "reply_row": "current", "expected_status": "adopted"
+    }
+  }
+}

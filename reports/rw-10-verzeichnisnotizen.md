@@ -1915,3 +1915,32 @@ Die zwei Läufe mit je einem Thread dauerten 1,84 und 1,74 Sekunden bei 234.508 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Vergleich belegt den Fehlermechanismus für drei konstruierte Archivfamilien. Die Häufigkeit in freien Belegtexten ist offen. Der nächste Kontrast kann prüfen, ob eine Sperre bei einer weiteren Zeilenkennung in einem unzugeordneten Folgesatz falsche Klärungen verhindert. Dazu Berichtigungen und sachfremde Erwähnungen mit derselben zweiten Kennung paaren. Beide Korrekturrichtungen, zitierte Angaben und ausdrücklich getrennte Freigaben als Kontrollen aufnehmen. Der Vergleich mit der Annotation soll die vermiedenen Fehlklärungen und die verlorenen gültigen Klärungen getrennt messen.
+
+## Sperre bei einer weiteren Zeilenkennung
+
+### Festlegung vor dem Versuch mit Kennungssperre
+
+Eine weitere Zeilenkennung in einem noch unzugeordneten Folgesatz kann auf eine übersehene Berichtigung hinweisen. Wir erwarten, dass die Sperre falsche Statusklärungen verhindert und ebenso gültige Klärungen kostet, wenn der Satz dieselbe Kennung bloß in anderem Zusammenhang erwähnt.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-aussagestatus-belegkennungssperre.json) enthält je Archivfamilie zwei Paare in entgegengesetzter Zeilenreihenfolge. Beide Seiten eines Paars teilen Statussatz, ersten Geltungssatz und die Reihenfolge der Kennungen. Der zweite Geltungssatz einer Seite ersetzt in neuer Formulierung den ersten. Auf der anderen Seite steht dieselbe zweite Kennung in einem Vermerk zur Ablage, zum Suchindex oder zum Papierregister. In der Annotation steht je Fall, welche Zeile für die Freigabe gilt und welcher Status für die gesuchte Zeile folgt. Zwei neue Kontrollen setzen dieselbe Berichtigung ins Zitat bzw. verwenden bei der bloßen Erwähnung nochmals die erste Kennung. Elf Kontrollen aus dem Konfliktvergleich decken bekannte Berichtigungen und ausdrücklich eigenständige Freigaben in beiden Richtungen, eine wiederholte Geltungsangabe, eine direkte Bindung, ein vertauschtes Zitat, einen Fehlabruf und drei Fälle ohne Zweitabruf ab.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_row_guard.py) vergleicht die eingefrorene differenzierende Prüfung, dieselbe Prüfung mit zusätzlicher Sperre und das annotierte Geltungsfeld. Die Sperre kann eine von der eingefrorenen Prüfung ermittelte Bindung verwerfen. Dazu sucht sie in vollständigen Sätzen nach dem Statussatz nach Zeilenkennungen, die von der ermittelten Zeile abweichen. Bekannte Geltungssätze, bekannte Berichtigungen und ausdrücklich eigenständige Freigaben überspringt sie. Die gemeinsame Textaufbereitung maskiert Zitate. Abrufpfad, Revision, Zitatprüfung und Zeilengleichheit bleiben fest. Die Textvergleiche prüfen den identischen Anfang und die identische Abfolge der Kennungen je Paar. Aus 17 Profilen, drei Familien, zwei Zitatrollen und zwei gegensätzlichen aktiven Aliaszielen entstehen 204 Zustände je Arm. Die nachgelagerten Varianten zählen nicht als unabhängige sprachliche Belege.
+
+Erfolg verlangt mindestens eine verhinderte falsche Klärung, null verbleibende falsche Statusklärungen, unbelegte Auswahlen oder unnötige Aliasabrufe sowie vollständige Zustände in beiden Erwähnungsprofilen und allen Kontrollen. Wir erwarten, dass die Sperre zwölf Fehlklärungen nach Berichtigung auf die fremde Zeile verhindert, bei bloßer Erwähnung dieser Zeile aber zwölf gültige Klärungen verliert. Bei Berichtigungen auf die gesuchte Zeile erwarten wir weiterhin zwölf verpasste Klärungen. Erwähnt der zweite Satz die gesuchte Zeile nur, erwarten wir in beiden Textarmen eine korrekte Enthaltung. Die Annotation soll alle 204 Zustände lösen. Je Textarm erwarten wir 180 vollständige Zustände und 72 bzw. 63 belegte Auswahlen. Für die eingefrorene Prüfung erwarten wir neun unbelegte Auswahlen und sechs unnötige Aliasabrufe. Die beiden neuen Kontrollen und alle elf übernommenen sollen in beiden Textarmen vollständig bleiben.
+
+Zwei serielle CPU-Läufe mit einem Thread, Hash-Seeds 0 und 1 und einer Zeitgrenze von jeweils 30 Sekunden mit zwei Sekunden Nachfrist. Für jeden Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Je Arm erwarten wir 192 Vollfassungsabrufe mit zwölf Klärungen sowie 168 zweite Abrufe mit 156 Ziel- und zwölf Fehlabrufen. Korpusfehler, eine falsche annotierte Referenz, abweichende Abrufspuren oder Wiederholungsausgaben und eine geänderte Prüfsumme des Vorgängers stoppen die Auswertung. Abweichungen von den Vorhersagen werden als Befund berichtet. Der Versuch erfordert kein Training.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-row-guard.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_row_guard.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegkennungssperre.json
+rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_correction.py | sha256sum
+```
