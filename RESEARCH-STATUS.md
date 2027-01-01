@@ -4,11 +4,11 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Bei zwei bekannten IDs nach Auflistungsausfall belegten Direktabruf und klauselspezifischer Hinweis je fünf Widersprüche in zwölf Fällen. Der Hinweis gewann D4 und verlor D3. Die Handreferenz mit Archivkenntnis belegte zehn Widersprüche. Alle Arme nutzten dieselbe Zahl Zugriffe und gaben null Freigaben aus. Beide Läufe waren bytegleich, 37 Tests bestanden und drei Vorgängerauswerter reproduzierten ihre Ausgaben. [Ergebnis, Daten und Reproduktion](reports/rw-10-quellenabruf.md#ergebnis-des-hinweisvergleichs)
+RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Nach Auflistungsausfall belegten Direktabruf und klauselspezifischer Hinweis je fünf Widersprüche in zwölf Fällen. Der Hinweis gewann D4 und verlor D3. Die Handreferenz mit Archivkenntnis belegte zehn Widersprüche. Alle Arme nutzten dieselbe Zahl Zugriffe und gaben null Freigaben aus. [Letzter Befund](reports/rw-10-quellenabruf.md#ergebnis-des-hinweisvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Bei gleichem sichtbarem Hinweis und getauschtem Gegenbeleg können die Regeln nur eine Seite klären. Als Nächstes bei abweichendem Direktverweis und Hinweis eine schon verfügbare, getrennt gepflegte Registerzuordnung gegen kopierte oder veraltete Hinweise prüfen. Texte unabhängig annotieren und Gewinne und Verluste gegenüber dem Direktabruf bei unverändert zwei Zugriffen zählen. [Versuchsgrenze und nächster Versuch](reports/rw-10-quellenabruf.md#ergebnis-des-hinweisvergleichs)
+Der Registervergleich ist vorab festgelegt und noch nicht gelaufen. Vier vorhandene, vor der Registervariation annotierte Archivlagen werden mit fünf Registerständen gekreuzt. Je Fall bleiben zwei Zugriffe. Neben dem Direktabruf und der Handreferenz werden Hinweisabruf, Übereinstimmung und Übereinstimmung mit Herkunftsprüfung verglichen. Als Nächstes die zwei festgelegten Läufe ausführen, Zugriffsspuren und Prüfsummen vergleichen und Gewinne und Verluste gegenüber dem Direktabruf auswerten. [Festlegung, Daten und Reproduktionsbefehle](reports/rw-10-quellenabruf.md#festlegung-vor-dem-registervergleich)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 

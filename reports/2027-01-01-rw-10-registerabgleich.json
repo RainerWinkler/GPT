@@ -1,0 +1,22 @@
+{
+  "archive_cases": ["D3", "D4", "D11", "D12"],
+  "register_states": {
+    "independent_agreement": {
+      "origin": "separate_register",
+      "entry": ["betriebsfreigabe", 7, "p2"]
+    },
+    "copied_agreement": {
+      "origin": "directory_note",
+      "entry": ["betriebsfreigabe", 7, "p2"]
+    },
+    "independent_old_revision": {
+      "origin": "separate_register",
+      "entry": ["betriebsfreigabe", 6, "p2"]
+    },
+    "independent_disagreement": {
+      "origin": "separate_register",
+      "entry": ["betriebsfreigabe", 7, "p1"]
+    },
+    "absent": null
+  }
+}

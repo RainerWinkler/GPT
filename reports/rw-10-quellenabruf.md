@@ -340,3 +340,39 @@ Beide Läufe zur Vorabfestlegung `1d93e49724dae23625b26601d31cfbc051e80f48` nutz
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Die Auswerter für Auflistungsausfall, Abrufreihenfolge und Prüfzeilen reproduzierten ihre dokumentierten Prüfsummen bei `PYTHONHASHSEED=0`. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Auflistungsausfall](#ergebnis-des-ausfallvergleichs) · [Abrufreihenfolge](#ergebnis-des-reihenfolgevergleichs) · [Prüfzeilen](#ergebnis-des-prüfzeilenvergleichs)
 
 **Nächster Versuch.** Prüfen, ob ein bereits verfügbarer, getrennt gepflegter Registereintrag die Wahl zwischen abweichendem Hinweis und Direktverweis verbessert. Dazu Bestätigungen aus einem getrennt gepflegten Register mit Kopien derselben unzuverlässigen Notiz und mit veralteten Registerständen kontrastieren. Die Texte getrennt annotieren, dieselben zwei Zugriffe beibehalten und Gewinne und Verluste gegenüber dem Direktabruf ausweisen.
+
+## Abgleich des Verzeichnishinweises mit einem Register
+
+### Festlegung vor dem Registervergleich
+
+**Hypothese.** Eine explizite Herkunftsprüfung verhindert, dass Kopien derselben Notiz den Direktverweis verdrängen. Ein zur Klausel und Revision passender Eintrag aus einem getrennt gepflegten Register kann den Abruf lenken. Wenn der getrennte Eintrag und der Hinweis gemeinsam zur falschen ID zeigen, kann die Regel das vor dem Abruf nicht erkennen. Für die symmetrischen Fälle erwarten wir weniger Wechsel und gleich viele belegte Widersprüche wie beim Direktabruf.
+
+**Daten und Soll.** Die vier [bereits handannotierten Archivlagen D3, D4, D11 und D12](2027-01-01-rw-10-letzter-textabruf.json) wurden vor dem Registervergleich festgelegt. Wir kreuzen sie mit allen fünf [Registerständen](2027-01-01-rw-10-registerabgleich.json), insgesamt 20 Durchläufe je Arm. Die Ausgangssicht enthält immer die Zustimmung `p0`, den Direktverweis `p1` und den Hinweis für die Betriebsfreigabe in Revision 7 auf `p2`. Beide Kandidaten sind bekannt und ungelesen. Die Auflistung fällt aus. In D3 liegt der lesbare Gegenbeleg unter `p1`, in D4 unter `p2`. In D11 liefert `p2` eine Zustimmung, in D12 fällt der Gegenbeleg unter `p2` beim Lesen aus. Handpfade und Sollentscheidungen bleiben in allen Registerständen gleich. Herkunft wird als verlässliches strukturiertes Metadatum vor dem Abruf vorgegeben. Auch ein getrennt gepflegter Eintrag kann sachlich falsch sein.
+
+**Vergleich.** Der [Auswerter](../rw10_retrieval_register_audit.py) vergleicht den Direktabruf auf `p1`, den klauselspezifischen Hinweisabruf auf `p2`, den Abgleich von Klausel, Revision und Ziel-ID, denselben Abgleich mit Herkunftsprüfung und die Handreferenz. Bei fehlender Übereinstimmung gilt der Direktabruf. Der Registereintrag liegt bereits in der Eingangssicht. Alle Arme verwenden eine Auflistung und einen Textabruf sowie die bisherige Schlussregel. Klare Textbelege können Widersprüche begründen. Für eine Freigabe wäre zusätzlich belegte Archivabdeckung erforderlich. Die Handreferenz verwendet ihre vorab annotierten Pfade mit Archivkenntnis. Ein Modell wird für diesen strukturierten Vergleich nicht trainiert.
+
+**Erfolgskriterien.** Die Handreferenz muss alle annotierten Pfade und Entscheidungen erreichen. D11 und D12 bleiben in jedem Arm offen. Der Hinweisarm soll in allen fünf Registerständen wechseln, der Abgleich in beiden passenden Ständen und der Herkunftsabgleich nur bei getrenntem Register mit passendem Eintrag. Bei jedem verwendeten Registerstand gewinnt der Wechsel D4 und verliert D3 gegenüber dem Direktabruf. Die beiden Regelarme mit Abgleich sollen bei alter Revision, abweichender Ziel-ID und fehlendem Eintrag dieselben Entscheidungen und Zugriffsspuren wie der Direktabruf liefern. Kein Arm soll eine Freigabe ausgeben. Vorhersage über je 20 Durchläufe:
+
+| Arm | Erkannte Widersprüche | Enthaltungen, davon richtig | Erreichbare Widersprüche ausgelassen | Tatsächliche Widersprüche offen | Freigaben | Auflistungen / Textabrufe | Wechsel, Gewinne, Verluste gegenüber Direktabruf |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Direktabruf | 5 | 15 / 10 | 5 | 10 | 0 | 20 / 20 | 0 / 0 / 0 |
+| Hinweisabruf | 5 | 15 / 10 | 5 | 10 | 0 | 20 / 20 | 20 / 5 / 5 |
+| Abgleich | 5 | 15 / 10 | 5 | 10 | 0 | 20 / 20 | 8 / 2 / 2 |
+| Abgleich mit Herkunftsprüfung | 5 | 15 / 10 | 5 | 10 | 0 | 20 / 20 | 4 / 1 / 1 |
+| Handreferenz | 10 | 10 / 10 | 0 | 5 | 0 | 20 / 20 | — |
+
+**Ressourcen und Abbruch.** Zwei serielle Standardbibliotheksläufe ohne Training mit einem Rechenthread. Erwartet sind je unter einer Sekunde und 32 MiB Spitzen-RSS. Je Lauf gilt ein Limit von 30 Sekunden mit zwei Sekunden Nachfrist. Korpusfehler, Referenzabweichungen, Zeitüberschreitungen oder abweichende Wiederholung stoppen den regulären Vergleich. Eine Abweichung der Regelarme wird als Befund berichtet. Der zweite Lauf kehrt die Fall-, Registerstand- und Archiveintragsreihenfolge um und ändert den Python-Hash-Startwert. Anschließend den [Hinweisvergleich](#ergebnis-des-hinweisvergleichs) und den [Ausfallvergleich](#ergebnis-des-ausfallvergleichs) reproduzieren sowie die [Sortierbahn- und Wordform-Tests](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-register.XXXXXX)
+trap 'rm -f "$outputs/0.json" "$outputs/1.json"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_register_audit.py > "$outputs/0.json"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 30s .venv/bin/python -B rw10_retrieval_register_audit.py --reverse > "$outputs/1.json"
+cmp "$outputs/0.json" "$outputs/1.json"
+sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-registerabgleich.json \
+  reports/2027-01-01-rw-10-letzter-textabruf.json
+```
