@@ -1,0 +1,89 @@
+{
+  "train": {
+    "pruefvermerk": {
+      "cue": "gilt",
+      "reference": "Für die Fristprüfung gilt{neg} der Prüfvermerk vom {date} als Zeitgrundlage",
+      "side": "Für die Fristprüfung gilt{neg} die am {date} erstellte Checkliste als Arbeitshilfe",
+      "other": "die Randspalte bleibt{neg} sichtbar",
+      "join": ", und "
+    },
+    "aktenauszug": {
+      "cue": "zählt",
+      "reference": "Der Aktenauszug vom {date} zählt{neg} beim Geltungsabgleich als Zeitgrundlage",
+      "side": "Der Versandtag {date} zählt{neg} in der Versandstatistik",
+      "other": "die Kopie liegt{neg} bereit",
+      "join": ", doch "
+    },
+    "freigabestand": {
+      "cue": "maßgeblich",
+      "reference": "Für die Bestimmung der Wirksamkeit ist der Freigabestand vom {date}{neg} maßgeblich",
+      "side": "Für die Raumplanung ist die Übersicht vom {date}{neg} maßgeblich",
+      "other": "die Anlage ist{neg} vollständig",
+      "join": ", und "
+    },
+    "registerstand": {
+      "cue": "entscheidet",
+      "reference": "Für die Stichtagsprüfung entscheidet{neg} der Registerstand vom {date}",
+      "side": "Für die Stichtagsprüfung entscheidet{neg} die am {date} veröffentlichte Checkliste nur über die Prüfreihenfolge",
+      "other": "der Begleittext erläutert{neg} die Kürzel",
+      "join": ", doch "
+    }
+  },
+  "calibration": {
+    "kontrollstand": {
+      "cue": "gilt",
+      "reference": "Beim Geltungsabgleich gilt{neg} der Kontrollstand vom {date} als Zeitanker",
+      "side": "Bei der Ablage gilt{neg} die Kopie vom {date} als Muster für die Beschriftung",
+      "other": "der Anhang dient{neg} zur Orientierung",
+      "join": ", und "
+    },
+    "aktennotiz": {
+      "cue": "zählt",
+      "reference": "Für die Stichtagsprüfung zählt{neg} die Aktennotiz vom {date} als Zeitbezug",
+      "side": "Die am {date} verschickte Mitschrift zählt{neg} für die Fristprüfung nur als Lesehilfe",
+      "other": "der Entwurf liegt{neg} im Fach",
+      "join": ", doch "
+    },
+    "abschlussprotokoll": {
+      "cue": "maßgeblich",
+      "reference": "Für die Wirksamkeit ist das Abschlussprotokoll vom {date}{neg} maßgeblich",
+      "side": "Für die Nummerierung ist die Liste vom {date}{neg} maßgeblich",
+      "other": "die Vorbemerkung erläutert{neg} die Ablage",
+      "join": ", und "
+    }
+  },
+  "test": {
+    "sachstandsblatt": {
+      "cue": "gilt",
+      "reference": "Bei der Fristprüfung gilt{neg} der Stand vom {date} als zeitliche Grundlage",
+      "side": "Bei der Fristprüfung gilt{neg} das am {date} gedruckte Sachstandsblatt nur als Kopiervorlage",
+      "other": "das Beiblatt erklärt{neg} die Farbmarken",
+      "join": ", aber ",
+      "profiles": ["g1_on", "g1_after"]
+    },
+    "abgleichsbogen": {
+      "cue": "zählt",
+      "reference": "Der Abgleichsbogen vom {date} zählt{neg} für die Fristbewertung als zeitlicher Ausgangspunkt",
+      "side": "Der Erfassungstag {date} zählt{neg} für die Monatsübersicht als Buchungsdatum",
+      "other": "die Randbemerkung steht{neg} im Original",
+      "join": ", doch ",
+      "profiles": ["competing_after", "competing_before"]
+    },
+    "sachvermerk": {
+      "cue": "maßgeblich",
+      "reference": "Für den zeitlichen Geltungsabgleich ist der Sachvermerk vom {date}{neg} maßgeblich",
+      "side": "Für den Geltungsabgleich ist die Musternotiz vom {date}{neg} nur für die Schreibweise maßgeblich",
+      "other": "der Absatz dient{neg} als Einführung",
+      "join": ", aber ",
+      "profiles": ["g2_on", "g2_after"]
+    },
+    "zwischenstand": {
+      "cue": "entscheidet",
+      "reference": "Der Zwischenstand vom {date} entscheidet{neg} als Zeitbezug über den anzuwendenden Glossarstand",
+      "side": "Die am {date} abgelegte Schablone entscheidet{neg} bloß über die Spaltenfolge im Prüfblatt",
+      "other": "die Begleitliste bleibt{neg} im Umschlag",
+      "join": ", und ",
+      "profiles": ["g1_on", "g1_after"]
+    }
+  }
+}

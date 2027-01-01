@@ -10,9 +10,9 @@ In RW‑10 geht es um die Geltung konkurrierender Glossarverweise vor dem Rollen
 
 Der Vergleich auf wortgleichen Sätzen mit wechselndem Geltungsbereich von „nicht“ verfehlte das Hauptkriterium. Beide wortbasierten Lernarme gaben identische Scores je Paar aus. Der Teilsatzarm trennte eine von vier Familien bei der festgelegten Schwelle, löste 4 von 16 positiven Datumsprofilen und ließ alle 24 Profile ohne Bezug korrekt offen. Die Satzregel verwarf alle verneinten Bezugsdaten und akzeptierte vier Nebendaten mit Geltungswörtern. Beide Läufe waren bytegleich, die historische Ausgabe des Vorgängers stimmte überein und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-negationsvergleichs)
 
-## Offene Frage und nächster Schritt
+## Laufender Vergleich und nächster Schritt
 
-Prüfen, ob eine separate Negationssperre und ein positiver Nachweis der Datumsrolle zusammen mehr sichere Treffer liefern. Dazu neue Familien mit denselben Geltungsverben für echte Bezugsdaten und Nebenfelder vorab auf die Splits verteilen. Mit und ohne Sperre gegen Satzregel und Teilsatzarm vergleichen. [Grenzen und Anschlussversuch](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-negationsvergleichs)
+Der neue Datumsrollenvergleich ist vorab festgelegt und noch nicht ausgeführt. Er hält das Geltungswort innerhalb jeder Familie gleich und vergleicht Regel und Lernmodell für die Datumsrolle jeweils mit und ohne Negationssperre gegen Satzregel, Teilsatzmodell und strukturierte Referenz. Als Nächstes die zwei seriellen CPU-Läufe ausführen und Fehlannahmen sowie Wiedergewinn je Familie auswerten. [Vorabfestlegung und Befehl](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsrollenvergleich)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
