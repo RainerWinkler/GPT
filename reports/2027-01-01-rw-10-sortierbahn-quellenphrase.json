@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Torprüfbuch",
+    "context": ["Versandhof", "Tordienst"],
+    "events": [["riegelprobe", "revoked"], ["markierungsrunde", "asserted"]],
+    "prefix": "Offen bleibt, ob das Hoftor besetzt ist, und",
+    "subject": "der Prüfvermerk zur Markierungsrunde",
+    "short_source": "laut Torbuch",
+    "internal_cue": "laut dem nur bei der Leitstelle gelagerten Ordner",
+    "internal_bare": "laut dem bei der Pforte gelagerten grünen Ordner",
+    "neutral_extra": "übrigens laut dem bei der Pforte gelagerten Ordner",
+    "external_cue": "laut dem aktuellen Ordner nur bei freier Zufahrt",
+    "external_bare": "laut dem aktuellen grünen Ordner bei freier Zufahrt",
+    "external_before": "bei freier Zufahrt laut dem aktuellen grünen Ordner",
+    "source_spans": {
+      "short_source": [0, 2],
+      "internal_cue": [0, 8],
+      "internal_bare": [0, 8],
+      "neutral_extra": [1, 8],
+      "external_cue": [0, 4],
+      "external_bare": [0, 5],
+      "external_before": [3, 8]
+    },
+    "auxiliary": "wurde",
+    "predicate": "nach dem Prüfvermerk zur Riegelprobe abgezeichnet",
+    "question": "Ist das Hoftor besetzt, und wurde der Prüfvermerk zur Markierungsrunde nach dem Prüfvermerk zur Riegelprobe abgezeichnet?",
+    "revoked": "Nach der Markierungsrunde wurde die Riegelprobe beendet."
+  },
+  {
+    "name": "Spülregister",
+    "context": ["Wasserhalle", "Spüldienst"],
+    "events": [["spülumlauf", "asserted"], ["filterprobe", "revoked"]],
+    "prefix": "Fraglich bleibt, ob alle Becken leer sind, und",
+    "subject": "die letzte Meldung zum Spülumlauf",
+    "short_source": "laut Betriebsregister",
+    "internal_cue": "laut den ausschließlich bei der Leitwarte verwahrten Listen",
+    "internal_bare": "laut den bei der Leitwarte verwahrten blauen Listen",
+    "neutral_extra": "wohlgemerkt laut den bei der Leitwarte verwahrten Listen",
+    "external_cue": "laut den aktuellen Listen ausschließlich bei ruhendem Zulauf",
+    "external_bare": "laut den aktuellen blauen Listen bei ruhendem Zulauf",
+    "external_before": "bei ruhendem Zulauf laut den aktuellen blauen Listen",
+    "source_spans": {
+      "short_source": [0, 2],
+      "internal_cue": [0, 8],
+      "internal_bare": [0, 8],
+      "neutral_extra": [1, 8],
+      "external_cue": [0, 4],
+      "external_bare": [0, 5],
+      "external_before": [3, 8]
+    },
+    "auxiliary": "war",
+    "predicate": "nach der letzten Meldung zur Filterprobe erfasst",
+    "question": "Sind alle Becken leer, und war die letzte Meldung zum Spülumlauf nach der letzten Meldung zur Filterprobe erfasst?",
+    "revoked": "Die Filterprobe war nach dem Spülumlauf abgeschlossen."
+  }
+]

@@ -12,7 +12,7 @@ Im [Versuch zu gleich langen Quellenangaben](reports/2027-01-01-rw-10-sortierbah
 
 ## Nächster konkreter Schritt
 
-Die aktuellen `laut`-Fälle als Entwicklungsdaten verwenden. Auf frischen Fällen testen, ob die unabhängig markierte Grenze der von `laut` abhängigen Quellenphrase genügt. `bei` sollte jeweils innerhalb der Quellenphrase und als Teil einer außerhalb liegenden Bedingung vorkommen. Merkmalsregel und vollständige Markierung des neutralen Einschubs dienen als Vergleich. Abruf und Richtung bleiben fest. Erfolg sind zusätzliche belegte Endauswahlen gegenüber der engen Längenregel bei null unbelegten Bindungen und Endauswahlen. Für den nächsten lokalen Versuch ist keine menschliche Entscheidung erforderlich.
+Der [Versuch zur Quellenphrase](reports/2027-01-01-rw-10-sortierbahn-quellenphrase.md) ist festgelegt. Die 20 bisherigen `laut`-Rahmen dienen als Entwicklungskontrolle. Zwei frische Szenarien prüfen `bei` innerhalb der Quellenphrase und in Bedingungen davor oder danach. Ein neutraler Ausdruck außerhalb der Phrase prüft die Kosten der konservativen Enthaltung. Nächster Schritt ist der Transferlauf mit der engen Längenregel, der Merkmalsregel und den beiden Markierungsarmen. Abruf und Zeitrichtung sind vorgegeben. Für den Versuch ist keine menschliche Entscheidung erforderlich.
 
 ## Vergleichsgrundlage und offene Fragen
 
