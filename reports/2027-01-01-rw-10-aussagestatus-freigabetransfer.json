@@ -1,0 +1,106 @@
+{
+  "training": {
+    "fachstelle": {
+      "adoption": "Für diese Zeile übernimmt die Fachstelle {approval} {quote} {negation}als eigene Einordnung",
+      "approval": {
+        "adopted": "seit der erteilten Freigabe",
+        "unclear": "unter dem Vorbehalt der noch ausstehenden Freigabe"
+      }
+    },
+    "revisionsstelle": {
+      "adoption": "Für diese Zeile legt die Revisionsstelle {quote} {negation}als eigene Einordnung fest, {approval}",
+      "approval": {
+        "adopted": "da die Zustimmung bereits vorliegt",
+        "unclear": "sofern die noch ausstehende Zustimmung erteilt wird"
+      }
+    },
+    "kanzleileitung": {
+      "adoption": "Für diese Zeile übernimmt die Kanzleileitung {approval} {quote} {negation}als ihre Einstufung",
+      "approval": {
+        "adopted": "mit bereits vorliegender Genehmigung",
+        "unclear": "wenn die noch einzuholende Genehmigung vorliegt"
+      }
+    },
+    "sachgebiet": {
+      "adoption": "Für diese Zeile erkennt das Sachgebiet {quote} {negation}als Einordnung an, {approval}",
+      "approval": {
+        "adopted": "nachdem das Einverständnis eingegangen ist",
+        "unclear": "sobald das Einverständnis eingeholt ist"
+      }
+    }
+  },
+  "documents": [
+    {
+      "id": "kartuschenarchiv",
+      "group": "fixed_cue",
+      "revision": 283,
+      "requested": "dem Handbuch der Kartuschen",
+      "alias": "der Mappe der Reliefs",
+      "other": "dem Buch der Inschriften",
+      "confirmation": "Das Depot bestätigt „dem Handbuch der Kartuschen“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Mappe der Reliefs“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile steht noch ein Beschluss aus",
+      "adoption": "Für diese Zeile verwendet das Referat {approval} {quote} {negation}als gültige Einordnung",
+      "approval": {
+        "adopted": "mit der erst gestern erteilten Genehmigung",
+        "unclear": "erst nach Erteilung der noch fehlenden Genehmigung"
+      }
+    },
+    {
+      "id": "fibeldepot",
+      "group": "fixed_cue",
+      "revision": 291,
+      "requested": "dem Inventar der Fibeln",
+      "alias": "der Kartei der Schließen",
+      "other": "dem Register der Nadeln",
+      "confirmation": "Das Magazin führt „dem Inventar der Fibeln“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Kartei der Schließen“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile fehlt eine Anlage",
+      "adoption": "Für diese Zeile setzt die Inventarstelle {quote} {negation}als Maßstab fest, {approval}",
+      "approval": {
+        "adopted": "nun nach Eingang der Bewilligung",
+        "unclear": "nur bei Eingang der noch fehlenden Bewilligung"
+      }
+    },
+    {
+      "id": "ziffernblattsammlung",
+      "group": "new_cue",
+      "revision": 299,
+      "requested": "dem Verzeichnis der Ziffernblätter",
+      "alias": "der Liste der Zeiger",
+      "other": "dem Heft der Pendel",
+      "confirmation": "Das Archiv bestätigt „dem Verzeichnis der Ziffernblätter“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Liste der Zeiger“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "neighbor": "Für die Nachbarzeile gilt die Wiedergabe erst nach Freigabe",
+      "adoption": "Für diese Zeile führt die Kuratorin {approval} {quote} {negation}als eigene Kategorie",
+      "approval": {
+        "adopted": "mit dem inzwischen erteilten Plazet",
+        "unclear": "abhängig vom noch offenen Plazet"
+      }
+    },
+    {
+      "id": "mosaikmagazin",
+      "group": "new_cue",
+      "revision": 307,
+      "requested": "dem Plan der Mosaikfelder",
+      "alias": "der Tabelle der Steinfarben",
+      "other": "dem Verzeichnis der Fugen",
+      "confirmation": "Die Sammlung führt „dem Plan der Mosaikfelder“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tabelle der Steinfarben“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "neighbor": "Für die Nachbarzeile fehlt das Kürzel",
+      "adoption": "Für diese Zeile wertet der Beirat {quote} {negation}als eigene Zuordnung, {approval}",
+      "approval": {
+        "adopted": "weil die Aufsicht bereits zugestimmt hat",
+        "unclear": "vorausgesetzt, dass die Aufsicht noch zustimmt"
+      }
+    }
+  ]
+}

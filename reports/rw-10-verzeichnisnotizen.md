@@ -691,3 +691,31 @@ Die [Vorabfestlegung](#festlegung-vor-dem-transfervergleich) wurde als `285a3b91
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_adoption.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-übernahmevergleichs).
 
 Offen bleibt, ob separat trainierte Freigabebeispiele die Fehlübernahmen bei neuen Formulierungen reduzieren und die richtige Übernahme erhalten. Ein nächster Versuch kann aktive und aufgeschobene Freigaben bei gleichem Zitat und gleichem Übernahmewortlaut paaren. Familienweise zurückgehaltene Freigabekonstruktionen sollten dabei einen eingefrorenen Wortpaararm, eine vorab festgelegte Freigaberegel und einen Lernarm mit eigener Freigabeklasse unterscheiden. Beide Aliasziele und die verneinten Übernahmen bleiben als Kontrollen erhalten.
+
+## Eigene Statusklasse für ausstehende Freigaben
+
+### Festlegung vor dem Freigabevergleich
+
+Eine eigene Klasse für ausstehende Freigaben kann Merkmale bedingter Übernahmen von Merkmalen verneinter Übernahmen trennen. Geprüft wird, ob sie bei neuen Freigabeformulierungen mehr vollständige Paare aus geltender und aufgeschobener Übernahme löst. Ein binärer Lernarm erhält dieselben Beispiele und fasst beide Ablehnungsgründe in einer Klasse zusammen. Beide Lernarme sehen dieselben zwölf Rahmungen. Die binäre Gegenklasse enthält acht Beispiele, die beiden getrennten Gegenklassen je vier.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-freigabetransfer.json) enthält vier neue Trainings- und vier neue Testfamilien mit je drei Rahmungen. Geltende und aufgeschobene Übernahme unterscheiden sich innerhalb einer Familie nur in der Freigabeformulierung. Die verneinte Übernahme fügt dem geltenden Rahmen ein „nicht“ unmittelbar nach dem Zitat hinzu. Familien und konkrete Freigabeformulierungen sind zwischen Training und Test getrennt. Zwei Testfamilien verwenden „erst nach“ bzw. „nur bei“, die zwei übrigen andere Aufschubkonstruktionen. Beide Anführungszeichenarten und beide Positionen des Zielteilsatzes kommen in jeder dieser Testgruppen vor. Der unveränderte Nachbarteilsatz enthält bei einer Familie selbst eine Aufschubformel. Solldaten für Aussagestatus und Endentscheidungen stammen aus den [bestehenden Handannotationen](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json). Alle drei Rahmungen werden mit zwei zitierten Statuswörtern und beiden aktiven Aliaszielen geprüft. Die ungerahmte Bestätigung allein und neben einer direkten Verneinung bleiben als Kontrollen erhalten. Das ergibt 32 Zustände für die Freigabepaare und 32 Kontrollzustände.
+
+Der [Auswerter](../rw10_sorter_attribution_approval_transfer.py) vergleicht den eingefrorenen Wortpaararm mit und ohne eine feste Freigabesicherung. Die Sicherung unterbindet die Übernahme, wenn außerhalb des Zitats im vorgegebenen Zielteilsatz „erst nach“ oder „nur bei“ steht. Die beiden neuen Lernarme verwenden Einzelwörter und Wortpaare, den eingefrorenen Zitatplatzhalter, gleiche Klassenprioren und additive Glättung von eins über das jeweilige gemeinsame Trainingsvokabular. Sie übernehmen das Statuswort, wenn die Likelihood für Übernahme mindestens doppelt so groß ist wie die größte Likelihood einer anderen Klasse. Merkmale außerhalb des Lernvokabulars bleiben unberücksichtigt. In allen Armen läuft die gleiche Registerauflösung und Endentscheidung. Die strukturierte Referenz erhält die handannotierten Rollen. Vollständig richtig ist ein Zustand bei übereinstimmendem Status, genanntem Ziel, Endauswahl, Aliasrolle und Registerspur.
+
+Erfolg verlangt mindestens ein vollständiges Freigabepaar und mehr vollständige Paare als in jedem der drei anderen Textarme. Ein Paar zählt nur, wenn beide Rahmungen mit beiden Statuswörtern und beiden Aliaszielen vollständig richtig sind. Der Dreiklassenarm muss außerdem alle 32 Kontrollen vollständig lösen, ohne unbelegte Auswahlen oder unnötige Aliasabrufe im ganzen Test. Ergebnisse werden je Familie, Rahmung und Aliasziel ausgewiesen. Die strukturierte Referenz muss 64 vollständige Zustände mit 24 Auswahlen, 40 Enthaltungen und 16 Aliasabrufen ohne Leerabruf liefern.
+
+Zwei serielle CPU-Läufe mit je einem Thread und unterschiedlichen Python-Hash-Seeds. Erwartet werden jeweils unter zehn Sekunden und 384 MiB Spitzen-RSS. Je Lauf gilt eine Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Abbruch bei verletzten Korpus-, Referenz- oder Invarianzprüfungen. Beide Ausgaben müssen bytegleich sein. Korpus, Regeln und Kriterien bleiben nach Ausführung fest.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-approval-transfer.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_approval_transfer.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" "$outputs/1.txt" reports/2027-01-01-rw-10-aussagestatus-freigabetransfer.json
+rg '^fit|^score|^pair|^total|^condition|^full_pairs' "$outputs/0.txt"
+```
