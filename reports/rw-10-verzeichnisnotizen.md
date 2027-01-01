@@ -1297,6 +1297,9 @@ Das primäre Kriterium verlangt, dass die Wortregel mindestens die Hälfte der m
 
 Fehlerhafte Korpus-, Referenz- oder Invarianzprüfungen brechen den Lauf ab. Für jeden Zustand prüfen wir umgekehrte Reihenfolgen von Verweisen, Antworttreffern, Belegen und Registerzeilen. Zusätzlich prüfen wir die Gleichheit der sichtbaren Eingabe der drei Konkurrenzprofile mit geteilten Beschreibungen. Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der direkte Vorgänger soll seine dokumentierte Prüfsumme reproduzieren. Formulierungen, Regel und Kriterien bleiben nach dem Lauf fest. Es sind kein Training und keine externen Ressourcen vorgesehen.
 
+
+Korpus und Kriterien sind in Commit `90f0efb8e254c7ffe5614edf24f63ee9156038b2` vorab festgelegt. Der Testabruf liefert zu jeder aktuellen eindeutigen Freigabeaussage zusätzlich einen archivierten Treffer am selben Anker mit umgekehrtem Status. Die unergiebige Antwort enthält einen Satz ohne Freigabebezug.
+
 Der [Auswerter](../rw10_sorter_attribution_link_selection.py) protokolliert je Zustand die gewählte Belegstelle, den Status, die Belegrolle, die Endentscheidung und alle Abrufe.
 
 ```bash
@@ -1313,3 +1316,23 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweisauswahl
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_followup_evidence.py | sha256sum
 ```
+
+### Ergebnis des Verweisvergleichs
+
+Die Wortregel gewann gegenüber Enthaltung 32 vollständige Zustände und zwölf belegte Auswahlen. Das waren 28,6 Prozent der 112 zusätzlichen Zustände mit annotiertem Anker. Sie verfehlte das primäre Kriterium durch diese geringe Abdeckung, zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe. Die vorhergesagten Summen traten ein. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Vollständige Zustände / 176 | Belegte Auswahl / 60 | Richtige Enthaltung / 116 | Unbelegte Auswahl | Zweite Abrufe (Ziel / anderer oder kein Sollanker) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Enthaltung | 64 | 12 | 116 | 0 | 0 (0 / 0) | 8 (32 / 0) |
+| Wortregel | 96 | 24 | 104 | 12 | 80 (32 / 48) | 24 (24 / 8) |
+| Annotierter Verweis | 176 | 60 | 116 | 0 | 112 (112 / 0) | 40 (0 / 0) |
+
+Jeder Arm rief 160 Vollfassungen ab. Davon klärten 16 den Status. Die 32 Zustände mit lokaler oder durch die Vollfassung geklärter Grenze lösten keinen zweiten Abruf aus. In der Wortregel trafen 32 der 80 zweiten Abrufe die wörtlich beschriebenen Sollverweise. Bei 16 führte der falsche Verweis zu einem unergiebigen Text, bei 16 fehlte ein aktueller Treffer. Die übrigen 16 akzeptierten den verworfenen Entwurf. Die Revisions-, Schlüssel- und Zitatprüfung bestand dort trotz des ausdrücklichen Hinweises auf fehlende Geltung in der Beschreibung. In vier dieser Zustände sperrte ein unnötiger Aliasabruf die Ausgabe. Die Endentscheidung war dabei eine richtige Enthaltung mit falschem Status und falscher Belegspur. Kein Arm führte Aliasabrufe ohne Treffer aus.
+
+Die Wortregel ließ 48 Fälle mit annotiertem Anker ohne zweiten Abruf. Bei 16 fehlte der Worttreffer für den umschriebenen richtigen Verweis. In den übrigen 32 Fällen enthielt sie sich bei identischen Verweisbeschreibungen. Dieselbe Enthaltung war in allen 16 offenen Konfliktzuständen richtig. In den beiden Kontrollwelten mit vertauschtem Ziel bleibt die sichtbare Eingabe vor dem zweiten Abruf gleich. Ein Selektor, der dort immer denselben Anker wählt, erreicht den klärenden Text nur in einer der beiden Welten. Die annotierte Referenz verfügt für diese Fälle über zusätzliche Information. Auf 2,5 zweite Abrufe der Wortregel kam ein zusätzlicher vollständiger Zustand gegenüber Enthaltung. Diese Quote und der Fehlanteil hängen von der konstruierten Profilmischung ab.
+
+Die zwei seriellen CPU-Läufe mit Python 3.12.3 dauerten 1,91 s und 1,80 s bei 234.364 und 234.284 KiB Spitzen-RSS. Ihre bytegleiche Standardausgabe hatte die SHA-256 `b8a3081409a867587675570c1cc76ba0825c0b2d454768fb14538ccd2f7b9606`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-verweisauswahl.json) lautet `44f686f35468400ae47fc9b5bfe1e6c479ef4600e0dc03f0da70a1545a85e790`. Der Vorgänger reproduzierte `41a64c885ab567ebce69f0541bc996a1b1e8a80840cd38a18b9f18a612e5affa`. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-verweisvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+Die vier neuen Familien wiederholen Sprachmuster und dieselben gezielten Gegenfälle. Belegantworten stammen aus einem lokalen Testspeicher mit festen Schlüsseln und festem Wortlaut. Suchqualität, Speicherlatenz und die Leistung eines Lernmodells wurden nicht gemessen. Der nächste Vergleich kann auf neuen Formulierungen die Relevanz einer Belegstelle und ihre Geltung unabhängig variieren. Verglichen werden Enthaltung, eine feste Regel für die frei beschriebenen Verweise und dieselbe Entscheidung mit einem separat strukturierten Geltungsfeld. Bei gleicher sichtbarer Eingabe bleiben Konfliktkontrollen erhalten. So lässt sich messen, welche Fehler bereits die Wissensrepräsentation beseitigt und welche beim Verstehen der Beschreibungen verbleiben.
