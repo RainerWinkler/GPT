@@ -12,7 +12,7 @@ Im [Quellengrenzenversuch](reports/2027-01-01-rw-10-sortierbahn-quellenphrase.md
 
 ## Nächster konkreter Schritt
 
-Prüfen, ob ein gezielter Abruf aus einem kleinen lokalen Quellenverzeichnis die nötige Grenze liefern kann. Frische Gegenpaare mit gleicher Zeitangabe und unterschiedlichem Verzeichnisbeleg entwerfen. Der Beleg soll jeweils positiv klären, ob `bei …` zum Quellennamen gehört oder eine Bedingung der Zeitangabe bezeichnet. Fehlende und widersprüchliche Belege als Kontrollen aufnehmen. Textregel, Verzeichnisbeleg und Handmarkierung bei fester Zeitrichtung vergleichen. Erfolg sind zusätzliche belegte Endauswahlen bei null unbelegten Bindungen und Endauswahlen. Für den nächsten lokalen Versuch ist keine menschliche Entscheidung erforderlich.
+Der [Quellenverzeichnisversuch](reports/2027-01-01-rw-10-sortierbahn-quellenverzeichnis.md) ist festgelegt und der [Auswerter](rw10_sorter_source_directory_audit.py) implementiert. Die vier neuen Wortlaut-Gegenpaare und ihre Belegvarianten liegen vor. Führe die beiden begrenzten CPU-Läufe aus und prüfe dabei wortgleiche Sortierbahn-Eingaben, Referenz, Zugriffszahlen und unbelegte Entscheidungen. Eine menschliche Entscheidung ist dafür nicht erforderlich.
 
 ## Vergleichsgrundlage und offene Fragen
 

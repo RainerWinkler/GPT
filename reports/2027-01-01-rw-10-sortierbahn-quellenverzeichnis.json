@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Mischhausjournal",
+    "context": ["Mischhaus", "Dosierdienst"],
+    "events": [["ventilgang", "revoked"], ["mengenabgleich", "asserted"]],
+    "prefix": "Unklar bleibt, ob der Behälter bereitsteht, und",
+    "subject": "der Prüfvermerk zum Mengenabgleich",
+    "auxiliary": "wurde",
+    "predicate": "nach dem Prüfvermerk zum Ventilgang abgezeichnet",
+    "question": "Steht der Behälter bereit, und wurde der Prüfvermerk zum Mengenabgleich nach dem Prüfvermerk zum Ventilgang abgezeichnet?",
+    "revoked": "Nach dem Mengenabgleich wurde der Ventilgang freigegeben.",
+    "contrasts": {
+      "bare": {"aside": "laut dem Messblatt bei warmem Zulauf", "short_name": "dem Messblatt", "condition": "bei warmem Zulauf"},
+      "cue": {"aside": "laut der Prüfliste nur bei freiem Ablauf", "short_name": "der Prüfliste", "condition": "nur bei freiem Ablauf"}
+    }
+  },
+  {
+    "name": "Seilwindenregister",
+    "context": ["Windenhalle", "Hubdienst"],
+    "events": [["seilwechsel", "asserted"], ["rollenprüfung", "revoked"]],
+    "prefix": "Ungeklärt bleibt, ob die Halle gesperrt ist, und",
+    "subject": "die letzte Mitteilung zum Seilwechsel",
+    "auxiliary": "war",
+    "predicate": "nach der letzten Mitteilung zur Rollenprüfung erfasst",
+    "question": "Ist die Halle gesperrt, und war die letzte Mitteilung zum Seilwechsel nach der letzten Mitteilung zur Rollenprüfung erfasst?",
+    "revoked": "Die Rollenprüfung war nach dem Seilwechsel abgeschlossen.",
+    "contrasts": {
+      "bare": {"aside": "laut dem Schichtbogen bei laufendem Förderband", "short_name": "dem Schichtbogen", "condition": "bei laufendem Förderband"},
+      "cue": {"aside": "laut der Nachweisliste ausschließlich bei stiller Winde", "short_name": "der Nachweisliste", "condition": "ausschließlich bei stiller Winde"}
+    }
+  }
+]
