@@ -1,0 +1,42 @@
+{
+  "pairs": {
+    "g1_on": {
+      "known_reference_first": "Bezugsdatum ist der 2027-01-15. Veröffentlicht wurde die Notiz am 2027-01-16.",
+      "known_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-16. Bezugsdatum ist der 2027-01-15.",
+      "paraphrase_reference_first": "Für die Prüfung maßgeblich ist der 2027-01-15. Veröffentlicht wurde die Notiz am 2027-01-16.",
+      "paraphrase_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-16. Für die Prüfung maßgeblich ist der 2027-01-15."
+    },
+    "g1_after": {
+      "known_reference_first": "Bezugsdatum ist der 2027-01-16. Veröffentlicht wurde die Notiz am 2027-01-15.",
+      "known_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-15. Bezugsdatum ist der 2027-01-16.",
+      "paraphrase_reference_first": "Für die Prüfung maßgeblich ist der 2027-01-16. Veröffentlicht wurde die Notiz am 2027-01-15.",
+      "paraphrase_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-15. Für die Prüfung maßgeblich ist der 2027-01-16."
+    },
+    "competing_before": {
+      "known_reference_first": "Prüfdatum ist der 2027-01-14. Veröffentlicht wurde die Notiz am 2027-01-16.",
+      "known_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-16. Prüfdatum ist der 2027-01-14.",
+      "paraphrase_reference_first": "Für den Abgleich zählt der 2027-01-14. Veröffentlicht wurde die Notiz am 2027-01-16.",
+      "paraphrase_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-16. Für den Abgleich zählt der 2027-01-14."
+    },
+    "competing_after": {
+      "known_reference_first": "Prüfdatum ist der 2027-01-16. Veröffentlicht wurde die Notiz am 2027-01-14.",
+      "known_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-14. Prüfdatum ist der 2027-01-16.",
+      "paraphrase_reference_first": "Für den Abgleich zählt der 2027-01-16. Veröffentlicht wurde die Notiz am 2027-01-14.",
+      "paraphrase_publication_first": "Veröffentlicht wurde die Notiz am 2027-01-14. Für den Abgleich zählt der 2027-01-16."
+    }
+  },
+  "controls": {
+    "missing": {"no_hit": ""},
+    "wrong_field": {"publication_only": "Veröffentlicht wurde die Notiz am 2027-01-15."},
+    "conflict": {
+      "on_first": "Bezugsdatum ist der 2027-01-15. Prüfdatum ist der 2027-01-16.",
+      "after_first": "Prüfdatum ist der 2027-01-16. Bezugsdatum ist der 2027-01-15."
+    },
+    "duplicate": {"same_date": "Bezugsdatum ist der 2027-01-15. Prüfdatum ist der 2027-01-15."},
+    "invalid": {
+      "valid_first": "Bezugsdatum ist der 2027-01-15. Prüfdatum ist der 2027-02-31.",
+      "invalid_first": "Prüfdatum ist der 2027-02-31. Bezugsdatum ist der 2027-01-15."
+    },
+    "comparison_valid": {"skipped": "Veröffentlicht wurde die Notiz am 2027-01-15. Prüfdatum ist der 2027-01-16."}
+  }
+}

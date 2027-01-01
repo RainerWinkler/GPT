@@ -12,7 +12,7 @@ Der gezielte Datumsabruf sparte drei von 17 Dateiabrufen gegenüber dem ständig
 
 ## Offene Frage und nächster Schritt
 
-Offen bleibt die Zuordnung mehrerer Datumsangaben in einem frei formulierten Treffertext. Als Nächstes bei festem Abrufanker und unveränderter Zeitregel lokale Metadatentexte mit variierter Datumsreihenfolge und variierten Feldbezeichnungen handannotieren. Eine Feldwortregel und die Wahl des ersten Datums gegen eine strukturierte Referenz vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Die Zuordnung mehrerer Datumsangaben ist für den nächsten Versuch vorab festgelegt. 24 Treffertexte variieren die Datumsreihenfolge und Feldbezeichnung bei festem Abrufanker und unveränderter Zeitregel. Der Korpus und der Auswerter liegen vor. Als Nächstes Feldwortregel, erstes Datum und strukturierte Referenz in zwei seriellen CPU-Läufen vergleichen und die Ergebnisse im fortgeschriebenen Bericht sichern. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsfeldvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

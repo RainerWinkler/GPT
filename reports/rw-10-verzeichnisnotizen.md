@@ -3050,3 +3050,36 @@ Daten, Auswerter und Erfolgskriterium wurden vorab in `a7a0eab9b29388e2574eba901
 Der Stichtagsvergleich reproduzierte seine dokumentierte Standardausgabe. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund gilt für vier konstruierte Hinweistexte mit bekannten Teilsatzgrenzen, Notizkennungen und Abrufankern. Die Folgezustände wiederholen diese Konstruktionen. Die Aufrufe öffnen pro Profil eine kleine JSON-Datei und lesen sie vollständig. Die einem passenden Feld bereits zugeordneten Datumswerte lassen sich mit der Regel vollständig verarbeiten. Offen ist die Auswahl des Bezugsdatums in einem Treffertext mit mehreren plausiblen Zeitangaben. Als Nächstes bei festem Anker und unveränderter Zeitregel kontrastierte lokale Metadatentexte mit umgestellter Reihenfolge und variierten Bezeichnungen handannotieren. Eine einfache Feldwortregel und die Wahl des ersten Datums gegen eine strukturierte Referenz vergleichen. Ein Lernvergleich ist begründet, falls die Feldwortregel bei neuen Formulierungen belegbare Entscheidungen verliert.
+
+## Bezugsdatum und Publikationsdatum im selben Treffertext
+
+### Festlegung vor dem Datumsfeldvergleich
+
+Kann eine Feldwortregel das Bezugsdatum bei wechselnder Reihenfolge von einem Publikationsdatum unterscheiden? Die Hypothese sagt voraus, dass die Feldwortregel bei bekannten Bezeichnungen unabhängig von der Position richtig entscheidet und falsche Freigaben durch das erste Datum verhindert. Bei zwei umschriebenen Bezeichnungen erwarten wir konservative Enthaltungen und dadurch verlorene belegbare Endauswahlen. Die strukturierte Referenz prüft, ob der Verlust im Textschritt entsteht.
+
+Die [24 Texte](2027-01-01-rw-10-glossardatumstexte.json) wurden von Hand mit bereits annotierten [Profilen](2027-01-01-rw-10-glossardatumsabruf.json) und [strukturierter Vergleichseingabe](2027-01-01-rw-10-glossardatumsspeicher.json) verknüpft. Vier Profile kreuzen zwei Formulierungen mit zwei Satzreihenfolgen. Je zwei Profile vertauschen die Datumswerte bei gleichem Satzbau. Beim G1-Hinweis kippt die Entscheidung am inklusiven Stichtag vom gültigen zum abgelaufenen Stand. Im Konkurrenzfall kann erst der Wegfall des befristeten G1-Standes den G2-Stand eindeutig machen. Der Publikationssatz bleibt bei der Umformulierung des Bezugsdatums unverändert. Acht Kontrollen prüfen fehlenden Treffer, Veröffentlichung ohne Bezugsdatum, zwei widersprüchliche Tage in beiden Reihenfolgen, ein gleiches Doppeldatum, einen ungültigen Tag neben einem gültigen in beiden Reihenfolgen sowie einen Hinweis ohne Datumsbedarf. Notizidentität und Abrufanker sind innerhalb eines Profils vorgegeben. Jede Textvariante wird einmal auf Datumsebene geprüft und danach in 64 geerbten Bindungsfällen und 256 Folgezuständen ausgewertet.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_text.py) vergleicht drei Arme am selben Anker. Die Feldwortregel akzeptiert satzinitial „Bezugsdatum ist der“ und „Prüfdatum ist der“. Die Vergleichsregel reicht das erste ISO-Datum weiter. Beide erhalten denselben Text und verwenden für die ausgewählten Werte dieselbe Prüfung auf gültige, fehlende oder widersprüchliche Daten. Die Referenz liest strukturierte Zeilen und prüft das Ergebnis gegen die bestehende Handannotation. Fristerkennung, Zeitregel, Rollenabruf und Sortierbahnprüfung bleiben für alle drei Arme gleich. Auf Textseite dient ein eingelesener Korpus als lokaler Speicher. Die protokollierten Aufrufe zählen Ankerabfragen. Ein Dateizugriffsvergleich gehört zum Vorgängerversuch.
+
+Das Hauptkriterium verlangt in der Feldwortregel acht exakte Datumsentscheidungen und acht vollständig richtige Profile bei bekannten Bezeichnungen, dieselben Werte für die acht Kontrollen einschließlich des ausgelassenen Abrufs sowie mindestens 192 vermiedene unbelegte Endauswahlen gegenüber dem ersten Datum bei bekannten Bezeichnungen. Für die Feldwortregel sind in allen Gruppen null unbegründete Bindungen, Fehlklärungen, unbelegte Endauswahlen und unnötige Aliasabrufe zulässig. Vollständiger Transfer verlangt separat auch alle acht richtigen Datumsentscheidungen und vollständig richtigen Profile bei den Umschreibungen. Wir messen dort zusätzlich den Verlust belegter Endauswahlen gegenüber der Referenz. Die strukturierte Referenz muss in allen 24 Profilen Datum und Folgezustände treffen. Pro Arm sind 23 Abrufe am vorgesehenen Anker und eine ausgelassene Abfrage vorgeschrieben. Die geerbten Beleg-, Rollen- und Kontrollprüfungen müssen bestehen.
+
+Zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 30 Sekunden und 384 MiB Spitzen-RSS. Im zweiten Lauf ändern sich Zeilenreihenfolge der strukturierten Eingabe, Glossarreihenfolge und Python-Hash-Startwert. Der Text behält seine jeweilige beabsichtigte Reihenfolge. Zeitabbruch, fehlerhafte Korpus-, Referenz- oder Kontrollprüfung oder unterschiedliche Ausgaben stoppen die reguläre Auswertung. Ein verfehltes Erfolgskriterium wird als Befund berichtet. Anschließend den Datumsabrufvergleich auf seine dokumentierte Ausgabe prüfen und die beiden Testsuites aus der [bisherigen Reproduktion](#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-date-text.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_text.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_text.py \
+  --reverse-records > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-glossardatumstexte.json
+rg '^date_text_summary /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary_date_retrieval.py > "$outputs/previous.txt"
+printf 'deed61077d50c90f5a4bed8eb947fcb743ab29601dadfa9af4389c5bd66cc815  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```
