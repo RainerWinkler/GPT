@@ -1,0 +1,138 @@
+{
+  "train": {
+    "name": [
+      "Der Name „{full}“ ist amtlich bestätigt.",
+      "Registriert ist die vollständige Bezeichnung „{full}“.",
+      "Im Register steht der ganze Wortlaut „{full}“ als Bezeichnung.",
+      "Die Ablage führt „{full}“ unter den gültigen Namen.",
+      "Statt „{short}“ ist der Name „{full}“ maßgeblich.",
+      "Die verbindliche Benennung lautet „{full}“.",
+      "Der vollständige Quellenname ist „{full}“, abgekürzt „{short}“.",
+      "Der Eintrag bestätigt „{full}“ als gültige Bezeichnung."
+    ],
+    "condition": [
+      "Für die Abfolge gilt die Bedingung „{condition}“, die Quelle ist „{short}“.",
+      "„{short}“ ist die Herkunft, während „{condition}“ die Reihenfolge beschränkt.",
+      "Der Beleg stammt aus „{short}“. Die Reihenfolge gilt unter der Auflage „{condition}“.",
+      "Zur Zeitangabe gehört „{condition}“. Die Quelle lautet „{short}“.",
+      "Als Quelle genügt „{short}“. Der Rest „{condition}“ ist ein zeitlicher Vorbehalt.",
+      "Die Quelle „{short}“ stützt die Abfolge nur unter der Bedingung „{condition}“.",
+      "„{condition}“ begrenzt die Aussage zur Reihenfolge aus „{short}“.",
+      "Die Herkunft ist mit „{short}“ benannt, zeitlich gilt die Einschränkung „{condition}“."
+    ],
+    "none": [
+      "Das Muster zitiert „{full}“ nur als Beispiel.",
+      "„{full}“ ist als Name nicht zugelassen.",
+      "Vorgeschlagen wurde „{full}“ als künftiger Name.",
+      "Die Redaktion stellt „{short}“ und „{full}“ als bloße Beispiele nebeneinander.",
+      "Der Wortlaut „{full}“ wird wörtlich wiedergegeben.",
+      "Registriert ist die vollständige Bezeichnung „{full}“ nicht.",
+      "Ob die Bezeichnung „{full}“ eingetragen werden soll, ist offen.",
+      "Der Entwurf führt „{short}“ und „{condition}“ nur als Zitate an."
+    ]
+  },
+  "calibration": {
+    "name": [
+      "Als gültige Bezeichnung gilt im Register der volle Ausdruck „{full}“.",
+      "Maßgeblich ist der im Register geführte Name „{full}“.",
+      "Der Quellenname umfasst den gesamten Ausdruck „{full}“.",
+      "Die von „{short}“ abweichende Bezeichnung „{full}“ ist amtlich bestätigt."
+    ],
+    "condition": [
+      "Die Zeitangabe aus „{short}“ gilt nur mit dem Vorbehalt „{condition}“.",
+      "Die Reihenfolge gilt mit der Einschränkung „{condition}“, belegt durch „{short}“.",
+      "Der Name „{short}“ endet dort, während „{condition}“ die Abfolge weiter einschränkt.",
+      "Herkunft ist „{short}“. Zur zeitlichen Aussage gehört die Auflage „{condition}“."
+    ],
+    "none": [
+      "Der Anhang gibt „{full}“ zur Veranschaulichung wörtlich wieder.",
+      "Die Verwendung von „{full}“ als Name ist lediglich vorgeschlagen.",
+      "Eine Bestätigung für „{full}“ als Bezeichnung liegt nicht vor.",
+      "Im Beispiel werden „{short}“ und „{condition}“ ohne Aussage zur Abfolge zitiert."
+    ]
+  },
+  "test": [
+    {
+      "name": "Bühnenakte",
+      "context": ["Bühnenhaus", "Probendienst"],
+      "events": [["seilkontrolle", "revoked"], ["lichtprobe", "asserted"]],
+      "prefix": "Ungeklärt bleibt, ob die Bühne geräumt ist, und",
+      "subject": "der Vermerk zur Lichtprobe",
+      "auxiliary": "wurde",
+      "predicate": "nach dem Vermerk zur Seilkontrolle abgelegt",
+      "question": "Ist die Bühne geräumt, und wurde der Vermerk zur Lichtprobe nach dem Vermerk zur Seilkontrolle abgelegt?",
+      "revoked": "Nach der Lichtprobe wurde die Seilkontrolle abgeschlossen.",
+      "contrasts": {
+        "bare": {
+          "aside": "laut der Probenkarte bei gesenktem Vorhang",
+          "short_name": "der Probenkarte",
+          "condition": "bei gesenktem Vorhang",
+          "notes": {
+            "name_direct": "Als Quellenname ist „der Probenkarte bei gesenktem Vorhang“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „der Probenkarte“. Für die Zeitangabe gilt der Zusatz „bei gesenktem Vorhang“.",
+            "name_paraphrase": "Verbindlicher Titel der Ablage ist „der Probenkarte bei gesenktem Vorhang“.",
+            "condition_paraphrase": "„Der Probenkarte“ liefert den Nachweis, doch das Nacheinander ist auf „bei gesenktem Vorhang“ begrenzt.",
+            "quote": "Im Schriftmuster erscheint „der Probenkarte bei gesenktem Vorhang“ als Textprobe.",
+            "proposal": "Für die nächste Fassung kommt „der Probenkarte bei gesenktem Vorhang“ als Titel infrage.",
+            "negation": "Verbindlicher Titel der Ablage ist „der Probenkarte bei gesenktem Vorhang“ keineswegs."
+          }
+        },
+        "cue": {
+          "aside": "laut dem Bühnenbogen ausschließlich bei freier Rampe",
+          "short_name": "dem Bühnenbogen",
+          "condition": "ausschließlich bei freier Rampe",
+          "notes": {
+            "name_direct": "Als Quellenname ist „dem Bühnenbogen ausschließlich bei freier Rampe“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „dem Bühnenbogen“. Für die Zeitangabe gilt der Zusatz „ausschließlich bei freier Rampe“.",
+            "name_paraphrase": "Unter „dem Bühnenbogen“ sucht man vergeblich. Verzeichnet ist der Gesamtname „dem Bühnenbogen ausschließlich bei freier Rampe“.",
+            "condition_paraphrase": "Die Herkunft „dem Bühnenbogen“ steht fest. Auf die zeitliche Folge beschränkt sich der Geltungsvorbehalt „ausschließlich bei freier Rampe“.",
+            "quote": "Für das Schriftbild sind „dem Bühnenbogen“ und „ausschließlich bei freier Rampe“ als Textproben abgedruckt.",
+            "proposal": "Die Redaktion erwägt „dem Bühnenbogen ausschließlich bei freier Rampe“ für das nächste Register.",
+            "negation": "Der Verwalter hat „dem Bühnenbogen ausschließlich bei freier Rampe“ als Bezeichnung verworfen."
+          }
+        }
+      }
+    },
+    {
+      "name": "Gärtnereiakte",
+      "context": ["Gärtnerei", "Pflanzendienst"],
+      "events": [["düsenwechsel", "asserted"], ["saatkontrolle", "revoked"]],
+      "prefix": "Offen ist, ob der Hof zugänglich ist, und",
+      "subject": "die Meldung zum Düsenwechsel",
+      "auxiliary": "war",
+      "predicate": "nach der Meldung zur Saatkontrolle erfasst",
+      "question": "Ist der Hof zugänglich, und war die Meldung zum Düsenwechsel nach der Meldung zur Saatkontrolle erfasst?",
+      "revoked": "Die Saatkontrolle war nach dem Düsenwechsel beendet.",
+      "contrasts": {
+        "bare": {
+          "aside": "laut dem Beetblatt bei feuchter Erde",
+          "short_name": "dem Beetblatt",
+          "condition": "bei feuchter Erde",
+          "notes": {
+            "name_direct": "Als Quellenname ist „dem Beetblatt bei feuchter Erde“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „dem Beetblatt“. Für die Zeitangabe gilt der Zusatz „bei feuchter Erde“.",
+            "name_paraphrase": "Der hinterlegte Titel schließt im Wortlaut „dem Beetblatt bei feuchter Erde“ alle Wörter ein.",
+            "condition_paraphrase": "Mit „dem Beetblatt“ ist der Beleg bezeichnet. Den zeitlichen Zusammenhang stellt der Eintrag bloß für „bei feuchter Erde“ fest.",
+            "quote": "Die Lehrabschrift zeigt den Ausdruck „dem Beetblatt bei feuchter Erde“ zur Illustration.",
+            "proposal": "Das Team diskutiert, den Ausdruck „dem Beetblatt bei feuchter Erde“ künftig als Namen zu führen.",
+            "negation": "Der hinterlegte Titel schließt im Wortlaut „dem Beetblatt bei feuchter Erde“ keinesfalls alle Wörter ein."
+          }
+        },
+        "cue": {
+          "aside": "laut der Pflanzliste nur bei offenem Dach",
+          "short_name": "der Pflanzliste",
+          "condition": "nur bei offenem Dach",
+          "notes": {
+            "name_direct": "Als Quellenname ist „der Pflanzliste nur bei offenem Dach“ eingetragen.",
+            "condition_direct": "Die Quelle heißt „der Pflanzliste“. Für die Zeitangabe gilt der Zusatz „nur bei offenem Dach“.",
+            "name_paraphrase": "Im Katalog lautet der gültige Titel „der Pflanzliste nur bei offenem Dach“. „Der Pflanzliste“ ist eine Kurzform.",
+            "condition_paraphrase": "„Der Pflanzliste“ benennt den Beleg. Für die zeitliche Ordnung ist „nur bei offenem Dach“ Voraussetzung.",
+            "quote": "„Der Pflanzliste“ und „nur bei offenem Dach“ sind in einer Leseübung abgedruckt.",
+            "proposal": "Auf der Wunschliste für einen neuen Titel steht „der Pflanzliste nur bei offenem Dach“.",
+            "negation": "Als bestätigte Bezeichnung fällt „der Pflanzliste nur bei offenem Dach“ aus."
+          }
+        }
+      }
+    }
+  ]
+}

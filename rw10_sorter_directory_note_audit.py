@@ -156,7 +156,7 @@ def score_notes(stores, scopes):
         print(f"notes / {arm}: {dict(sorted(result.items()))}")
 
 
-def evaluate(groups, rows, gold, active, scenarios):
+def evaluate(groups, rows, gold, active, scenarios, *, extra_rules=None):
     reference = score_profiles("structured_status", groups, gold)
     assert len(reference) == 92
     for counts in reference.values():
@@ -182,6 +182,7 @@ def evaluate(groups, rows, gold, active, scenarios):
 
     rules = {"full_name": full_name, "attribution": attribution,
              "complete_attribution": complete_attribution, "structured_notes": annotated_reading}
+    rules.update(extra_rules or {})
     statuses = {arm: {} for arm in ("baseline", *rules)}
     access = {arm: Counter() for arm in rules}
     for name, status, events, tokens, before, _ in rows:
@@ -213,7 +214,7 @@ def evaluate(groups, rows, gold, active, scenarios):
     return statuses
 
 
-def report(groups, active, statuses):
+def report(groups, active, statuses, *, comparison="baseline"):
     totals = {}
     for arm, decisions in statuses.items():
         exact = sum(status == observed for (_, status), observed in decisions.items())
@@ -230,7 +231,7 @@ def report(groups, active, statuses):
             print(f"total / {arm} / {split}: {dict(sorted(counts.items()))}")
 
     for arm, (selected, controls) in totals.items():
-        gain = selected["supported_choice"] - totals["baseline"][0]["supported_choice"]
+        gain = selected["supported_choice"] - totals[comparison][0]["supported_choice"]
         safe = all(counts["unsupported_binding"] == counts["unjustified_choice"] == 0
                    for counts in (selected, controls))
         print(f"criterion / {arm}: choice_gain={gain} safe={safe} criterion_met={gain > 0 and safe}")

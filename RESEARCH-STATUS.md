@@ -12,7 +12,7 @@ Im [Notizenvergleich](reports/2027-01-01-rw-10-sortierbahn-verzeichnisnotizen.md
 
 ## Nächster konkreter Schritt
 
-Nutze den [Notizenauswerter](rw10_sorter_directory_note_audit.py) für einen kleinen CPU-Lernpilot zur Rolle einzelner Notizen. Annotiere Namensbestätigung, zeitliche Einschränkung und bloße Erwähnung. Reserviere ganze Satzrahmenfamilien und Szenarien für den Test, einschließlich der Gegenpaare aus gemischtem Widerspruch und Bestätigung neben Zitat. Vergleiche einen kleinen Klassifikator mit Enthaltungsschwelle gegen die strenge Zuschreibungsregel und die strukturierte Verzeichnisreferenz. Halte die möglichen zitierten Textspannen, den Abruf, die Zeitrichtung und die Sortierbahn-Auswertung gleich. Erfolg bedeutet mehr belegte Auswahlen als mit der strengen Regel bei weiterhin null unbelegten Bindungen oder Auswahlen im Test. Eine menschliche Entscheidung ist dafür nicht erforderlich.
+Der [Notizenpilot](reports/2027-01-01-rw-10-sortierbahn-notizenpilot.md) ist definiert und implementiert. Die Bühnen- und Gärtnereiakte sind Testszenarien. Kühlhaus- und Kesselhausakte liefern getrennt die Zitatspannen für Lern- und Kalibrierungsrahmen. Jetzt den dokumentierten CPU-Versuch mit einem Thread ausführen, beide Hash-Seed-Ausgaben vergleichen und die Abweichungen je Notiz auswerten. Vergleichsarme sind die strenge Zuschreibungsregel, ein Zitatanzahlarm und die strukturierte Verzeichnisreferenz. Erfolg bedeutet mehr belegte Auswahlen als mit der strengen Regel bei weiterhin null unbelegten Bindungen oder Auswahlen im Test. Eine menschliche Entscheidung ist dafür nicht erforderlich.
 
 ## Vergleichsgrundlage und offene Fragen
 
