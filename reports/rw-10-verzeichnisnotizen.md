@@ -1248,7 +1248,7 @@ Das primäre Kriterium verlangt gegenüber Enthaltung 32 zusätzliche vollständ
 
 Korpus, strukturierte Referenz und Invarianz bei umgekehrten Antwort-, Beleg- und Registerreihenfolgen sind vor der Ergebnisinterpretation zu prüfen. Bei fehlerhafter Prüfung wird abgebrochen. Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Dauervergleich soll seine dokumentierte Prüfsumme reproduzieren. Training und externe Ressourcen sind nicht erforderlich.
 
-Der Auswerter `rw10_sorter_attribution_followup_evidence.py` protokolliert je Zustand Status, Belegrolle, Auswahl und beide Quellenabrufe sowie die Aliasentscheidung.
+Korpus und Kriterien liegen im Vorab-Commit `cad7164473e2765d781eb826d7e4a938c35eacd9`. Der [Auswerter](../rw10_sorter_attribution_followup_evidence.py) protokolliert je Zustand Status, Belegrolle, Auswahl und beide Quellenabrufe sowie die Aliasentscheidung.
 
 ```bash
 set -e -o pipefail
@@ -1264,3 +1264,21 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-freigabebelege
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_duration_markers.py | sha256sum
 ```
+
+### Ergebnis des Belegabrufs
+
+Der gezielte zweite Abruf erfüllte das primäre Kriterium. Gegenüber der Enthaltung gewann er 32 vollständige Zustände und zwölf belegte Auswahlen. Die Auswertung erfasste in allen 208 Zuständen den vorab erwarteten Status samt Beleg- und Aliasentscheidung. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Vollständige Zustände / 208 | Belegte Auswahl / 36 | Richtige Enthaltung / 172 | Unbelegte Auswahl | Vollfassungsabrufe (klärend / ergebnislos) | Zweite Abrufe (klärend / ergebnislos) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz | 208 | 36 | 172 | 0 | 0 (0 / 0) | 0 (0 / 0) | 24 (0 / 0) |
+| Enthaltung | 176 | 24 | 172 | 0 | 176 (32 / 144) | 0 (0 / 0) | 16 (8 / 0) |
+| Gezielter zweiter Abruf | 208 | 36 | 172 | 0 | 176 (32 / 144) | 128 (32 / 96) | 24 (0 / 0) |
+
+Der aktuelle Beleg zur Folgehandlung klärte 16 Zustände und lieferte alle zwölf zusätzlichen Auswahlen sowie acht erforderliche Aliasabrufe. In vier dieser Zustände führte der Alias zum gesuchten Namen und bestätigte die Enthaltung. Der aktuelle Beleg zur Zitatübernahme klärte weitere 16 Zustände, in denen beide Arme sich enthielten. Bei den sechs negativen Abrufprofilen blieb der Status jeweils in allen 16 Zuständen offen. In 64 dieser Zustände scheiterte die eindeutige Schlüsselzuordnung, in 16 fehlte jeder Treffer und in 16 passte das Zitat nicht. Alle 64 bereits geklärten Zustände und alle 16 Zustände ohne Verweis übersprangen den zweiten Abruf. Kein Arm hatte einen Aliasabruf ohne Treffer.
+
+Auf vier zweite Abrufe kam in diesem Korpus eine zusätzliche vollständige Entscheidung. Der Aufwand hängt direkt vom vorgegebenen Verhältnis klärender und ergebnisloser Antworten ab. Die vier wiederverwendeten Familien messen die Wirkung der Abrufkette bei einem eindeutigen Verweis und festem Wortlaut der Freigabebelege. Suchqualität, Speicherlatenz, mehrere konkurrierende Verweise, freie Formulierungen und ein möglicher Modellvorteil bleiben offen. Der nächste Vergleich kann bei konstant unzureichender Vollfassung zwei bis drei plausible Belegverweise mit unterschiedlichen Beschreibungen anbieten. Eine feste Auswahlregel und Enthaltung gegen eine Referenz mit annotiertem Zielverweis vergleichen. Fälle ohne passenden Verweis oder mit unauflösbarer Konkurrenz prüfen bei demselben Budget von höchstens einem zweiten Abruf die Fehlentscheidungen der Auswahlregel.
+
+Die beiden Läufe mit Python 3.12.3 dauerten 1,65 s und 1,62 s mit 234.280 und 234.184 KiB Spitzen-RSS. Sie lieferten bytegleiche Standardausgaben mit SHA-256 `41a64c885ab567ebce69f0541bc996a1b1e8a80840cd38a18b9f18a612e5affa`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-freigabebelege.json) lautet `0d812dfcfcb3bee311891230886bd9a87c79a2226e7dc319fc1490c29055aa85`. Der Dauervergleich reproduzierte `bf3f1c39ab07ee06d63f36019a008df3ae0fdf9a29d5913db6e0e04cee322511`. [Reproduktionsbefehl](#festlegung-vor-dem-belegabruf)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).

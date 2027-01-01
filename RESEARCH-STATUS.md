@@ -4,15 +4,15 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um den Geltungsstatus von Zitatübernahmen in konstruierten lokalen Archivdokumenten.
+RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Aktuell geht es um den Freigabebezug von Zitatübernahmen in konstruierten lokalen Archivdokumenten.
 
 ## Letztes Ergebnis
 
-Bei unzureichender Vollfassung gewann die neue Dauerregel gegenüber Enthaltung zwölf belegte Auswahlen aus transitiven Kurznotizen und löste alle 48 Fälle mit explizitem Dauermerkmal. Bei Dauerfragmenten ohne Merkmal erzeugte sie zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe. Das primäre Kriterium scheiterte. Vollständig gelöst waren 208/224 Zustände gegenüber je 192/224 für lokalen Rückfall und Enthaltung. Alle drei nutzten je 192 Vollfassungsabrufe. Zwei CPU-Läufe waren bytegleich, der Vorgängervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-dauervergleichs)
+Bei unveränderter unzureichender Vollfassung gewann der gezielte zweite Abruf gegenüber Enthaltung 32 vollständige Zustände (208/208 statt 176/208) und zwölf belegte Auswahlen. Es gab keine unbelegten Auswahlen und keine unnötigen Aliasabrufe. Von 128 zweiten Abrufen klärten 32 den Status und 96 blieben ergebnislos. Der Versuch verwendete vier bekannte Archivfamilien und eine eindeutig verlinkte, revisionsgebundene Belegstelle mit vorgegebenem Wortlaut. Zwei CPU-Läufe waren bytegleich, der Dauervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-belegabrufs)
 
 ## Offene Frage und nächster Schritt
 
-Der Vergleich eines gezielten zweiten Abrufs gegen Enthaltung ist für 208 Zustände festgelegt. In den neun Kernprofilen bleiben Kurznotiz und Vollfassung identisch. Der Zweitbeleg variiert nach Revision, Eindeutigkeit, Schlüssel und Zitatbindung. Nächster Schritt ist die Implementierung und Ausführung der zwei seriellen CPU-Läufe mit Reihenfolgeprüfung und Vorgängerkontrolle. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-belegabruf)
+Kann eine einfache Regel bei zwei oder drei plausiblen Verweisen vor dem Abruf den passenden auswählen? Bei weiter höchstens einem zweiten Abruf auf neuen Formulierungen eine feste Auswahlregel, Enthaltung und eine Referenz mit annotiertem Verweis vergleichen. Fälle ohne passenden Verweis und mit unauflösbarer Konkurrenz einplanen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
