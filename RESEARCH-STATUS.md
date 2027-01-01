@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei gleichem Berichtigungshinweis, Wortbestand und gleicher Kennungsfolge löste die Wortregel 72 von 96 Testzuständen, die vorherige Prüfung 48 und die Objektannotation 96. Nennt die Einleitung beide Objekte, erzeugt die Wortregel zwölf falsche Klärungen und verliert zwölf gültige. Die Abrufspuren blieben in allen Armen gleich. Zwei Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-objektvergleichs)
+Die Abstandsregel löste 96 von 96 Testzuständen mit näherem Änderungsobjekt und null von 96 mit näherer beiläufiger Erwähnung. Bei näherer Erwähnung entstanden 48 falsche Statusklärungen und 48 gültige blieben aus. Die Wortregel löste in beiden Lagen je 48 von 96, die Objektannotation alle 192. Die Abrufspuren blieben gleich. Beide Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-abstandsvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Kann die Zuordnung zur eigentlichen Änderung gelingen, wenn eine beiläufig genannte Freigabe näher an der geänderten Zeile steht? Der Abstandsvergleich ist vorab festgelegt. Als Nächstes die Satzkontraste mit der eingefrorenen Wortregel, dem Abstand zur neuen Kennung und der annotierten Objektrolle auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-abstandsvergleich)
+Trägt eine einfache Regel für die grammatische Zuordnung über neue Satzrahmen hinweg? Als Nächstes eine solche Regel am Entwicklungsrahmen festlegen und an neuen Rahmen prüfen, in denen auch das geänderte Objekt in einer Präpositionalgruppe steht. Mit Abstandsregel und Objektannotation vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

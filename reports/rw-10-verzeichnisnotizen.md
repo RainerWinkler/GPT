@@ -2042,3 +2042,23 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjektabs
 rg '^total|^split|^pairs|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_object.py | sha256sum
 ```
+
+### Ergebnis des Abstandsvergleichs
+
+Vorabfestlegung, Korpus und Auswerter liegen in Commit `332d338f7c15b4756960274b16eac75b7745fd0b`. Der erwartete Abstandseffekt trat ein. Die Abstandsregel verfehlte das Transferkriterium. Alle quantitativen Vorhersagen trafen ein. Ein vollständiger Zustand umfasst Status, Zitatrolle, Endentscheidung und passende Aliasabrufspur.
+
+| Prüfung | Vollständig / 432 | Test mit näherer Änderung / 96 | Test mit näherer Erwähnung / 96 | Belegte Auswahl / 162 | Richtige Enthaltung / 270 | Falsche Klärung | Unbelegte Auswahl | Fehlender / unnötiger Aliasabruf |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Wortregel | 288 | 48 | 48 | 108 | 216 | 72 | 54 | 36 / 36 |
+| Nächstgelegenes Objekt | 288 | 96 | 0 | 108 | 216 | 72 | 54 | 36 / 36 |
+| Annotiertes Berichtigungsobjekt | 432 | 96 | 96 | 162 | 270 | 0 | 0 | 0 / 0 |
+
+Die Wortregel übernahm in beiden Testlagen bei jeder Paarseite die neue Kennung und traf dadurch je zwölf von 24 Sollzeilen, jeweils eine Seite pro Paar. Bei näherem Änderungsobjekt traf die Abstandsregel alle 24 Sollzeilen und löste beide Seiten aller zwölf Paare. Bei näherer Erwähnung verfehlte sie alle 24 Sollzeilen. Daraus folgten 48 falsche Statusklärungen und 48 ausgebliebene gültige Klärungen. Unter den Fehlern waren 36 unbelegte Auswahlen, 36 ausgelassene belegte Auswahlen sowie je 24 fehlende und unnötige Aliasabrufe. Der Entwicklungsrahmen zeigte dieselbe Abhängigkeit von der Nähe. Alle 144 Kontrollzustände blieben in jedem Arm vollständig.
+
+Je Arm klärten zwölf von 420 Vollfassungen den Status. Von 396 zweiten Abrufen führten 384 zum Sollanker und zwölf zum falschen Anker. Die falsch geklärten Testzustände folgten auf Abrufe am Sollanker. Referenz-, Abrufspur- und Reihenfolgeprüfungen bestanden.
+
+Die Läufe mit je einem Thread dauerten 1,74 und 1,84 Sekunden bei 234.744 und 234.948 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `92dbe100dd961e99f93ee271669df24796880895ff83c9523a898990f6a37285`. Der [Korpus](2027-01-01-rw-10-aussagestatus-belegobjektabstand.json) hat SHA-256 `1024503d6a450aa45e3b663732dfca06e4be2717f991c35c1abcf95e7a46cd8b`. Der Vorgänger reproduzierte `140f1a14a2075721b33fa7b6867fbc1dfa746f2407d7c142035c9fbeab7e784f`. [Auswerter](../rw10_sorter_attribution_link_evidence_distance.py) · [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-abstandsvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle der beiden Testsuiten](#reproduktion-und-grenzen)
+
+Die zwei Testrahmen zeigen, wie stark die Position der Erwähnung das Ergebnis bei unveränderter grammatischer Rolle beeinflusst. Das beiläufige Objekt steht in allen neuen Kontrasten nach `mit der`. Die drei Archivfamilien ändern die Kennungen und die späteren Entscheidungspfade. Offen bleibt, wie gut sich die Rolle bei neuen Konstruktionen aus dem Satz ableiten lässt. Als Nächstes eine einfache Regel für die grammatische Zuordnung am Entwicklungsrahmen festlegen und an getrennten Rahmen prüfen, in denen auch das geänderte Objekt in einer Präpositionalgruppe steht. Distanzregel und annotiertes Objekt bleiben als Vergleich erhalten.
