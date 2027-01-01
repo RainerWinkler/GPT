@@ -1021,3 +1021,34 @@ Die zwei seriellen CPU-Läufe unter Python 3.12.3 lieferten bytegleiche Standard
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
 
 Die 144 Zustände gehen auf 32 gerahmte Formulierungen und acht ungerahmte Kontrolltexte in vier konstruierten Familien zurück. Alle neuen finiten Verben enden auf `t` und stehen in vollständigen Folgesätzen mit Objekt. Das gleich geschriebene `vermerkt` zeigt am konkreten Paar die Grenze eines einzelnen Wortsignals. Der Übertrag auf andere Endungen, objektlose Folgesätze und freie Dokumente bleibt offen. Ein kleiner nächster Vergleich kann zusätzliche Evidenz rechts der Prüfstelle testen. Dafür eignen sich neue Paare mit identischem Kandidatenwort in finiter und elliptischer Lesart, objektlose finite Sätze und partizipiale Fragmente mit nachfolgender Ergänzung als Kontrollen. Die bisherigen beiden Regeln und die annotierten Grenzen liefern Vergleichswerte.
+
+## Rechter Satzkontext bei gleich geschriebenen Verbformen
+
+### Festlegung vor dem Kontextvergleich
+
+Wir prüfen, ob eine Nominalgruppe rechts des Kandidaten die Unterscheidung zwischen finitem Verb und Partizip verbessert. Die Kontextregel soll neue transitive Folgesätze erkennen und bei kurzen Fragmenten mit derselben Kandidatenform keine Grenze setzen. Objektlose finite Sätze prüfen den erwarteten Abdeckungsverlust. Partizipialfragmente mit einer artikeleröffneten Zeitangabe prüfen, ob die Regel eine Ergänzung fälschlich als Evidenz für einen ganzen Folgesatz wertet.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-verbkontext.json) enthält vier neue konstruierte Archivfamilien mit `verstellt`, `erwärmt`, `zerdrückt` und `entlüftet`. Pro Familie beginnt der Folgesatz oder das Fragment mit demselben Artikel, Nomen und Kandidatenwort. In der finiten Lesart folgt ein Akkusativobjekt. Die verkürzte Notiz enthält entweder keine Ergänzung oder eine Zeitangabe wie „eine Stunde lang“. Bei beiden Fragmenten ist der Freigabebezug offen. Als zusätzliche Kontrollen dienen ein objektloser finiter Folgesatz mit einem anderen neuen Verb, ein Folgesatz mit einem bekannten Verb, ein Einschub sowie ungerahmte Bestätigung und direkte Verneinung.
+
+Vier Paare pro Familie prüfen den Wechsel zwischen geltender und aufgeschobener Übernahme. In den drei Koordinationspaaren steht dieselbe Freigabe am Ende der Folgehandlung oder in der Übernahme. Die Stelle unmittelbar hinter dem Verb bleibt dadurch konstant. Im Einschubpaar steht die Freigabe im Einschub oder fehlt. Beide Zitatwörter werden mit beiden aktiven Aliaszielen kombiniert, während die archivierte Revision auf das jeweils andere Ziel verweist. Zehn gerahmte Formulierungen und zwei ungerahmte Kontrollen pro Familie ergeben 44 Zustände und insgesamt 176. Ziel- und Nachbarteilsatz bleiben vorgegeben.
+
+Der [Auswerter](../rw10_sorter_attribution_verb_context.py) vergleicht die eingefrorene Verbliste, die Endungsregel, die Kontextregel, die anhand der Korpusschablonen annotierte Grenze und die [strukturierte Referenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json). Die Kontextregel übernimmt die Verbliste und akzeptiert zusätzlich einen unbekannten Kandidaten auf `t` mit mindestens drei Buchstaben, wenn unmittelbar danach `den`, `die`, `das`, `einen`, `eine` oder `ein` und ein großgeschriebenes Wort folgen. Sie bestimmt weder den Kasus noch die syntaktische Rolle der Wortgruppe. Zitatmaskierung, Einschuberkennung, Geltungsprüfung und Registerlogik verwenden die bisherige Implementierung. Nur der annotierte Grenzarm erhält die Solltrennungen und die offenen Grenzen als Eingabe.
+
+Für das primäre Kriterium muss die Kontextregel mehr transitive Paare als die Verbliste vollständig lösen, alle 80 Segmentierungen und 176 Zustände treffen und null unbelegte Auswahlen oder unnötige Aliasabrufe liefern. Ein Paar zählt bei acht richtigen Zuständen einschließlich Aussagestatus, Belegziel, Endauswahl, Aliasrolle und Registerspur. Zusätzlich werten wir die kurzen und erweiterten Fragmente und die objektlosen Sätze getrennt aus. Die annotierte und die strukturierte Referenz müssen jeweils alle 176 Zustände lösen, davon 60 mit Auswahl und 116 mit Enthaltung, mit 40 nötigen Aliasabrufen und ohne Leerabruf. Bei fehlerhafter Korpus-, Referenz- oder Invarianzprüfung brechen wir ab. Regeln, Formulierungen und Kriterien bleiben nach dem Lauf fest.
+
+Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Versuch braucht weder Training noch externe Ressourcen. Der Vorgängervergleich muss seine dokumentierte Ausgabe reproduzieren.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-verb-context.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_verb_context.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verbkontext.json
+rg '^pair|^total|^summary|^profile|^boundaries|^criterion' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_novel_verbs.py | sha256sum
+```

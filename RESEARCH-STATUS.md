@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei einfachen Folgesubjekten löste die Endungsregel auf `t` 4/4 neue Koordinationspaare. Die eingefrorene Verbliste löste 0/4. Die Endungsregel verfehlte das Erfolgskriterium mit 15 unbelegten Auswahlen und zehn unnötigen Aliasabrufen durch falsche Grenzen bei Adverbien und Partizipien. Insgesamt löste sie 124/144 vollständige Zustände, die Verbliste 128/144 und beide Referenzen je 144/144. Zwei CPU-Läufe waren bytegleich, der Vorgängervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-verbvergleichs)
+Die Endungsregel auf `t` löste 4/4 neue Koordinationspaare bei 15 unbelegten Auswahlen und zehn unnötigen Aliasabrufen. Sie löste 124/144 vollständige Zustände, die eingefrorene Verbliste 128/144 und beide Referenzen je 144/144. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-verbvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Prüfen, ob der anschließende Satzkontext finite Verben von gleich geschriebenen Partizipien unterscheidet. Neue Familien mit identischem Kandidatenwort in finiter und elliptischer Lesart vorab festlegen. Objektlose finite Sätze und Partizipialfragmente mit nachfolgender Ergänzung dienen als Kontrollen. Eine begrenzte Kontextregel gegen Verbliste, Endungsregel und annotierte Grenzen prüfen. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Subjektvergleich](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-subjektvergleichs)
+Der Vergleich mit rechtem Satzkontext ist für vier neue Familien vorbereitet. Er prüft identische finite und partizipiale Kandidatenwörter, objektlose Folgesätze und Partizipialfragmente mit einer artikeleröffneten Zeitangabe. Als Nächstes die zwei festgelegten CPU-Läufe ausführen, beide Referenzen und den Vorgängerlauf prüfen und die Fehler nach Formulierungstyp auswerten. Genitivattribute bleiben eine dokumentierte Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-kontextvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 
