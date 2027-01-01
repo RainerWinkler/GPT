@@ -12,7 +12,7 @@ Auf vier konstruierten Dokumentfamilien löste die Regel mit vorgegebenen Teilsa
 
 ## Offene Frage und nächster Schritt
 
-Den Beitrag der automatischen Segmentierung separat prüfen. Statuswörter und festes Bezugssignal „Für diese Zeile“ beibehalten, neue Rahmen mit internen Kommas und alternativen Teilsatztrennern vorab festlegen und eine reine Kommatrennung gegen handannotierte Grenzen vergleichen. Die aktive Aliasreferenz bleibt als Kontrolle erhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-teilsatzvergleichs)
+Der Segmentierungsvergleich ist vorab festgelegt. Vier neue Archivfamilien kreuzen interne Kommas mit Komma, Semikolon oder Gedankenstrich als Haupttrenner. Die Status- und Aliasregeln sind eingefroren. Als Nächstes den dokumentierten Vergleich zweimal seriell ausführen und die Segmentierungs- und Entscheidungsfehler auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#automatische-segmentierung-der-zuschreibungsrahmen)
 
 ## Fortgeschriebene Forschungsberichte
 

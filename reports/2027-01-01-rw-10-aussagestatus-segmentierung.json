@@ -1,0 +1,108 @@
+{
+  "profiles": {
+    "reported": [["target", "reported"], ["neighbor", "binding"]],
+    "binding": [["target", "binding"], ["neighbor", "reported"]],
+    "unclear_marker": [["target", "reported"], ["target", "binding"]],
+    "unclear_cue": [["target", "unclear"], ["neighbor", "neighbor_only"]]
+  },
+  "claim_roles": {
+    "confirmation_only": null,
+    "direct": "denied",
+    "reported": "reported",
+    "binding": "denied",
+    "unclear_marker": "unknown",
+    "unclear_cue": "unknown"
+  },
+  "expected_selection": {
+    "active_requested": {
+      "confirmation_only": "confirmation",
+      "direct": null,
+      "reported": "confirmation",
+      "binding": null,
+      "unclear_marker": null,
+      "unclear_cue": null
+    },
+    "active_other": {
+      "confirmation_only": "confirmation",
+      "direct": "confirmation",
+      "reported": "confirmation",
+      "binding": "confirmation",
+      "unclear_marker": null,
+      "unclear_cue": null
+    }
+  },
+  "documents": [
+    {
+      "id": "mühlenkataster",
+      "revision": 83,
+      "requested": "dem Mahlbuch des Wehrs",
+      "alias": "der Walzenliste der Mühle",
+      "other": "dem Plan der Wasserräder",
+      "confirmation": "Das Katasteramt führt „dem Mahlbuch des Wehrs“ als amtlichen Namen.",
+      "denial": "Der Mühlenwart bestätigt nicht „der Walzenliste der Mühle“ als gültigen Quellennamen.",
+      "alternative_separator": "; ",
+      "target_first": true,
+      "insertion": ", das heute den Bestand sichtet,",
+      "predicates": {
+        "reported": "hat das Büro{insertion} eine Wiedergabe eingetragen",
+        "binding": "hat das Büro{insertion} einen Beschluss eingetragen",
+        "unclear": "hat das Büro{insertion} einen Randvermerk eingetragen",
+        "neighbor_only": "hat das Büro{insertion} eine Wiedergabe eingetragen"
+      }
+    },
+    {
+      "id": "sternwarte",
+      "revision": 91,
+      "requested": "dem Nachtbuch der Sternwarte",
+      "alias": "der Spiegelliste im Kuppelbau",
+      "other": "dem Kontrollblatt des Teleskops",
+      "confirmation": "Die Sternwarte bestätigt „dem Nachtbuch der Sternwarte“ als verbindlichen Titel.",
+      "denial": "Die Aufsicht führt keinesfalls „der Spiegelliste im Kuppelbau“ als amtlichen Namen.",
+      "alternative_separator": "; ",
+      "target_first": false,
+      "insertion": ", der heute das Depot leitet,",
+      "predicates": {
+        "reported": "hat der Verwalter{insertion} einen Arbeitsbogen zitiert",
+        "binding": "hat der Verwalter{insertion} eine Weisung unterzeichnet",
+        "unclear": "hat der Verwalter{insertion} eine Randnummer eingetragen",
+        "neighbor_only": "hat der Verwalter{insertion} eine Weisung unterzeichnet"
+      }
+    },
+    {
+      "id": "töpferdepot",
+      "revision": 105,
+      "requested": "dem Brennbuch der Werkstatt",
+      "alias": "der Schalenliste des Depots",
+      "other": "dem Plan der Brennkammern",
+      "confirmation": "Das Töpferdepot führt „dem Brennbuch der Werkstatt“ als gültigen Quellennamen.",
+      "denial": "Die Werkstatt bestätigt keineswegs „der Schalenliste des Depots“ als verbindlichen Titel.",
+      "alternative_separator": " – ",
+      "target_first": true,
+      "insertion": ", die heute den Bestand prüft,",
+      "predicates": {
+        "reported": "hat die Wartin{insertion} eine alte Tafel abgelichtet",
+        "binding": "hat die Wartin{insertion} eine Anordnung unterzeichnet",
+        "unclear": "hat die Wartin{insertion} eine Markierung gesetzt",
+        "neighbor_only": "hat die Wartin{insertion} eine Anordnung unterzeichnet"
+      }
+    },
+    {
+      "id": "seilbahnmuseum",
+      "revision": 117,
+      "requested": "dem Fahrtenheft der Bergstation",
+      "alias": "der Kabinenliste vom Talbahnhof",
+      "other": "dem Lagerplan der Rollenbahn",
+      "confirmation": "Das Museum bestätigt „dem Fahrtenheft der Bergstation“ als amtlichen Namen.",
+      "denial": "Die Stationsleitung führt nie „der Kabinenliste vom Talbahnhof“ als gültigen Quellennamen.",
+      "alternative_separator": " – ",
+      "target_first": false,
+      "insertion": ", die heute den Lesesaal betreut,",
+      "predicates": {
+        "reported": "hat die Leiterin{insertion} ein Blatt zur Veranschaulichung abgelegt",
+        "binding": "hat die Leiterin{insertion} einen Beschluss abgelegt",
+        "unclear": "hat die Leiterin{insertion} einen Vermerk abgelegt",
+        "neighbor_only": "hat die Leiterin{insertion} ein Blatt zur Veranschaulichung abgelegt"
+      }
+    }
+  ]
+}

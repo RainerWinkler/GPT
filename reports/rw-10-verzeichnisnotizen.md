@@ -461,3 +461,26 @@ Die Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-25
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_word_rule.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-wortregelvergleichs).
 
 Der Vergleich misst den Nutzen der Zuordnung bei vorgegebenen Grenzen, einem festen Zeilenbezug und auf die synthetischen Formulierungen abgestimmten Statuswörtern. In diesen Beispielen ließen sich die Teilsatzgrenzen am einzigen Komma im Rahmen erkennen. Der nächste Versuch kann die Segmentierung isolieren. Dazu die Statuswörter und den Zeilenbezug festhalten und neue Kontrasttexte mit internen Kommas sowie alternativen Teilsatztrennern gegen die vorgegebenen Grenzen und eine reine Kommatrennung prüfen. Die aktive Aliasreferenz bleibt als Kontrolle erhalten.
+
+## Automatische Segmentierung der Zuschreibungsrahmen
+
+### Festlegung vor dem Lauf
+
+Wir erwarten, dass eine reine Kommatrennung bei internen Einschüben Statussignale vom Zielteilsatz abtrennt und bei anderen Trennzeichen Signale verschiedener Teilsätze vermischt. Eine Regel, die Trennzeichen mit dem unmittelbar folgenden Zeilenbezug kombiniert, soll in diesem begrenzten Satzmuster beide Fehler vermeiden. Ein korrekter Aussagestatus muss sich auch in der Aliasabfrage zeigen. Bei geltender Verneinung hängt die Auswahl vom aktiven Aliasziel ab.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-segmentierung.json) legt vier neue Archivfamilien fest. Jede Familie enthält vier gerahmte Profile: Wiedergabe, geltende Verneinung, widersprüchlicher doppelter Zielbezug und fehlendes Statuswort im Zielteilsatz. Die ersten beiden Profile tauschen die Prädikate der beiden Zeilen bei gleichem Wortbestand. Jedes Profil wird mit und ohne paarigen Kommaeinschub vor dem Statuswort und mit Komma oder alternativem Haupttrenner gerendert. In zwei Familien ist der alternative Trenner ein Semikolon, in zwei ein Gedankenstrich. Der Zielteilsatz steht je Trenner einmal zuerst und einmal zuletzt. Die annotierten Klauseln stehen getrennt im Korpus und ergeben durch Zusammensetzen den flachen Eingabetext. Der Einschub enthält weder Statuswort noch Zeilenbezug. Die beiden ungerahmten Kontrollen sind eine alleinige Bestätigung und eine direkte Verneinung. Pro Textvariante werden zwei Registerstände geprüft, mit aktivem Verweis auf den bestätigten oder einen fremden Eintrag und entgegengesetztem Verweis in der archivierten Revision. Explizite Sollrollen und Sollauswahlen stehen separat im Korpus. Es gibt 128 gerahmte Zustände und 16 ungerahmte Kontrollen. Die 64 gerahmten Texte variieren nur 16 Grundrahmen aus vier Familien.
+
+Der [Auswerter](../rw10_sorter_attribution_segmentation.py) vergleicht reine Kommatrennung, automatische Trennung nach Komma, Semikolon oder Gedankenstrich unmittelbar vor einem der beiden eingefrorenen Zeilenbezüge, handannotierte Grenzen und eine Referenz mit handannotiertem Aussagestatus. Die automatischen Arme erhalten den zusammengesetzten Text. Alle drei Segmentierungsarme verwenden unverändert `scoped_role`, dieselben Statuswörter und den bisherigen Parser für Bestätigung und Verneinung. Die Aliasauflösung und Entscheidung stammen ebenfalls aus dem Vorgängerversuch. Wir messen exakte Segmentierung je Text sowie Aussagestatus, Ziel, Endauswahl, Aliasrolle und Treffer je Registerzustand. Ein Zustand zählt als vollständig richtig, wenn die letzten fünf Merkmale dem Soll entsprechen. Ein vollständiges Kontrastpaar verlangt das für Wiedergabe und geltende Verneinung in beiden Registerständen.
+
+Die Referenz muss 60 Auswahlen, 84 Enthaltungen und 40 Treffer ohne Leerabruf liefern. Der Arm mit handannotierten Grenzen muss alle 144 Zustände vollständig lösen. Das primäre Kriterium für die Regel mit Zeilenbezug verlangt alle 64 exakten Segmentierungen, alle 144 vollständig richtigen Zustände und keine unbelegte Auswahl. Für jede der drei Varianten mit Einschub, anderem Trenner oder beidem muss mindestens ein vollständiges Kontrastpaar hinzukommen, das die Kommatrennung verfehlt. Bei der Variante ohne Einschub mit Komma als Haupttrenner müssen beide automatischen Arme übereinstimmen. Fall-, Reihenfolge- und Referenzprüfungen sind Abbruchbedingungen. Ein verfehltes primäres Kriterium bleibt als Ergebnis stehen. Bei fehlgeschlagener Reproduktion wird vor einer Wiederholung die Ursache dokumentiert.
+
+Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet werden je Lauf unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Für den Vergleich ist kein Training nötig.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_segmentation.py
+done
+```
