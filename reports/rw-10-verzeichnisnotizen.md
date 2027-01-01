@@ -10,7 +10,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Im [Wortregelvergleich](#ergebnis-des-wortregelvergleichs) traf der Lernarm dieselben Entscheidungen wie die Wortregel. Beide verfehlten die Wiedergaben ohne Signalwörter und gaben in drei Konflikten die Auswahl frei. Der [Teilsatzvergleich](#ergebnis-des-teilsatzvergleichs) isoliert den Beitrag der Signalzuordnung bei bekannten Grenzen. Offen bleibt zuerst die Erkennung der Teilsatzgrenzen aus Rohtext.
 
-Der [Grenzvergleich](#ergebnis-des-grenzvergleichs) beantwortet die engere Frage nach der automatischen Abgrenzung der Übernahmehandlung innerhalb eines vorgegebenen Teilsatzes. Die Regel löste alle Kernpaare und enthielt sich bei erweitertem Subjekt oder neuem Verb. Offen bleibt die sichere Erweiterung auf diese Folgesätze.
+Der [Grenzvergleich](#ergebnis-des-grenzvergleichs) beantwortet die engere Frage nach der automatischen Abgrenzung der Übernahmehandlung innerhalb eines vorgegebenen Teilsatzes. Die Regel löste alle Kernpaare und enthielt sich bei erweitertem Subjekt oder neuem Verb. Der [Subjektvergleich](#ergebnis-des-subjektvergleichs) gewann alle vier Koordinationspaare mit vorangestellten Adjektiven ohne unbelegte Auswahl. Genitivattribute und neue finite Verben bleiben offene Transferfälle.
 
 ## Versuche
 
@@ -944,3 +944,26 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-erweiterte-sub
 rg '^pair|^total|^summary|^boundaries|^criterion' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_action_boundaries.py | sha256sum
 ```
+
+### Abbruch beim ersten Start des Subjektvergleichs
+
+Der erste Lauf der Vorabfestlegung `6deaf822dc833844a35205014524724c28070837` brach nach 1,61 s vor der ersten Zustandsbewertung ab. Der gemeinsame Auswerter verlangte das Profil `mentioned` aus dem ursprünglichen Zitatübernahmeversuch. Die Prüfung dieses Pflichtprofils liegt nun beim ursprünglichen Einstiegspunkt. Der gemeinsame Auswerter verlangt weiterhin die vollständige Übereinstimmung von Profilen und Sollannotation. Korpus, Grenzregeln, Sollwerte und Kriterien gelten wie vorab festgelegt.
+
+### Ergebnis des Subjektvergleichs
+
+Die erweiterte Regel erfüllte das primäre Kriterium. Sie traf alle 56 Kernsegmentierungen. Die bisherige Regel traf 40. Die Erweiterung gewann je acht richtige Grenzen bei geltender und bei aufgeschobener Übernahme. Die Einschübe, die offenen Anschlüsse und die einfachen Folgesubjekte blieben korrekt. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Koordinationspaare / 4 | Einschubpaare / 4 | Kernzustände / 128 | Genitivzustände / 16 | Belegte Auswahlen / 60 | Unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bisherige Grenze | 0 | 4 | 112 | 0 | 36 | 0 | 16 / 0 |
+| Erweiterte Subjektregel | 4 | 4 | 128 | 0 | 48 | 0 | 8 / 0 |
+| Annotierte Grenze | 4 | 4 | 128 | 16 | 60 | 0 | 0 / 0 |
+| Strukturierte Referenz | 4 | 4 | 128 | 16 | 60 | 0 | 0 / 0 |
+
+Die Erweiterung gewann 16 vollständige Zustände, zwölf belegte Auswahlen und acht notwendige Aliasabrufe. Die vier zusätzlichen vollständigen Zustände ohne Endauswahl waren durch einen aktiven Widerspruch begründet. Bei den entsprechenden vier Genitivformulierungen blieben beide automatischen Regeln bei offener Grenze. Dort fehlten weiterhin zwölf belegte Auswahlen und acht notwendige Abrufe. Alle Arme trafen alle 84 erwarteten Enthaltungen als Endentscheidung und lieferten null Register-Leerabrufe. Der Unterschied zwischen Endentscheidung und Belegspur bleibt damit auch in den Genitivfällen sichtbar.
+
+Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `fadf93870264064ce201495a91f9a5a7fa5a76a4126757ee07bf855ebd3ee1e1`. Sie dauerten 1,73 s und 1,62 s bei 233.952 und 234.032 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-erweiterte-subjekte.json) lautet `c9973cf930d2b0b6c51236fae567beb97bcac9e5309252513d0ed9736432cf74`. Der Vorgängervergleich reproduzierte seine dokumentierte Prüfsumme. Der Auswerter protokolliert die einzelnen Grenzen, Rollen und Registerpfade. [Reproduktionsbefehl](#festlegung-vor-dem-subjektvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quote_adoption.py | sha256sum` die Prüfsumme des [ursprünglichen Übernahmevergleichs](#ergebnis-des-übernahmevergleichs).
+
+Die 144 Zustände gehen auf 32 konstruierte gerahmte Formulierungen in vier Familien und die ungerahmten Kontrollen zurück. Die Adjektivfälle sind bewusst auf die geprüfte Endung, den bestimmten Artikel und ein unmittelbar folgendes bekanntes Verb beschränkt. Für dieses Muster genügt eine kleine Regel. Ein Modellvorteil wurde hier nicht geprüft. Als nächster unabhängiger Vergleich eignen sich neue finite Verben nach einfachen Folgesubjekten. Dort bietet sich eine festgelegte Wortformregel gegen die eingefrorene Liste und die annotierten Grenzen an. Adverbien und Partizipien an derselben Stelle können prüfen, ob eine breitere Regel unklare Anschlüsse freigibt. Die Genitivfälle bleiben als dokumentierte Grenze der Subjekterkennung erhalten.

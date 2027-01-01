@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die automatische Grenzregel löste 8/8 Kernpaare und 112/112 Kernzustände ohne unbelegte Auswahlen oder unnötige Aliasabrufe. Die Trennung an „, und “ löste 2/8 Paare und verursachte zwölf unbelegte Auswahlen bei gemeinsamem Subjekt. Bei erweitertem Subjekt oder neuem Verb im expliziten Folgesatz löste die automatische Regel 0/16 Transferzustände. Die annotierte und die strukturierte Referenz lösten je 128/128 Gesamtzustände. Beide CPU-Ausgaben waren bytegleich, alle 37 Regressionstests bestanden und zwei Vorgängervergleiche reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-grenzvergleichs)
+Bei vier neuen Archivfamilien erkannte die erweiterte Grenzregel Folgesubjekte mit einem oder zwei vorangestellten Adjektiven. Sie löste 4/4 statt 0/4 Koordinationspaare und 128/128 statt 112/128 Kernzustände. Das brachte zwölf belegte Auswahlen und acht notwendige Aliasabrufe. Beide Regeln lieferten null unbelegte Auswahlen und unnötige Abrufe sowie 0/16 vollständige Genitivzustände. Die annotierte und die strukturierte Referenz lösten je 144/144 Zustände. Zwei CPU-Läufe waren bytegleich, alle 37 Regressionstests bestanden und zwei Vorgängervergleiche reproduzierten ihre Prüfsummen. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-subjektvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Vergleich erweiterter Folgesubjekte ist [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-subjektvergleich). Korpus und Auswerter liegen vor. Als Nächstes die zwei seriellen CPU-Läufe starten und den Vorgängervergleich reproduzieren. Primär wird die Erkennung von bis zu zwei vorangestellten Adjektiven bei gleicher Sicherheit geprüft. Genitivattribute sind ein separater Transferfall. Neue finite Verben bleiben eine eigene offene Frage. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Neue finite Verben bei einfachem Folgesubjekt getrennt prüfen. Eine begrenzte Wortformregel mit der eingefrorenen Verbliste und den annotierten Grenzen vergleichen. Adverbien und Partizipien an der Prüfstelle als Kontrollen vorsehen. Genitivattribute bleiben als Grenze der Subjekterkennung dokumentiert. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

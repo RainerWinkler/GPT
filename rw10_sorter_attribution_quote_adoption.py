@@ -39,7 +39,7 @@ def cases(document, corpus):
     neighbor = document["neighbor"]
     assert words(neighbor)[:3] == NEIGHBOR_MARKER and not QUOTE_SPAN.search(neighbor)
     frames = document["frames"]
-    assert frames.keys() == corpus["annotations"].keys() and frames.keys() >= set(FRAMES)
+    assert frames.keys() == corpus["annotations"].keys()
     assert len(set(frames.values())) == len(frames)
     opening, closing = document["quotes"]
     for role, status_word in corpus["quoted_words"].items():
@@ -137,6 +137,7 @@ def main():
         assert len(members) == 2 and {tuple(doc["quotes"]) for doc in members} == quotes
         assert {doc["target_first"] for doc in members} == {False, True}
     assert corpus["quoted_words"].keys() == CUES.keys()
+    assert corpus["annotations"].keys() >= set(FRAMES)
     assert all(notes.keys() == CUES.keys() for notes in corpus["annotations"].values())
     assert corpus["controls"].keys() == {"confirmation_only", "direct"}
     totals = {arm: Counter() for arm in ARMS}
