@@ -1198,6 +1198,8 @@ Das primäre Kriterium verlangt gegenüber Enthaltung nach unzureichender Antwor
 
 Zwei serielle CPU-Läufe mit einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Pro Lauf erwarten wir unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Der Vorgängervergleich muss seine dokumentierte Prüfsumme reproduzieren. Training und externe Ressourcen sind nicht erforderlich.
 
+Fragestellung, Kriterien und Korpus liegen im Vorab-Commit `2b3c0ed3cf5e91dbd83a082db0966dd0cc12eae9`.
+
 ```bash
 set -e -o pipefail
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -1212,3 +1214,22 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-dauermerkmale.
 rg '^total|^profile|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_weak_boundary.py | sha256sum
 ```
+
+### Ergebnis des Dauervergleichs
+
+Der bedingte Rückfall löste alle 48 markierten Dauerzustände und gewann gegenüber der Enthaltung 32 vollständige transitive Zustände ohne klare Antwort, darunter zwölf belegte Auswahlen. Damit traf die Teilhypothese zu den expliziten Merkmalen zu. Bei den Dauerfragmenten ohne Merkmal blieben zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe. Die Regel verfehlte deshalb das primäre Kriterium. Alle vorab erwarteten Summen traten ein. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Vollständige Zustände / 224 | Belegte Auswahl / 60 | Richtige Enthaltung / 164 | Unbelegte Auswahl | Vollfassungsabrufe (klärend / ergebnislos) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strukturierte Referenz | 224 | 60 | 164 | 0 | 0 (0 / 0) | 40 (0 / 0) |
+| Lokaler Rückfall | 192 | 60 | 140 | 24 | 192 (112 / 80) | 56 (0 / 16) |
+| Enthaltung | 192 | 48 | 164 | 0 | 192 (112 / 80) | 32 (8 / 0) |
+| Bedingter Rückfall mit Dauermerkmal | 208 | 60 | 152 | 12 | 192 (112 / 80) | 48 (0 / 8) |
+
+Gegenüber dem lokalen Rückfall beseitigte die Dauerregel zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe in den explizit markierten Fragmenten. In den unzureichend beantworteten Dauerfragmenten ohne Merkmal las sie die nachgestellte Freigabe weiterhin als Teil des vermeintlichen Folgesatzes. Dadurch wertete sie das Zitat in allen 16 unmarkierten Zuständen fälschlich als geltend. In vier davon unterdrückte ein unnötiger Aliasabruf die Ausgabe. Die Endentscheidung war dort eine richtige Enthaltung mit falscher Belegspur. Die drei Arme lösten alle 112 durch den Abruf geklärten Zustände, alle 32 expliziten Kontrollen und alle 16 Zustände mit lokal offenem Kurzanschluss und unzureichender Antwort. Kein Arm hatte einen Aliasabruf ohne Treffer.
+
+Die beiden Läufe mit Python 3.12.3 dauerten 1,58 s und 1,60 s bei 233.928 und 233.912 KiB Spitzen-RSS. Sie lieferten bytegleiche Standardausgaben mit SHA-256 `bf3f1c39ab07ee06d63f36019a008df3ae0fdf9a29d5913db6e0e04cee322511`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-dauermerkmale.json) lautet `474b89f85dbbddb9ce32f040ef9b1770352e8cd0d2d2bf726874a0c09d47b574`. Der Vorgängervergleich reproduzierte `f4f27af64fdb839dfdddef74b78ef449686a209e9ead98a85dee956e9669a73a`. Der [Auswerter](../rw10_sorter_attribution_duration_markers.py) protokolliert je Zustand Status, Belegrolle, Auswahl und beide Abrufspuren. [Reproduktionsbefehl](#festlegung-vor-dem-dauervergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+Die vier konstruierten Familien messen die Wirkung der drei festgelegten Wörter und ihrer Position. Die 224 Zustände wiederholen dieselben Satzmuster mit anderen Abrufantworten, Zitaten oder Aliaszielen. Die Genitivgrenze der Subjekterkennung, freie Syntax, Suchqualität und ein möglicher Modellvorteil wurden hier nicht untersucht. Ein nächster Vergleich kann mit wortgleichen unzureichenden Kurz- und Vollfassungen prüfen, ob eine separat adressierbare, revisionsgebundene Belegstelle den Freigabebezug liefert. Aktuelle, veraltete, widersprüchliche und fehlende Belegstellen mit festem Abrufbudget vergleichen. Die vorsichtige Enthaltung ist dafür die Referenz ohne zweiten Abruf.

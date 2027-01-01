@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei Abruf auch an schwach belegten Grenzen mit Enthaltung nach unzureichender Antwort sanken unbelegte Auswahlen von 24 auf null. Gegenüber Abruf erst bei offener Grenze kostete das 112 zusätzliche Vollfassungsabrufe und zwölf belegbare Auswahlen aus transitiven Kurznotizen. Beide Arme lösten 144/176 vollständige Zustände. Früher Abruf mit Rückfall auf die Kurznotiz löste 160/176 bei zwölf unbelegten Auswahlen. Zwei CPU-Läufe waren bytegleich, der Vorgängervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-versuchs-mit-schwachen-grenzen)
+Bei unzureichender Vollfassung gewann die neue Dauerregel gegenüber Enthaltung zwölf belegte Auswahlen aus transitiven Kurznotizen und löste alle 48 Fälle mit explizitem Dauermerkmal. Bei Dauerfragmenten ohne Merkmal erzeugte sie zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe. Das primäre Kriterium scheiterte. Vollständig gelöst waren 208/224 Zustände gegenüber je 192/224 für lokalen Rückfall und Enthaltung. Alle drei nutzten je 192 Vollfassungsabrufe. Zwei CPU-Läufe waren bytegleich, der Vorgängervergleich reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-dauervergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Dauervergleich ist mit vier neuen Archivfamilien, beiden bisherigen Rückfallregeln und expliziten sowie unmarkierten Dauerfragmenten vorab festgelegt. Bei unzureichender Vollfassung soll die neue Regel zwölf belegbare Auswahlen zurückgewinnen, ohne unbelegte Auswahlen oder unnötige Aliasabrufe zu erzeugen. Als Nächstes den Auswerter auf der vorhandenen Abruf- und Beleglogik implementieren und die zwei seriellen CPU-Läufe ausführen. [Festlegung, Korpus und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-dauervergleich) Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Prüfen, ob ein gezielter zweiter Abruf nach unzureichender Vollfassung den Freigabebezug klärt. Kurznotiz und Vollfassung über die Bedingungen hinweg identisch halten. Eine getrennt adressierbare Belegstelle mit aktueller Revision gegen alte, widersprüchliche und fehlende Belege vergleichen. Pro Zustand höchstens einen zweiten Abruf erlauben und Zugewinne gegenüber Enthaltung sowie unbelegte Auswahlen und unnötige Abrufe zählen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
