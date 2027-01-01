@@ -44,7 +44,7 @@ NAME_FRAME = re.compile(r'Als Quellenname ist „([^„“]+)“ eingetragen\.')
 CONDITION_FRAME = re.compile(r'Die Quelle heißt „([^„“]+)“\. Für die Zeitangabe gilt der Zusatz „([^„“]+)“\.')
 
 
-def note_profiles(scenario, events, forward):
+def note_profiles(scenario, events, forward, *, states=STATES, confirmed=CONFIRMED):
     phrases = {kind: scenario["contrasts"][kind]["aside"] for kind in KINDS}
     for key, status, sentence, marked in profiles(
         {**scenario, **phrases}, events, forward, kinds=("plain", *KINDS), conditions=(), neutral_kinds=(),
@@ -54,8 +54,8 @@ def note_profiles(scenario, events, forward):
         if key.split("/")[0] not in KINDS:
             yield key, status, sentence, marked
             continue
-        for state in STATES:
-            expected = status if state in CONFIRMED else "open"
+        for state in states:
+            expected = status if state in confirmed else "open"
             yield f"{key}/{state}", expected, sentence, marked
 
 
@@ -108,20 +108,20 @@ def annotated_reading(aside, records):
     return unique_reading(aside, (record for record in records if record is not None))
 
 
-def check_same_inputs(groups):
+def check_same_inputs(groups, *, states=STATES):
     visible = {}
-    states = {}
+    seen_states = {}
     for family, pairs in groups:
         context, _, state = family["name"].rpartition("/")
-        if state not in STATES:
+        if state not in states:
             continue
         inputs = tuple((sample.row.case.render(), sample.row.reply, sample.row.document, sample.passage)
                        for pair in pairs for sample in pair)
         assert visible.setdefault(context, inputs) == inputs, family["name"]
-        states.setdefault(context, set()).add(state)
+        seen_states.setdefault(context, set()).add(state)
     assert len(visible) == 8 and all(len(inputs) == 64 for inputs in visible.values())
-    assert all(seen == STATES.keys() for seen in states.values())
-    print(f"same_inputs=8 groups of 64 inputs across {len(STATES)} directory states")
+    assert all(seen == set(states) for seen in seen_states.values())
+    print(f"same_inputs=8 groups of 64 inputs across {len(states)} directory states")
 
 
 def record_role(record):

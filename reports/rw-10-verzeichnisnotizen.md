@@ -155,3 +155,26 @@ Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [vorigen Versuch](#reproduktion-und-grenzen). Das Vorgängeraudit reproduzierte dort den dokumentierten Ausgabewert.
 
 Die vier Kontrastpaare messen die Wirkung der vorgesehenen Rahmen in zwei konstruierten Szenarien. Abrufschlüssel und Zeitrichtungen sind vorgegeben. Mehrfach eingebettete Zitate, unbekannte Aussageträger und geltende Gegeninformation in derselben Revision bleiben offen. Die aktuelle Regel behandelt eine erkannte Verneinung als ausbleibenden positiven Beleg. Für den nächsten Versuch bietet sich ein Vergleich identischer Verzeichnisstände mit derselben direkten Bestätigung und entweder geltender oder zitierter Verneinung an. Eine Regel mit expliziter Gegeninformation kann gegen die bisherige Regel und eine handannotierte Referenz geprüft werden. Der Abrufschlüssel und die übrigen Kontrollen bleiben dafür konstant.
+
+## Kontrastversuch zu geltender Gegeninformation
+
+### Festlegung vor der Ausführung
+
+Eine Verneinung desselben Quellennamens soll eine gleichrangige Bestätigung in derselben Revision blockieren. Gibt das Verzeichnis denselben Satz als Mustertext wieder, soll die direkte Bestätigung ausreichen. Die bisherige Regel wird voraussichtlich in beiden Fällen bestätigen. Eine Regel, die auch verneinende Mustertexte als geltend behandelt, wird sich voraussichtlich in beiden Fällen enthalten.
+
+Der [Kontrastkorpus](2027-01-01-rw-10-sortierbahn-notizgegeninformation.json) legt vier Satzpaare in zwei neuen Szenarien fest. Der Wortlaut der Verneinung einschließlich des zitierten Namens und eine separate direkte Bestätigung bleiben je Paar gleich. In einem Paar wechselt nur der Punkt vor der Verneinung zum Doppelpunkt. Ein weiteres Paar enthält auf beiden Seiten denselben sachfremden negierten Nebensatz. Die übrigen Paare nutzen die bereits abgedeckten vorangestellten Musterrahmen. Die Annotationen geben den Aussageträger und die Geltung an. Pro Satzrahmen prüfen wir sieben Verzeichnisstände: nur Bestätigung, nur geltende Verneinung, nur zitierte Verneinung, Bestätigung mit jeweils einer der beiden Verneinungen, Bestätigung mit einer widersprechenden Bedingung sowie fehlender relevanter Eintrag. Der Namenseintrag in einer fremden Klausel, die Fragekontrolle und die Gegenrichtung bleiben wie bisher getrennt.
+
+Verglichen werden die eingefrorene Regel mit Aussageträger, dieselbe Regel mit Widerspruchssperre, die Widerspruchssperre ohne Zuordnung zum Aussageträger und die strukturierte Verzeichnisreferenz. Die Sperre nutzt die vorhandene Rolle `denied` für eine erkannte direkte Verneinung genau des abgefragten Namens. Unbekannte Notizen bleiben offen. Die strukturierte Referenz erhält die handannotierten Rollen und wird gegen separat festgelegte Sollentscheidungen geprüft. In allen Armen werden dieselben Abrufschlüssel und Zeitregeln verwendet. Sichtbare Eingaben, Abrufzahlen und Reihenfolgeinvarianz werden geprüft.
+
+Das primäre Kriterium verlangt in allen vier Paaren Enthaltung bei geltender Verneinung und Auswahl bei zitierter Verneinung. Über alle Profile muss die Sperre sämtliche belegten Endauswahlen der bisherigen Regel erhalten und null unbelegte Bindungen sowie null unbelegte Endauswahlen liefern. Die strukturierte Referenz muss alle 320 Festlegungs- und 1.600 Enthaltungspaare der 60 Profile lösen. Jedes Profil umfasst 32 Varianten derselben Notizbedingung. Die 1.920 Paare messen daher keine 1.920 unabhängigen Freitextfälle.
+
+Der [Auswerter](../rw10_sorter_directory_note_conflict.py) verwendet die vorhandenen Sortierbahnprofile und führt kein Training durch. Zwei aufeinanderfolgende Läufe mit jeweils einem CPU-Thread und unterschiedlichen Python-Hash-Seeds prüfen die Reproduzierbarkeit. Erwartet werden unter 10 Sekunden Laufzeit und unter 384 MiB Spitzen-RSS pro Lauf. Je Lauf gilt eine Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Bei verletzter Fall-, Abruf- oder Referenzprüfung wird abgebrochen. Nach Sichtung der Ergebnisse bleiben Muster und Annotationen fest.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_conflict.py
+done
+```

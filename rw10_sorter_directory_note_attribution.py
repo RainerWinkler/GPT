@@ -54,13 +54,13 @@ def clause_role(aside, note, *, track_carrier):
     return "denied" if match["negation"] else "name"
 
 
-def clause_reading(aside, notes, *, track_carrier):
+def clause_reading(aside, notes, *, track_carrier, block_denial=False):
     records = []
     for note in notes:
         record = direct_attribution(aside, note)
         if record is None:
             role = clause_role(aside, note, track_carrier=track_carrier)
-            if role == "unknown":
+            if role == "unknown" or (block_denial and role == "denied"):
                 return False
             if role in {"reported", "denied"}:
                 continue

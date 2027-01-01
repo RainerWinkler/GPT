@@ -12,7 +12,7 @@ Die Regel mit Aussageträger gewann gegenüber der strengen Zuschreibungsregel 8
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, wie die Quellenbindung auf eine direkte Bestätigung neben einer geltenden Verneinung reagiert. Für einen neuen Kontrast die Bestätigung und den Wortlaut der Verneinung festhalten und nur den Aussageträger der Verneinung wechseln. Eine Regel mit expliziter Gegeninformation gegen die bisherige Regel und eine handannotierte Referenz prüfen. Erfolg bedeutet Enthaltung beim geltenden Widerspruch und Erhalt der belegten Auswahl bei zitierter Verneinung. Eine menschliche Entscheidung ist dafür aktuell nicht erforderlich. [Folgerung im Forschungsbericht](reports/rw-10-verzeichnisnotizen.md#ergebnis)
+Der Kontrast ist vorab festgelegt. Korpus und Auswerter für den Vergleich der Widerspruchssperre mit der bisherigen Regel, einer Sperre ohne Aussageträger und der handannotierten Referenz liegen vor. Die direkte Bestätigung und der Wortlaut der Verneinung bleiben gleich. Als Nächstes die zwei festgelegten CPU-Läufe ausführen und die bisherigen Auswertungen auf Regressionen prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#kontrastversuch-zu-geltender-gegeninformation)
 
 ## Fortgeschriebene Forschungsberichte
 

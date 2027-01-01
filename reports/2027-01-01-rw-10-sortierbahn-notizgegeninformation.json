@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Leuchtwartenakte",
+    "context": ["Leuchtwarte", "Lampendienst"],
+    "events": [["linsenabgleich", "revoked"], ["dochtmessung", "asserted"]],
+    "prefix": "Ungeklärt bleibt, ob die Wartentür offen ist, und",
+    "subject": "der Eintrag zur Dochtmessung",
+    "auxiliary": "wurde",
+    "predicate": "nach dem Eintrag zum Linsenabgleich erfasst",
+    "question": "Ist die Wartentür offen, und wurde der Eintrag zur Dochtmessung nach dem Eintrag zum Linsenabgleich erfasst?",
+    "revoked": "Nach der Dochtmessung wurde der Linsenabgleich abgeschlossen.",
+    "contrasts": {
+      "bare": {
+        "aside": "laut dem Leuchtwartenbuch bei blanker Scheibe",
+        "name": "dem Leuchtwartenbuch",
+        "condition": "bei blanker Scheibe",
+        "contrast": "vorangestellter Musterrahmen",
+        "confirmation": "Als Quellenname ist „dem Leuchtwartenbuch bei blanker Scheibe“ eingetragen.",
+        "claim": "Die Lampenkartei bestätigt keineswegs „dem Leuchtwartenbuch bei blanker Scheibe“ als verbindlichen Titel",
+        "direct": {"text": "{claim}.", "role": "denied"},
+        "quoted": {"text": "Im Musterheft steht der Satz: {claim}.", "role": "reported"}
+      },
+      "cue": {
+        "aside": "laut der Brennerliste nur bei verriegelter Klappe",
+        "name": "der Brennerliste",
+        "condition": "nur bei verriegelter Klappe",
+        "contrast": "Punkt oder Doppelpunkt",
+        "confirmation": "Als Quellenname ist „der Brennerliste nur bei verriegelter Klappe“ eingetragen.",
+        "claim": "Das Brennerregister führt nicht „der Brennerliste nur bei verriegelter Klappe“ als gültigen Quellennamen",
+        "direct": {"text": "Auf dem Übungsbogen steht ein Beispielsatz. {claim}.", "role": "denied"},
+        "quoted": {"text": "Auf dem Übungsbogen steht ein Beispielsatz: {claim}.", "role": "reported"}
+      }
+    }
+  },
+  {
+    "name": "Speichertafelakte",
+    "context": ["Kornboden", "Sackdienst"],
+    "events": [["sackwaageprobe", "asserted"], ["siebfugenabnahme", "revoked"]],
+    "prefix": "Offen ist, ob der Kornboden frei ist, und",
+    "subject": "der Beleg zur Sackwaageprobe",
+    "auxiliary": "war",
+    "predicate": "nach dem Beleg zur Siebfugenabnahme abgelegt",
+    "question": "Ist der Kornboden frei, und war der Beleg zur Sackwaageprobe nach dem Beleg zur Siebfugenabnahme abgelegt?",
+    "revoked": "Nach der Sackwaageprobe war die Siebfugenabnahme beendet.",
+    "contrasts": {
+      "bare": {
+        "aside": "laut der Kornbodenkarte bei trockener Diele",
+        "name": "der Kornbodenkarte",
+        "condition": "bei trockener Diele",
+        "contrast": "gemeinsamer Nebensatz",
+        "confirmation": "Als Quellenname ist „der Kornbodenkarte bei trockener Diele“ eingetragen.",
+        "claim": "Die Speicherakte führt keinesfalls „der Kornbodenkarte bei trockener Diele“ als amtlichen Namen, obwohl das Deckblatt nicht vorliegt",
+        "direct": {"text": "{claim}.", "role": "denied"},
+        "quoted": {"text": "Das Leseheft zitiert: {claim}.", "role": "reported"}
+      },
+      "cue": {
+        "aside": "laut dem Kornlagerbuch ausschließlich bei freier Rampe",
+        "name": "dem Kornlagerbuch",
+        "condition": "ausschließlich bei freier Rampe",
+        "contrast": "vorangestelltes Zitatverb",
+        "confirmation": "Als Quellenname ist „dem Kornlagerbuch ausschließlich bei freier Rampe“ eingetragen.",
+        "claim": "Der Lagerindex bestätigt nie „dem Kornlagerbuch ausschließlich bei freier Rampe“ als gültigen Quellennamen",
+        "direct": {"text": "{claim}.", "role": "denied"},
+        "quoted": {"text": "Der Schulungsbogen zitiert: {claim}.", "role": "reported"}
+      }
+    }
+  }
+]
