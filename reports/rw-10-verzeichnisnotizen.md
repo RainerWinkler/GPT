@@ -2307,3 +2307,32 @@ Alle 144 Kontrollzustände waren je Gruppe und Arm vollständig. Je Arm und Grup
 Die beiden seriellen Läufe unter Python 3.12.3 dauerten 2,13 s und 2,18 s bei 235.180 und 235.108 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `809b23bbe08a6d416f5c7ac74e04f6a444bfa11a46fef594995ce23f04c787c1`. Der Korpus reproduzierte `ea7e7dec4236ed00c44025ef072e91eb12d80d4bb149380e31b9ca9c64e938e4`, der Wortschatzvergleich `43e48b7612b8a15bd9f77482e6750a5cdd5f16c47cfec8ee637f2dfb2b5d1831`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Auswerter](../rw10_sorter_attribution_link_evidence_role_without_mit.py) · [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json) · [Reproduktion](#festlegung-vor-dem-versuch-mit-neutralisiertem-merkmal) · [Testbefehle](#reproduktion-und-grenzen)
 
 Als Nächstes lohnt ein Textkontrast mit eindeutig gekennzeichnetem Änderungsobjekt in einer natürlichen Formulierung ohne `mit`. Dafür Änderungsformulierungen paarweise vorab festlegen, beide Nähepositionen und vertrauten sowie neuen Wortschatz der Erwähnung erhalten und die unveränderten Lernarme gegen die Handannotation prüfen. Der Vergleich kann zeigen, ob die Modelle auf alternative sprachliche Hinweise reagieren, wenn sich die Kandidatenfenster tatsächlich ändern.
+
+## Umformulierte Änderungsrollen ohne `mit`
+
+### Festlegung vor dem Paraphrasenvergleich
+
+Wir prüfen, ob die lokale Wortmenge und der geordnete Kontext eine tatsächlich umformulierte Änderung weiterhin dem richtigen Objekt zuordnen. Aus der Merkmalsablation leiten wir die Hypothese ab, dass beide eingefrorenen Modelle bei neuem Wortschatz in der Erwähnung jeweils mindestens zwei von acht Paarbindungen verlieren. Zusätzlich prüfen wir, ob der Verlust bei neuem Wortschatz größer ist als bei vertrautem.
+
+Die [Paraphrasen](2027-01-01-rw-10-aussagestatus-belegobjekt-paraphrasen.json) ersetzen im [Wortschatzkorpus](2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json) `verbindet … mit der {object}` durch `ordnet … der {object} … zu` und `verknüpft … mit der {object}` durch `speichert … für die {object}`. Verb, Anschluss der geänderten Angabe und in der Registratur die Verbpartikel bilden zusammen den Eingriff. Die Erwähnungsphrase, die Reihenfolge der beiden Objekte, die Kennungen, die Korrekturrichtung und die handannotierte Änderungsrolle bleiben pro Paar erhalten. Die Freigabe und die Registerangabe tauschen innerhalb jedes Minimalpaars die Rollen. Je Wortlaut und Wortschatzgruppe ergeben beide Satzrahmen, Nähepositionen und Korrekturrichtungen acht Paare mit 64 Entscheidungszuständen. Die 144 Kontrollzustände einschließlich der zitierten Berichtigung bleiben unverändert. Die vier Gruppen teilen sich Szenarien und Kontrollen.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_paraphrases.py) rekonstruiert beide eingefrorenen Modelle aus denselben 16 Entwicklungssätzen. Er verwendet die Wörter links vom Objekt, die Gewichtung und die Gleichstandsregel des Piloten. Die Abstandsregel, die Regel für `mit der` und die Handannotation liefern Vergleichswerte. Pro Gruppe protokolliert der Auswerter Kandidatenmerkmale, Werte, Paarbindungen, offene Bindungen, Fehlklärungen, fehlende gültige Klärungen, Endauswahlen und Aliasabrufe. Die Prüfung kontrolliert, dass die beiden Objekte und Zeilenkennungen bei jeder umformulierten Antwort weiterhin ihre annotierten Rollen und Näheverhältnisse im Kontrast behalten.
+
+Beide Modellarme müssen in den Originalgruppen alle acht Paare und 64 Zustände lösen. Je Paraphrasengruppe gilt der Transfer eines Modells als hinreichend, wenn mindestens sieben Paare korrekt gebunden sind und keine falsche Klärung oder unnötiger Aliasabruf auftritt. Wir berichten Fehlbindungen und Gleichstände getrennt. Die Handannotation muss in jeder Gruppe alle acht Paare und 64 Zustände lösen. Die Abstandsregel soll in jeder Gruppe vier Paare lösen. Die Regel für `mit der` soll in den Originalgruppen wie zuvor kein Paar lösen und bei den Paraphrasen die Bindung in allen 64 Zuständen offenlassen. Alle Arme müssen die 144 Kontrollzustände je Gruppe sowie dieselben Vollfassungs- und Belegabrufe je Zustand erhalten.
+
+Geplant sind zwei serielle CPU-Läufe mit je einem Thread und einer Zeitgrenze von 30 Sekunden mit zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zehn Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, unterschiedliche Wiederholungsausgaben, eine veränderte Standardausgabe des letzten Ablationsvergleichs oder ein Zeitabbruch stoppen die Auswertung. Verfehlte Modellkriterien bleiben als Befund stehen. Die Testsuiten verwenden die [dokumentierten Befehle](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-link-evidence-paraphrases.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_paraphrases.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-{paraphrasen,wortschatz}.json
+rg '^vocabulary /|^criterion /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_without_mit.py | sha256sum
+```

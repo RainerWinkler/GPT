@@ -12,7 +12,7 @@ Wird der Faktor für `mit` im Kandidatenwert neutralisiert, bleiben mit vertraut
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob beide eingefrorenen Modelle die Änderungsrolle in tatsächlich umformulierten Belegantworten erkennen. Als Nächstes paarweise natürliche Änderungsformulierungen mit und ohne `mit` vorab festlegen. Annotation, beide Nähepositionen und die beiden Wortschatzgruppen der Erwähnung erhalten. Objektauswahl und Enthaltungen gegen die Handannotation prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob beide eingefrorenen Modelle die Änderungsrolle in tatsächlich umformulierten Belegantworten erkennen. Zwei Paraphrasen ohne `mit` sind mit beiden Nähepositionen und Wortschatzgruppen vorab festgelegt. Zwei serielle Läufe ausführen, Objektbindungen und Enthaltungen gegen die Handannotation prüfen und den Ausgang dokumentieren. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-paraphrasenvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

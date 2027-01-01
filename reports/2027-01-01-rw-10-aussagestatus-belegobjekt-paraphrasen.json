@@ -1,0 +1,17 @@
+{
+  "base_corpus": "2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json",
+  "rewrites": {
+    "registratur": {
+      "original_verb": "verbindet",
+      "verb": "ordnet",
+      "change": "der {object}",
+      "suffix": " zu"
+    },
+    "erfassung": {
+      "original_verb": "verknüpft",
+      "verb": "speichert",
+      "change": "für die {object}",
+      "suffix": ""
+    }
+  }
+}

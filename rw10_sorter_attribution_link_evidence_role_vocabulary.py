@@ -86,7 +86,8 @@ def describe_windows(data, weights, training_fronts):
                       f"ratio={score} features={sorted(known)}")
 
 
-def summarize(group, totals, by_profile, paired, splits, *, learned_arms=LEARNED_ARMS):
+def summarize(group, totals, by_profile, paired, splits, *, learned_arms=LEARNED_ARMS,
+              role_rule_abstains=False):
     assert {split: len(names) for split, names in splits.items()} == {
         "controls": 12, "quote-fixture": 0, **dict.fromkeys(TEST_SPLITS.values(), 8)
     }
@@ -106,7 +107,10 @@ def summarize(group, totals, by_profile, paired, splits, *, learned_arms=LEARNED
             assert counts["evidence_reads"] == counts["evidence_target"] == 32
             if arm in ARMS:
                 expected = arm == "annotated_object" or (arm == "nearest_object" and placement == "change_near")
-                assert (both, rows, counts["grounded"]) == ((4, 8, 32) if expected else (0, 0, 0))
+                if arm == "role_rule" and role_rule_abstains:
+                    assert (both, rows, counts["grounded"], counts["evidence_outcome_row_missing"]) == (0, 0, 16, 32)
+                else:
+                    assert (both, rows, counts["grounded"]) == ((4, 8, 32) if expected else (0, 0, 0))
             print(f"placement / {group} / {arm} / {placement}: pairs={both} rows={rows} "
                   f"{dict(sorted(counts.items()))}")
             test.update(counts)

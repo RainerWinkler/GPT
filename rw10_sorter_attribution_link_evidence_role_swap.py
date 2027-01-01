@@ -59,7 +59,7 @@ def experiment_data():
 
 
 def audit_document(doc, data, controls, wording, row_ids, base, followup, descriptions,
-                   quoted_words, totals, by_profile, paired, splits, *, extra_scopes=None):
+                   quoted_words, totals, by_profile, paired, splits, *, extra_scopes=None, expect_mit=True):
     extra_scopes = extra_scopes or {}
     archive_split = data["archive_splits"][doc["source"]]
     archive_frames = {name: form for name, form in data["frames"].items()
@@ -87,7 +87,10 @@ def audit_document(doc, data, controls, wording, row_ids, base, followup, descri
             front = body.partition(CORRECTION)[2].partition(",")[0]
             cued = [match[0] for match in OBJECT_MENTION.finditer(front)
                     if KNOWN_ADJUNCT.search(front[:match.start()])]
-            assert front.lower().count("mit der ") == 1 and cued == [cue_objects[name]], (name, body)
+            if expect_mit:
+                assert front.lower().count("mit der ") == 1 and cued == [cue_objects[name]], (name, body)
+            else:
+                assert "mit" not in front.lower().split() and not cued, (name, body)
         statement, annotated = status_statement(body, resolve_scope=annotated_scope(spec.get("scope_object")))
         _, nearest = status_statement(body, resolve_scope=NEAREST_SCOPE)
         _, role = status_statement(body, resolve_scope=ROLE_SCOPE)
