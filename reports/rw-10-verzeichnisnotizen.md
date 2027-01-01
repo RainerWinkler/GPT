@@ -329,3 +329,26 @@ Die Läufe mit Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den Befehlen aus dem [Negationsversuch](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_revision.py | sha256sum` die [dokumentierte Prüfsumme des Revisionsvergleichs](#ergebnis-der-registerrevision).
 
 Innerhalb der zwei vorsegmentierten Fälle begrenzte die Erkennung von Verneinung und Wiedergabe die Nutzung des Registers. Vier zusätzliche belegte Auswahlen zeigen, welchen Spielraum die strukturierte Texteingabe unter demselben Revisionsfilter hat. Die geringe Freitextstichprobe erlaubt keine Schätzung einer Fehlerrate für frei geschriebene Dokumente. Die archivierten und aktiven Einträge, der Geltungsbereich und die Passagengrenzen waren vorgegeben. Ein Folgeschritt kann den Aussageträger isolieren. Dazu den Wortlaut einer erkennbaren Verneinung und einen aktiven Verweis auf den bestätigten Eintrag festhalten. Pro Paar soll die geltende Verneinung die Auswahl sperren und der wiedergegebene Wortlaut sie zulassen. Zuschreibungsrahmen nach Dokumentfamilien trennen und die beiden hier ausgewerteten Fälle zur Diagnose verwenden. Damit lassen sich Vergleich und Erfolgskriterium für einen kleinen Extraktionspilot vorab festlegen.
+
+## Lernpilot zum Aussagestatus neuer Verneinungen
+
+### Festlegung vor dem Lauf
+
+Ein kleiner, auf den sprachlichen Rahmen begrenzter Klassifikator soll bei neuen Dokumentfamilien einige Wiedergaben erkennen und dadurch über die eingefrorene Regel hinaus belegte Auswahlen ermöglichen. Bei wiederverwendeten Wörtern erwarten wir eher Transfer als bei neuen Umschreibungen. Geltende oder unklare Rahmen dürfen keine widersprechende Verneinung ausblenden.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-transfer.json) enthält zwölf beschriftete Rahmen aus drei Entwicklungsfamilien und vier neue Testdokumente aus vier anderen Familien. Pro Testdokument gibt es vier Profile. Eine Bestätigung steht jeweils allein, mit einer direkten Verneinung, mit einer Wiedergabe derselben Verneinung oder mit einer anderen Rahmung desselben Wortlauts. Letztere ist dreimal ausdrücklich geltend und einmal unklar. In zwei Wiedergaben kommen vertraute Signalwörter vor. Zwei verwenden neue Umschreibungen. Eine geltende Kontrollrahmung verwendet ebenfalls Wörter aus Wiedergaben. Registerzeilen und Bestätigung sind über die vier Profile identisch. Der Alias verweist in der aktiven Revision immer auf den bestätigten Namen und im Archiv auf einen anderen. Pro Dokument sind zwei Auswahlen belegbar und zwei Enthaltungen richtig. Endentscheidungen stehen als eigene Sollwerte im Korpus.
+
+Der [Auswerter](../rw10_sorter_attribution_transfer_pilot.py) vergleicht die eingefrorene Textregel, eine Regel für beliebige vorangestellte Doppelpunkt-Rahmen, einen Hybrid mit gelerntem Rahmen und die handannotierte Referenz. Beide neuen Arme greifen nur bei einer von der eingefrorenen Regel offengelassenen Passage mit vorangestelltem Rahmen und einer nach dem Doppelpunkt erkennbaren Verneinung. Der Hybrid ermittelt aus den zwölf Rahmen ein multinomiales Naive-Bayes-Modell mit gleichen Klassenprioren, Kleinschreibung, Wortzählung und additiver Glättung von eins. Vokabularfremde Wörter werden ausgelassen. Ab einem Likelihood-Verhältnis von drei zugunsten der Wiedergabe gibt der Hybrid diese Rolle aus. Sonst bleibt der Fall offen und sperrt die Auswahl. Bestätigungs- und Verneinungssatz, Name, Register und Sollentscheidung gehen nicht ins Training ein. Bei der Auswertung teilen alle Arme dieselbe registergestützte Entscheidungslogik. Die beiden älteren Archivdokumente dienen separat zur Fehlerdiagnose.
+
+Das primäre Kriterium verlangt mindestens zwei zusätzliche belegte Auswahlen gegenüber der eingefrorenen Regel aus zwei Testfamilien, null unbelegte Auswahlen und null fälschlich erkannte Wiedergaben. Die vier direkten Verneinungen müssen erkannt werden, den aktiven Alias je einmal abrufen und die Auswahl sperren. Pro Profil erfassen wir Aussagestatus, genanntes Ziel, Aliasrolle, Registerabrufe und Endentscheidung. Die strukturierte Referenz muss alle 16 Sollentscheidungen und sieben notwendige Treffer bei null Leerabrufen liefern. Datenprüfungen kontrollieren getrennte Familien und Rahmen, unveränderte Kontrasttexte und Register sowie die Invarianz bei umgekehrter Reihenfolge. Bei verletzten Daten- oder Referenzprüfungen brechen wir ab. Ein verfehltes Lernkriterium bleibt als Ergebnis stehen.
+
+Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet werden jeweils unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Korpus, Schwelle und Vergleich bleiben nach Sichtung der Ergebnisse fest.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_transfer_pilot.py
+done
+```

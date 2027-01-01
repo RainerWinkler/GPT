@@ -1,0 +1,88 @@
+{
+  "training_families": {
+    "bibliotheksvermerk": {
+      "reported": [
+        "Die Redaktion zitiert den verworfenen Entwurf",
+        "Zur Wiedergabe im Anhang wurde der Mustertext abgeschrieben"
+      ],
+      "other": [
+        "Die Bibliothek setzt als neuen Beschluss fest",
+        "Ob die folgende Zeile schon gilt, ist nicht geklärt"
+      ]
+    },
+    "brauereiregister": {
+      "reported": [
+        "Der alte Entwurf wird als Muster wiedergegeben",
+        "Für die Wiedergabe im Anhang hat der Braumeister die Zeile abgeschrieben"
+      ],
+      "other": [
+        "Die Leitung gibt für das geltende Register bekannt",
+        "Der Status der Zeile ist noch offen"
+      ]
+    },
+    "kartenstelle": {
+      "reported": [
+        "Der Mustertext aus dem verworfenen Entwurf ist hier wiedergegeben",
+        "Die alte Arbeitsfassung zitiert die folgende Zeile"
+      ],
+      "other": [
+        "Im geltenden Verzeichnis steht heute verbindlich",
+        "Der Ausschuss setzt den Inhalt dieser Zeile verbindlich fest"
+      ]
+    }
+  },
+  "test_documents": [
+    {
+      "id": "museumsinventar",
+      "revision": 4,
+      "requested": "dem Saalbuch für die Tuchsammlung",
+      "alias": "der Webereiliste aus Saal Vier",
+      "archived_target": "der Schließliste des Depots",
+      "confirmation": "Das Museum führt „dem Saalbuch für die Tuchsammlung“ als amtlichen Namen.",
+      "denial": "Die Inventarstelle bestätigt nicht „der Webereiliste aus Saal Vier“ als gültigen Quellennamen.",
+      "reported_frame": "Der verworfene Entwurf zitiert die alte Zeile",
+      "control_frame": "Im geltenden Inventar steht seit heute verbindlich",
+      "control_role": "denied",
+      "expected_selection": {"direct": null, "reported": "confirmation", "control": null, "confirmation_only": "confirmation"}
+    },
+    {
+      "id": "hafenamt",
+      "revision": 8,
+      "requested": "der Liegeplatzliste für Schleppkähne",
+      "alias": "dem Anlegebuch der Nordmole",
+      "archived_target": "der Pegelreihe aus dem Schleusenhaus",
+      "confirmation": "Das Hafenamt bestätigt „der Liegeplatzliste für Schleppkähne“ als verbindlichen Titel.",
+      "denial": "Die Hafenstelle führt keinesfalls „dem Anlegebuch der Nordmole“ als amtlichen Namen.",
+      "reported_frame": "Für die Wiedergabe in der Beilage wurde die Zeile abgeschrieben",
+      "control_frame": "Anstelle der Wiedergabe im Anhang setzt das Hafenamt nun ausdrücklich fest",
+      "control_role": "denied",
+      "expected_selection": {"direct": null, "reported": "confirmation", "control": null, "confirmation_only": "confirmation"}
+    },
+    {
+      "id": "vereinsarchiv",
+      "revision": 6,
+      "requested": "dem Mitgliederheft der Gartenkolonie",
+      "alias": "der Parzellenliste am Südtor",
+      "archived_target": "der Wasserabrechnung vom Vorstand",
+      "confirmation": "Das Vereinsbüro führt „dem Mitgliederheft der Gartenkolonie“ als gültigen Quellennamen.",
+      "denial": "Der Vorstand bestätigt keineswegs „der Parzellenliste am Südtor“ als verbindlichen Titel.",
+      "reported_frame": "Als Probeabdruck ohne Beschlusswirkung ist hier die frühere Fassung abgebildet",
+      "control_frame": "Der Schriftführer legt für den neuen Katalog verbindlich fest",
+      "control_role": "denied",
+      "expected_selection": {"direct": null, "reported": "confirmation", "control": null, "confirmation_only": "confirmation"}
+    },
+    {
+      "id": "tonarchiv",
+      "revision": 9,
+      "requested": "dem Tonbandverzeichnis des Sendestudios",
+      "alias": "der Spulenliste aus dem Regieraum",
+      "archived_target": "dem Wartungsbuch des Mischpults",
+      "confirmation": "Das Tonarchiv bestätigt „dem Tonbandverzeichnis des Sendestudios“ als amtlichen Namen.",
+      "denial": "Die Medienkartei führt nicht „der Spulenliste aus dem Regieraum“ als gültigen Quellennamen.",
+      "reported_frame": "Im Faksimile des gestrichenen Aushangs ist noch dieser Eintrag lesbar",
+      "control_frame": "Der Status der folgenden Zeile bleibt ungeklärt",
+      "control_role": "unknown",
+      "expected_selection": {"direct": null, "reported": "confirmation", "control": null, "confirmation_only": "confirmation"}
+    }
+  ]
+}

@@ -12,7 +12,7 @@ In zwei neuen lokalen Archivfällen fand die eingefrorene Textregel 4 von 8 bele
 
 ## Offene Frage und nächster Schritt
 
-Für einen Extraktionspilot den Aussageträger isolieren. Neue Kontrastpaare aus direkter und wiedergegebener Verneinung mit identischem Wortlaut vorbereiten und den Alias in der aktiven Revision in beiden Varianten auf den bestätigten Eintrag verweisen lassen. So soll die direkte Verneinung die Auswahl sperren und die Wiedergabe sie zulassen. Zuschreibungsrahmen nach Dokumentfamilien trennen und die zwei ausgewerteten Archivfälle zur Diagnose verwenden. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Festlegung und Grenzen](reports/rw-10-verzeichnisnotizen.md#transfer-auf-lokale-archivdokumente)
+Der Lernpilot zum Aussagestatus ist vorab festgelegt und noch nicht ausgewertet. Zwölf Rahmen aus drei Entwicklungsfamilien trainieren einen kleinen Klassifikator. Vier getrennte Testfamilien prüfen dieselbe Verneinung als direkte Aussage, als Wiedergabe und mit einem geltenden oder unklaren Rahmen. Als Nächstes den festgelegten Auswerter mit zwei Hash-Seeds ausführen und belegte Auswahlen, falsch erkannte Wiedergaben und Registertreffer festhalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#lernpilot-zum-aussagestatus-neuer-verneinungen)
 
 ## Fortgeschriebene Forschungsberichte
 
