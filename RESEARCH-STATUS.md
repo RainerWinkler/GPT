@@ -4,7 +4,7 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Die Parser-Regel löst vollständige Aufgaben in kontrollierten Eingabeformaten. Die früheren Lernpiloten verfehlten die Kriterien für gezielte Probenwahl. Aktuell geht es um die Quellenbindung von Einschüben in relativen Zeitangaben und die dafür nötigen Verzeichnisbelege.
+RW‑10 untersucht an einer lokalen Sortierbahn, ob kleine Modelle fehlende Informationen gezielt beschaffen und als Belege verwenden können. Die Parser-Regel löst vollständige Aufgaben in kontrollierten Eingabeformaten. Die früheren Lernpiloten verfehlten die Kriterien für gezielte Probenwahl. Für den nächsten Vergleich liegen [Versuchsplan und Kriterien](reports/2027-01-01-rw-10-sortierbahn-verzeichnisnotizen.md) sowie [Testdaten](reports/2027-01-01-rw-10-sortierbahn-verzeichnisnotizen.json) vor. Der Versuch prüft die Zuschreibung aus Verzeichnisnotizen und den Umgang mit unverstandenen Notizen. Messwerte stehen aus.
 
 ## Letztes Ergebnis
 
@@ -12,7 +12,7 @@ Im [Quellenverzeichnisversuch](reports/2027-01-01-rw-10-sortierbahn-quellenverze
 
 ## Nächster konkreter Schritt
 
-Prüfe, ob dieselbe Grenze aus kurzen, natürlich formulierten Verzeichnisnotizen erschlossen werden kann. Entwirf frische wortgleiche Zeitangaben mit Notizen, die den langen Namen bestätigen, die Restphrase der Zeitangabe zuordnen oder denselben Namen lediglich zitieren oder als Vorschlag erwähnen. Halte Dokumentreferenz, Zugriff und Zeitrichtung fest. Vergleiche Vollnamensuche, einfache Zuschreibungsregel und die bereits getestete strukturierte Referenz. Zähle richtige und falsch akzeptierte Belege vor der Sortierbahn-Auswertung. Mehr belegte Auswahlen bei null unbelegten Bindungen und Auswahlen sind das Erfolgskriterium. Eine menschliche Entscheidung ist dafür nicht erforderlich.
+Implementiere den festgelegten Notizenvergleich auf Basis des bestehenden Quellenverzeichnis- und Sortierbahn-Scorers. Prüfe Referenz und identische Sortierbahn-Eingaben über elf Notizstände, dann die Zuschreibungen je Notiz und die Endauswahlen mit zwei Hash-Seeds. Halte insbesondere den Unterschied zwischen einem paraphrasierten Widerspruch und einem zusätzlichen Zitat fest. Eine menschliche Entscheidung ist dafür nicht erforderlich.
 
 ## Vergleichsgrundlage und offene Fragen
 

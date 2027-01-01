@@ -1,0 +1,84 @@
+[
+  {
+    "name": "Kühlhausakte",
+    "context": ["Kühlhaus", "Frostdienst"],
+    "events": [["dichtungssichtung", "revoked"], ["temperaturabgleich", "asserted"]],
+    "prefix": "Offen bleibt, ob die Schleuse verriegelt ist, und",
+    "subject": "der Eintrag zum Temperaturabgleich",
+    "auxiliary": "wurde",
+    "predicate": "nach dem Eintrag zur Dichtungssichtung abgezeichnet",
+    "question": "Ist die Schleuse verriegelt, und wurde der Eintrag zum Temperaturabgleich nach dem Eintrag zur Dichtungssichtung abgezeichnet?",
+    "revoked": "Nach dem Temperaturabgleich wurde die Dichtungssichtung freigegeben.",
+    "contrasts": {
+      "bare": {
+        "aside": "laut der Frostkarte bei geschlossener Schleuse",
+        "short_name": "der Frostkarte",
+        "condition": "bei geschlossener Schleuse",
+        "notes": {
+          "name_direct": "Als Quellenname ist „der Frostkarte bei geschlossener Schleuse“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „der Frostkarte“. Für die Zeitangabe gilt der Zusatz „bei geschlossener Schleuse“.",
+          "name_paraphrase": "Die Karte wird im Verzeichnis unter dem ungekürzten Wortlaut „der Frostkarte bei geschlossener Schleuse“ geführt.",
+          "condition_paraphrase": "Der Verweis auf „der Frostkarte“ endet dort. Die Worte „bei geschlossener Schleuse“ schränken die zeitliche Aussage ein.",
+          "quote": "Das Lesebeispiel zitiert die Worte „der Frostkarte bei geschlossener Schleuse“.",
+          "proposal": "Für einen künftigen Eintrag wurde „der Frostkarte bei geschlossener Schleuse“ vorgeschlagen.",
+          "negation": "Als Quellenname ist „der Frostkarte bei geschlossener Schleuse“ nicht eingetragen."
+        }
+      },
+      "cue": {
+        "aside": "laut dem Kältenachweis nur bei freiem Luftschacht",
+        "short_name": "dem Kältenachweis",
+        "condition": "nur bei freiem Luftschacht",
+        "notes": {
+          "name_direct": "Als Quellenname ist „dem Kältenachweis nur bei freiem Luftschacht“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „dem Kältenachweis“. Für die Zeitangabe gilt der Zusatz „nur bei freiem Luftschacht“.",
+          "name_paraphrase": "Der Verzeichnisname reicht bis zum Schluss des Wortlauts „dem Kältenachweis nur bei freiem Luftschacht“.",
+          "condition_paraphrase": "„Dem Kältenachweis“ bezeichnet die Quelle. Von der zeitlichen Abfolge ist ausschließlich unter dem Vorbehalt „nur bei freiem Luftschacht“ die Rede.",
+          "quote": "„Dem Kältenachweis nur bei freiem Luftschacht“ steht als Zitat in der Erläuterung zur Schreibweise.",
+          "proposal": "Die Ablage könnte den Wortlaut „dem Kältenachweis nur bei freiem Luftschacht“ übernehmen.",
+          "negation": "Das Verzeichnis führt keinen Quellenbeleg unter „dem Kältenachweis nur bei freiem Luftschacht“."
+        }
+      }
+    }
+  },
+  {
+    "name": "Kesselhausakte",
+    "context": ["Kesselhaus", "Wärmedienst"],
+    "events": [["siebwechsel", "asserted"], ["speisewasserprüfung", "revoked"]],
+    "prefix": "Ungeklärt bleibt, ob der Kessel bereitsteht, und",
+    "subject": "die letzte Mitteilung zum Siebwechsel",
+    "auxiliary": "war",
+    "predicate": "nach der letzten Mitteilung zur Speisewasserprüfung erfasst",
+    "question": "Steht der Kessel bereit, und war die letzte Mitteilung zum Siebwechsel nach der letzten Mitteilung zur Speisewasserprüfung erfasst?",
+    "revoked": "Die Speisewasserprüfung war nach dem Siebwechsel abgeschlossen.",
+    "contrasts": {
+      "bare": {
+        "aside": "laut dem Heizbogen bei niedrigem Füllstand",
+        "short_name": "dem Heizbogen",
+        "condition": "bei niedrigem Füllstand",
+        "notes": {
+          "name_direct": "Als Quellenname ist „dem Heizbogen bei niedrigem Füllstand“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „dem Heizbogen“. Für die Zeitangabe gilt der Zusatz „bei niedrigem Füllstand“.",
+          "name_paraphrase": "Unter „dem Heizbogen bei niedrigem Füllstand“ lässt sich der Quellenname vollständig nachschlagen.",
+          "condition_paraphrase": "„Dem Heizbogen“ nennt die Herkunft. Die Reihenfolge gilt unter der Einschränkung „bei niedrigem Füllstand“.",
+          "quote": "Die Abschrift gibt „dem Heizbogen bei niedrigem Füllstand“ wörtlich wieder.",
+          "proposal": "Als neuer Wortlaut für die Ablage ist „dem Heizbogen bei niedrigem Füllstand“ im Gespräch.",
+          "negation": "Der Wortlaut „dem Heizbogen bei niedrigem Füllstand“ ist als Quellenname ausgeschlossen."
+        }
+      },
+      "cue": {
+        "aside": "laut der Kontrollkarte ausschließlich bei ruhiger Pumpe",
+        "short_name": "der Kontrollkarte",
+        "condition": "ausschließlich bei ruhiger Pumpe",
+        "notes": {
+          "name_direct": "Als Quellenname ist „der Kontrollkarte ausschließlich bei ruhiger Pumpe“ eingetragen.",
+          "condition_direct": "Die Quelle heißt „der Kontrollkarte“. Für die Zeitangabe gilt der Zusatz „ausschließlich bei ruhiger Pumpe“.",
+          "name_paraphrase": "„Der Kontrollkarte ausschließlich bei ruhiger Pumpe“ bildet zusammen die im Verzeichnis geführte Bezeichnung.",
+          "condition_paraphrase": "Mit „der Kontrollkarte“ ist die Herkunft vollständig angegeben. Die Worte „ausschließlich bei ruhiger Pumpe“ beziehen sich auf das Nacheinander der Ereignisse.",
+          "quote": "In der Randbemerkung wird „der Kontrollkarte ausschließlich bei ruhiger Pumpe“ angeführt.",
+          "proposal": "Vorgemerkt für die Namensdiskussion ist der Wortlaut „der Kontrollkarte ausschließlich bei ruhiger Pumpe“.",
+          "negation": "„Der Kontrollkarte ausschließlich bei ruhiger Pumpe“ ist kein bestätigter Quellenname."
+        }
+      }
+    }
+  }
+]
