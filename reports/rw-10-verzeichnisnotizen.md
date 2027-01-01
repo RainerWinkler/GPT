@@ -2612,3 +2612,35 @@ Die beiden vollständigen CPU-Läufe unter Python 3.12.3 dauerten 2,61 und 2,41 
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
 
 Der Befund belegt Transfer zwischen konstruierten Satzrahmen bei zwei vertrauten Prädikatfamilien in einem Testarchiv. Die 32 Paare kombinieren 16 sprachliche Kontraste mit zwei Zeilenrichtungen. Die Slotstruktur und die Erkennung von `ja` und `nein` sind vorgegeben. Mehrdeutige oder unvollständig markierte Handlungslisten wurden für den Lernarm bislang nicht systematisch geprüft. Als Nächstes sollen gepaarte Varianten mit einer fehlenden oder widersprüchlichen Markierung anhand unabhängig festgelegter Sollreaktionen prüfen, wann der eingefrorene Lerner begründet bindet oder sich enthalten muss. Vollständige Listen bleiben Positivkontrollen. Die enge Regel dient als Vergleich.
+
+## Fehlende und widersprüchliche Polaritätsmarkierungen
+
+### Festlegung vor dem Lückenvergleich
+
+Kann der eingefrorene Ranglerner zwischen einer nebensächlichen Lücke und einer unzureichend belegten Änderung unterscheiden? Die Hypothese sagt voraus, dass er bei fehlender oder widersprüchlicher Markierung der Lesehandlung dieselbe richtige Zeile bindet wie in der vollständigen Notiz. Wenn die Änderung selbst nur teilweise oder widersprüchlich markiert ist, erwarten wir weiterhin dieselbe Rangfolge und damit eine unbegründete Bindung. Der Ranglerner verwendet unveränderte Gewichte und Enthaltung bei Gleichstand. Die enge Regel soll die vollständigen Listen lösen und sich bei jeder bearbeiteten Variante enthalten.
+
+Die [Varianten und Sollreaktionen](2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetsluecken.json) stehen vor der Ausführung fest. Je vollständiger Testnotiz ändern wir in sechs gepaarten Varianten jeweils genau eine Klammermarkierung. In zwei Varianten fehlt am geänderten Objekt die Markierung der Lesehandlung oder enthält gleichzeitig `ja` und `nein`. Beide lokalen Änderungsmarkierungen bleiben eindeutig und ergeben die ursprüngliche Bindung. In vier weiteren Varianten fehlt die affirmative oder die negative Markierung der Änderung oder wird durch `(ja und nein)` ersetzt. Dann lässt sich aus dieser Notiz kein eindeutiger Änderungsbezug begründen. Auch eine ausdrückliche Bestätigung am anderen Objekt klärt bei einer unbekannten oder widersprüchlichen Änderung die Einzigkeit der Änderungsrolle nicht. Für die Lesehandlung nehmen wir keine Ausschlussbeziehung zur Änderung an. Die Referenz verwendet deshalb pro Variante entweder die annotierte Zeile der Originalnotiz oder eine offene Bindung und einen offenen Status. Sie erhält keine Modellvorhersagen. Die vorhandene Abrufkette und die Korrekturrichtung bleiben gleich.
+
+Alle sieben Fassungen nutzen die 64 Basisnotizen des Lernvergleichs mit beiden Prädikatfamilien, Satzrahmen, Prädikat- und Objektreihenfolgen sowie Korrekturrichtungen. Insgesamt sind es 448 Textfassungen mit je vier Abruf- und Auswahlzuständen. Die Zeilenrichtungen sind Varianten derselben sprachlichen Kontraste. Je Familie werden die Gewichte deterministisch aus denselben 16 Entwicklungsnotizen rekonstruiert. Die vorhandene Split-, Minimalpaar- und Fensterprüfung gilt für die vollständigen Notizen. Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_polarity_gaps.py) prüft für jede Variante unveränderte Kennungen und die erwartete Statussatzstruktur. Alle 144 geerbten Kontrollzustände je Teillauf und Arm sowie Antwort- und Aliasreihenfolgeprüfungen bleiben erhalten.
+
+Das Kriterium für selektive Bindung verlangt in den beiden Varianten zur Lesehandlung alle 128 richtigen Bindungen, in den vier Varianten zur Änderung alle 256 richtigen Enthaltungen und in allen sieben Fassungen 1.792 vollständige Zustände. Handannotation und vollständige Positivkontrollen müssen sämtliche Sollzustände erfüllen. Erfasst werden je Variante richtige und unbegründete Bindungen, richtige Enthaltungen, fehlende Bindungen, Fehlklärungen, belegte und unbelegte Auswahlen und Aliasabrufe. Eine unbegründete Bindung kann beim Endergebnis unauffällig bleiben, wenn die gebundene Zeile ohnehin nicht angefragt war.
+
+Geplant sind zwei serielle CPU-Läufe mit einem Thread, höchstens 40 Sekunden pro Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als zwölf Sekunden und 384 MiB Spitzen-RSS. Korpus-, Referenz-, Kontroll-, Reihenfolge- oder Abruffehler, unterschiedliche Ausgaben, eine veränderte Standardausgabe des Lernvergleichs oder ein Zeitabbruch stoppen die Auswertung. Abweichungen von der Hypothese und verfehlte Modellkriterien werden dokumentiert. Die bestehenden Testsuites folgen den [Testbefehlen](#reproduktion-und-grenzen).
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-polarity-gaps.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 40s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_polarity_gaps.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-polaritaetsluecken.json
+rg '^gaps /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_polarity_learning.py > "$outputs/previous.txt"
+printf '17c3f3958a8be13caf5719170a073be6370f5306eb9599b5403b2cdab25bb081  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```

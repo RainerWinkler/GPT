@@ -10,9 +10,9 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 Aus je 16 balancierten Entwicklungsnotizen pro Prädikatfamilie lernte der Arm mit gemeinsamen Merkmalen aus Prädikat und Markierung 32/32 Polaritätspaare und 256/256 Zustände in neuen Satzrahmen korrekt zu lösen. Die enge Regel und die Handannotation erreichten dieselben Werte. Der mit denselben Notizen gelernte Einzelwortarm enthielt sich weiterhin in allen 256 Bindungen. Beide CPU-Läufe waren bytegleich, die Vorgängerausgabe ist verifiziert und alle 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-lernvergleichs)
 
-## Offene Frage und nächster Schritt
+## Vorbereiteter Lückenvergleich
 
-Offen bleibt, wann der nun eingefrorene Lerner bei unvollständigen oder widersprüchlichen Polaritätsmarkierungen begründet binden oder sich enthalten kann. Dazu als Nächstes einzelne Markierungen in gepaarten Varianten verändern, die Sollreaktion je Fall unabhängig festlegen und den Lerner gegen die enge Regel prüfen. Vollständige Listen aus dem bisherigen Korpus dienen als Positivkontrollen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der nächste Versuch ist mit 448 Textfassungen, Sollreaktionen sowie Zeit- und Abbruchgrenzen vorbereitet. Fehlende und widersprüchliche Markierungen an Lesehandlung und Änderung prüfen, ob der eingefrorene Lerner begründet bindet oder sich enthält. Als Nächstes die zwei seriellen CPU-Läufe ausführen und auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-lückenvergleich)
 
 ## Fortgeschriebene Forschungsberichte
 

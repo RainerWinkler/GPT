@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "complete": {
+      "expected": "original"
+    },
+    "read_missing": {
+      "object": "changed", "predicate": "mention", "marker": "nein", "replacement": "", "expected": "original"
+    },
+    "read_conflict": {
+      "object": "changed", "predicate": "mention", "marker": "nein", "replacement": "ja und nein", "expected": "original"
+    },
+    "change_yes_missing": {
+      "object": "changed", "predicate": "change", "marker": "ja", "replacement": "", "expected": "open"
+    },
+    "change_no_missing": {
+      "object": "mentioned", "predicate": "change", "marker": "nein", "replacement": "", "expected": "open"
+    },
+    "change_yes_conflict": {
+      "object": "changed", "predicate": "change", "marker": "ja", "replacement": "ja und nein", "expected": "open"
+    },
+    "change_no_conflict": {
+      "object": "mentioned", "predicate": "change", "marker": "nein", "replacement": "ja und nein", "expected": "open"
+    }
+  }
+}
