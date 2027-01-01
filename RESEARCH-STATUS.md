@@ -12,7 +12,7 @@ Bei Abruf auch an schwach belegten Grenzen mit Enthaltung nach unzureichender An
 
 ## Offene Frage und nächster Schritt
 
-Prüfen, ob eine vorab festgelegte lokale Regel für explizite Dauermerkmale bei unzureichender Vollfassung zwischen mehrdeutigem Fragment und echtem transitiven Folgesatz unterscheiden kann. Neue Archivfamilien mit ähnlichen Objekt- und Daueranfängen verwenden und gegen beide Rückfallregeln vergleichen. Erfolg heißt, belegte transitive Auswahlen zurückzugewinnen und weiterhin unbelegte Auswahlen zu vermeiden. Genitivattribute bleiben eine Grenze der Subjekterkennung. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Der Dauervergleich ist mit vier neuen Archivfamilien, beiden bisherigen Rückfallregeln und expliziten sowie unmarkierten Dauerfragmenten vorab festgelegt. Bei unzureichender Vollfassung soll die neue Regel zwölf belegbare Auswahlen zurückgewinnen, ohne unbelegte Auswahlen oder unnötige Aliasabrufe zu erzeugen. Als Nächstes den Auswerter auf der vorhandenen Abruf- und Beleglogik implementieren und die zwei seriellen CPU-Läufe ausführen. [Festlegung, Korpus und Befehle](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-dauervergleich) Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
