@@ -3316,3 +3316,7 @@ cmp "$outputs/0.txt" "$outputs/1.txt"
 sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-glossardatumsrolle.json
 rg '^date_role_(fit|family|summary) /' "$outputs/0.txt"
 ```
+
+### Abbruch bei der Korpusprüfung
+
+Der erste Start von `8a4de20199887f64ff9e53d65619c793d867258d` brach nach 2,99 Sekunden vor Modellfit und Profilbewertung ab. Die Prüfung verglich die Rohform „maßgeblich“ mit der normalisierten Form „massgeblich“, die Python mit `casefold()` erzeugt. Eine Diagnose der drei betroffenen Familien bestätigte dieselbe Ursache in allen Splits. Die Korpusprüfung und die neue Rollenregel normalisieren nun auch die Geltungswortliste. Der historische Satzregelarm verwendet den originalen Auswerter. Bei „maßgeblich“ allein liefert er daher keinen Treffer. Dieser Sonderfall zählt zur beobachteten Grenze der Satzregel. Korpus, Vergleichsarme, Erfolgskriterien und Wiederholungsplan bleiben gemäß der Vorabfestlegung.

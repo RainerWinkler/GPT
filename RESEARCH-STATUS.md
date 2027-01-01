@@ -12,7 +12,7 @@ Der Vergleich auf wortgleichen Sätzen mit wechselndem Geltungsbereich von „ni
 
 ## Laufender Vergleich und nächster Schritt
 
-Der neue Datumsrollenvergleich ist vorab festgelegt und noch nicht ausgeführt. Er hält das Geltungswort innerhalb jeder Familie gleich und vergleicht Regel und Lernmodell für die Datumsrolle jeweils mit und ohne Negationssperre gegen Satzregel, Teilsatzmodell und strukturierte Referenz. Als Nächstes die zwei seriellen CPU-Läufe ausführen und Fehlannahmen sowie Wiedergewinn je Familie auswerten. [Vorabfestlegung und Befehl](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsrollenvergleich)
+Der Datumsrollenvergleich hält das Geltungswort innerhalb jeder Familie gleich und vergleicht Regel und Lernmodell jeweils mit und ohne Negationssperre. Der erste Start stoppte bei „maßgeblich“ in der Korpusprüfung vor dem Training. Die neue Wortliste wird wie der Text normalisiert. Als Nächstes die zwei seriellen CPU-Läufe ausführen und Fehlannahmen sowie Wiedergewinn je Familie auswerten. [Vorabfestlegung und Befehl](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-datumsrollenvergleich) · [Korrektur](reports/rw-10-verzeichnisnotizen.md#abbruch-bei-der-korpusprüfung)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 

@@ -27,6 +27,7 @@ RULE, SCOPED = "clause_rule", "scoped"
 RULE_ROLE, RULE_VETO = "rule_role", "rule_veto"
 MODEL_ROLE, MODEL_VETO = "model_role", "model_veto"
 SCOPE_WORDS = {"fristprüfung", "geltungsabgleich", "wirksamkeit", "stichtagsprüfung"}
+ROLE_CUES = {cue.casefold() for cue in REFERENCE_CUES}
 TOKENS = re.compile(r"[^\W\d_]+")
 JOIN_WORD = re.compile(r"^\s*(?:und|doch|aber)\s+")
 
@@ -50,7 +51,7 @@ def role_features(text):
 
 def rule_positive(_text, clause):
     words = set(TOKENS.findall(clause))
-    return (bool(words & REFERENCE_CUES) and bool(words & SCOPE_WORDS)
+    return (bool(words & ROLE_CUES) and bool(words & SCOPE_WORDS)
             and bool(re.search(r"\bvom\s+" + DATE.pattern, clause)))
 
 
@@ -74,13 +75,13 @@ def check_corpus(corpus):
     clauses = set()
     for families in corpus.values():
         for family in families.values():
-            cue = {family["cue"]}
-            assert cue <= REFERENCE_CUES
-            assert not (set(TOKENS.findall(family["other"].casefold())) & REFERENCE_CUES)
+            cue = {family["cue"].casefold()}
+            assert cue <= ROLE_CUES
+            assert not (set(TOKENS.findall(family["other"].casefold())) & ROLE_CUES)
             for role in (REFERENCE, SIDE):
                 texts = [text for order in ORDERS for text in family_pair(family, role, TRAIN_DATE, order)]
                 affirmative_clause = dated_clause(texts[0]).strip()
-                assert set(TOKENS.findall(affirmative_clause)) & REFERENCE_CUES == cue
+                assert set(TOKENS.findall(affirmative_clause)) & ROLE_CUES == cue, (family, role)
                 assert affirmative_clause not in clauses
                 clauses.add(affirmative_clause)
                 assert all(role_features(text) == role_features(texts[0]) for text in texts)
