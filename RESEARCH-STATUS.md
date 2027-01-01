@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die lokale Wortmenge und der geordnete Kontext banden je acht von acht Paaren und lösten je 64 Zustände sowohl mit vertrautem als auch mit neuem Wortschatz in der beiläufigen Phrase. Fehlklärungen und unnötige Aliasabrufe blieben aus. Der Worttausch verringerte den Abstand der Kandidatenwerte, änderte aber keine Bindung. Die Abstandsregel band je vier Paare und die Regel für `mit der` keines. Die korrigierten Läufe waren bytegleich und der Vorgänger reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-wortschatzvergleichs)
+Wird der Faktor für `mit` im Kandidatenwert neutralisiert, bleiben mit vertrautem Wortschatz alle acht Paare je Modell korrekt gebunden. Mit neuem Wortschatz sinkt die lokale Wortmenge von acht auf sechs und der geordnete Kontext auf vier Paarbindungen. Gleichstände lassen 16 beziehungsweise 32 Belegbindungen offen. Falsche Klärungen und unnötige Aliasabrufe bleiben aus. Beide Läufe waren bytegleich. Die Vollfassungs- und Belegabrufe sowie die 144 Kontrollzustände je Gruppe blieben erhalten. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-mit-neutralisiertem-merkmal)
 
 ## Offene Frage und nächster Schritt
 
-Der nächste Versuch ist [vorab festgelegt](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-versuch-mit-neutralisiertem-merkmal). In beiden eingefrorenen Modellen den Faktor für `mit` im Kandidatenwert neutralisieren. Texte und Abläufe sind identisch zum Wortschatzversuch. Zwei serielle CPU-Läufe mit den dokumentierten Befehlen ausführen und Paarbindungen, Enthaltungen, Fehlklärungen und Aliasabrufe je Wortschatzgruppe und Näheposition auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob beide eingefrorenen Modelle die Änderungsrolle in tatsächlich umformulierten Belegantworten erkennen. Als Nächstes paarweise natürliche Änderungsformulierungen mit und ohne `mit` vorab festlegen. Annotation, beide Nähepositionen und die beiden Wortschatzgruppen der Erwähnung erhalten. Objektauswahl und Enthaltungen gegen die Handannotation prüfen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

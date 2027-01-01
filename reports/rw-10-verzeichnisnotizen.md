@@ -2284,3 +2284,26 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-wo
 rg '^suppressed /|^margin /|^placement / (familiar|novel) / .*_no_mit /|^vocabulary /|^criterion /' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_vocabulary.py | sha256sum
 ```
+
+### Ergebnis mit neutralisiertem Merkmal
+
+Plan und Auswerter wurden vor der Ausführung in `e773d475e94ee6e6286bbe0d646d3f8d54a1eef6` festgeschrieben. Beide Lernarme erfüllten beide Kriterien. Beim neuen Wortschatz verlor die lokale Wortmenge zwei von acht Paarbindungen und der geordnete Kontext vier. Beim vertrauten Wortschatz blieben alle acht Paare und alle 64 Zustände je Arm vollständig. Alle verlorenen Bindungen waren Gleichstände. Fehlklärungen, unbelegte Auswahlen und unnötige Aliasabrufe blieben aus.
+
+Die beiden Originalarme und die Handannotation lösten beim neuen Wortschatz je acht Paare und 64 Zustände. Mit neutralisiertem Faktor ergaben sich folgende Werte. Eine offene Bindung lässt in der Hälfte der betroffenen Zustände den korrekten Beobachtungsstatus bestehen, weil der Beleg für die andere Zeile galt.
+
+| Arm und Näheposition bei neuem Wortschatz | Richtige Paare | Vollständige Zustände | Offene Bindungen | Fehlende Klärungen | Fehlende belegte Auswahlen | Fehlende Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lokale Wortmenge, Änderung näher | 4 / 4 | 32 / 32 | 0 | 0 | 0 | 0 |
+| Lokale Wortmenge, Erwähnung näher | 2 / 4 | 24 / 32 | 16 | 8 | 6 | 4 |
+| Lokale Wortmenge, gesamt | 6 / 8 | 56 / 64 | 16 | 8 | 6 | 4 |
+| Geordneter Kontext, Änderung näher | 2 / 4 | 24 / 32 | 16 | 8 | 6 | 4 |
+| Geordneter Kontext, Erwähnung näher | 2 / 4 | 24 / 32 | 16 | 8 | 6 | 4 |
+| Geordneter Kontext, gesamt | 4 / 8 | 48 / 64 | 32 | 16 | 12 | 8 |
+
+In der Registratur bei näherer Erwähnung sanken die Quotienten aus Änderungs- und Erwähnungswert wie erwartet von `10/9` für die Wortmenge und `89/83` für den geordneten Kontext auf eins. Bei der Erfassung mit näherer Änderung sank der Quotient für den geordneten Kontext ebenfalls von `89/83` auf eins. Die Wortmenge blieb dort mit `50/9` oberhalb der Entscheidungsschwelle. Die beiden übrigen Lagen blieben in beiden Armen korrekt gebunden. Die größere Empfindlichkeit des geordneten Kontexts gilt für diesen Eingriff und diese Satzrahmen. Der Versuch neutralisiert einen Faktor bei unveränderten Texten. Er lässt offen, wie die Modelle auf eine tatsächlich anders formulierte Änderung reagieren.
+
+Alle 144 Kontrollzustände waren je Gruppe und Arm vollständig. Je Arm und Gruppe führten 160 von 172 Belegabrufen zum Sollanker, darunter alle 64 Testabrufe. Die Spuren für Vollfassungs- und Belegabrufe stimmten je Zustand überein. Die Prüfungen mit umgekehrter Antwort- und Aliasreihenfolge bestanden. Die Abstandsregel band je vier Paare und die Regel für `mit der` keines.
+
+Die beiden seriellen Läufe unter Python 3.12.3 dauerten 2,13 s und 2,18 s bei 235.180 und 235.108 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `809b23bbe08a6d416f5c7ac74e04f6a444bfa11a46fef594995ce23f04c787c1`. Der Korpus reproduzierte `ea7e7dec4236ed00c44025ef072e91eb12d80d4bb149380e31b9ca9c64e938e4`, der Wortschatzvergleich `43e48b7612b8a15bd9f77482e6750a5cdd5f16c47cfec8ee637f2dfb2b5d1831`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Auswerter](../rw10_sorter_attribution_link_evidence_role_without_mit.py) · [Korpus](2027-01-01-rw-10-aussagestatus-belegobjekt-wortschatz.json) · [Reproduktion](#festlegung-vor-dem-versuch-mit-neutralisiertem-merkmal) · [Testbefehle](#reproduktion-und-grenzen)
+
+Als Nächstes lohnt ein Textkontrast mit eindeutig gekennzeichnetem Änderungsobjekt in einer natürlichen Formulierung ohne `mit`. Dafür Änderungsformulierungen paarweise vorab festlegen, beide Nähepositionen und vertrauten sowie neuen Wortschatz der Erwähnung erhalten und die unveränderten Lernarme gegen die Handannotation prüfen. Der Vergleich kann zeigen, ob die Modelle auf alternative sprachliche Hinweise reagieren, wenn sich die Kandidatenfenster tatsächlich ändern.
