@@ -1371,3 +1371,28 @@ PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_
 ### Abbruch und Korrektur des Testmaterials
 
 Vorabfestlegung, Korpus und Auswerter wurden in `8982e064913f93612e229d1dee75b8e9dda9df2d` gesichert. Der erste Lauf brach bei der dritten Familie in der Eingabeprüfung von `make_templates` ab. Deren Nominalmuster fordert unmittelbar nach dem Artikel ein Substantiv. Die Dauerangabe „eine halbe Stunde am Stück“ wurde vor dem Wiederholungslauf in „eine Stunde am Stück“ geändert. Es gab keine vollständige Auswertung. Verweise, Sollwerte und Kriterien blieben gleich.
+
+Der korrigierte Korpus wurde vor dem Wiederholungslauf in `fa857eaed35d142b053db0c698c759ba403417ec` gesichert.
+
+### Ergebnis des Geltungsvergleichs
+
+Das Geltungsfeld erfüllte das primäre Kriterium. Es gewann gegenüber der Freitextregel 20 vollständige Zustände und sechs belegte Auswahlen. Alle 32 eindeutig anhand der Suchwörter und Geltung entscheidbaren Zustände wurden vollständig gelöst. Jeder zweite Abruf traf den Sollanker. Die Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Vollständige Zustände / 192 | Belegte Auswahl / 48 | Richtige Enthaltung / 144 | Unbelegte Auswahl | Zweite Abrufe (Ziel / anderer oder kein Sollanker) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Enthaltung | 96 | 12 | 144 | 0 | 0 (0 / 0) | 8 (24 / 0) |
+| Freitext | 108 | 18 | 135 | 9 | 28 (16 / 12) | 18 (20 / 6) |
+| Geltungsfeld | 128 | 24 | 144 | 0 | 32 (32 / 0) | 16 (16 / 0) |
+| Annotierter Verweis | 192 | 48 | 144 | 0 | 96 (96 / 0) | 32 (0 / 0) |
+
+Jeder Arm rief 176 Vollfassungen ab, von denen 16 den Status klärten. Alle 32 bereits lokal oder durch die Vollfassung geklärten Zustände übersprangen den zweiten Abruf. Bei beiden aktiven und thematisch passenden Verweisen enthielten sich beide Regeln. Ebenso übersprangen sie den Verweis mit unbekannter Geltung.
+
+In den beiden Familien mit direkten Geltungswörtern traf die Freitextregel dieselben Entscheidungen wie der Feldarm. In der Holzsammlung führte „nicht mehr geltend“ in drei Profilen zu je vier fehlgeleiteten Abrufen. Alle zwölf Antworten bestanden Schlüssel-, Revisions- und Zitatprüfung und erzeugten falsche Status. Neun führten zu unbelegten Auswahlen, sechs zu unnötigen Aliasabrufen. In beiden Familien mit umschriebener Geltung ließ die Freitextregel die klärenden wörtlichen Verweise aus. Der Feldarm gewann dort 16 vollständige Zustände durch korrekte Abrufe und vier weitere durch vermiedene Abrufe ohne Sollanker. Alle vorab erwarteten Summen traten ein.
+
+Gegenüber Enthaltung gewann die Freitextregel netto 12 der 96 mit annotiertem Anker zusätzlich lösbaren Zustände (12,5 Prozent), der Feldarm gewann 32 (33,3 Prozent). Von den 64 übrigen Zuständen betrafen 32 umschriebene Themen, bei denen die Relevanzregel keinen zulässigen Treffer fand. Die anderen 32 entfielen auf die beiden Welten mit gleicher sichtbarer Eingabe und vertauschtem Sollanker. Die Enthaltung war bei derselben Eingabe in der Konfliktwelt korrekt. Der Vorteil des Feldes gilt für die hier vorab korrekt erfasste Geltung. Wie zuverlässig ein vorgelagerter Prozess die Geltung aus Text erfasst oder bei Änderungen aktualisiert, wurde nicht geprüft. Die vier konstruierten Familien wiederholen dieselben Profile. Die Ergebnisse messen die Auswahlregel unter kontrollierten Bedingungen.
+
+Die zwei seriellen CPU-Läufe unter Python 3.12.3 dauerten 1,75 s und 1,78 s bei 234.680 beziehungsweise 234.764 KiB Spitzen-RSS. Die Standardausgaben waren bytegleich mit SHA-256 `75b8338faddda1982610b6b4ade9a17e9462aec39c551e7cc2785d33f8f0f4d0`. Die Korpusprüfsumme lautet `c47eef7ec07b82ccd7fe1aade659c2faac9b7d461fbcee5e39723f3e8a83d220`. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-geltungsvergleich)
+
+Der Vorgänger reproduzierte seine dokumentierte Prüfsumme `b8a3081409a867587675570c1cc76ba0825c0b2d454768fb14538ccd2f7b9606`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+Der nächste Vergleich hält das Geltungsfeld fest und prüft auf neuen Familien die Auswahl nach Themenrelevanz. Eine vorab festgelegte kleine Regel für Umschreibungen kann gegen die jetzige Wortregel und eine annotierte Themenzuordnung antreten. Geltende Verweise mit passenden Wörtern zu einem anderen Vorgang prüfen Fehlabrufe, identische sichtbare Verweise prüfen die Enthaltung. Das Budget bleibt bei höchstens einem zweiten Abruf.

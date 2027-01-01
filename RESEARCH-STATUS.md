@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei höchstens einem zweiten Abruf löste die Wortregel 96/176 Zustände vollständig, gegenüber 64/176 bei Enthaltung und 176/176 mit annotiertem Verweis. Nur 32 ihrer 80 zweiten Abrufe trafen den Sollverweis. 16 verworfene Entwürfe bestanden die Prüfung von Schlüssel, Revision und Zitat und verursachten zwölf unbelegte Auswahlen sowie acht unnötige Aliasabrufe. Die Wortregel verfehlte das Erfolgskriterium. Identisch beschriebene Verweise mit vertauschtem Ziel begrenzen die Auswahl anhand der sichtbaren Eingabe. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-verweisvergleichs)
+Ein separat geliefertes Geltungsfeld löste bei gleicher Relevanzregel 128/192 Zustände vollständig, gegenüber 108/192 mit Freitext, 96/192 mit Enthaltung und 192/192 mit annotiertem Anker. Alle 32 zweiten Abrufe des Feldarms trafen das Ziel. Die Freitextregel erzeugte durch „nicht mehr geltend“ neun unbelegte Auswahlen und sechs unnötige Aliasabrufe. Je 32 weitere Zustände blieben wegen Themenumschreibungen oder identischer sichtbarer Verweise offen. Die zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-geltungsvergleichs)
 
-## Laufender Vergleich und nächster Schritt
+## Offene Frage und nächster Schritt
 
-Der [Geltungsvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-geltungsvergleich) vergleicht dieselbe Relevanzregel mit Freitext oder strukturiertem Geltungsfeld bei höchstens einem zweiten Abruf. Die Korpusprüfung brach wegen einer nicht zum vorhandenen Muster passenden Dauerangabe ab. Die [Korrektur](reports/rw-10-verzeichnisnotizen.md#abbruch-und-korrektur-des-testmaterials) ist dokumentiert. Als Nächstes zwei serielle CPU-Läufe mit der korrigierten Eingabe und die Vorgängerprüfung ausführen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Wie viel gewinnt eine feste Relevanzregel für Umschreibungen bei gegebenem Geltungsfeld? Auf neuen Archivfamilien mit einem zweiten Abruf gegen die bisherige Wortregel und annotierte Themenzuordnung prüfen. Geltende Ablenkungen mit Schlüsselwörtern für einen anderen Vorgang und identische Verweise als Kontrollen beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
