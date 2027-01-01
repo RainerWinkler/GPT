@@ -484,3 +484,22 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_segmentation.py
 done
 ```
+
+### Ergebnis des Segmentierungsvergleichs
+
+Die Vorabfestlegung samt Korpus und Auswerter liegt in `d707889e64a41b44de2ae73ce397302554ce8192`. Die Fall-, Referenz- und Reihenfolgeprüfungen bestanden. Das Erfolgskriterium wurde erreicht. Die Trennung mit Zeilenbezug fand alle 64 annotierten Segmentierungen und löste alle 144 Zustände vollständig.
+
+| Arm | Exakte Segmentierungen / 64 | Vollständig richtige Zustände / 144 | Belegte Auswahlen / 60 | Richtige Enthaltungen / 84 | Unbelegte Auswahlen | Ausgelassene Auswahlen | Richtige Registerspuren / 144 | Treffer / Leerabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reine Kommatrennung | 16 | 92 | 24 | 81 | 3 | 36 | 118 | 18 / 0 |
+| Trennung mit Zeilenbezug | 64 | 144 | 60 | 84 | 0 | 0 | 144 | 40 / 0 |
+| Handannotierte Grenzen | 64 | 144 | 60 | 84 | 0 | 0 | 144 | 40 / 0 |
+| Strukturierte Referenz | – | 144 | 60 | 84 | 0 | 0 | 144 | 40 / 0 |
+
+Die Kommatrennung löste alle vier Kontrastpaare bei Komma als Haupttrenner ohne Einschub und alle 16 ungerahmten Kontrollen. Von den drei übrigen Varianten löste sie 16, 12 und 16 der jeweils 32 Zustände vollständig und kein Kontrastpaar. Die Trennung mit Zeilenbezug löste in jeder dieser Varianten alle vier Paare. Bei internen Kommas blieb der Status des Zielteilsatzes für die reine Kommatrennung offen. So unterblieben alle acht in der jeweiligen Variante erforderlichen Aliasabrufe. Ohne Einschub und mit alternativem Haupttrenner übernahm die Kommatrennung bei zwei unklaren Rahmen ein Statuswort aus der Nachbarzeile. Im Mühlenkataster gab das fremde Wiedergabesignal die Auswahl in beiden Registerständen frei. Im Töpferdepot führte das fremde Signal für geltende Verneinung zu zwei unnötigen Aliasabfragen und einer Fehlfreigabe beim aktiven Fremdverweis. Insgesamt stimmten 105 Endentscheidungen der Kommatrennung mit dem Soll überein. In 13 davon war der Aussagestatus oder der Belegweg fehlerhaft.
+
+Die beiden CPU-Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `08473fce730afe4c3eca29c77817e78831d746979a12b15ea64713b34e580ab4`. Sie dauerten 1,46 s und 1,43 s bei 233.872 und 233.844 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-segmentierung.json) lautet `fa633ac741c001a3e81c5d327b9a039e77722f2b3544f105c8dbe9a9c5b0bdbd`. Der [Auswerter](../rw10_sorter_attribution_segmentation.py) protokolliert je Text die Segmentierung und je Zustand die Rolle, Endauswahl, Aliasrolle und Registerspur samt Sollwerten. Der Reproduktionsbefehl steht in der Vorabfestlegung.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_clause_scope.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-teilsatzvergleichs).
+
+Die vier konstruierten Familien machen den Nutzen einer einfachen Grenzregel bei bekanntem Zeilenbezug messbar. Die 64 gerahmten Texte variieren 16 Grundrahmen. Jeder echte Trenner steht direkt vor einem der beiden bekannten Zeilenbezüge und die Einschübe enthalten keinen dieser Bezüge. Offen bleibt, ob die Regel einen Zeilenbezug in einer eingebetteten Bemerkung fälschlich als Beginn eines eigenen Teilsatzes liest. Ein nächster Vergleich kann echte und nur zitierte Zeilenbezüge mit gleicher Zeichensetzung kontrastieren und die eingefrorene Regel, eine Regel mit Zitatgrenzen und die handannotierten Grenzen bei gleicher Status- und Aliaslogik vergleichen.

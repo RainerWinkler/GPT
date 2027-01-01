@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn und in konstruierten Archivdokum
 
 ## Letztes Ergebnis
 
-Auf vier konstruierten Dokumentfamilien löste die Regel mit vorgegebenen Teilsatzgrenzen alle 48 Zustände wie die Referenz, einschließlich 24 belegter Endauswahlen, 24 Enthaltungen und 16 notwendiger Aliasabrufe. Dieselben Statuswörter im gesamten Rahmen lösten 24 Zustände vollständig und führten zu sechs unbelegten Auswahlen. Die eingefrorene Wortregel und der Lernarm lösten 30 bzw. 32 Zustände vollständig und gaben acht bzw. drei unbelegte Auswahlen frei. Beide CPU-Läufe lieferten dieselbe Ausgabe, alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-teilsatzvergleichs)
+Im Segmentierungsvergleich löste die Trennung nach Satzzeichen mit anschließendem Zeilenbezug alle 144 Zustände vollständig, einschließlich 60 belegter Auswahlen, 84 Enthaltungen und 40 nötiger Aliasabrufe. Sie fand alle 64 annotierten Segmentierungen. Die reine Kommatrennung löste 92 Zustände vollständig und erzeugte drei unbelegte Auswahlen. Die zwei CPU-Läufe lieferten dieselbe Ausgabe, alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-segmentierungsvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Segmentierungsvergleich ist vorab festgelegt. Vier neue Archivfamilien kreuzen interne Kommas mit Komma, Semikolon oder Gedankenstrich als Haupttrenner. Die Status- und Aliasregeln sind eingefroren. Als Nächstes den dokumentierten Vergleich zweimal seriell ausführen und die Segmentierungs- und Entscheidungsfehler auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Reproduktion](reports/rw-10-verzeichnisnotizen.md#automatische-segmentierung-der-zuschreibungsrahmen)
+Prüfen, ob ein in einer Bemerkung zitierter Zeilenbezug fälschlich eine Teilsatzgrenze auslöst. Neue Kontraste mit echten und zitierten Zeilenbezügen bei gleicher Zeichensetzung vorab festlegen. Die eingefrorene Segmentierung, eine Variante mit Zitatgrenzen und handannotierte Grenzen vergleichen. Statuswörter und aktives Aliasziel als Kontrollen beibehalten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-segmentierungsvergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 
