@@ -12,7 +12,7 @@ Der aus zwölf Rahmen gelernte Klassifikator erreichte 6 von 8 belegbaren Auswah
 
 ## Offene Frage und nächster Schritt
 
-Den eingefrorenen Klassifikator mit einer vorab festgelegten Wortregel aus denselben Entwicklungsrahmen vergleichen. Neue Dokumentfamilien sollen vertraute Wiedergabewörter in geltenden Rahmen und Wiedergaben ohne diese Wörter prüfen. In einer eigenen Kontrolle das aktive Aliasziel wechseln, damit offene und erkannte geltende Rahmen unterschiedliche Endentscheidungen erfordern. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsplan und Grenzen](reports/rw-10-verzeichnisnotizen.md#lernpilot-zum-aussagestatus-neuer-verneinungen)
+Der Vergleich des eingefrorenen Klassifikators mit einer Wortregel aus denselben Entwicklungsrahmen ist vorab dokumentiert. Sechs neue Dokumentfamilien prüfen Signalwortüberschneidungen und Wiedergaben ohne Signalwörter. Zwei gegenläufige Registerstände prüfen, wann sich das Erkennen geltender Verneinungen auf die Auswahl auswirkt. Nächster Schritt ist der eingefrorene Vergleich in zwei seriellen CPU-Läufen samt Referenzprüfung. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung und Reproduktion](reports/rw-10-verzeichnisnotizen.md#wortregel-und-lernarm-bei-wechselndem-aliasziel)
 
 ## Fortgeschriebene Forschungsberichte
 

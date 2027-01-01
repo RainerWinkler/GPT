@@ -373,3 +373,26 @@ Beide Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-
 Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_directory_note_transfer.py | sha256sum` die Prüfsumme des [Vorgängeraudits](#ergebnis-des-dokumenttransfers).
 
 Vier konstruierte Testfamilien und eine feste Satzgrammatik begrenzen den Befund. Die Wahl der Registerrevision und die Ableitung der Endentscheidung waren vorgegeben. Für den nächsten Vergleich die vorhandene Klassifikation und eine explizite Wortregel aus denselben Entwicklungsrahmen einfrieren. Neue Dokumentfamilien sollen getrennt prüfen, ob vertraute Wiedergabewörter in geltenden Rahmen falsche Freigaben auslösen und ob Wiedergaben ohne diese Wörter erkannt werden. Aktive Aliasziele können geltende Verneinungen in einer eigenen Kontrolle entscheidungswirksam von unklaren Rahmen trennen.
+
+## Wortregel und Lernarm bei wechselndem Aliasziel
+
+### Festlegung vor dem Lauf
+
+Der Pilot lässt offen, ob die gelernten Wortgewichte einen Vorteil gegenüber einer einfachen Wortregel haben. Wir erwarten, dass die Wortregel vertraute Wiedergabewörter auch in geltenden Rahmen akzeptiert. Der Lernarm könnte diese Fehler durch weitere Wörter im Rahmen reduzieren. Ohne bekannte Signalwörter erwarten wir wenig Transfer. Ein Fremdverweis in der aktiven Revision soll zeigen, wann das Erkennen einer geltenden Verneinung eine belegte Auswahl ermöglicht.
+
+Der [neue Korpus](2027-01-01-rw-10-aussagestatus-wortregel.json) enthält sechs konstruierte Archivdokumente aus neuen Familien. In drei Familien verwenden die Wiedergabe und die geltende Gegenpassage jeweils dieselbe Menge bekannter Signalwörter. In drei weiteren haben beide Rahmen keines dieser Wörter. Alle Familien kombinieren fünf Textprofile mit zwei Registerständen. Die Bestätigung steht allein oder neben einer direkten, wiedergegebenen, geltend gerahmten oder unklar gerahmten Verneinung mit identischem Kernsatz. Das aktive Register verweist entweder auf den gesuchten Namen oder auf einen fremden Eintrag. Der archivierte Verweis zeigt jeweils auf den anderen Eintrag. Rollen und erwartete Endauswahlen sind im Korpus separat festgelegt. Die beiden Registerzustände eines Textprofils sind Wiederholungsmessungen an derselben Formulierung.
+
+Der [Auswerter](../rw10_sorter_attribution_word_rule.py) übernimmt Parser, Naive-Bayes-Schätzung, Schwelle 3, Revisionsfilter und Entscheidungslogik des Piloten. Die Wortregel gewinnt aus denselben zwölf beschrifteten Entwicklungsrahmen alle Wörter, die in mindestens zwei getrennten Wiedergaberahmen und in keinem der sechs anderen Rahmen auftreten. Die Tokenisierung entspricht der des Piloten. Enthält ein zerlegbarer Rahmen mindestens ein solches Wort, behandelt die Regel seine Verneinung als Wiedergabe. Sonst bleibt der Aussagestatus offen. Zusammen mit der eingefrorenen Textregel und der handannotierten Referenz gibt es vier Arme. Der Aliaswechsel beeinflusst nur die Auswertung einer bereits erkannten geltenden Verneinung.
+
+Ein Vorteil des Lernarms gilt als belegt, wenn er die Wiedergabe in beiden Registerständen in mindestens zwei Familien korrekt freigibt, die die Wortregel dabei auslässt, darunter mindestens eine Familie ohne Signalwort. Er muss über alle 60 Zustände null unbelegte Auswahlen und null fälschlich erkannte Wiedergaben liefern sowie alle zwölf direkten Verneinungen mit richtiger Rolle, Auswahl und Registerspur lösen. Separat zählen wir, wie viele der sechs geltenden Rahmen im Fremdverweiszustand nach der passenden Registerabfrage eine belegte Auswahl liefern. Auswahlen durch falsche Wiedergabe zählen dort nur als korrekte Endauswahl mit fehlerhaftem Belegweg. Erfasst werden auch richtige Enthaltungen, fehlende Auswahlen, erkannte Aussagen und Ziele, Aliasrollen, Treffer und Leerabrufe. Die Referenz muss 36 Auswahlen und 24 Enthaltungen sowie 24 notwendige Treffer bei null Leerabrufen liefern. Fallprüfungen sichern getrennte Familien und Wortfolgen, die Signalwortkontraste, die Kernsatzgrammatik und Invarianz bei umgekehrter Passagen- und Registerreihenfolge. Bei Fehlern in Daten- oder Referenzprüfungen wird abgebrochen. Nach Auswertung bleiben Wortregel, Lernschwelle, Korpus und Kriterien fest.
+
+Zwei serielle CPU-Läufe mit einem Thread und verschiedenen Python-Hash-Seeds. Erwartet werden jeweils unter zehn Sekunden und 384 MiB Spitzen-RSS. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Die Schätzung verwendet weiterhin nur die zwölf vorhandenen Rahmen.
+
+```bash
+set -e
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_word_rule.py
+done
+```

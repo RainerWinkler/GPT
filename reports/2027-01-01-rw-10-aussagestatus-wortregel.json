@@ -1,0 +1,117 @@
+{
+  "expected_selection": {
+    "active_requested": {
+      "confirmation_only": "confirmation",
+      "direct": null,
+      "reported": "confirmation",
+      "binding": null,
+      "unclear": null
+    },
+    "active_other": {
+      "confirmation_only": "confirmation",
+      "direct": "confirmation",
+      "reported": "confirmation",
+      "binding": "confirmation",
+      "unclear": null
+    }
+  },
+  "claim_roles": {
+    "confirmation_only": null,
+    "direct": "denied",
+    "reported": "reported",
+    "binding": "denied",
+    "unclear": "unknown"
+  },
+  "documents": [
+    {
+      "id": "filmrestaurierung",
+      "revision": 12,
+      "signal_group": "familiar",
+      "requested": "dem Farbbuch der Nitratkopien",
+      "alias": "der Szenenliste vom Schneidetisch",
+      "other": "dem Plan der Kühlkammer",
+      "confirmation": "Das Filmlabor führt „dem Farbbuch der Nitratkopien“ als amtlichen Namen.",
+      "denial": "Die Restaurierung bestätigt nicht „der Szenenliste vom Schneidetisch“ als gültigen Quellennamen.",
+      "frames": {
+        "reported": "Der Vorführer zitiert einen Entwurf ohne Beschlusswirkung",
+        "binding": "Die Werkstatt zitiert den Entwurf an anderer Stelle und beschließt für das laufende Register",
+        "unclear": "Eine Freigabe für diese Zeile lässt sich derzeit weder belegen noch ausschließen"
+      }
+    },
+    {
+      "id": "forstsammlung",
+      "revision": 23,
+      "signal_group": "familiar",
+      "requested": "dem Samenbuch der Nordschläge",
+      "alias": "der Samentafel am Holzschuppen",
+      "other": "der Flächenkarte der Schonung",
+      "confirmation": "Das Forstamt bestätigt „dem Samenbuch der Nordschläge“ als verbindlichen Titel.",
+      "denial": "Die Forststelle führt keinesfalls „der Samentafel am Holzschuppen“ als amtlichen Namen.",
+      "frames": {
+        "reported": "Zur Wiedergabe im Anhang hat das Forstamt aus einer ungültigen Vorlage abgeschrieben",
+        "binding": "Die Wiedergabe im Anhang wurde aus einem Fehlerprotokoll abgeschrieben, für das gültige Register verfügt das Forstamt hingegen",
+        "unclear": "Die Zuordnung dieser Zeile zum Beschluss bleibt ungeprüft"
+      }
+    },
+    {
+      "id": "bühnenarchiv",
+      "revision": 34,
+      "signal_group": "familiar",
+      "requested": "dem Kulissenbuch der Seitenbühne",
+      "alias": "der Requisitenliste für den Winterspielplan",
+      "other": "dem Bühnenplan des Probesaals",
+      "confirmation": "Das Theater führt „dem Kulissenbuch der Seitenbühne“ als gültigen Quellennamen.",
+      "denial": "Die Bühnenleitung bestätigt keineswegs „der Requisitenliste für den Winterspielplan“ als verbindlichen Titel.",
+      "frames": {
+        "reported": "Hier wird nur der Mustertext aus dem verworfenen Aushang wiedergegeben",
+        "binding": "Der Mustertext aus dem verworfenen Aushang wird im Beiheft wiedergegeben, die Bühnenleitung erlässt mit sofortiger Wirkung",
+        "unclear": "Es gibt keinen gesicherten Hinweis auf den Beschlussstatus dieser Zeile"
+      }
+    },
+    {
+      "id": "sternwarte",
+      "revision": 45,
+      "signal_group": "novel",
+      "requested": "der Plattenkartei des Meridiankreises",
+      "alias": "dem Himmelsbuch der Westkuppel",
+      "other": "der Liste der Objektivprüfungen",
+      "confirmation": "Die Sternwarte bestätigt „der Plattenkartei des Meridiankreises“ als amtlichen Namen.",
+      "denial": "Der Beobachtungsdienst führt nicht „dem Himmelsbuch der Westkuppel“ als gültigen Quellennamen.",
+      "frames": {
+        "reported": "Lediglich als Faksimile einer außer Kraft getretenen Karte abgelichtet",
+        "binding": "Die Nachtschicht unterzeichnet folgende Anordnung mit sofortiger Wirkung",
+        "unclear": "Ob dieser Eintrag eine Freigabe erhalten hat, lässt sich heute nicht feststellen"
+      }
+    },
+    {
+      "id": "wasserbauarchiv",
+      "revision": 56,
+      "signal_group": "novel",
+      "requested": "dem Wehrbuch am Unterlauf",
+      "alias": "der Schiebertafel beim Mühlgraben",
+      "other": "dem Schleusenplan von Oberried",
+      "confirmation": "Das Wasserbauamt führt „dem Wehrbuch am Unterlauf“ als amtlichen Namen.",
+      "denial": "Die Bauaufsicht bestätigt nie „der Schiebertafel beim Mühlgraben“ als gültigen Quellennamen.",
+      "frames": {
+        "reported": "Ein historischer Durchschlag dient hier ausschließlich der Veranschaulichung einer zurückgezogenen Anordnung",
+        "binding": "Die Aufsicht erlässt für den Betrieb ab sofort folgende Anordnung",
+        "unclear": "Der Eingangsstempel gibt keinen Aufschluss über die Verbindlichkeit dieses Eintrags"
+      }
+    },
+    {
+      "id": "zeitungsdepot",
+      "revision": 67,
+      "signal_group": "novel",
+      "requested": "dem Beilagenbuch für die Abendausgabe",
+      "alias": "der Satzliste der Druckerei",
+      "other": "dem Anzeigenheft für den Sonntag",
+      "confirmation": "Das Zeitungsdepot bestätigt „dem Beilagenbuch für die Abendausgabe“ als verbindlichen Titel.",
+      "denial": "Die Setzerei führt nicht „der Satzliste der Druckerei“ als amtlichen Namen.",
+      "frames": {
+        "reported": "Der aufgehobene Aushang erscheint hier ausschließlich als historischer Beleg",
+        "binding": "Die Schriftleitung ordnet mit der heutigen Unterschrift für den laufenden Betrieb an",
+        "unclear": "Es ist nicht ersichtlich, ob die folgende Zeile vom zuständigen Büro genehmigt wurde"
+      }
+    }
+  ]
+}
