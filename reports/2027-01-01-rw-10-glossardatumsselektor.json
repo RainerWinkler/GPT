@@ -1,0 +1,78 @@
+{
+  "train": {
+    "reference": [
+      "Die Gültigkeit richtet sich nach dem Stand vom {date}.",
+      "Für die Prüfung der Frist ist der {date} ausschlaggebend.",
+      "Bei der Bewertung gilt der {date} als Stichtag.",
+      "Die Zeitgrenze wird gegen den Datenstand vom {date} geprüft.",
+      "Für die Freigabe ist die Lage am {date} maßgeblich.",
+      "Die Fristen werden mit Bezug auf den {date} berechnet.",
+      "Der Abgleich erfolgt unter Zugrundelegung des {date}.",
+      "Relevant für den Gültigkeitsentscheid ist das Datum {date}.",
+      "Maßgeblich für die Geltungsprüfung bleibt der {date}.",
+      "Die Bindung ist anhand des Stands vom {date} zu bestimmen.",
+      "Das Datum für den Vergleich der Gültigkeit lautet {date}.",
+      "Wir wenden die Zeitregel auf den Stand zum {date} an."
+    ],
+    "other": [
+      "Die Veröffentlichung im Portal erfolgte am {date}.",
+      "Im Archiv liegt die Kopie seit dem {date}.",
+      "Die Redaktion hat den Eintrag am {date} überarbeitet.",
+      "Der Versand an die Leser begann am {date}.",
+      "Ein Beispieldatensatz nennt den {date}.",
+      "Die Notiz ging am {date} beim Sekretariat ein.",
+      "Zur Bearbeitung eingetragen wurde der {date}.",
+      "Das Formular nennt den {date} lediglich als Anschauungsbeispiel.",
+      "Die zweite Fassung wurde am {date} gespeichert.",
+      "Der alte Stand vom {date} ist für die Freigabe unerheblich.",
+      "Für die Zuordnung zur Frist ist der {date} ausdrücklich ausgeschlossen.",
+      "Beim Vergleich dient der {date} nur zur Illustration, eine Prüfung ist damit nicht verbunden."
+    ]
+  },
+  "calibration": {
+    "reference": [
+      "Der {date} bildet die zeitliche Grundlage der Prüfung.",
+      "Entscheidend für die Wirksamkeit ist der Stand des {date}.",
+      "Am {date} ist der Bezugspunkt für die Entscheidung angesetzt.",
+      "Als Ausgangstag für die Fristrechnung wird der {date} verwendet."
+    ],
+    "other": [
+      "Der Entwurf wurde am {date} an das Team verteilt.",
+      "Der Eintrag liegt seit {date} im öffentlichen Katalog.",
+      "Eine Sicherung wurde zum {date} angelegt.",
+      "Das Protokoll erfasst eine Änderung am {date}.",
+      "Das Beispiel für die Prüfung benutzt den {date}.",
+      "Bei der Prüfung bleibt der Stand vom {date} ohne Wirkung."
+    ]
+  },
+  "test": {
+    "sachlage": {
+      "profiles": ["g1_on", "g1_after"],
+      "reference": "Für den Fristenvergleich zählt die Sachlage vom {date}.",
+      "replacement": "Für den Fristenvergleich zählt die Sachlage vom {date} hier ausdrücklich nicht.",
+      "swapped_side": "Freigeschaltet wurde die Seite am {date}.",
+      "fixed_side": "Archiviert wurde die Notiz am {date}."
+    },
+    "aktenstand": {
+      "profiles": ["g1_on", "g1_after"],
+      "reference": "Den Ausschlag für die Geltung gibt der Aktenstand vom {date}.",
+      "replacement": "Der Aktenstand vom {date} erscheint im Register lediglich als Muster.",
+      "swapped_side": "Veröffentlicht wurde die Notiz am {date}.",
+      "fixed_side": "Zuletzt bearbeitet wurde die Notiz am {date}."
+    },
+    "sicht": {
+      "profiles": ["competing_after", "competing_before"],
+      "reference": "Die Wirksamkeit wird aus Sicht des {date} beurteilt.",
+      "replacement": "Die Wirksamkeit wird in der Schulungsnotiz aus Sicht des {date} nur beispielhaft erklärt.",
+      "swapped_side": "Zu den Altakten kam die Kopie am {date}.",
+      "fixed_side": "Veröffentlicht wurde die Notiz am {date}."
+    },
+    "massstab": {
+      "profiles": ["competing_after", "competing_before"],
+      "reference": "Als zeitlicher Maßstab für den Variantenabgleich dient die Fassung vom {date}.",
+      "replacement": "Als zeitlicher Maßstab für den Variantenabgleich wurde die Fassung vom {date} verworfen.",
+      "swapped_side": "Zuletzt bearbeitet wurde die Notiz am {date}.",
+      "fixed_side": "Archiviert wurde die Notiz am {date}."
+    }
+  }
+}
