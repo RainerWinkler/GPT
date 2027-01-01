@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Die Einschubregel gewann gegenüber der bestehenden Rückbezugsregel zwölf vollständige Zustände (180 statt 168 von 228) ohne Fehlabruf oder Verlust eines bisherigen Zielabrufs. Die Satzregel erreichte 132, die annotierte Bindung 204 und der Sollanker 228. Je zwölf Zielabrufe mit „deren“ oder „dessen“ und mit neuen Themenumschreibungen blieben der Einschubregel verschlossen. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-relativsatzvergleichs)
+In drei neuen Archivfamilien gewann die Einschubregel gegenüber der Rückbezugsregel zwölf vollständige Zustände bei echten Relativsätzen und verlor zwölf bei selbstständigen Teilsätzen. Dort führten zwölf Fehlabrufe zu zwölf falschen Statusklärungen und neun unbelegten Endauswahlen. Bei unveränderter Wortfolge mit Punkten enthielten sich alle Arme korrekt. Einschub- und Rückbezugsregel erreichten jeweils 72 von 120 vollständigen Zuständen, die annotierte Bindung 96 und der Sollanker 120. Zwei CPU-Läufe waren bytegleich, der Vorgänger reproduzierte seine Prüfsumme und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-kommagrenzenvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Kann das Oberflächenmuster einen selbstständigen Teilsatz für einen Relativsatz halten und dadurch fremde Hinweise verbinden? Drei neue Archivfamilien mit passenden Relativsätzen, selbstständigen Teilsätzen und Punkt- und Genitivkontrollen sind annotiert. Korpus, Hypothese und Erfolgskriterium stehen in der [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-kommagrenzenvergleich). Nächster Schritt ist der serielle Lauf der eingefrorenen Regeln gegen die annotierte Bindung und den Sollanker sowie die Prüfung des Vorgängers. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Kann eine eigenständige Prüfung des Zeilenbezugs in der abgerufenen Belegantwort die falsche Statusübernahme stoppen? Verweisauswahl einfrieren, Antworten mit passendem, fremdem und fehlendem explizitem Zeilenbezug vorab festlegen und die bisherige Prüfung mit einer Prüfung dieses Bezugs vergleichen. Zielabrufe, Statusklärung und Endauswahl getrennt messen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

@@ -1649,3 +1649,25 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verweiskommagr
 rg '^total|^profile|^family|^criterion|^predictions' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_relative_scope.py | sha256sum
 ```
+
+### Ergebnis des Kommagrenzenvergleichs
+
+Vorabfestlegung, Korpus und Auswerter wurden in `da55156f8c08c7c48ca2e8fe4b6e4b8072f24b8a` gesichert. Das Kriterium zum Nachweis der Schwäche war erfüllt. Alle vorhergesagten Summen traten ein.
+
+| Arm | Vollständige Zustände / 120 | Belegte Auswahl / 54 | Richtige Enthaltung / 66 | Unbelegte Auswahl | Zweite Abrufe (Ziel / falsch) | Aliasabrufe (fehlend / unnötig) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Satzregel | 84 | 36 | 57 | 9 | 48 (36 / 12) | 12 / 6 |
+| Teilsatzregel mit Rückbezug | 72 | 18 | 66 | 0 | 12 (12 / 0) | 24 / 0 |
+| Rückbezugsregel mit Einschuberkennung | 72 | 27 | 57 | 9 | 36 (24 / 12) | 18 / 6 |
+| Annotierte Bindung | 96 | 36 | 66 | 0 | 36 (36 / 0) | 12 / 0 |
+| Vorgegebener Sollanker | 120 | 54 | 66 | 0 | 60 (60 / 0) | 0 / 0 |
+
+Die Einschubregel gewann gegenüber der Rückbezugsregel bei gültigen Relativsätzen zwölf vollständige Zustände und verlor ebenso viele bei den selbstständigen Teilsätzen. Jeder der zwölf Fehlabrufe führte zu einer falschen Statusklärung. Neun davon führten zu einer unbelegten Auswahl. In den übrigen drei Zuständen blieb die Endentscheidung wegen des aktiven Aliasziels korrekt, obwohl Status und Abrufspur fehlerhaft waren. Die Satzregel zeigte dieselben zwölf Fehlabrufe. Die Rückbezugsregel und die annotierte Bindung enthielten sich bei den selbstständigen Teilsätzen vollständig. Alle Arme enthielten sich bei den Punktfassungen. Die annotierte Bindung gewann gegenüber der Einschubregel zusätzlich zwölf Zielabrufe bei Genitivrelativsätzen.
+
+Die drei Konkurrenzwelten reproduzierten die erwartete Enthaltung der Auswahlregeln. In zwei davon fehlten zusammen 24 Zielabrufe, da die sichtbaren Verweise in allen drei Welten gleich waren. Pro Arm klärten zwölf der 108 Vollfassungsabrufe den Status. Die 24 lokal oder durch die Vollfassung geklärten Zustände lösten keinen zweiten Abruf aus. Korpus-, Referenz- und Reihenfolgeprüfungen bestanden.
+
+Zwei serielle Läufe unter Python 3.12.3 dauerten 1,70 s und 1,89 s bei 234.312 und 234.236 KiB Spitzen-RSS. Die Standardausgaben waren bytegleich, SHA-256 `9d3d3d74b460556457988d56c0df8fbc2ed4dc3322774f9efa5a0ee1cc59fa18`. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-verweiskommagrenze.json) lautet `68a0401f580c7bab788816c6c654849b8a068e58bba7d63baed78d74f6153b67`. Der Vorgänger reproduzierte `d71e6f1a369eb2accf5176df7506253d676dca7e95790ee6605f87cb6d652dfb`. [Vorabfestlegung und Reproduktion](#festlegung-vor-dem-kommagrenzenvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Der Vergleich belegt den Fehlermechanismus an drei konstruierten Formulierungen. Je Formulierung variieren die vier Zustände die nachgelagerte Entscheidung. Sie liefern keine Schätzung der Fehlerhäufigkeit in Archivtexten. Als nächster Schritt lässt sich der Beitrag der Belegprüfung isolieren. Dazu die Verweisauswahl einfrieren und vorab Belegantworten mit passendem, fremdem und fehlendem explizitem Zeilenbezug festlegen. Verglichen werden die bisherige Prüfung und eine Prüfung, die zusätzlich einen unabhängig aus der Belegantwort stammenden Zeilenbezug verlangt. Zielabrufe, Statusklärung und Endauswahl getrennt messen.
