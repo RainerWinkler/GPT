@@ -617,4 +617,22 @@ rg '^total|^group / .* / adopted /|^criterion_' "$outputs/0.txt"
 
 ### Abbruch und Wiederholung
 
-Der erste Lauf der Vorabfestlegung `06eac68b8188b59f121f718b0a0242d20975ad93` brach nach 1,61 s an der Tokenprüfung des Zitats ab. Der Tokenisierer liefert die Anführungszeichen als eigene Tokens. Die Prüfung auf ein einzelnes Statuswort tokenisiert daher den Wortlaut innerhalb der Zeichen. Die separate Prüfung der vollständigen Zitatspanne bleibt bestehen. Da der Abbruch vor dem ersten ausgewerteten Zustand auftrat, wird der Vergleich einmal mit korrigierter Eingabeprüfung wiederholt.
+Der erste Lauf der Vorabfestlegung `06eac68b8188b59f121f718b0a0242d20975ad93` brach nach 1,61 s an der Tokenprüfung des Zitats ab. Der Tokenisierer liefert die Anführungszeichen als eigene Tokens. Mit `3f45e82ab415de30675b26cffd4a10750cc56be9` prüft die Einzelwortprüfung den Wortlaut innerhalb der Zeichen. Eine separate Prüfung kontrolliert die vollständige Zitatspanne. Der Abbruch lag vor dem ersten ausgewerteten Zustand. Die Wiederholung verwendete den vorab festgelegten Korpus, die Vergleichsarme und die Erfolgskriterien.
+
+### Ergebnis des Übernahmevergleichs
+
+Das primäre Kriterium wurde erreicht. Beide Textarme lösten alle 48 Kontrollen vollständig. Die Übernahmeregel löste alle acht Zustände mit der festgelegten Formel. Die eingefrorene Suche löste davon keinen vollständig. Bei den acht Übernahmen in zwei anderen Formulierungen erreichten beide Textarme null vollständig richtige Zustände.
+
+| Arm | Vollständig richtige Zustände / 64 | Belegte Auswahlen / 24 | Richtige Enthaltungen / 40 | Unbelegte Auswahlen | Ausgelassene Auswahlen | Richtige Registerspuren / 64 | Fehlende / unnötige Treffer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Suche außerhalb von Zitaten | 48 | 12 | 40 | 0 | 12 | 56 | 8 / 0 |
+| Feste Übernahmeregel | 56 | 18 | 40 | 0 | 6 | 60 | 4 / 0 |
+| Strukturierte Referenz | 64 | 24 | 40 | 0 | 0 | 64 | 0 / 0 |
+
+Die Regel gewann im festen Muster sechs belegte Auswahlen und vier erforderliche Aliasabrufe. Die vier Abrufe decken zwei Sperren beim aktiven Verweis auf den bestätigten Namen und zwei Auswahlen beim aktiven Fremdverweis ab. Bei den zwei anders formulierten Übernahmen blieben sechs Auswahlen und vier Aliasabrufe aus. Zwei Enthaltungen waren dort in beiden Textarmen als Endentscheidung richtig, obwohl der Status und der Belegweg falsch waren. Alle Arme hatten null Register-Leerabrufe. Die Prüfungen auf Invarianz bei umgekehrter Teilsatz-, Register- und Aussagenreihenfolge bestanden.
+
+Die Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `d48b184a4816facef7f66a434b4bb75eb72dc4ca285c1013821c34a57ff150de`. Sie dauerten 1,73 s und 1,69 s bei 233.908 und 233.780 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) lautet `7e9d96692d6bde1594b45865ed93dab5fac8bf54eff6515d250dd3721727e6f2`. Der [Auswerter](../rw10_sorter_attribution_quote_adoption.py) protokolliert jeden Aussagestatus, Ziel, Endauswahl, Aliasrolle und Abruf zusammen mit den Sollwerten. Der Reproduktionsbefehl steht in der Vorabfestlegung.
+
+Die 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_quoted_cues.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-zitatwortvergleichs).
+
+Der Vergleich misst vier konstruierte Archivfamilien mit festen Teilsatzgrenzen und zwei zitierten Statuswörtern. Die zwei Registerstände wiederholen je Formulierung den Status und prüfen unterschiedliche Folgen. Die einfache Regel ist für explizite Übernahmen in der festgelegten Form ausreichend. Die Ergebnisse von 0/8 Zuständen bei den Paraphrasen beziffern die Grenze dieser Formabdeckung. Ob sich Übernahme und offener oder verneinter Status auf neue Formulierungen übertragen lassen, bleibt offen. Ein Folgeschritt kann mit festen Teilsatzgrenzen eine kleine gelernte Statuszuordnung mit Wortfolge gegen Wortzählung und die eingefrorene Übernahmeregel prüfen. Neue Konstruktionen familienweise zurückhalten und wortgleiche Kontraste nutzen, bei denen die Reihenfolge oder Stellung der Ausdrücke die Geltung ändert. Die strukturierte Referenz und die getrennte Prüfung der Aliasabrufe bleiben für den Vergleich geeignet.

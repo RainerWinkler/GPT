@@ -8,11 +8,11 @@ RW‑10 untersucht an einer lokalen Sortierbahn und in konstruierten Archivdokum
 
 ## Letztes Ergebnis
 
-Bei festen Teilsatzgrenzen löste die Statussuche außerhalb einfacher Zitate alle 48 Zustände vollständig, darunter 24 belegte Auswahlen, 24 Enthaltungen und 16 nötige Aliasabrufe. Die eingefrorene Suche löste 32 Zustände vollständig. Sie erzeugte sechs unbelegte Auswahlen, ließ sechs belegte Auswahlen und vier erforderliche Abrufe aus und machte vier unnötige Abrufe. Zwei CPU-Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-zitatwortvergleichs)
+Bei festen Teilsatzgrenzen löste die feste Übernahmeregel 56/64 Zustände vollständig, die Suche außerhalb von Zitaten 48/64 und die strukturierte Referenz 64/64. Die Regel gewann im festgelegten Satzmuster sechs belegte Auswahlen und vier erforderliche Aliasabrufe. Beide Textarme lösten die 48 Kontrollen vollständig und erreichten bei den acht anders formulierten Übernahmen 0/8 vollständige Zustände. Zwei CPU-Läufe lieferten bytegleiche Ausgaben. Alle 37 Regressionstests bestanden und der Vorgängervergleich reproduzierte seine Prüfsumme. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-übernahmevergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, wann ein zitiertes Statuswort durch ausdrückliche Übernahme für die Notiz gilt. Der erste Lauf brach vor der Auswertung ab, weil die Tokenprüfung die Anführungszeichen mitzählte. Nach Korrektur der Eingabeprüfung den festgelegten Vergleich in zwei seriellen CPU-Läufen ausführen und beide Ausgaben vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Vorabfestlegung](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-übernahmevergleich) · [Abbruch und Wiederholung](reports/rw-10-verzeichnisnotizen.md#abbruch-und-wiederholung)
+Offen ist die Übertragbarkeit der Statuszuordnung auf neue Formulierungen. Als Nächstes bei festen Teilsatzgrenzen wortgleiche Geltungskontraste mit neuen Übernahmekonstruktionen festlegen. Konstruktionen familienweise im Test zurückhalten. Eine kleine gelernte Statuszuordnung mit Wortfolge gegen Wortzählung, die eingefrorene Übernahmeregel und Handannotation prüfen. Auswahl, Enthaltung und beide Aliasziele getrennt auswerten. Eine menschliche Entscheidung ist aktuell nicht erforderlich. [Versuchsgrenzen und nächste Frage](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-übernahmevergleichs)
 
 ## Fortgeschriebene Forschungsberichte
 
