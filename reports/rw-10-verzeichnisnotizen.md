@@ -2486,3 +2486,24 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-belegobjekt-pr
 rg '^development /|^transfer /' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_predicates.py | sha256sum
 ```
+
+### Ergebnis des Fenstervergleichs
+
+Plan, Entwicklungsrahmen und Auswerter lagen vor der Ausführung in `9005ddd2927191982d2735c2aeb7e7fc3b8fdef6`. Der beidseitige Kontext löste mit vertrauten Prädikaten alle 16 Paare in den beiden Testschablonen und erfüllte das Kriterium der Positivkontrolle. Mit ungesehenen Prädikaten enthielt er sich in allen 128 Zuständen. Der linke Arm enthielt sich in beiden Gruppen durchgehend. Prädikatregel und Handannotation lösten in beiden Gruppen alle Paare.
+
+| Arm | Prädikate | Richtige Paare / 16 | Vollständige Zustände / 128 | Offene Bindungen | Falsche Klärungen | Fehlende gültige Klärungen | Belegte / unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linker Kontext | Beide Gruppen, je Gruppe | 0 | 64 | 128 | 0 | 64 | 0 / 0 | 32 / 0 |
+| Beidseitiger Kontext | Vertraut | 16 | 128 | 0 | 0 | 0 | 48 / 0 | 0 / 0 |
+| Beidseitiger Kontext | Ungesehen | 0 | 64 | 128 | 0 | 64 | 0 / 0 | 32 / 0 |
+| Prädikatregel und Handannotation | Beide Gruppen, je Arm und Gruppe | 16 | 128 | 0 | 0 | 0 | 48 / 0 | 0 / 0 |
+
+Die 21 Merkmale des linken Arms hatten in beiden Lernsplit-Modellen Gewicht eins. Von den 32 Merkmalen des beidseitigen Arms wichen nur die unmittelbar folgenden Prädikate davon ab. Das gelernte Änderungsprädikat erhielt Gewicht `17`, das gelernte Leseprädikat `1/17`. Bei beiden ungesehenen Wörtern fiel die Bewertung auf eins zurück. Die vollständige Positivkontrolle zeigt, dass das Modell die erlernte Wort-Rollen-Zuordnung bei veränderten Satzrahmen anwendet. Der Holdout zeigt die Grenze dieser Positionsmerkmale bei den balancierten Lerndaten. Die 128 Zustände pro Gruppe verwenden dieselben zwei Prädikatpaare und zwei Satzschablonen in einem Archiv. Die Ergebnisse erlauben entsprechend Aussagen über diese Merkmalsdarstellung und diesen Aufbau.
+
+Je Arm und Teillauf waren alle 144 Kontrollzustände vollständig. Zwölf von je 196 Vollfassungsabrufen klärten den Status. 160 von je 172 Belegabrufen führten zum Sollanker, darunter alle 64 Testabrufe. Die Reihenfolgeprüfungen für Belegantworten und Aliasauflösung bestanden.
+
+Die seriellen CPU-Läufe unter Python 3.12.3 dauerten 2,44 und 2,31 Sekunden bei 234.920 und 234.844 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `ccfabaa18bf7e54e0b8dc8cdf5df2ef2f65b735abaa586a37da331091292179e`. Die Entwicklungsrahmen haben SHA-256 `bb89c69f61a0c920000872b47d09c06b003659933073a8da47a4191bde53de09`. Die Testvorlagen reproduzierten `76220f18aaefb5107ff7d6a3491345701427e5c976840c0769b75adaed7c4423`, der Vorgängerlauf `3f842c671cabbe925a39f95c436bfff589c0d06bcaf322be4fc4bddf0962487b`. [Entwicklungsrahmen](2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattransfer.json) · [Testvorlagen](2027-01-01-rw-10-aussagestatus-belegobjekt-praedikattausch.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_predicate_transfer.py) · [Reproduktion](#festlegung-vor-dem-fenstervergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Als Nächstes lohnt ein Kontrast mit vertrauten Prädikaten, bei dem eine lokale Verneinung den Änderungsbezug umkehrt. Zwei symmetrische Satzhälften sollen für beide Objekte je eine ausgeführte und eine verneinte Handlung nennen. Die Minimalpaare tauschen die Verneinungen, während Prädikate, Objektreihenfolge und Kennungen erhalten bleiben. Eine enge Regel, die Verneinung und Prädikat zusammen auswertet, lässt sich gegen die eingefrorene Wortbewertung und die Handannotation prüfen. Damit lässt sich untersuchen, ob der nächste Engpass bei der Verknüpfung vertrauter Signale liegt.

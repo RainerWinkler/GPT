@@ -8,11 +8,11 @@ RW‑10 untersucht, ob kleine Modelle fehlende Informationen gezielt beschaffen 
 
 ## Letztes Ergebnis
 
-Bei identischen linken Vierwortfenstern lösten beide eingefrorenen Lernarme 0/8 Prädikattauschpaare. Die lokale Wortmenge band auf beiden Seiten jedes Paars dieselbe Zeile. Der geordnete Kontext tat das in vier Paaren und enthielt sich in den übrigen vier. Die auf zwei Prädikatpaare zugeschnittene Regel und die Handannotation lösten 8/8 Paare und alle 64 Testzustände ohne Fehlklärung oder unnötigen Aliasabruf. Beide CPU-Läufe waren bytegleich, der Vorgänger wurde reproduziert und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-prädikattauschs)
+Der beidseitige Kandidatenkontext löste in neuen Satzrahmen mit vertrauten Prädikaten 16/16 Tauschpaare und 128/128 Zustände. Mit ungesehenen Prädikatpaaren löste er 0/16 und enthielt sich durchgehend. Der linke Arm löste in beiden Gruppen 0/16. Nur die beiden gelernten Prädikate direkt rechts vom Objekt hatten im beidseitigen Arm Gewichte ungleich eins. Die enge Prädikatregel und die Handannotation lösten beide Gruppen vollständig. Beide CPU-Läufe waren bytegleich, der Vorgänger wurde reproduziert und 37 Tests bestanden. [Befund und Reproduktion](reports/rw-10-verzeichnisnotizen.md#ergebnis-des-fenstervergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Offen ist, ob der rechte Kontext auch bei neuen Prädikaten hilft. Der [Fenstervergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-fenstervergleich) ist vorab festgelegt und implementiert. Jeder Lernsplit enthält 16 Beispiele aus vier Entwicklungsrahmen und genau einem Prädikatpaar. Dieselben 16 Testpaare kommen einmal mit vertrauten und einmal mit ungesehenen Prädikaten zur Auswertung. Als Nächstes die beiden seriellen Läufe und die vorgesehenen Kontrollprüfungen ausführen, anschließend die Ergebnisse im verlinkten Bericht eintragen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen ist, ob der Lerner ein vertrautes Prädikat mit einer lokalen Verneinung verknüpfen kann. Als Nächstes Minimalpaare formulieren, die bei gleicher Prädikat- und Objektreihenfolge durch vertauschte Verneinungen die Änderungsrolle umkehren. Die eingefrorene Wortbewertung mit einer engen Verneinungsregel und der Handannotation vergleichen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 
