@@ -76,13 +76,17 @@ def role_scores(target, frozen, probabilities):
     }
 
 
+def action_adopts(tokens):
+    quote_index = tokens.index(QUOTE)
+    return "übernimmt" in tokens[:quote_index] and tokens[quote_index + 1:] == ("als", "eigene", "einordnung")
+
+
 def roles(clauses, outside, frozen, probabilities):
     target, = (clause for clause in clauses if words(clause)[:3] == TARGET_MARKER)
     quote, = QUOTE_SPAN.findall(target)
     action, = (action for action in target.split(DELIMITER) if QUOTE_SPAN.search(action))
     tokens = frame_tokens(action)
-    quote_index = tokens.index(QUOTE)
-    adopts = "übernimmt" in tokens[:quote_index] and tokens[quote_index + 1:] == ("als", "eigene", "einordnung")
+    adopts = action_adopts(tokens)
     status = cue_role(words(quote))
     return {
         **{arm: status if score >= THRESHOLD else outside

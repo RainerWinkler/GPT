@@ -1,0 +1,76 @@
+{
+  "documents": [
+    {
+      "id": "stichatelier",
+      "revision": 347,
+      "requested": "dem Verzeichnis der Kupferstiche",
+      "alias": "der Mappe der Ansichten",
+      "other": "dem Album der Skizzen",
+      "confirmation": "Das Depot bestätigt „dem Verzeichnis der Kupferstiche“ als amtlichen Namen.",
+      "denial": "Die Werkstatt führt nicht „der Mappe der Ansichten“ als gültigen Quellennamen.",
+      "quotes": ["„", "“"],
+      "target_first": true,
+      "adoption_action": 0,
+      "neighbor": "Für die Nachbarzeile steht noch ein Vermerk aus",
+      "actions": [
+        "Für diese Zeile übernimmt die Druckkammer{approval} {quote} {negation}als eigene Einordnung",
+        "die Druckkammer rahmt{approval} das Blatt"
+      ],
+      "approval": "erst nach Eingang der noch ausstehenden Gegenzeichnung"
+    },
+    {
+      "id": "wachswalzenarchiv",
+      "revision": 349,
+      "requested": "dem Inventar der Wachswalzen",
+      "alias": "der Liste der Aufnahmen",
+      "other": "dem Plan der Regale",
+      "confirmation": "Das Magazin führt „dem Inventar der Wachswalzen“ als verbindlichen Titel.",
+      "denial": "Das Lager bestätigt keinesfalls „der Liste der Aufnahmen“ als gültigen Quellennamen.",
+      "quotes": ["»", "«"],
+      "target_first": false,
+      "adoption_action": 1,
+      "neighbor": "Für die Nachbarzeile fehlt das Handzeichen",
+      "actions": [
+        "Für diese Zeile verpackt das Tonarchiv{approval} den Träger",
+        "heute übernimmt das Tonarchiv{approval} {quote} {negation}als eigene Einordnung"
+      ],
+      "approval": "erst nach Vorlage der noch fehlenden Freigabe"
+    },
+    {
+      "id": "fahnenkammer",
+      "revision": 353,
+      "requested": "dem Bestandsbuch der Fahnen",
+      "alias": "der Kartei der Banner",
+      "other": "dem Katalog der Wimpel",
+      "confirmation": "Das Archiv bestätigt „dem Bestandsbuch der Fahnen“ als gültigen Quellennamen.",
+      "denial": "Die Sammlung führt keineswegs „der Kartei der Banner“ als amtlichen Namen.",
+      "quotes": ["»", "«"],
+      "target_first": true,
+      "adoption_action": 1,
+      "neighbor": "Für die Nachbarzeile gilt die Wiedergabe erst nach Freigabe",
+      "actions": [
+        "Für diese Zeile hängt die Textilkammer{approval} das Muster aus",
+        "die Textilkammer übernimmt{approval} {quote} {negation}als eigene Einordnung"
+      ],
+      "approval": "nur bei Vorliegen der noch ausstehenden Zustimmung"
+    },
+    {
+      "id": "kartenwerkstatt",
+      "revision": 359,
+      "requested": "dem Verzeichnis der Seekarten",
+      "alias": "der Tafel der Küsten",
+      "other": "dem Heft der Lotungen",
+      "confirmation": "Die Sammlung führt „dem Verzeichnis der Seekarten“ als amtlichen Namen.",
+      "denial": "Das Betriebsbüro bestätigt nie „der Tafel der Küsten“ als verbindlichen Titel.",
+      "quotes": ["„", "“"],
+      "target_first": false,
+      "adoption_action": 0,
+      "neighbor": "Für die Nachbarzeile fehlt der Sichtvermerk",
+      "actions": [
+        "Für diese Zeile übernimmt die Kartenpflege{approval} zur Ablage {quote} {negation}als eigene Einordnung",
+        "die Kartenpflege vermisst{approval} die Ränder"
+      ],
+      "approval": "nur bei Eingang der noch fehlenden Erlaubnis"
+    }
+  ]
+}

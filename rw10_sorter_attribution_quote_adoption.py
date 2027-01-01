@@ -38,13 +38,14 @@ def explicit_role(clauses, outside_role):
 def cases(document, corpus):
     neighbor = document["neighbor"]
     assert words(neighbor)[:3] == NEIGHBOR_MARKER and not QUOTE_SPAN.search(neighbor)
-    assert document["frames"].keys() == corpus["annotations"].keys() == set(FRAMES)
-    assert len(set(document["frames"].values())) == len(FRAMES)
+    frames = document["frames"]
+    assert frames.keys() == corpus["annotations"].keys() and frames.keys() >= set(FRAMES)
+    assert len(set(frames.values())) == len(frames)
     opening, closing = document["quotes"]
     for role, status_word in corpus["quoted_words"].items():
         quote = opening + status_word + closing
         assert words(status_word) == (status_word.casefold(),) and status_word.casefold() in CUES[role]
-        for profile, template in document["frames"].items():
+        for profile, template in frames.items():
             assert template.count("{quote}") == 1
             target = template.format(quote=quote)
             assert QUOTE_SPAN.findall(target) == [quote]

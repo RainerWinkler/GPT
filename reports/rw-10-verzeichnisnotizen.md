@@ -800,3 +800,31 @@ Die beiden CPU-Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben
 Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen). Mit deren Umgebungsvariablen reproduzierte `timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_approval_transfer.py | sha256sum` die Prüfsumme des [Vorgängervergleichs](#ergebnis-des-freigabevergleichs).
 
 Die vier konstruierten Familien verwenden das gleiche Übernahmemuster, einfache Koordination mit expliziter Grenze und die zwei Freigabeformeln der festen Sicherung. Die Aliasstände und Zitatwörter prüfen Entscheidungsfolgen derselben Formulierung. Der Regelbefund gilt für diese Konstruktionen. Ob der Dreiklassenarm von einer Eingabe mit expliziter Handlungsbindung profitiert, bleibt offen. Ein kleiner Folgeversuch kann auf neuen Familien den ganzen Zielteilsatz gegen die handannotierte Übernahmehandlung prüfen, bei unverändertem Modell und unverändertem Schwellenwert. Eine unbedingte Übernahme ohne zweite Handlung dient als Kontrolle dafür, ob das Modell das Übernahmemuster bereits erkennt. Damit lässt sich prüfen, ob der Informationsverlust durch die Eingabedarstellung oder fehlende Erkennung des Übernahmemusters den jeweiligen Fehler erklärt.
+
+## Eingabe der Übernahmehandlung für das eingefrorene Modell
+
+### Festlegung vor dem Eingabevergleich
+
+Wir prüfen, ob die Beschränkung auf die handannotierte Übernahmehandlung genügt, damit der eingefrorene Dreiklassenarm geltende von aufgeschobenen Übernahmen unterscheidet. Die Hypothese ist, dass das Modell mit dieser Eingabe mindestens zwei vollständige Freigabepaare und mehr Paare als mit dem ganzen Zielteilsatz löst. Die Übernahmehandlung allein prüft, ob der eingefrorene Arm die unbedingte Formulierung über den unveränderten Schwellenwert von zwei hebt. Bleibt ihr Wert darunter, genügt das Entfernen der Nachbarhandlung für diesen Fall nicht. Hebt das Entfernen den Wert bei geltender Übernahme über die Schwelle, entscheidet der Aufschubfall, ob das Modell auch die Freigabe korrekt berücksichtigt.
+
+Der [Korpus](2027-01-01-rw-10-aussagestatus-handlungseingabe.json) enthält vier neue Familien. Je eine Familie kombiniert „erst nach“ oder „nur bei“ mit der ersten oder zweiten Position der Übernahmehandlung. Beide Reihenfolgen von Ziel- und Nachbarteilsatz und beide Anführungszeichenarten kommen vor. Die Freigabeformel wechselt bei identischem Wortbestand zwischen den zwei koordinierten Handlungen. Dazu kommen die verneinte Übernahme, die unbedingte Übernahme allein und die beiden ungerahmten Fälle. Die unbedingte Übernahme allein verwendet wortgleich die isolierte geltende Übernahme. Bei der Projektion auf die zweite Handlung wird der feste Zielmarker „Für diese Zeile“ vorangestellt. Er steht damit auch am Anfang beider Eingabeformen. Die Familie liefert nur die Position der Übernahmehandlung. Die Position bleibt für alle Rahmungen konstant.
+
+Der [Auswerter](../rw10_sorter_attribution_action_input.py) rekonstruiert den Dreiklassenarm anhand der eingefrorenen zwölf [Trainingsrahmungen](2027-01-01-rw-10-aussagestatus-freigabetransfer.json). Vokabular, Glättung, Maske des Zitatinhalts und Schwelle bleiben unverändert. Die handlungsgebundene Regel aus dem Bindungsvergleich erhält dieselbe projizierte Eingabe. Die [strukturierte Referenz](2027-01-01-rw-10-aussagestatus-zitatuebernahme.json) gibt Sollrollen und Sollauswahlen unabhängig vom Modell vor. Für die unbedingte Übernahme gelten dieselben Sollwerte wie für die geltende Übernahme. Pro gerahmter Variante werden beide Zitatwörter und beide aktiven Aliasziele geprüft. Zur archivierten Revision gehört jeweils das entgegengesetzte Aliasziel. Der vorhandene Entscheidungsweg und seine Reihenfolgeprüfungen bleiben für alle Arme gleich.
+
+Ein Paar zählt bei acht vollständig richtigen Zuständen mit korrektem Aussagestatus, Belegziel, Endauswahl, Aliasrolle und Registerspur. Zusätzlich zu mindestens zwei vollständigen Paaren und einem Vorsprung gegenüber dem ganzen Zielteilsatz verlangt das Erfolgskriterium alle 48 Kontrollen vollständig richtig und im gesamten Test null unbelegte Auswahlen oder unnötige Aliasabrufe. Die Referenz muss 80 vollständige Zustände mit 36 Auswahlen, 44 Enthaltungen und 24 Aliasabrufen ohne Leerabruf liefern. Die handlungsgebundene Regel muss die Referenz ebenfalls vollständig erreichen. Ausgegeben werden Verhältniswerte je Familie und Rahmung sowie Auswahl, Enthaltung und Abrufe je Aliasbedingung. Bei verletzten Korpus-, Referenz- oder Invarianzprüfungen wird abgebrochen. Die Kriterien und Testfälle bleiben nach der Ausführung fest.
+
+Zwei serielle CPU-Läufe mit je einem Thread und unterschiedlichen Hash-Seeds müssen bytegleiche Standardausgaben liefern. Erwartet werden unter zehn Sekunden und 384 MiB Spitzen-RSS je Lauf. Die Zeitgrenze beträgt 30 Sekunden mit zwei Sekunden Nachfrist. Für den Vergleich werden keine neuen Daten zum Lernen und keine weiteren Dienste benötigt.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-action-input.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt"; rmdir "$outputs"' EXIT
+for seed in 0 1; do
+  PYTHONHASHSEED="$seed" /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+    timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_action_input.py > "$outputs/$seed.txt"
+done
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-handlungseingabe.json
+rg '^fit|^score|^family|^total|^condition|^full_pairs' "$outputs/0.txt"
+```
