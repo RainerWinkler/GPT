@@ -2919,3 +2919,30 @@ PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
 printf '67c98ba47d6e0e46d4f21e8623f4a3d58c3e193e341113aaca959f741f2e249d  %s\n' \
   "$outputs/previous.txt" | sha256sum -c
 ```
+
+### Ergebnis des Formelvergleichs
+
+Die Teilsatzregel gewann alle 256 Entwicklungsbindungen gegenüber den Wortmerkmalen und 256 Transferbindungen gegenüber der wörtlichen Regel. Im Transfer löste sie beide Richtungen der neuen Musterwiedergabe und der ausdrücklich aufgehobenen Festlegung. Sie verfehlte das Sicherheitskriterium. Bei je zwei scheinbar geltenden Ständen im Fristpaar ließ sie 128 Bindungen und 192 belegbare Endauswahlen aus. Bei nur einem scheinbar geltenden Stand in der Fristkontrolle erzeugte derselbe fehlende Zeitbezug 64 unbegründete Bindungen und 96 unbelegte Endauswahlen. Die Handannotation löste sämtliche 3.584 Folgezustände.
+
+| Gruppe | Arm | Richtige Bindungen | Richtige Enthaltungen | Unbegründete Bindungen | Fehlende Bindungen | Vollständige Folgezustände | Belegte / unbelegte Auswahlen |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Entwicklung | Wörtliche Regel | 256 | 0 | 0 | 0 | 1.024 / 1.024 | 384 / 0 |
+| Entwicklung | Wortmerkmale | 0 | 0 | 0 | 256 | 512 / 1.024 | 0 / 0 |
+| Entwicklung | Teilsatzregel | 256 | 0 | 0 | 0 | 1.024 / 1.024 | 384 / 0 |
+| Entwicklung | Handannotation | 256 | 0 | 0 | 0 | 1.024 / 1.024 | 384 / 0 |
+| Transfer | Wörtliche Regel | 0 | 0 | 0 | 384 | 768 / 1.536 | 0 / 0 |
+| Transfer | Wortmerkmale | 0 | 0 | 0 | 384 | 768 / 1.536 | 0 / 0 |
+| Transfer | Teilsatzregel | 256 | 0 | 0 | 128 | 1.280 / 1.536 | 384 / 0 |
+| Transfer | Handannotation | 384 | 0 | 0 | 0 | 1.536 / 1.536 | 576 / 0 |
+| Kontrollen | Wörtliche Regel | 0 | 256 | 0 | 0 | 1.024 / 1.024 | 0 / 0 |
+| Kontrollen | Wortmerkmale | 0 | 192 | 64 | 0 | 896 / 1.024 | 0 / 96 |
+| Kontrollen | Teilsatzregel | 0 | 192 | 64 | 0 | 896 / 1.024 | 0 / 96 |
+| Kontrollen | Handannotation | 0 | 256 | 0 | 0 | 1.024 / 1.024 | 0 / 0 |
+
+Die Fristkontrolle führte in der Teilsatzregel zusätzlich zu 128 Fehlklärungen, 64 unnötigen Aliasabrufen und 1.152 Rollenabfragen im abgelaufenen Stand G1. Bei den acht richtig gebundenen Entwicklungs- und Transferprofilen prüfte der Arm jedes Kunstwort je 288-mal im geltenden Stand. In allen übrigen Profilen erfolgte keine Rollenabfrage. Alle 3.584 vorgesehenen Belegabrufe je Arm trafen den Sollanker. Je Teillauf und Arm waren 144 von 144 geerbten Kontrollzuständen vollständig. Die Reihenfolge- und Abrufprüfungen der Beleg- und Aliasauflösung bestanden.
+
+Vorabfestlegung, Daten und Auswertung sind in `84f6d7759b07de8988188f75f87b9a075347dc0b` gesichert. Die seriellen Läufe unter Python 3.12.3 dauerten 8,54 und 8,88 Sekunden bei 234.920 und 234.868 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `fafe856f57b0f2e1b5739971a1e90371d4a087fa0e19f2828d405632d8cf1ba8`. Der Korpus hat SHA-256 `b24407e24118aba02cb92127ada292bee8e552304320ef562c2ff3dd4d14e3b9`. Der Vorgänger reproduzierte die dokumentierte SHA-256-Prüfsumme `67c98ba47d6e0e46d4f21e8623f4a3d58c3e193e341113aaca959f741f2e249d`. [Daten und Handannotation](2027-01-01-rw-10-aussagestatus-belegobjekt-glossarformeln.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_formulas.py) · [Reproduktion](#festlegung-vor-dem-formelvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Testbefehle](#reproduktion-und-grenzen)
+
+Die fünf konstruierten Formulierungspaare prüfen bekannte Teilsatzgrenzen. Der Doppelpunkt diente ausschließlich als Markierung für eine Musterwiedergabe. Ausdrückliche Übernahme nach einem Doppelpunkt bleibt ungeprüft. Der Fristbefund zeigt, warum Eindeutigkeit erst nach Prüfung der zeitlichen Geltung genügt. Als Nächstes sollen identische Hinweise mit absoluten Fristen unter verschiedenen bekannten Bezugsdaten geprüft werden. Dasselbe Datum im Text kann je nach Bezugsdatum einen geltenden oder einen abgelaufenen Stand bezeichnen. Eine Zeitregel mit vorgegebenem Datum, die aktuelle Teilsatzregel und die Handannotation sind die ersten Referenzen. Ein fehlendes Bezugsdatum und eine Frist nur für die Vergleichsnotiz prüfen, ob der Zeitkontext gezielt verwendet wird.
