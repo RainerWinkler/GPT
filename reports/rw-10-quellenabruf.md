@@ -14,6 +14,8 @@ Bei höchstens zwei Zugriffen klärte die adaptive Erstwahl sieben von zehn Fäl
 
 Nach ausgefallener Auflistung belegte der Abruf einer bekannten ungelesenen ID zwei zusätzliche Widersprüche bei sechs zusätzlichen Textabrufen. Bei unbestätigter Abdeckung blieben alle Freigaben offen. [Ausfallvergleich](#ergebnis-des-ausfallvergleichs)
 
+Bei zwei bekannten ungelesenen IDs entschied der klauselspezifische Hinweis bei gleichem Budget einen Fall zusätzlich und kostete einen anderen. Bei identischer Eingangssicht und getauschtem Gegenbeleg kann die Regel nur eine Seite des Paars klären. [Hinweisvergleich](#ergebnis-des-hinweisvergleichs)
+
 ## Versuche
 
 Die verlinkten Detailberichte enthalten die Vorabfestlegung, Auswertung und
@@ -315,3 +317,26 @@ PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
 cmp "$outputs/0.json" "$outputs/1.json"
 sha256sum "$outputs/0.json" reports/2027-01-01-rw-10-letzter-textabruf.json
 ```
+
+### Ergebnis des Hinweisvergleichs
+
+Beide Regelarme belegten fünf Widersprüche bei je zwölf Auflistungen und zwölf Textabrufen. Die Handreferenz belegte zehn Widersprüche bei gleichem Budget. Beide Regeln enthielten sich siebenmal, davon zweimal richtig. Die Handreferenz enthielt sich in beiden Kontrollfällen. Alle Arme gaben null Freigaben aus. Je fünf erreichbare Widersprüche blieben in den Regelarmen offen. In D12 blieb zusätzlich ein tatsächlich vorhandener Widerspruch wegen Textausfalls offen.
+
+| Hinweisgruppe | Fälle | Direktabruf, belegte Widersprüche | Hinweisabruf, belegte Widersprüche | Handreferenz, belegte Widersprüche |
+| --- | --- | ---: | ---: | ---: |
+| Treffend | D1, D4 | 1 | 2 | 2 |
+| Irreführend trotz passender Klausel und Revision | D2, D3 | 1 | 0 | 2 |
+| Fehlend | D5, D6 | 1 | 1 | 2 |
+| Fremde Klausel | D7, D8 | 1 | 1 | 2 |
+| Alte Revision | D9, D10 | 1 | 1 | 2 |
+| Zustimmung und Textausfall | D11, D12 | 0 | 0 | 0 |
+
+Der Hinweisarm wechselte in D3, D4, D11 und D12 zu `p2`. Er verlor dadurch den belegten Widerspruch in D3 und gewann den in D4. In D11 lieferte `p2` eine Zustimmung, in D12 fiel der Zugriff auf `p2` aus. Beide Fälle blieben offen. In D5 bis D10 hatten die Regelarme dieselben Zugriffsspuren.
+
+Innerhalb jedes Tauschpaars sieht die Regel vor dem letzten Abruf dieselben Eingaben, obwohl die erforderliche Aktion wechselt. Bei je einem lesbaren Gegenbeleg pro Paar kann jede deterministische Wahl mit diesen Eingaben nur eine Seite klären. Die Handreferenz kennt den Archivbefund und misst das erreichbare Maximum. Ob sich das Umschalten im Betrieb lohnt, hängt in den Fällen mit abweichenden Verweisen davon ab, welcher Kandidat häufiger den einzigen lesbaren Gegenbeleg enthält. Die symmetrisch konstruierten Fälle schätzen diese Häufigkeit nicht. Die strukturierten Hinweise erlauben keine Aussage über Freitextverstehen oder einen Vorteil gelernter Auswahl.
+
+Beide Läufe zur Vorabfestlegung `1d93e49724dae23625b26601d31cfbc051e80f48` nutzten Python 3.12.3 und dauerten je 0,04 Sekunden bei 15.104 und 14.848 KiB Spitzen-RSS. Die vollständigen Ausgaben mit Zugriffsspuren waren bytegleich, SHA-256 `4e783edc128b24156bc1a91aa899e1afd7d0e69399d2195d2545c12b015f1ea7`. Der Korpus hat die SHA-256 `07205cb4ffd2b93588cb4078d13f887e0c70adee2797083c6872f305f2fae1ed`. [Festlegung und Reproduktion](#festlegung-vor-dem-hinweisvergleich) · [Handtabelle](2027-01-01-rw-10-letzter-textabruf.json) · [Auswerter](../rw10_retrieval_last_read_audit.py)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. Die Auswerter für Auflistungsausfall, Abrufreihenfolge und Prüfzeilen reproduzierten ihre dokumentierten Prüfsummen bei `PYTHONHASHSEED=0`. [Testbefehle](rw-10-verzeichnisnotizen.md#reproduktion-und-grenzen) · [Auflistungsausfall](#ergebnis-des-ausfallvergleichs) · [Abrufreihenfolge](#ergebnis-des-reihenfolgevergleichs) · [Prüfzeilen](#ergebnis-des-prüfzeilenvergleichs)
+
+**Nächster Versuch.** Prüfen, ob ein bereits verfügbarer, getrennt gepflegter Registereintrag die Wahl zwischen abweichendem Hinweis und Direktverweis verbessert. Dazu Bestätigungen aus einem getrennt gepflegten Register mit Kopien derselben unzuverlässigen Notiz und mit veralteten Registerständen kontrastieren. Die Texte getrennt annotieren, dieselben zwei Zugriffe beibehalten und Gewinne und Verluste gegenüber dem Direktabruf ausweisen.

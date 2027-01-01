@@ -4,11 +4,11 @@ State: ready
 
 Stand 1. Januar 2027 · [Verbindlicher Forschungsauftrag](RESEARCH.md) · [Aktueller Schwerpunkt](RESEARCH-ACTUAL-FOCUS.md)
 
-RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Nach Auflistungsausfall gewann die Regel zwei belegte Widersprüche gegenüber dem Abbruch bei sechs zusätzlichen Textabrufen. Sie reproduzierte den Handpfad in allen zehn synthetischen Fällen. Fünf richtige Enthaltungen und eine belegte Freigabe blieben gleich. Keine Freigabe war unbelegt. Drei Widersprüche blieben offen, weil der Gegentext ausfiel oder seine ID unbekannt blieb. Beide Läufe waren bytegleich, 37 Tests bestanden und zwei Vorgängerauswerter reproduzierten ihre Ausgaben. [Ergebnis, Daten und Reproduktion](reports/rw-10-quellenabruf.md#ergebnis-des-ausfallvergleichs)
+RW‑10 untersucht, wann adaptive Beobachtung und lokaler Belegabruf kleinen Modellen und Regeln bei Entscheidungen helfen. Bei zwei bekannten IDs nach Auflistungsausfall belegten Direktabruf und klauselspezifischer Hinweis je fünf Widersprüche in zwölf Fällen. Der Hinweis gewann D4 und verlor D3. Die Handreferenz mit Archivkenntnis belegte zehn Widersprüche. Alle Arme nutzten dieselbe Zahl Zugriffe und gaben null Freigaben aus. Beide Läufe waren bytegleich, 37 Tests bestanden und drei Vorgängerauswerter reproduzierten ihre Ausgaben. [Ergebnis, Daten und Reproduktion](reports/rw-10-quellenabruf.md#ergebnis-des-hinweisvergleichs)
 
 ## Offene Frage und nächster Schritt
 
-Der Vergleich des letzten Textabrufs ist für zwölf Archivlagen festgelegt und implementiert. Direktverweis, klauselspezifischer Hinweis und Handpfade teilen zwei Zugriffe. Fünf Kontrastpaare tauschen den Gegenbeleg zwischen den IDs. Als Nächstes die zwei seriellen Läufe und anschließend die Regression prüfen. [Vorabfestlegung und Reproduktion](reports/rw-10-quellenabruf.md#festlegung-vor-dem-hinweisvergleich)
+Bei gleichem sichtbarem Hinweis und getauschtem Gegenbeleg können die Regeln nur eine Seite klären. Als Nächstes bei abweichendem Direktverweis und Hinweis eine schon verfügbare, getrennt gepflegte Registerzuordnung gegen kopierte oder veraltete Hinweise prüfen. Texte unabhängig annotieren und Gewinne und Verluste gegenüber dem Direktabruf bei unverändert zwei Zugriffen zählen. [Versuchsgrenze und nächster Versuch](reports/rw-10-quellenabruf.md#ergebnis-des-hinweisvergleichs)
 
 Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
