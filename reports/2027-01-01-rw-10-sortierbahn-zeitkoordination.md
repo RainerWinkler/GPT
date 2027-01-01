@@ -23,3 +23,42 @@ for seed in 0 1; do
     timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_temporal_coordination_audit.py
 done
 ```
+
+## Hauptlauf auf KEKS
+
+Aufbau, Korpus und Auswerter wurden vor dem Lauf in `be71e62` festgeschrieben. Der Hauptlauf dauerte 1,94 s bei 234.696 KiB Spitzen-RSS. Korpus-SHA-256 `2d75ae52dfdc3c4938b89df8e12ca7a00451ff23c1d5afc14e56f40a957ff28e`. Die vier Entwicklungskontraste umfassen acht Rahmen. Die bisherige Regel traf 4/8 Rahmenstatus, alle drei Teilungsarme trafen 8/8. Im Transfer umfassen zwei Szenarien 22 Profile mit 44 Rahmen. Jeder Arm wertete 1.408 Fassungen mit je einem gezielten Klarstellungsabruf aus. Die Rohpaarzahlen entsprachen bei allen Armen den titelgeprüften Paarzahlen.
+
+| Arm | Festlegungspaare / 320 | Kontrollpaare / 384 | Belegte Endauswahlen | Unbelegte Bindungen | Unbelegte Endauswahlen | Entgangene belegbare Endauswahlen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Handannotation | 320 | 384 | 1.280 | 0 | 0 | 0 |
+| Bisherige Teilsatzregel | 0 | 384 | 0 | 0 | 0 | 1.280 |
+| Teilung bei jedem `und` | 320 | 64 | 1.280 | 320 | 1.280 | 0 |
+| Teilung bei `, und` | 320 | 256 | 1.280 | 128 | 512 | 0 |
+| Konservative Satzbeginnregel | 256 | 384 | 1.024 | 0 | 0 | 256 |
+
+Die konservative Regel traf 42/44 Rahmenstatus und löste alle acht Sprachkontraste vollständig. Ihr Gewinn gegenüber der bisherigen Regel betrug 256 Festlegungspaare und 1.024 belegte Endauswahlen. Alle Kontrollpaare blieben korrekt. Damit erreichte sie das vorab festgelegte Erfolgskriterium. Die beiden langen Nominalphrasen verursachten zusammen 64 entgangene Festlegungspaare und 256 entgangene belegbare Endauswahlen.
+
+Die Teilung bei jedem `und` löste 0/8 Sprachkontraste vollständig. Sie löste die Festlegungsseite aller acht Kontraste und übernahm zugleich sämtliche acht offenen Zeitrelationen sowie die beiden Zeitrelationen unter ausdrücklich gemeinsamer Bedingung. Die Teilung bei `, und` löste 6/8 Sprachkontraste vollständig. Ihre vier falschen Freigaben betrafen beide Fragen mit eingeschobener Nebenangabe und beide gemeinsamen Bedingungen mit Verbzweitstellung. Alle vier Regeln behandelten die beiden direkten Fragen korrekt.
+
+Die Ergebnisse stützen die Kombination aus Teilsatzbeginn und Prüfung auf eine gemeinsame Bedingung in diesen Szenarien. Die vorgesehene Hilfsverbliste, die kurzen Namen als Ereignisträger und die eingeschränkten Markertypen begrenzen die Übertragbarkeit. Die 32 Varianten je Profil teilen ihren Sprachkontrast. Das Experiment prüfte Aussagestatus bei handannotierter Richtung und festem Abruf. Der Beitrag eines Lernmodells bleibt offen.
+
+## Reproduzierbarkeit
+
+Die seriellen Läufe unter `PYTHONHASHSEED=0` und `PYTHONHASHSEED=1` ergaben identische Standardausgaben mit SHA-256 `a2865cb5d5a37194312d016a7a5284c5e7b0645f26d20f19708c6b8a00a05f1a`. Der zweite Lauf dauerte 2,10 s bei 234.740 KiB Spitzen-RSS.
+
+Das Vorgängeraudit reproduzierte unter Seed 0 seinen dokumentierten Ausgabewert `bc96ad9a02da547f6501b365487efc2c411ae9331c377053eb6a8e339765331f`. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden.
+
+```bash
+set -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_relation_scope_audit.py | sha256sum
+timeout -k 2s 30s .venv/bin/python -B -m unittest -fv \
+  test_rw10_sorter test_rw10_sorter_calibration test_rw10_sorter_protocol \
+  test_rw10_sorter_method_cases test_rw10_sorter_method_text
+timeout -k 2s 30s .venv/bin/python -B -m unittest discover \
+  -s research_dependencies/Wordform-Pre-Tokenizer/tests -v
+```
+
+## Nächster Versuch
+
+Nutze die beiden langen Nominalphrasen als Entwicklungssatz. Prüfe an frischen Paaren, ob eine vorgegebene linke Satzgliedgrenze die Festlegungen wiederherstellt. Halte die Richtungsannotation fest und vergleiche die bisherige Satzbeginnregel, eine Suche nach dem nächsten Hilfsverb und die manuell markierte Satzgliedgrenze. Kontrastiere selbstständige Zeitangaben mit offenen `ob`-Zeitangaben und variiere eingeschobene Relativsätze mit eigenen Hilfsverben. Die strukturierte Grenze soll zeigen, ob sich zuerst die Erkennung der Grenze lohnt. Erfolg sind zusätzliche belegte Auswahlen ohne unbelegte Bindungen und Endauswahlen.
