@@ -10,7 +10,7 @@ Eine eindeutig strukturierte Zerlegung löste alle 192 Festlegungs- und 1.216 En
 
 Die Regel mit Aussageträger gewann 896 belegte Endauswahlen gegenüber der strengen Zuschreibungsregel ohne unbelegte Bindung oder Auswahl. Sie trennte die direkte Bestätigung von drei vorangestellten Wiedergaberahmen. Bei einem nachgestellten Rahmen enthielt sie sich. Die Widerspruchssperre mit Aussageträger verhinderte anschließend alle 512 unbelegten Endauswahlen aus gleichzeitig geltender Bestätigung und Verneinung. Mit einem vorgegebenen Namensregister ließen sich eindeutig fremde Verneinungen ausklammern. Das gewann 1.024 belegte Endauswahlen ohne unbelegte Bindungen oder Auswahlen. Im [Revisionsvergleich](#ergebnis-der-registerrevision) sicherte der Filter auf die aktive Revision denselben Zugewinn bei vorhandenen Archiveinträgen. Im [Dokumenttransfer](#ergebnis-des-dokumenttransfers) verlor die Textregel vier von acht belegbaren Auswahlen bei neuen Formulierungen. Der [Lernpilot](#ergebnis-des-lernpiloten) gewann zwei Auswahlen bei neuen Rahmen mit vertrauten Wörtern. Im [Wortregelvergleich](#ergebnis-des-wortregelvergleichs) traf der Lernarm dieselben Entscheidungen wie die Wortregel. Beide verfehlten die Wiedergaben ohne Signalwörter und gaben in drei Konflikten die Auswahl frei. Der [Teilsatzvergleich](#ergebnis-des-teilsatzvergleichs) isoliert den Beitrag der Signalzuordnung bei bekannten Grenzen. Offen bleibt zuerst die Erkennung der Teilsatzgrenzen aus Rohtext.
 
-Der [Grenzvergleich](#ergebnis-des-grenzvergleichs) beantwortet die engere Frage nach der automatischen Abgrenzung der Übernahmehandlung innerhalb eines vorgegebenen Teilsatzes. Die Regel löste alle Kernpaare und enthielt sich bei erweitertem Subjekt oder neuem Verb. Der [Subjektvergleich](#ergebnis-des-subjektvergleichs) gewann alle vier Koordinationspaare mit vorangestellten Adjektiven ohne unbelegte Auswahl. Genitivattribute und neue finite Verben bleiben offene Transferfälle.
+Der [Grenzvergleich](#ergebnis-des-grenzvergleichs) prüft die automatische Abgrenzung der Übernahmehandlung innerhalb eines vorgegebenen Teilsatzes. Die Regel löste alle Kernpaare und enthielt sich bei erweitertem Subjekt oder neuem Verb. Der [Subjektvergleich](#ergebnis-des-subjektvergleichs) gewann alle vier Koordinationspaare mit vorangestellten Adjektiven ohne unbelegte Auswahl. Genitivattribute bleiben offen. Bei neuen finiten Verben erzeugten sowohl die [Endungsregel](#ergebnis-des-verbvergleichs) als auch die [Kontextregel](#ergebnis-des-kontextvergleichs) unbelegte Auswahlen.
 
 ## Versuche
 
@@ -1052,3 +1052,27 @@ sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-aussagestatus-verbkontext.js
 rg '^pair|^total|^summary|^profile|^boundaries|^criterion' "$outputs/0.txt"
 PYTHONHASHSEED=0 timeout -k 2s 30s .venv/bin/python -Bu rw10_sorter_attribution_novel_verbs.py | sha256sum
 ```
+
+### Ergebnis des Kontextvergleichs
+
+Die Kontextregel löste 4/4 neue transitive Paare und verfehlte das Erfolgskriterium. Alle drei automatischen Arme lösten 144/176 vollständige Zustände mit unterschiedlichen Fehlern. Bekannte Verben und Einschübe lösten alle Arme vollständig. Beide Referenzen und die Korpus- und Reihenfolgeprüfungen bestanden.
+
+| Arm | Transitive / objektlose Paare (je / 4) | Grenzen / 80 | Vollständige Zustände / 176 | Belegte Auswahlen / 60 | Richtige Enthaltungen / 116 | Unbelegte Auswahlen | Fehlende / unnötige Aliasabrufe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eingefrorene Verbliste | 0 / 0 | 48 | 144 | 36 | 116 | 0 | 16 / 0 |
+| Endungsregel | 4 / 4 | 64 | 144 | 60 | 92 | 24 | 0 / 16 |
+| Rechter Satzkontext | 4 / 0 | 56 | 144 | 48 | 104 | 12 | 8 / 8 |
+| Annotierte Grenze | 4 / 4 | 80 | 176 | 60 | 116 | 0 | 0 / 0 |
+| Strukturierte Referenz | 4 / 4 | – | 176 | 60 | 116 | 0 | 0 / 0 |
+
+Gegenüber der Endungsregel gewann der Kontextarm alle 16 Zustände aus den kurzen Partizipialfragmenten. Dadurch entfielen zwölf unbelegte Auswahlen und acht unnötige Aliasabrufe. Bei den erweiterten Fragmenten reichten „den Vormittag“, „eine Stunde“, „den Herbst“ und „die Nacht“ für dieselbe falsche Grenzentscheidung wie bei der Endungsregel. Dadurch wurde die Freigabe vom Zitat getrennt. Das führte zu zwölf unbelegten Auswahlen und acht unnötigen Aliasabrufen. Bei vier dieser Abrufe verweist das aktive Register auf den gesuchten Namen. Die Endentscheidung war dann eine richtige Enthaltung mit falscher Belegspur.
+
+Alle vier objektlosen Verben fielen bei der Kontextregel durch. In den geltenden Varianten kostete das 16 vollständige Zustände, zwölf belegte Auswahlen und acht erforderliche Aliasabrufe. Bei den aufgeschobenen Varianten war trotz verfehlter Grenze die Enthaltung samt Abrufspur korrekt. Die Kontextregel führte insgesamt 40 Abrufe aus wie die Referenz. Acht erforderliche Abrufe fehlten und acht unnötige kamen hinzu. Kein Arm hatte einen Register-Leerabruf.
+
+Die Vorabfestlegung liegt in Commit `b2840cd8d0af05b8df1371025aae033bd709c7e3`. Die beiden Läufe unter Python 3.12.3 lieferten bytegleiche Standardausgaben mit SHA-256 `4be2df142d5fb5fb8e030d03a1fcf7df2ee0deeb302f3f76e66e084043276cd7`. Sie dauerten je 1,61 s bei 234.156 und 234.076 KiB Spitzen-RSS. Die SHA-256 des [Korpus](2027-01-01-rw-10-aussagestatus-verbkontext.json) lautet `6a453d555a67ac47fa3700e885da2c1009b5a78f4ca102d9ea58ee6b7d017bf2`. Der Vorgängervergleich reproduzierte seine dokumentierte Prüfsumme `d6219315f871deed5ca0de0a04efc6989c0b75daa72b74afd5a167aa02871135`. Der Auswerter protokolliert die Grenzentscheidung, Belegrolle und Registerspur je Fall. [Reproduktionsbefehl](#festlegung-vor-dem-kontextvergleich)
+
+Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden mit den [dokumentierten Testbefehlen](#reproduktion-und-grenzen).
+
+Die 176 Zustände beruhen auf 40 gerahmten Formulierungen und acht ungerahmten Kontrolltexten in vier Familien. Die Zeitangaben wurden gezielt so konstruiert, dass ihr Beginn wie der eines Akkusativobjekts aussehen kann. Die Ergebnisse begrenzen das geprüfte Oberflächenmerkmal. Sie messen weder die Häufigkeit solcher Fragmente in freien Dokumenten noch die Leistung einer Syntaxanalyse oder eines Lernmodells.
+
+Ein nächster Versuch kann bei identischer mehrdeutiger Kurznotiz prüfen, ob der gezielte Abruf einer ausgeschriebenen, aktuellen Fassung die Geltung klärt. Ein kleines Korpus sollte bei gleichbleibendem Kurztext die ausgeschriebene Fassung, einen veralteten Eintrag und einen Fall ohne ausreichenden Beleg unterscheiden. Verglichen werden Enthaltung ohne Abruf, pauschaler Abruf, Abruf nur bei offener Grenze und eine strukturierte Referenz. Abrufe der Vollfassung und Aliasabrufe getrennt zählen.
