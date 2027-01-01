@@ -65,11 +65,10 @@ def checked_cases(corpus, profiles):
     return cases
 
 
-def main(reverse_records):
-    profiles = load(PROFILES)["profiles"]
+def evaluate_date_cases(cases, reverse_records, text_readers, label):
     notices = load(BASE_DEADLINES)["notices"]
-    cases = checked_cases(load(CORPUS), profiles)
     revisions, aliases, edit, inputs = comparison_setup(reverse_records)
+    arms = (*text_readers, STRUCTURED)
     dates, fields, states = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
 
     for name, group, spec, text in cases:
@@ -78,12 +77,12 @@ def main(reverse_records):
         anchor, note_id = spec["anchor"], spec["note_id"]
         expected = (spec["date_status"], spec["date"]) if spec["needs_date"] else ("skipped", None)
         selectors = {}
-        for arm in POLICIES:
+        for arm in arms:
             queries = []
             if arm == STRUCTURED:
                 read = partial(read_metadata, queries=queries, reverse_records=reverse_records)
             else:
-                read = partial(text_metadata, queries=queries, text=text, note_id=note_id, arm=arm)
+                read = partial(text_readers[arm], queries=queries, text=text, note_id=note_id)
             stamp, status = reference_date_for(TARGETED, visible, note_id, anchor, read)
             actual = (status, stamp.isoformat() if stamp else None)
             assert queries == ([anchor] if spec["needs_date"] else [])
@@ -92,20 +91,26 @@ def main(reverse_records):
             dates[group, arm]["correct"] += actual == expected
             dates[group, arm]["wrong_values"] += stamp is not None and actual != expected
             selectors[arm] = partial(select_dated_revision, reference_date=stamp)
-            print(f"date_text / {name} / {arm}: queries={queries} actual={actual} expected={expected}")
+            print(f"{label} / {name} / {arm}: queries={queries} actual={actual} expected={expected}")
 
         binding, result, chosen = evaluate_scenario(
             name, {**spec, "notice": notice}, revisions=revisions, aliases=aliases, edit=edit,
-            inputs=inputs, selectors=selectors, label="date_text_decisions",
+            inputs=inputs, selectors=selectors, label=f"{label}_decisions",
         )
-        for arm in POLICIES:
+        for arm in arms:
             fields[group, arm].update(binding[arm, name])
             states[group, arm].update(result[arm])
             complete = (binding[arm, name] == binding[REFERENCE, name]
                         and result[arm] == result[REFERENCE] and chosen[arm] == chosen[REFERENCE])
             assert arm != STRUCTURED or complete, name
             dates[group, arm]["complete_profiles"] += complete
+    return dates, fields, states
 
+
+def main(reverse_records):
+    cases = checked_cases(load(CORPUS), load(PROFILES)["profiles"])
+    readers = {arm: partial(text_metadata, arm=arm) for arm in (FIELD_WORD, FIRST)}
+    dates, fields, states = evaluate_date_cases(cases, reverse_records, readers, "date_text")
     for group in GROUPS:
         for arm in POLICIES:
             print(f"date_text_summary / {group} / {arm}: dates={dict(dates[group, arm])} "

@@ -12,7 +12,7 @@ Bei festem Abrufanker erkannte die Feldwortregel alle acht Texte mit bekannten D
 
 ## Offene Frage und nächster Schritt
 
-Offen bleibt, wie sich umschriebene Bezugsdaten von weiteren Datumsrollen unterscheiden lassen. Als Nächstes eine Ausschlussregel für erkennbare Nebenfelder gegen die Feldwortregel und die strukturierte Referenz prüfen. Neue Textfamilien sollen neben der Veröffentlichung weitere Datumsrollen und Treffer ohne Bezugsdatum enthalten. Damit lässt sich entscheiden, ob ein kleiner gelernter Selektor einen messbaren Zusatznutzen verspricht. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
+Offen bleibt, wie sich umschriebene Bezugsdaten von weiteren Datumsrollen unterscheiden lassen. Die [Vorabfestlegung zum Nebenfeldvergleich](reports/rw-10-verzeichnisnotizen.md#festlegung-vor-dem-nebenfeldvergleich) enthält 24 Textvarianten, Kriterien und Reproduktionsbefehle. Als Nächstes die zwei seriellen Läufe und die Regressionstests ausführen und den Befund zu Wiedergewinn und falschen Freigaben eintragen. Eine menschliche Entscheidung ist aktuell nicht erforderlich.
 
 ## Fortgeschriebene Forschungsberichte
 

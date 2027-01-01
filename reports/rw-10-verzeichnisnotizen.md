@@ -3105,3 +3105,36 @@ Der Transfer auf die beiden Umschreibungen verfehlte das Kriterium. Die Regel li
 Vorabfestlegung, Daten und Auswerter liegen in `53ffcc06116681b1cb6bcfc51dbd0ac98f9a56a4`. Die seriellen Läufe unter Python 3.12.3 dauerten 14,80 und 14,29 Sekunden bei 235.112 und 235.140 KiB Spitzen-RSS. Ihre Standardausgaben waren bytegleich, SHA-256 `e1bf38bdfdbbcee3f46fd0661813a3d3dfaaf35cd4c3f8b71961e8ebef5063e8`. Der Textkorpus hat SHA-256 `173b5a7bfa59d8d913aa463c4333625c2a10a502ace303cb831be16acf851115`. Der Datumsabrufvergleich reproduzierte seine dokumentierte Standardausgabe. Alle 23 Sortierbahn- und 14 Wordform-Vorschautests bestanden. [Treffertexte](2027-01-01-rw-10-glossardatumstexte.json) · [Sollprofile](2027-01-01-rw-10-glossardatumsabruf.json) · [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_text.py) · [Reproduktion](#festlegung-vor-dem-datumsfeldvergleich)
 
 Die Evidenz stammt aus vier Profilen mit je zwei Bezeichnungen und zwei Satzreihenfolgen sowie acht Kontrollen. Die 6.144 Folgezustände pro Arm prüfen die Auswirkungen der Datumsauswahl im geerbten Aufbau. Die sprachliche Evidenz umfasst zwei Umschreibungen und einen festen Publikationssatz. Als Nächstes sollen neue Formulierungsfamilien mit zusätzlichen Datumsrollen und Fällen ohne Bezugsdatum prüfen, ob eine Ausschlussregel für erkennbare Nebenfelder ausreichend ist. Dieser Vergleich schafft eine Referenz für einen kleinen gelernten Selektor, falls die Ausschlussregel belegbare Entscheidungen verliert oder fremde Datumsrollen als Bezugsdatum wertet.
+
+## Ausschluss von Publikations-, Archivierungs- und Bearbeitungsdaten
+
+### Festlegung vor dem Nebenfeldvergleich
+
+Kann eine Ausschlussregel ein umschriebenes Bezugsdatum aus Treffern mit mehreren Nebenfeldern gewinnen und bei fehlendem Bezugsdatum sicher offenlassen? Wir erwarten einen Zugewinn, wenn alle Nebenfelder am Wortlaut erkennbar sind. Wenn ein bekanntes Nebenfeld durch eine Umschreibung derselben Rolle ersetzt wird, erwarten wir zu viele Restkandidaten und entsprechend Enthaltungen. Wenn ein umschriebenes Nebendatum allein übrig bleibt und das Bezugsdatum fehlt, erwarten wir eine unbegründete Bindung. Der Vergleich prüft somit Datengewinn und Sicherheit getrennt.
+
+Der [Korpus](2027-01-01-rw-10-glossardatumsnebenfelder.json) verbindet neue Treffertexte mit vier [handannotierten Zeitprofilen](2027-01-01-rw-10-glossardatumsabruf.json) aus dem Vorgänger. Im ersten Textpaar steht ein umschriebenes Bezugsdatum neben Publikation und Archivierung. Im zweiten steht eine andere Umschreibung neben Publikation und Bearbeitung. Innerhalb jedes Paares tauschen Bezugsdatum und Archivierungs- beziehungsweise Bearbeitungsdatum ihre Werte. Jeweils nur der Wortlaut dieses Nebenfelds wechselt zwischen der von der Regel erkannten Form und einer Umschreibung. Zu jeder Fassung gibt es eine umgekehrte Satzfolge. Daraus entstehen acht Profile je Gruppe. Acht Kontrollen prüfen drei Treffer ohne Bezugsdatum (nur erkannte Nebenfelder, eine alleinstehende umschriebene Publikation, eine umschriebene Archivierung zwischen erkannten Nebenfeldern), ein explizites Bezugsdatum neben einem unerkannten Nebenfeld, Konflikt, Duplikat, ungültigen Kalendertag und einen Hinweis ohne Datumsbedarf. Bei jeder Konstruktion sind Rolle und Zeitwirkung über das verknüpfte Sollprofil festgelegt.
+
+Der [Auswerter](../rw10_sorter_attribution_link_evidence_role_glossary_date_exclusion.py) vergleicht Feldwortregel, Ausschlussregel und die bestehende [strukturierte Eingabe](2027-01-01-rw-10-glossardatumsspeicher.json) am vorgegebenen Abrufanker. Die strukturierte Eingabe kodiert die für den Resolver relevanten Bezugsdatumswerte. Die Ausschlussregel verwendet zuerst die Treffer der Feldwortregel samt Kalender- und Konfliktprüfung. Nur bei fehlenden Feldworttreffern entfernt sie Sätze, die vollständig einem der drei Muster für Publikation, Archivierung oder letzte Bearbeitung entsprechen. Sie reicht genau einen verbleibenden ISO-Datumstreffer an denselben Resolver weiter. Bei mehreren Treffern enthält sie sich auch bei gleichem Datumswert. Fristprüfung, Rollenabruf und Sortierbahnprüfung verwenden die [gemeinsame Auswertung](../rw10_sorter_attribution_link_evidence_role_glossary_date_text.py). Gemessen werden pro Arm 24 Datumsentscheidungen, 1.536 Bindungsfälle und 6.144 Folgezustände. Die Folgezustände sind Wiederholungen in der Sortierbahn und zählen auf Textebene ohne zusätzliches Gewicht.
+
+Das Kriterium für Wiedergewinn verlangt bei erkannten Nebenfeldern acht richtige Datumsentscheidungen und acht vollständig richtige Profile sowie 384 zusätzliche belegte Endauswahlen gegenüber der Feldwortregel ohne unbelegte Endauswahl. Für eine insgesamt zuverlässige Ausschlussregel müssen zusätzlich alle acht umschriebenen Nebenfeldprofile und alle acht Kontrollen auf Datums- und Folgeebene stimmen. In allen Gruppen sind dann null unbegründete Bindungen, Fehlklärungen, unbelegte Endauswahlen und unnötige Aliasabrufe erforderlich. Als erwartete Grenze prüfen wir 384 gegenüber der Referenz verlorene belegte Endauswahlen bei umschriebenen Nebenfeldern sowie 192 unbelegte Endauswahlen in den zwei Kontrollen mit einem allein verbleibenden Nebendatum. Die strukturierte Referenz muss in allen 24 Profilen übereinstimmen. Jeder Arm muss genau 23 Abrufe am vorgesehenen Anker und eine ausgelassene Abfrage aufweisen. Die geerbten Rollen-, Beleg- und Kontrollprüfungen müssen bestehen.
+
+Zwei serielle CPU-Läufe mit einem Thread, höchstens 50 Sekunden je Lauf und zwei Sekunden Nachfrist. Pro Lauf erwarten wir weniger als 30 Sekunden und 384 MiB Spitzen-RSS. Im zweiten Lauf ändern sich Zeilenreihenfolge der strukturierten Eingabe, Glossarreihenfolge und Python-Hash-Startwert. Zeitabbruch, fehlerhafte Korpus-, Referenz- oder Kontrollprüfung oder unterschiedliche Ausgaben stoppen die reguläre Auswertung. Ein verfehltes Erfolgskriterium wird als Befund berichtet. Anschließend den Datumsfeldvergleich bytegenau prüfen und die [beiden Testsuites](#reproduktion-und-grenzen) ausführen.
+
+```bash
+set -e -o pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+outputs=$(mktemp -d .rw10-glossary-date-exclusion.XXXXXX)
+trap 'rm -f "$outputs/0.txt" "$outputs/1.txt" "$outputs/previous.txt"; rmdir "$outputs"' EXIT
+PYTHONHASHSEED=0 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_exclusion.py > "$outputs/0.txt"
+PYTHONHASHSEED=1 /usr/bin/time -f 'elapsed_s=%e peak_rss_kib=%M' \
+  timeout -k 2s 50s .venv/bin/python -Bu rw10_sorter_attribution_link_evidence_role_glossary_date_exclusion.py \
+  --reverse-records > "$outputs/1.txt"
+cmp "$outputs/0.txt" "$outputs/1.txt"
+sha256sum "$outputs/0.txt" reports/2027-01-01-rw-10-glossardatumsnebenfelder.json
+rg '^date_exclusion_summary /' "$outputs/0.txt"
+PYTHONHASHSEED=0 timeout -k 2s 50s .venv/bin/python -Bu \
+  rw10_sorter_attribution_link_evidence_role_glossary_date_text.py > "$outputs/previous.txt"
+printf 'e1bf38bdfdbbcee3f46fd0661813a3d3dfaaf35cd4c3f8b71961e8ebef5063e8  %s\n' \
+  "$outputs/previous.txt" | sha256sum -c
+```

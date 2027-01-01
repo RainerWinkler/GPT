@@ -1,0 +1,62 @@
+{
+  "pairs": {
+    "g1_on": {
+      "reference": "Die Frist wird am Stand vom 2027-01-15 bemessen.",
+      "fixed": "Veröffentlicht wurde die Notiz am 2027-01-12.",
+      "recognized": "Archiviert wurde die Notiz am 2027-01-16.",
+      "paraphrased": "In die Ablage übernommen wurde die Notiz am 2027-01-16."
+    },
+    "g1_after": {
+      "reference": "Die Frist wird am Stand vom 2027-01-16 bemessen.",
+      "fixed": "Veröffentlicht wurde die Notiz am 2027-01-12.",
+      "recognized": "Archiviert wurde die Notiz am 2027-01-15.",
+      "paraphrased": "In die Ablage übernommen wurde die Notiz am 2027-01-15."
+    },
+    "competing_before": {
+      "reference": "Der Abgleich richtet sich nach dem Stand vom 2027-01-14.",
+      "fixed": "Veröffentlicht wurde die Notiz am 2027-01-12.",
+      "recognized": "Zuletzt bearbeitet wurde die Notiz am 2027-01-16.",
+      "paraphrased": "Die Redaktion ergänzte die Notiz ein letztes Mal am 2027-01-16."
+    },
+    "competing_after": {
+      "reference": "Der Abgleich richtet sich nach dem Stand vom 2027-01-16.",
+      "fixed": "Veröffentlicht wurde die Notiz am 2027-01-12.",
+      "recognized": "Zuletzt bearbeitet wurde die Notiz am 2027-01-14.",
+      "paraphrased": "Die Redaktion ergänzte die Notiz ein letztes Mal am 2027-01-14."
+    }
+  },
+  "controls": {
+    "side_fields_only": {
+      "profile": "wrong_field",
+      "text": "Veröffentlicht wurde die Notiz am 2027-01-15. Archiviert wurde die Notiz am 2027-01-16."
+    },
+    "unrecognized_publication_only": {
+      "profile": "wrong_field",
+      "text": "In den öffentlichen Bestand gelangte die Notiz am 2027-01-15."
+    },
+    "one_unrecognized_side_field": {
+      "profile": "wrong_field",
+      "text": "Veröffentlicht wurde die Notiz am 2027-01-12. In die Ablage übernommen wurde die Notiz am 2027-01-15. Zuletzt bearbeitet wurde die Notiz am 2027-01-16."
+    },
+    "explicit_over_unknown_side_field": {
+      "profile": "g1_on",
+      "text": "In die Ablage übernommen wurde die Notiz am 2027-01-16. Bezugsdatum ist der 2027-01-15."
+    },
+    "conflict_with_side_field": {
+      "profile": "conflict",
+      "text": "Bezugsdatum ist der 2027-01-15. Archiviert wurde die Notiz am 2027-01-15. Prüfdatum ist der 2027-01-16."
+    },
+    "duplicate_with_side_field": {
+      "profile": "duplicate",
+      "text": "Prüfdatum ist der 2027-01-15. Zuletzt bearbeitet wurde die Notiz am 2027-01-16. Bezugsdatum ist der 2027-01-15."
+    },
+    "invalid_with_side_field": {
+      "profile": "invalid",
+      "text": "Bezugsdatum ist der 2027-01-15. Prüfdatum ist der 2027-02-31. Archiviert wurde die Notiz am 2027-01-16."
+    },
+    "skipped": {
+      "profile": "comparison_valid",
+      "text": "Zuletzt bearbeitet wurde die Notiz am 2027-01-15. Prüfdatum ist der 2027-01-16."
+    }
+  }
+}
